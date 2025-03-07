@@ -21,17 +21,17 @@ GalaxyTrucker/
 │   │   ├── java/it/polimi/galaxytrucker/
 │   │   │   ├── client/       # Implementazione Client (GUI/TUI)
 │   │   │   ├── server/       # Implementazione Server
-│   │   │   ├── model/        # Logica del gioco (MVC - Model)
-│   │   │   ├── controller/   # Gestione della logica (MVC - Controller)
-│   │   │   ├── view/         # Interfaccia grafica (MVC - View)
+│   │   │   ├── model/        # Logica del gioco (Model)
+│   │   │   ├── controller/   # Gestione della logica (Controller)
+│   │   │   ├── view/         # Interfaccia grafica (View)
 │   │   │   ├── network/      # Comunicazione Client-Server
 │   │   │   ├── utils/        # Utility varie
 │   │   │   ├── App.java      # Classe Main
-│   │   │   ├── module-info.java # Modulo Java
+│   │   │   ├── module-info.java
 │   │   ├── resources/it/polimi/galaxytrucker/
 │   │   │   ├── Images/       # Immagini e risorse grafiche
 │   │   │   │   ├── banner.jpg
-│   │   │   ├── App.fxml      # File FXML per la GUI
+│   │   │   ├── App.fxml      
 │── .gitignore                
 │── mvnw                      
 │── mvnw.cmd                  
