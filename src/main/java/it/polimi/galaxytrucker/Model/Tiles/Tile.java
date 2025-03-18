@@ -94,4 +94,11 @@ public abstract class Tile {
             this.right_side = temp_top;
         }
     }
+
+    public boolean checkPosition(int row, int col) {
+        return row >= 5 && row <= 9 && col >= 4 && col <= 10
+                && (row != 5 || (col != 4 && col != 5 && col != 7 && col != 9 && col != 10))
+                && (row != 6 || (col != 4 && col != 10))
+                && (row != 9 || col != 7);
+    }
 }
