@@ -1,7 +1,9 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
+import it.polimi.galaxytrucker.Enums.Color;
+
 public class LifeSupportSystem extends Tile{
-    private String color;
+    private Color color;
     /**
      * Tile constructor
      *
@@ -10,12 +12,12 @@ public class LifeSupportSystem extends Tile{
      * @param top_side    top side of the tile
      * @param bottom_side bottom side of the tile
      */
-    public LifeSupportSystem(int right_side, int left_side, int top_side, int bottom_side, String color) {
+    public LifeSupportSystem(int right_side, int left_side, int top_side, int bottom_side, Color color) {
         super(right_side, left_side, top_side, bottom_side);
         this.color = color;
     }
 
-    public String getColor() {
+    public Color getColor() {
         return this.color;
     }
 }

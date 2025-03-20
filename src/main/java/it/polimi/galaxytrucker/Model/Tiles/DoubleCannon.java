@@ -1,5 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
+import it.polimi.galaxytrucker.Enums.Direction;
+
 public class DoubleCannon extends Cannon{
     /**
      * DoubleCannon's constructor, shootingDirection and firepower are set by default
@@ -10,7 +12,7 @@ public class DoubleCannon extends Cannon{
      * @param bottom_side bottom side of the tile
      */
     public DoubleCannon(int right_side, int left_side, int top_side, int bottom_side) {
-        super(right_side, left_side, top_side, bottom_side, "Top", 2);
+        super(right_side, left_side, top_side, bottom_side, Direction.UP, 2);
     }
 
     /**
@@ -23,15 +25,15 @@ public class DoubleCannon extends Cannon{
         super.setRotation(rotation);
         if(this.getRotation() == 90){
             this.setFirepower(1);
-            this.setShootingDirection("Left");
+            this.setShootingDirection(Direction.LEFT);
         }
         if(this.getRotation() == 180){
             this.setFirepower(1);
-            this.setShootingDirection("Bottom");
+            this.setShootingDirection(Direction.DOWN);
         }
         if(this.getRotation() == 270){
             this.setFirepower(1);
-            this.setShootingDirection("Right");
+            this.setShootingDirection(Direction.RIGHT);
         }
     }
 

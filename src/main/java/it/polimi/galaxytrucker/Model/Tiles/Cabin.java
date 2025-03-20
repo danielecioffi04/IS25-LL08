@@ -1,5 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
+import it.polimi.galaxytrucker.Enums.Color;
+
 public class Cabin extends CentralCabin{
     private int n_yellowAliens;
     private int n_purpleAliens;
@@ -17,7 +19,7 @@ public class Cabin extends CentralCabin{
      */
     public Cabin(int right_side, int left_side, int top_side, int bottom_side, String type, int n_humans, int n_yellowAliens,
                  int n_purpleAliens) {
-        super(right_side, left_side, top_side, bottom_side, n_humans, "White");
+        super(right_side, left_side, top_side, bottom_side, n_humans, Color.WHITE);
         this.n_yellowAliens = n_yellowAliens;
         this.n_purpleAliens = n_purpleAliens;
     }

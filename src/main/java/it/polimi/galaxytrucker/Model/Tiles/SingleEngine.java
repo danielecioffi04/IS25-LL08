@@ -1,5 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
+import it.polimi.galaxytrucker.Enums.Direction;
+
 public class SingleEngine extends Engine{
 
     /**
@@ -11,6 +13,6 @@ public class SingleEngine extends Engine{
      * @param bottom_side bottom side of the tile
      */
     public SingleEngine(int right_side, int left_side, int top_side, int bottom_side) {
-        super(right_side, left_side, top_side, bottom_side, "Top", 1);
+        super(right_side, left_side, top_side, bottom_side, Direction.UP, 1);
     }
 }
