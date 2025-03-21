@@ -16,10 +16,9 @@ public class DoubleCannon extends Cannon{
     }
 
     /**
-     * override of setRotation in the Tile class, it sets the firepower and the shooting direction
+     * overrides setRotation method in Tile class, it sets the firepower and the shooting direction
      * @param rotation it's the angle of rotation
      */
-
     @Override
     public void setRotation(int rotation) {
         super.setRotation(rotation);

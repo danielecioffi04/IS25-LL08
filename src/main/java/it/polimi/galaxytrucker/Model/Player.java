@@ -5,9 +5,9 @@ public class Player {
     private Board board;
     private String color;
     private int position;
-    private float score;
+    private double score;
 
-    public Player(String username, Board board, String color, int position, float score) {
+    public Player(String username, Board board, String color, int position, double score) {
         this.username = username;
         this.board = board;
         this.color = color;
@@ -31,7 +31,7 @@ public class Player {
         return position;
     }
 
-    public float getScore() {
+    public double getScore() {
         return score;
     }
 

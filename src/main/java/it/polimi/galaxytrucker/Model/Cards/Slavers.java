@@ -1,0 +1,39 @@
+package it.polimi.galaxytrucker.Model.Cards;
+
+import it.polimi.galaxytrucker.Enums.CardType;
+
+public class Slavers extends Card{
+    private final int firepowerRequirement;
+    private final int astronautPenalty;
+    private final int positionPenalty;
+    private final int reward;
+
+    public Slavers(CardType type, int firepowerRequirement, int astronautPenalty, int positionPenalty, int reward) {
+        super(type);
+        this.firepowerRequirement = firepowerRequirement;
+        this.astronautPenalty = astronautPenalty;
+        this.positionPenalty = positionPenalty;
+        this.reward = reward;
+    }
+
+    @Override
+    public void effect() {
+
+    }
+
+    public int getFirepowerRequirement() {
+        return firepowerRequirement;
+    }
+
+    public int getAstronautPenalty() {
+        return astronautPenalty;
+    }
+
+    public int getPositionPenalty() {
+        return positionPenalty;
+    }
+
+    public int getReward() {
+        return reward;
+    }
+}
