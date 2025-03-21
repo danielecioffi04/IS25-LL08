@@ -19,8 +19,8 @@ public abstract class Cannon extends Tile{
      * @param shootingDirection cannon's shooting direction
      * @param firepower firepower
      */
-    public Cannon(int right_side, int left_side, int top_side, int bottom_side, Direction shootingDirection, int firepower) {
-        super(right_side, left_side, top_side, bottom_side);
+    public Cannon(int right_side, int left_side, int top_side, int bottom_side, Direction shootingDirection, int firepower, String image) {
+        super(right_side, left_side, top_side, bottom_side, image);
         this.shootingDirection = shootingDirection;
         this.firepower = firepower;
     }

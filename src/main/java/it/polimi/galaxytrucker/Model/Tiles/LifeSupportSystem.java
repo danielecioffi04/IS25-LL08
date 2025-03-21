@@ -12,8 +12,8 @@ public class LifeSupportSystem extends Tile{
      * @param top_side    top side of the tile
      * @param bottom_side bottom side of the tile
      */
-    public LifeSupportSystem(int right_side, int left_side, int top_side, int bottom_side, Color color) {
-        super(right_side, left_side, top_side, bottom_side);
+    public LifeSupportSystem(int right_side, int left_side, int top_side, int bottom_side, Color color, String image) {
+        super(right_side, left_side, top_side, bottom_side, image);
         this.color = color;
     }
 

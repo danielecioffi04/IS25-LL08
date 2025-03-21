@@ -17,8 +17,8 @@ public class NormalCargoHold extends CargoHold {
      * @param n_yellowGoods number of yellow goods
      */
     public NormalCargoHold(int right_side, int left_side, int top_side, int bottom_side,
-                           int n_slots, int n_greenGoods, int n_blueGoods, int n_yellowGoods) {
-        super(right_side, left_side, top_side, bottom_side, n_slots, n_greenGoods);
+                           int n_slots, int n_greenGoods, int n_blueGoods, int n_yellowGoods, String image) {
+        super(right_side, left_side, top_side, bottom_side, n_slots, n_greenGoods, image);
         this.n_blueGoods = n_blueGoods;
         this.n_yellowGoods = n_yellowGoods;
     }

@@ -10,8 +10,8 @@ public class BatteryComponent extends Tile{
      * @param top_side    top side of the tile
      * @param bottom_side bottom side of the tile
      */
-    public BatteryComponent(int right_side, int left_side, int top_side, int bottom_side, int n_batteries) {
-        super(right_side, left_side, top_side, bottom_side);
+    public BatteryComponent(int right_side, int left_side, int top_side, int bottom_side, int n_batteries, String image) {
+        super(right_side, left_side, top_side, bottom_side, image);
         this.n_batteries = n_batteries;
     }
 

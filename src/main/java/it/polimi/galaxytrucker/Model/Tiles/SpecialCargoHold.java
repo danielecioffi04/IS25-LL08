@@ -14,8 +14,8 @@ public class SpecialCargoHold extends CargoHold{
      * @param n_redGoods number of red goods
      */
     public SpecialCargoHold(int right_side, int left_side, int top_side, int bottom_side, int n_slots,
-                            int n_greenGoods, int n_redGoods) {
-        super(right_side, left_side, top_side, bottom_side, n_slots, n_greenGoods);
+                            int n_greenGoods, int n_redGoods, String image) {
+        super(right_side, left_side, top_side, bottom_side, n_slots, n_greenGoods, image);
         this.n_redGoods = n_redGoods;
     }
 

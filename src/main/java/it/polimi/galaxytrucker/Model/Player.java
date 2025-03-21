@@ -1,13 +1,15 @@
 package it.polimi.galaxytrucker.Model;
 
+import it.polimi.galaxytrucker.Enums.Color;
+
 public class Player {
     private String username;
     private Board board;
-    private String color;
+    private Color color;
     private int position;
     private double score;
 
-    public Player(String username, Board board, String color, int position, double score) {
+    public Player(String username, Board board, Color color, int position, double score) {
         this.username = username;
         this.board = board;
         this.color = color;
@@ -23,7 +25,7 @@ public class Player {
         return board;
     }
 
-    public String getColor() {
+    public Color getColor() {
         return color;
     }
 

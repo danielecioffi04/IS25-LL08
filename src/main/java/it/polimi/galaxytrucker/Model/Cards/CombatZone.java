@@ -14,8 +14,8 @@ public class CombatZone extends Card{
      * @param penaltyMap Couple PenaltyRequirement - Penalty.
      *                   i.e: PenaltyRequirement = ASTRONAUTS (who has the least amount of astronauts) Penalty = lose 2 astronauts
      */
-    public CombatZone(CardType cardType, HashMap<PenaltyRequirement, Penalty> penaltyMap) {
-        super(cardType);
+    public CombatZone(String image, CardType cardType, HashMap<PenaltyRequirement, Penalty> penaltyMap) {
+        super(cardType, image);
         this.penaltyMap = penaltyMap;
     }
 

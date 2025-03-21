@@ -6,8 +6,8 @@ public class AbandonedShip extends Card{
     private final int reward;
     private final int positionPenalty;
 
-    public AbandonedShip(CardType cardType, int astronautRequirement, int reward, int positionPenalty) {
-        super(cardType);
+    public AbandonedShip(String image, CardType cardType, int astronautRequirement, int reward, int positionPenalty) {
+        super(cardType, image);
         this.astronautRequirement = astronautRequirement;
         this.reward = reward;
         this.positionPenalty = positionPenalty;

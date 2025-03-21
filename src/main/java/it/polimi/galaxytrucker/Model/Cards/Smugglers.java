@@ -8,8 +8,8 @@ public class Smugglers extends Card{
     private final int boxPenalty;
     private final int daysPenalty;
 
-    public Smugglers(CardType type, int firepowerRequirement, int boxPenalty, int daysPenalty) {
-        super(type);
+    public Smugglers(CardType type, String image, int firepowerRequirement, int boxPenalty, int daysPenalty) {
+        super(type, image);
         this.firepowerRequirement = firepowerRequirement;
         this.boxPenalty = boxPenalty;
         this.daysPenalty = daysPenalty;

@@ -3,10 +3,13 @@ package it.polimi.galaxytrucker.Model.Cards;
 import it.polimi.galaxytrucker.Enums.CardType;
 
 public abstract class Card {
-    CardType type;
+    private CardType type;
+    private String image;
 
-    public Card(CardType type) {
+
+    public Card(CardType type, String image) {
         this.type = type;
+        this.image = image;
     }
 
     public abstract void effect();
@@ -14,10 +17,4 @@ public abstract class Card {
     public CardType getType() {
         return type;
     }
-
-    public void setType(CardType type) {
-        this.type = type;
-    }
-
-
 }

@@ -15,8 +15,8 @@ public abstract class Engine extends Tile{
      * @param direction engine's direction (single or double)
      * @param power power
      */
-    public Engine(int right_side, int left_side, int top_side, int bottom_side, Direction direction, int power) {
-        super(right_side, left_side, top_side, bottom_side);
+    public Engine(int right_side, int left_side, int top_side, int bottom_side, Direction direction, int power, String image) {
+        super(right_side, left_side, top_side, bottom_side, image);
         this.direction = direction;
         this.power = power;
     }

@@ -14,8 +14,8 @@ public class AbandonedStation extends Card{
      * @param requirement number of required astronauts
      * @param reward list of couple BoxColor - Quantity
      */
-    public AbandonedStation(CardType cardType, int requirement, int penalty, HashMap<Color, Integer> reward) {
-        super(cardType);
+    public AbandonedStation(String image, CardType cardType, int requirement, int penalty, HashMap<Color, Integer> reward) {
+        super(cardType, image);
         this.requirement = requirement;
         this.penalty = penalty;
         this.reward = reward;

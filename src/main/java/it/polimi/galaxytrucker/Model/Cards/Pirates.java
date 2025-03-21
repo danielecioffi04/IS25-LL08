@@ -12,8 +12,8 @@ public class Pirates extends Card{
     private final int reward;
     private final int positionPenalty;
 
-    public Pirates(CardType type, int firepowerRequirement, List<HashMap<Direction, Boolean>> meteors, int reward, int positionPenalty) {
-        super(type);
+    public Pirates(CardType type, String image, int firepowerRequirement, List<HashMap<Direction, Boolean>> meteors, int reward, int positionPenalty) {
+        super(type, image);
         this.firepowerRequirement = firepowerRequirement;
         this.meteors = meteors;
         this.reward = reward;

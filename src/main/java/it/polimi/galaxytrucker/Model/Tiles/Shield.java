@@ -18,8 +18,8 @@ public class Shield extends Tile{
      * @param bottom_protected tells if the bottom side is protected
      */
     public Shield(int right_side, int left_side, int top_side, int bottom_side,
-                  boolean right_protected, boolean left_protected, boolean top_protected, boolean bottom_protected) {
-        super(right_side, left_side, top_side, bottom_side);
+                  boolean right_protected, boolean left_protected, boolean top_protected, boolean bottom_protected, String image) {
+        super(right_side, left_side, top_side, bottom_side, image);
         this.right_protected = right_protected;
         this.left_protected = left_protected;
         this.top_protected = top_protected;

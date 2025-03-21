@@ -8,8 +8,8 @@ public class Slavers extends Card{
     private final int positionPenalty;
     private final int reward;
 
-    public Slavers(CardType type, int firepowerRequirement, int astronautPenalty, int positionPenalty, int reward) {
-        super(type);
+    public Slavers(CardType type, String image, int firepowerRequirement, int astronautPenalty, int positionPenalty, int reward) {
+        super(type, image);
         this.firepowerRequirement = firepowerRequirement;
         this.astronautPenalty = astronautPenalty;
         this.positionPenalty = positionPenalty;

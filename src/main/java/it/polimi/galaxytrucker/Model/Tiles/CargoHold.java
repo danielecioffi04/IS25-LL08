@@ -13,8 +13,8 @@ public abstract class CargoHold extends Tile{
      * @param n_slots number of slots
      * @param n_greenGoods number of green goods
      */
-    public CargoHold(int right_side, int left_side, int top_side, int bottom_side, int n_slots, int n_greenGoods) {
-        super(right_side, left_side, top_side, bottom_side);
+    public CargoHold(int right_side, int left_side, int top_side, int bottom_side, int n_slots, int n_greenGoods, String image) {
+        super(right_side, left_side, top_side, bottom_side, image);
         this.n_slots = n_slots;
         this.n_greenGoods = n_greenGoods;
     }

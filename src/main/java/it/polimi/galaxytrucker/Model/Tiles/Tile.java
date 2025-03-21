@@ -9,6 +9,7 @@ public abstract class Tile {
     private int top_side;
     private int bottom_side;
     private int rotation;
+    private String image;
 
     /**
      * Tile constructor
@@ -17,11 +18,12 @@ public abstract class Tile {
      * @param top_side top side of the tile
      * @param bottom_side bottom side of the tile
      */
-    public Tile(int right_side, int left_side, int top_side, int bottom_side) {
+    public Tile(int right_side, int left_side, int top_side, int bottom_side, String image) {
         this.right_side = right_side;
         this.left_side = left_side;
         this.top_side = top_side;
         this.bottom_side = bottom_side;
+        this.image = image;
         this.rotation = 0;
     }
 
@@ -95,10 +97,26 @@ public abstract class Tile {
         }
     }
 
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    /**
+     * Checks if the tile is inserted in a valid cell
+     * @param row
+     * @param col
+     * @return
+     */
     public boolean checkPosition(int row, int col) {
         return row >= 5 && row <= 9 && col >= 4 && col <= 10
                 && (row != 5 || (col != 4 && col != 5 && col != 7 && col != 9 && col != 10))
                 && (row != 6 || (col != 4 && col != 10))
                 && (row != 9 || col != 7);
     }
+
+
 }

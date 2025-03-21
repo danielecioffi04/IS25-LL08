@@ -9,6 +9,7 @@ import java.util.ArrayList;
  * an array of lost components
  */
 public class Board {
+    private static final String image = ""; //WIP
     private Tile[][] cells;
     private Tile reservingComponent1;
     private Tile reservingComponent2;
