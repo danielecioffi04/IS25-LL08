@@ -17,9 +17,9 @@ public class Cabin extends CentralCabin{
      * @param n_purpleAliens number of purple aliens
      *
      */
-    public Cabin(int right_side, int left_side, int top_side, int bottom_side, String type, int n_humans, int n_yellowAliens,
+    public Cabin(int right_side, int left_side, int top_side, int bottom_side, String type, int n_humans, int slots, int n_yellowAliens,
                  int n_purpleAliens, String image) {
-        super(right_side, left_side, top_side, bottom_side, n_humans, Color.WHITE, image);
+        super(right_side, left_side, top_side, bottom_side, n_humans, slots, Color.WHITE, image);
         this.n_yellowAliens = n_yellowAliens;
         this.n_purpleAliens = n_purpleAliens;
     }

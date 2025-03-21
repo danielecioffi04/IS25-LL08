@@ -3,9 +3,9 @@ package it.polimi.galaxytrucker.Model;
 import it.polimi.galaxytrucker.Enums.Color;
 
 public class Player {
-    private String username;
+    private final String username;
     private Board board;
-    private Color color;
+    private final Color color;
     private int position;
     private double score;
 

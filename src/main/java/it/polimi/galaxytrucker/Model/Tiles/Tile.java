@@ -9,7 +9,7 @@ public abstract class Tile {
     private int top_side;
     private int bottom_side;
     private int rotation;
-    private String image;
+    private final String image;
 
     /**
      * Tile constructor
@@ -99,10 +99,6 @@ public abstract class Tile {
 
     public String getImage() {
         return image;
-    }
-
-    public void setImage(String image) {
-        this.image = image;
     }
 
     /**

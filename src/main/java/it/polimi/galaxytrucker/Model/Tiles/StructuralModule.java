@@ -4,7 +4,6 @@ package it.polimi.galaxytrucker.Model.Tiles;
  * Structural module's class, it's a tile that has many connectors
  */
 public class StructuralModule extends Tile{
-
     /**
      * Structural module's constructor
      *

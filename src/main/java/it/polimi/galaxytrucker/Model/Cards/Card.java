@@ -3,8 +3,8 @@ package it.polimi.galaxytrucker.Model.Cards;
 import it.polimi.galaxytrucker.Enums.CardType;
 
 public abstract class Card {
-    private CardType type;
-    private String image;
+    private final CardType type;
+    private final String image;
 
 
     public Card(CardType type, String image) {

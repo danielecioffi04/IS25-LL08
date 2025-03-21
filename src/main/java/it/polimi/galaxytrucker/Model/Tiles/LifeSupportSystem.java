@@ -3,7 +3,7 @@ package it.polimi.galaxytrucker.Model.Tiles;
 import it.polimi.galaxytrucker.Enums.Color;
 
 public class LifeSupportSystem extends Tile{
-    private Color color;
+    private final Color color;
     /**
      * Tile constructor
      *

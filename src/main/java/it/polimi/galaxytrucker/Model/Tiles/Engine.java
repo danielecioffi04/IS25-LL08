@@ -4,7 +4,7 @@ import it.polimi.galaxytrucker.Enums.Direction;
 
 public abstract class Engine extends Tile{
     private Direction direction;
-    private int power;
+    private final int power;
     /**
      * Engine's constructor
      *
@@ -31,10 +31,6 @@ public abstract class Engine extends Tile{
 
     public int getPower() {
         return power;
-    }
-
-    public void setPower(int power) {
-        this.power = power;
     }
 
     /**

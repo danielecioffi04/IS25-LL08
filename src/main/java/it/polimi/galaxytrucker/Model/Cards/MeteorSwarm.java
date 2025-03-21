@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 
 public class MeteorSwarm extends Card{
-    private List<HashMap<Direction, Boolean>> meteors;
+    private final List<HashMap<Direction, Boolean>> meteors;
 
     public MeteorSwarm(CardType type, String image, List<HashMap<Direction, Boolean>> meteors) {
         super(type,image);
@@ -21,9 +21,5 @@ public class MeteorSwarm extends Card{
 
     public List<HashMap<Direction, Boolean>> getMeteors() {
         return meteors;
-    }
-
-    public void setMeteors(List<HashMap<Direction, Boolean>> meteors) {
-        this.meteors = meteors;
     }
 }

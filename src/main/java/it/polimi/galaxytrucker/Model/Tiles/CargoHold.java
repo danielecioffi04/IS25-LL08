@@ -1,7 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
 public abstract class CargoHold extends Tile{
-    private int n_slots;
+    private final int n_slots;
     private int n_greenGoods;
     /**
      * CargoHold's constructor
