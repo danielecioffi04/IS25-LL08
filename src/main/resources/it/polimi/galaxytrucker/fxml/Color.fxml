@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="myBorderPaneColor" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.GUIMainMenuController">
+<BorderPane fx:id="myBorderPaneColor" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.ColorController">
     <top>
         <Label fx:id="myLabelChooseColor" text="CHOOSE YOUR COLOR" BorderPane.alignment="CENTER">
             <font>
@@ -47,12 +47,12 @@
    <bottom>
       <HBox fx:id="myHBox2" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="myButtonBack" mnemonicParsing="false" onAction="#sceneSwitcher" text="Back">
+            <Button fx:id="myButtonBack" mnemonicParsing="false" onAction="#backColor" text="Back">
                <font>
                   <Font size="18.0" />
                </font>
             </Button>
-            <Button fx:id="myButtonNext" mnemonicParsing="false" onAction="#nextColor" text="Next">
+            <Button fx:id="myButtonNext" disable="true" mnemonicParsing="false" onAction="#nextColor" text="Next">
                <font>
                   <Font size="18.0" />
                </font>

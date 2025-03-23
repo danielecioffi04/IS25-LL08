@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="myBorderPaneNumOfPlayers" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.GUIMainMenuController">
+<BorderPane fx:id="myBorderPaneNumOfPlayers" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.NumberOfPlayersController">
    <top>
       <Label fx:id="myLabelNumOfPlayers" alignment="CENTER" contentDisplay="CENTER" text="CHOOSE THE NUMBER OF PLAYERS" textAlignment="CENTER" BorderPane.alignment="CENTER">
          <font>
@@ -42,12 +42,12 @@
    <bottom>
       <HBox fx:id="myHBox2" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="myButtonBack" mnemonicParsing="false" onAction="#sceneSwitcher" text="Back">
+            <Button fx:id="myButtonBack" mnemonicParsing="false" onAction="#backNumberOfPlayers" text="Back">
                <font>
                   <Font size="18.0" />
                </font>
             </Button>
-            <Button fx:id="myButtonNext" mnemonicParsing="false" onAction="#nextNumberOfPlayers" text="Next">
+            <Button fx:id="myButtonNext" disable="true" mnemonicParsing="false" onAction="#nextNumberOfPlayers" text="Next">
                <font>
                   <Font size="18.0" />
                </font>

@@ -6,11 +6,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="myBorderPaneStartGame" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.GUIMainMenuController">
+<BorderPane fx:id="myBorderPaneStartGame" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@../css/StartGame.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.StartGameController">
    <center>
       <VBox fx:id="myVBox" alignment="BOTTOM_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="myButtonNewGame" mnemonicParsing="false" onAction="#sceneSwitcher" text="NEW GAME">
+            <Button fx:id="myButtonNewGame" mnemonicParsing="false" onAction="#handleNewGame" text="NEW GAME">
                <font>
                   <Font size="24.0" />
                </font>
