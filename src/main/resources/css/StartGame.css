@@ -1,6 +1,6 @@
 .root {
 
-    -fx-background-image: url('it/polimi/galaxytrucker/Images/banner.jpg');
+    -fx-background-image: url('../Images/space.gif');
     -fx-background-size: cover;
     -fx-background-position: center;
     /*
