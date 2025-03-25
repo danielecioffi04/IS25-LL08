@@ -1,7 +1,11 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
+import it.polimi.galaxytrucker.Enums.Color;
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+
+import java.util.HashMap;
+
 public class SpecialCargoHold extends CargoHold{
-    private int n_redGoods;
     /**
      * CargoHold's constructor
      *
@@ -10,20 +14,26 @@ public class SpecialCargoHold extends CargoHold{
      * @param top_side    top side of the tile
      * @param bottom_side bottom side of the tile
      * @param n_slots     number of slots
-     * @param n_greenGoods number of green goods
-     * @param n_redGoods number of red goods
      */
-    public SpecialCargoHold(int right_side, int left_side, int top_side, int bottom_side, int n_slots,
-                            int n_greenGoods, int n_redGoods, String image) {
-        super(right_side, left_side, top_side, bottom_side, n_slots, n_greenGoods, image);
-        this.n_redGoods = n_redGoods;
+    public SpecialCargoHold(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
+                            int n_slots, String image) {
+        super(right_side, left_side, top_side, bottom_side, n_slots, image);
     }
 
-    public int getN_redGoods() {
-        return n_redGoods;
+    @Override
+    public void addGoods(HashMap<Color, Integer> goods) throws Exception {
+        if(goods.containsKey(Color.BLUE) || goods.containsKey(Color.YELLOW)){
+            throw new Exception ("Can't add blue or yellow in special CargoHold");
+        }
+
+        goods.forEach((color, count) -> {
+            if(countGoods() >= getN_slots()){
+                System.out.println("Full");
+            }
+            else{
+                getGoods().put(color, count);
+            }
+        });
     }
 
-    public void setN_redGoods(int n_redGoods) {
-        this.n_redGoods = n_redGoods;
-    }
 }

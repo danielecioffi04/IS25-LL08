@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
 import it.polimi.galaxytrucker.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public class DoubleCannon extends Cannon{
     /**
@@ -11,7 +12,8 @@ public class DoubleCannon extends Cannon{
      * @param top_side    top side of the tile
      * @param bottom_side bottom side of the tile
      */
-    public DoubleCannon(int right_side, int left_side, int top_side, int bottom_side, String image) {
+    public DoubleCannon(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
+                        String image) {
         super(right_side, left_side, top_side, bottom_side, Direction.UP, 2, image);
     }
 
@@ -20,8 +22,10 @@ public class DoubleCannon extends Cannon{
      * @param rotation it's the angle of rotation
      */
     @Override
-    public void setRotation(int rotation) {
+    public void setRotation(int rotation) throws Exception {
+
         super.setRotation(rotation);
+
         if(this.getRotation() == 90){
             this.setFirepower(1);
             this.setShootingDirection(Direction.LEFT);
@@ -34,13 +38,5 @@ public class DoubleCannon extends Cannon{
             this.setFirepower(1);
             this.setShootingDirection(Direction.RIGHT);
         }
-    }
-
-    /**
-     * WIP: tells if a double cannon is usable
-     * @return true if there's enough batteries
-     */
-    public boolean isUsable(){
-        return true;
     }
 }

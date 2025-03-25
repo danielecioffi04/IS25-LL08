@@ -1,5 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+
 public class Shield extends Tile{
     private boolean right_protected;
     private boolean left_protected;
@@ -17,7 +19,7 @@ public class Shield extends Tile{
      * @param top_protected tells if the top side is protected
      * @param bottom_protected tells if the bottom side is protected
      */
-    public Shield(int right_side, int left_side, int top_side, int bottom_side,
+    public Shield(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
                   boolean right_protected, boolean left_protected, boolean top_protected, boolean bottom_protected, String image) {
         super(right_side, left_side, top_side, bottom_side, image);
         this.right_protected = right_protected;
@@ -42,5 +44,4 @@ public class Shield extends Tile{
         return bottom_protected;
     }
 
-    //fai isUsable
 }

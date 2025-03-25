@@ -1,0 +1,30 @@
+package it.polimi.galaxytrucker.Model.Tiles.Utils;
+
+import it.polimi.galaxytrucker.Model.Tiles.Tile;
+
+public class Connector {
+    private final int number;
+    private Tile tile;
+
+    public Connector(int number, Tile tile) {
+        this.number = number;
+        this.tile = tile;
+    }
+
+    public Tile getTile() {
+        return tile;
+    }
+
+    public void setTile(Tile tile) throws Exception {
+        if(this.tile == null){
+            this.tile = tile;
+        }
+        else{
+            throw new Exception("Can't change");
+        }
+    }
+
+    public int getNumber() {
+        return number;
+    }
+}

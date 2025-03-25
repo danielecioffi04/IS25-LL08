@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
 import it.polimi.galaxytrucker.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public class DoubleEngine extends Engine {
 
@@ -12,15 +13,8 @@ public class DoubleEngine extends Engine {
      * @param top_side    top side of the tile
      * @param bottom_side bottom side of the tile
      */
-    public DoubleEngine(int right_side, int left_side, int top_side, int bottom_side, String image) {
+    public DoubleEngine(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
+                        String image) {
         super(right_side, left_side, top_side, bottom_side, Direction.DOWN, 2, image);
-    }
-
-    /**
-     * WIP: tells if a double engine is usable
-     * @return true if there's enough batteries
-     */
-    public boolean isUsable(){
-        return true;
     }
 }

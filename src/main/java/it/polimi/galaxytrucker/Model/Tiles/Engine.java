@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
 import it.polimi.galaxytrucker.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public abstract class Engine extends Tile{
     private Direction direction;
@@ -15,7 +16,8 @@ public abstract class Engine extends Tile{
      * @param direction engine's direction (single or double)
      * @param power power
      */
-    public Engine(int right_side, int left_side, int top_side, int bottom_side, Direction direction, int power, String image) {
+    public Engine(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
+                  Direction direction, int power, String image) {
         super(right_side, left_side, top_side, bottom_side, image);
         this.direction = direction;
         this.power = power;
@@ -23,10 +25,6 @@ public abstract class Engine extends Tile{
 
     public Direction getDirection() {
         return direction;
-    }
-
-    public void setDirection(Direction direction) {
-        this.direction = direction;
     }
 
     public int getPower() {
@@ -38,7 +36,7 @@ public abstract class Engine extends Tile{
      * @param rotation it's the angle of rotation
      */
     @Override
-    public void setRotation(int rotation) {
+    public void setRotation(int rotation) throws Exception {
         super.setRotation(rotation);
         if(this.getRotation() == 90){
             this.direction = Direction.LEFT;

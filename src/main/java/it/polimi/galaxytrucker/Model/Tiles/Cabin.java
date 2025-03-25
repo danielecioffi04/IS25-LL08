@@ -1,10 +1,11 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
 import it.polimi.galaxytrucker.Enums.Color;
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public class Cabin extends CentralCabin{
-    private int n_yellowAliens;
-    private int n_purpleAliens;
+    private boolean yellowAlien;
+    private boolean purpleAlien;
     /**
      * Cabin's constructor
      *
@@ -13,30 +14,40 @@ public class Cabin extends CentralCabin{
      * @param top_side    top side of the tile
      * @param bottom_side bottom side of the tile
      * @param n_humans number of humans
-     * @param n_yellowAliens number of yellow aliens
-     * @param n_purpleAliens number of purple aliens
+     * @param yellowAlien tells if there's a yellow alien
+     * @param purpleAlien tells if there's a purple alien
      *
      */
-    public Cabin(int right_side, int left_side, int top_side, int bottom_side, String type, int n_humans, int slots, int n_yellowAliens,
-                 int n_purpleAliens, String image) {
+    public Cabin(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
+                 String type, int n_humans, int slots, boolean yellowAlien,
+                 boolean purpleAlien, String image) {
         super(right_side, left_side, top_side, bottom_side, n_humans, slots, Color.WHITE, image);
-        this.n_yellowAliens = n_yellowAliens;
-        this.n_purpleAliens = n_purpleAliens;
+        this.yellowAlien = yellowAlien;
+        this.purpleAlien = purpleAlien;
     }
 
-    public int getN_yellowAliens() {
-        return n_yellowAliens;
+    public boolean isYellowAlien() {
+        return yellowAlien;
     }
 
-    public void setN_yellowAliens(int n_yellowAliens) {
-        this.n_yellowAliens = n_yellowAliens;
+    public boolean isPurpleAlien() {
+        return purpleAlien;
     }
 
-    public int getN_purpleAliens() {
-        return n_purpleAliens;
+    public void removeYellowAlien() throws Exception {
+        if (this.yellowAlien) {
+            this.yellowAlien = false;
+        } else {
+            throw new Exception("Can't remove");
+        }
     }
 
-    public void setN_purpleAliens(int n_purpleAliens){
-        this.n_purpleAliens = n_purpleAliens;
+    public void removePurpleAlien() throws Exception {
+        if(this.purpleAlien){
+            this.purpleAlien = false;
+        }
+        else{
+            throw new Exception("Can't remove");
+        }
     }
 }

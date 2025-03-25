@@ -14,10 +14,6 @@ public class Board {
     private Tile reservingComponent1;
     private Tile reservingComponent2;
     private ArrayList<Tile> lostComponents;
-    private double singleFirePower;
-    private double totalFirePower;
-    private int singleEnginePower;
-    private int totalEnginePower;
 
     /**
      * Board constructor
@@ -27,10 +23,6 @@ public class Board {
         this.reservingComponent1 = null;
         this.reservingComponent2 = null;
         this.lostComponents = new ArrayList<>();
-        this.singleEnginePower = 0;
-        this.totalEnginePower = 0;
-        this.singleFirePower = 0;
-        this.totalFirePower = 0;
     }
 
     /**
@@ -39,14 +31,27 @@ public class Board {
      * @param row row
      * @param col column
      */
-    public void addComponent(Tile t, int row, int col, int rotation){
+    public void addComponent(Tile t, int row, int col, int rotation) throws Exception {
         if(this.cells[row][col].checkPosition(row,col) && this.cells[row][col] != null){
             t.setRotation(rotation);
             this.cells[row][col] = t;
+            updateConnectors(t, row, col);
         }
         else{
-            System.out.println("cell not available\n");
+            throw new Exception("cell not available");
         }
+    }
+
+    public void updateConnectors(Tile t, int row, int col) throws Exception {
+        t.getBottom_side().setTile(this.cells[row+1][col]);
+        t.getTop_side().setTile(this.cells[row-1][col]);
+        t.getLeft_side().setTile(this.cells[row][col-1]);
+        t.getRight_side().setTile(this.cells[row][col+1]);
+
+        if(this.cells[row+1][col] != null){this.cells[row+1][col].getTop_side().setTile(t);}
+        if(this.cells[row-1][col] != null){this.cells[row-1][col].getBottom_side().setTile(t);}
+        if(this.cells[row][col-1] != null){this.cells[row][col-1].getRight_side().setTile(t);}
+        if(this.cells[row][col+1] != null){this.cells[row][col+1].getLeft_side().setTile(t);}
     }
 
     /**
@@ -101,38 +106,6 @@ public class Board {
 
     public int countLostComponents(){
         return this.lostComponents.size();
-    }
-
-    public double getSingleFirePower() {
-        return singleFirePower;
-    }
-
-    public double getTotalFirePower() {
-        return totalFirePower;
-    }
-
-    public int getSingleEnginePower() {
-        return singleEnginePower;
-    }
-
-    public int getTotalEnginePower() {
-        return totalEnginePower;
-    }
-
-    public void setSingleFirePower() {
-        this.singleFirePower = countSingleFirePower();
-    }
-
-    public void setTotalFirePower() {
-        this.totalFirePower = countTotalFirePower();
-    }
-
-    public void setSingleEnginePower() {
-        this.singleEnginePower = countSingleEnginePower();
-    }
-
-    public void setTotalEnginePower() {
-        this.totalEnginePower = countTotalEnginePower();
     }
 
     /**
@@ -197,6 +170,83 @@ public class Board {
             }
         }
         return count;
+    }
+
+    /**
+     * checks if there are any batteries on the board
+     * @return true if there's at least one battery, false instead
+     */
+    public boolean hasBatteries(){
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof BatteryComponent){
+                    if(((BatteryComponent) this.cells[i][j]).getN_batteries() != 0){
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * checks if there's a shield that protects the left side
+     * @return true or false
+     */
+    public boolean leftProtection(){
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof Shield){
+                    if(((Shield) this.cells[i][j]).isLeft_protected()) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * checks if there's a shield that protects the right side
+     * @return true or false
+     */
+    public boolean rightProtection(){
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof Shield){
+                    if(((Shield) this.cells[i][j]).isRight_protected()) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * checks if there's a shield that protects the top side
+     * @return true or false
+     */
+    public boolean topProtection(){
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof Shield){
+                    if(((Shield) this.cells[i][j]).isTop_protected()) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * checks if there's a shield that protects the bottom side
+     * @return true or false
+     */
+    public boolean bottomProtection(){
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof Shield){
+                    if(((Shield) this.cells[i][j]).isBottom_protected()) return true;
+                }
+            }
+        }
+        return false;
     }
 }
 

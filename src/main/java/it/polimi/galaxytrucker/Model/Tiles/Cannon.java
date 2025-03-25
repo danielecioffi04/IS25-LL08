@@ -1,12 +1,12 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
 import it.polimi.galaxytrucker.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 /**
  * Cannon class, it can be single or double
  */
 public abstract class Cannon extends Tile{
-    //mettere attributo shooting_direction, override di setRotation
     private Direction shootingDirection;
     private double firepower;
     /**
@@ -19,7 +19,8 @@ public abstract class Cannon extends Tile{
      * @param shootingDirection cannon's shooting direction
      * @param firepower firepower
      */
-    public Cannon(int right_side, int left_side, int top_side, int bottom_side, Direction shootingDirection, int firepower, String image) {
+    public Cannon(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
+                  Direction shootingDirection, int firepower, String image) {
         super(right_side, left_side, top_side, bottom_side, image);
         this.shootingDirection = shootingDirection;
         this.firepower = firepower;
