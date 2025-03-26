@@ -4,7 +4,6 @@ import it.polimi.galaxytrucker.Enums.Color;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public class CentralCabin extends Tile{
-    private final int slots;
     private final Color color;
     private int n_humans;
     /**
@@ -18,15 +17,12 @@ public class CentralCabin extends Tile{
      * @param color color of the central cabin
      */
     public CentralCabin(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
-                        int n_humans, int slots, Color color, String image) {
+                        int n_humans, Color color, String image) throws Exception {
         super(right_side, left_side, top_side, bottom_side, image);
         this.color = color;
         this.n_humans = n_humans;
-        this.slots = slots;
-    }
 
-    public int getSlots() {
-        return slots;
+        if(n_humans > 2 || n_humans < 0) throw new Exception("Invalid humans number");
     }
 
     public Color getColor() {
@@ -35,6 +31,10 @@ public class CentralCabin extends Tile{
 
     public int getN_humans() {
         return n_humans;
+    }
+
+    public void setN_humans(int n_humans) {
+        this.n_humans = n_humans;
     }
 
     public void decrementHumans() throws Exception {

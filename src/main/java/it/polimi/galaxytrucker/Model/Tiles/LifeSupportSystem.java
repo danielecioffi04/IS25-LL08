@@ -14,9 +14,12 @@ public class LifeSupportSystem extends Tile{
      * @param bottom_side bottom side of the tile
      */
     public LifeSupportSystem(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
-                             Color color, String image) {
+                             Color color, String image) throws Exception {
         super(right_side, left_side, top_side, bottom_side, image);
-        this.color = color;
+
+        if(color == Color.PURPLE || color == Color.YELLOW) this.color = color;
+        else throw new Exception("Invalid color for LifeSupportSystem");
+
     }
 
     public Color getColor() {

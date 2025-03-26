@@ -1,10 +1,12 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
+import it.polimi.galaxytrucker.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
-public abstract class Engine extends Tile{
-    private Direction direction;
+public class Engine extends Tile{
+    private final CannonEngineType type;
+    private Direction direction = Direction.UP;
     private final int power;
     /**
      * Engine's constructor
@@ -13,14 +15,13 @@ public abstract class Engine extends Tile{
      * @param left_side   left side of the tile
      * @param top_side    top side of the tile
      * @param bottom_side bottom side of the tile
-     * @param direction engine's direction (single or double)
-     * @param power power
      */
     public Engine(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
-                  Direction direction, int power, String image) {
+                  CannonEngineType type, String image) {
         super(right_side, left_side, top_side, bottom_side, image);
-        this.direction = direction;
-        this.power = power;
+        this.type = type;
+        if(type == CannonEngineType.SINGLE) this.power = 1;
+        else this.power = 2;
     }
 
     public Direction getDirection() {
@@ -31,6 +32,10 @@ public abstract class Engine extends Tile{
         return power;
     }
 
+    public CannonEngineType getType() {
+        return type;
+    }
+
     /**
      * override of setRotation in the Tile class, it sets the direction
      * @param rotation it's the angle of rotation
@@ -38,6 +43,10 @@ public abstract class Engine extends Tile{
     @Override
     public void setRotation(int rotation) throws Exception {
         super.setRotation(rotation);
+
+        if(this.getRotation() == 0){
+            this.direction = Direction.UP;
+        }
         if(this.getRotation() == 90){
             this.direction = Direction.LEFT;
         }

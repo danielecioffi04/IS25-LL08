@@ -7,7 +7,7 @@ import java.util.HashMap;
 
 public abstract class CargoHold extends Tile{
     private final int n_slots;
-    private HashMap<Color, Integer> goods;
+    private HashMap<Color, Integer> goods = new HashMap<Color, Integer>();
     /**
      * CargoHold's constructor
      *

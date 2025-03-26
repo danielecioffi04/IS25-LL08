@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Model;
 
+import it.polimi.galaxytrucker.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 
 import java.util.ArrayList;
@@ -32,7 +33,7 @@ public class Board {
      * @param col column
      */
     public void addComponent(Tile t, int row, int col, int rotation) throws Exception {
-        if(this.cells[row][col].checkPosition(row,col) && this.cells[row][col] != null){
+        if(checkPosition(row,col) && this.cells[row][col] != null){
             t.setRotation(rotation);
             this.cells[row][col] = t;
             updateConnectors(t, row, col);
@@ -116,8 +117,8 @@ public class Board {
         double count = 0;
         for(int i = 0; i < 12; i++){
             for(int j = 0; j < 12; j++){
-                if(this.cells[i][j] instanceof SingleCannon){
-                    count += ((SingleCannon) this.cells[i][j]).getFirepower();
+                if(this.cells[i][j] instanceof Cannon && ((Cannon) this.cells[i][j]).getType() == CannonEngineType.SINGLE){
+                    count += ((Cannon) this.cells[i][j]).getFirepower();
                 }
             }
         }
@@ -132,8 +133,8 @@ public class Board {
         double count = countSingleFirePower();
         for(int i = 0; i < 12; i++){
             for(int j = 0; j < 12; j++){
-                if(this.cells[i][j] instanceof DoubleCannon){
-                    count += ((DoubleCannon)this.cells[i][j]).getFirepower();
+                if(this.cells[i][j] instanceof Cannon && ((Cannon) this.cells[i][j]).getType() == CannonEngineType.DOUBLE){
+                    count += ((Cannon)this.cells[i][j]).getFirepower();
                 }
             }
         }
@@ -148,8 +149,8 @@ public class Board {
         int count = 0;
         for(int i = 0; i < 12; i++){
             for(int j = 0; j < 12; j++){
-                if(this.cells[i][j] instanceof SingleEngine){
-                    count += ((SingleEngine) this.cells[i][j]).getPower();
+                if(this.cells[i][j] instanceof Engine && ((Engine) this.cells[i][j]).getType() == CannonEngineType.SINGLE){
+                    count += ((Engine) this.cells[i][j]).getPower();
                 }
             }
         }
@@ -164,8 +165,8 @@ public class Board {
         int count = countSingleEnginePower();
         for(int i = 0; i < 12; i++){
             for(int j = 0; j < 12; j++){
-                if(this.cells[i][j] instanceof DoubleEngine){
-                    count+= ((DoubleEngine) this.cells[i][j]).getPower();
+                if(this.cells[i][j] instanceof Engine && ((Engine) this.cells[i][j]).getType() == CannonEngineType.DOUBLE){
+                    count+= ((Engine) this.cells[i][j]).getPower();
                 }
             }
         }
@@ -247,6 +248,19 @@ public class Board {
             }
         }
         return false;
+    }
+
+    /**
+     * Checks if the tile is inserted in a valid cell
+     * @param row
+     * @param col
+     * @return
+     */
+    public boolean checkPosition(int row, int col) {
+        return row >= 5 && row <= 9 && col >= 4 && col <= 10
+                && (row != 5 || (col != 4 && col != 5 && col != 7 && col != 9 && col != 10))
+                && (row != 6 || (col != 4 && col != 10))
+                && (row != 9 || col != 7);
     }
 }
 

@@ -31,6 +31,7 @@ public class SpecialCargoHold extends CargoHold{
                 System.out.println("Full");
             }
             else{
+                if(getGoods().get(color) != null) getGoods().put(color, getGoods().get(color) + 1);
                 getGoods().put(color, count);
             }
         });

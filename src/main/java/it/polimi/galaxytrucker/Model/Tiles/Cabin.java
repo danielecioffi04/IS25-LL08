@@ -18,12 +18,13 @@ public class Cabin extends CentralCabin{
      * @param purpleAlien tells if there's a purple alien
      *
      */
-    public Cabin(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
-                 String type, int n_humans, int slots, boolean yellowAlien,
-                 boolean purpleAlien, String image) {
-        super(right_side, left_side, top_side, bottom_side, n_humans, slots, Color.WHITE, image);
+    public Cabin(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side
+            , int n_humans, boolean yellowAlien, boolean purpleAlien, String image) throws Exception {
+        super(right_side, left_side, top_side, bottom_side, n_humans, Color.WHITE, image);
         this.yellowAlien = yellowAlien;
         this.purpleAlien = purpleAlien;
+
+        if(n_humans > 0 && (yellowAlien || purpleAlien)) throw new Exception("Can't have astornauts and alien in the same cabin");
     }
 
     public boolean isYellowAlien() {
@@ -50,4 +51,5 @@ public class Cabin extends CentralCabin{
             throw new Exception("Can't remove");
         }
     }
+
 }

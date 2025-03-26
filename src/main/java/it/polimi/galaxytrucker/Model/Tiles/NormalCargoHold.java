@@ -33,7 +33,8 @@ public class NormalCargoHold extends CargoHold {
                 System.out.println("Full");
             }
             else{
-                getGoods().put(color, count);
+                if(getGoods().get(color) != null) getGoods().put(color, getGoods().get(color) + 1);
+                getGoods().putIfAbsent(color, count);
             }
         });
     }

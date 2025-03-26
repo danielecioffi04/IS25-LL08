@@ -69,6 +69,22 @@ public abstract class Tile {
         return rotation;
     }
 
+    public void setRight_side(Connector right_side) {
+        this.right_side = right_side;
+    }
+
+    public void setLeft_side(Connector left_side) {
+        this.left_side = left_side;
+    }
+
+    public void setTop_side(Connector top_side) {
+        this.top_side = top_side;
+    }
+
+    public void setBottom_side(Connector bottom_side) {
+        this.bottom_side = bottom_side;
+    }
+
     /**
      * setRotation sets the rotation of the tile and also updates all the sides
      * @param rotation it's the angle of rotation
@@ -109,19 +125,6 @@ public abstract class Tile {
 
     public String getImage() {
         return image;
-    }
-
-    /**
-     * Checks if the tile is inserted in a valid cell
-     * @param row
-     * @param col
-     * @return
-     */
-    public boolean checkPosition(int row, int col) {
-        return row >= 5 && row <= 9 && col >= 4 && col <= 10
-                && (row != 5 || (col != 4 && col != 5 && col != 7 && col != 9 && col != 10))
-                && (row != 6 || (col != 4 && col != 10))
-                && (row != 9 || col != 7);
     }
 
 
