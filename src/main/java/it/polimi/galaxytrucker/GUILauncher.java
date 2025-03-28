@@ -14,9 +14,11 @@ public class GUILauncher extends Application {
         Parent root = FXMLLoader.load(getClass().getResource("/fxml/StartGame.fxml"));   //first class to get displayed
         Scene sceneStartGame = new Scene(root);     //first scene: StartGame
         stage.setScene(sceneStartGame);
+
+        stage.setResizable(false);
+
         stage.show();
-        stage.setMinHeight(550);
-        stage.setMinWidth(900);
+
     }
 
     public static void main(String[] args) {

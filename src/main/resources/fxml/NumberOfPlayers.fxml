@@ -7,11 +7,11 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="myBorderPaneNumOfPlayers" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.NumberOfPlayersController">
+<BorderPane fx:id="myBorderPaneNumOfPlayers" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="550.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.NumberOfPlayersController">
    <top>
       <Label fx:id="myLabelNumOfPlayers" alignment="CENTER" contentDisplay="CENTER" text="CHOOSE THE NUMBER OF PLAYERS" textAlignment="CENTER" BorderPane.alignment="CENTER">
          <font>
-            <Font size="24.0" />
+            <Font size="30.0" />
          </font>
          <BorderPane.margin>
             <Insets top="50.0" />
@@ -23,17 +23,17 @@
          <children>
             <Button fx:id="myButton2Players" mnemonicParsing="false" onAction="#setNumberOfPlayers" text="2">
                <font>
-                  <Font size="24.0" />
+                  <Font size="30.0" />
                </font>
             </Button>
             <Button fx:id="myButton3Players" mnemonicParsing="false" onAction="#setNumberOfPlayers" text="3">
                <font>
-                  <Font size="24.0" />
+                  <Font size="30.0" />
                </font>
             </Button>
             <Button fx:id="myButton4Players" mnemonicParsing="false" onAction="#setNumberOfPlayers" text="4">
                <font>
-                  <Font size="24.0" />
+                  <Font size="30.0" />
                </font>
             </Button>
          </children>
@@ -44,12 +44,12 @@
          <children>
             <Button fx:id="myButtonBack" mnemonicParsing="false" onAction="#backNumberOfPlayers" text="Back">
                <font>
-                  <Font size="18.0" />
+                  <Font size="25.0" />
                </font>
             </Button>
             <Button fx:id="myButtonNext" disable="true" mnemonicParsing="false" onAction="#nextNumberOfPlayers" text="Next">
                <font>
-                  <Font size="18.0" />
+                  <Font size="25.0" />
                </font>
             </Button>
          </children>

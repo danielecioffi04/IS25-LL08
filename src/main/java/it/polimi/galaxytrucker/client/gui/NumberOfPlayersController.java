@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -18,6 +19,9 @@ public class NumberOfPlayersController {
 
     @FXML
     private Button myButtonNext;
+
+    @FXML
+    private BorderPane myBorderPaneNumOfPlayers;
 
     //SET number of players
     public void setNumberOfPlayers(ActionEvent event) throws IOException{

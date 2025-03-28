@@ -1,10 +1,15 @@
 .root {
-
-    -fx-background-image: url('../Images/space.gif');
+    -fx-background-image: url('../Images/space-reverse.gif');
     -fx-background-size: cover;
     -fx-background-position: center;
-    /*
-    -fx-background-color:#111111 ;
-
-    */
 }
+
+.rounded-button {
+    -fx-background-radius: 50; /* Questo arrotonda gli angoli */
+    /*-fx-border-radius: 50;     /* Arrotonda anche i bordi se presenti */
+    -fx-background-color: linear-gradient(to top right, #F0C932, #DA8930); /* colore di sfondo più sfocatura */
+    -fx-effect: dropshadow(three-pass-box, rgb(74, 35, 35), 5, 0, 0, 5); /* ombra marrone */
+    -fx-text-fill: white;      /* Colore del testo */
+    -fx-cursor: hand;
+}
+

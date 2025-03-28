@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class ColorController {
+    private Stage stage;
     private GUIMainMenuController mainMenuController = GUIMainMenuController.getInstance();
     private String colorChoice = "";
 
