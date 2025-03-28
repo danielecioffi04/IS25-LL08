@@ -1,0 +1,43 @@
+package it.polimi.galaxytrucker.Model.Utils;
+import it.polimi.galaxytrucker.Enums.CannonEngineType;
+import it.polimi.galaxytrucker.Model.Tiles.Cannon;
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+import org.json.*;
+
+import java.io.FileReader;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class CannonJSONParser{
+    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream("/JSON/Cannons.json"));
+    private static final JSONObject root = new JSONObject(tokener);
+
+    public static ArrayList<Cannon> parse() throws Exception {
+        ArrayList<Cannon> cannons = new ArrayList<>();
+
+        JSONArray jsonCannons = root.getJSONArray("Cannons");
+
+        for(int i=0 ; i< jsonCannons.length() ; i++){
+            HashMap<String, Object> tileAttributes = TileParser.parseTileAttributes(jsonCannons.getJSONObject(i));
+
+            String cannonStringType = jsonCannons.getJSONObject(i).getString("cannonType");
+            CannonEngineType cannonType;
+            if(cannonStringType.equals("single")) cannonType = CannonEngineType.SINGLE;
+            else if(cannonStringType.equals("double")) cannonType = CannonEngineType.DOUBLE;
+            else throw new Exception("Invalid CannonEngineType in Cannons.JSON");
+
+            Cannon currentCannon = new Cannon(
+                    new Connector((int) tileAttributes.get("right"), null),
+                    new Connector((int) tileAttributes.get("left"), null),
+                    new Connector((int) tileAttributes.get("top"), null),
+                    new Connector((int) tileAttributes.get("bottom"), null),
+                    cannonType,
+                    (String) tileAttributes.get("image")
+            );
+
+            cannons.add(currentCannon);
+        }
+
+        return cannons;
+    }
+}

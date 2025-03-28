@@ -18,6 +18,9 @@ class SpecialCargoHoldTest {
             null
     );
 
+    SpecialCargoHoldTest() throws Exception {
+    }
+
     @Test
     void addGoods() throws Exception {
         HashMap<Color, Integer> goods = new HashMap<Color, Integer>();

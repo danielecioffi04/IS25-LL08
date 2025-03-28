@@ -52,4 +52,11 @@ public class Cabin extends CentralCabin{
         }
     }
 
+    @Override
+    public String toString() {
+        return "Cabin{" +
+                "yellowAlien=" + yellowAlien +
+                ", purpleAlien=" + purpleAlien +
+                "} " + super.toString();
+    }
 }

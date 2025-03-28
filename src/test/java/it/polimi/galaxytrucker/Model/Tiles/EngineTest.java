@@ -26,6 +26,9 @@ class EngineTest {
             null
     );
 
+    EngineTest() throws Exception {
+    }
+
 
     @Test
     void getDirection() {

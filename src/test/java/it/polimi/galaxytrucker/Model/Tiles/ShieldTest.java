@@ -18,6 +18,9 @@ class ShieldTest {
             null
             );
 
+    ShieldTest() throws Exception {
+    }
+
     @Test
     void isRight_protected() {
         assertEquals(true, shield.isRight_protected());

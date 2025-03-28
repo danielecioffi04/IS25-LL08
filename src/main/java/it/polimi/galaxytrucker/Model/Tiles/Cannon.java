@@ -76,5 +76,13 @@ public class Cannon extends Tile{
         }
     }
 
-
+    @Override
+    public String toString() {
+        return "Cannon{" +
+                "type=" + type +
+                ", shootingDirection=" + shootingDirection +
+                ", defaultFirepower=" + defaultFirepower +
+                ", firepower=" + firepower +
+                '}';
+    }
 }

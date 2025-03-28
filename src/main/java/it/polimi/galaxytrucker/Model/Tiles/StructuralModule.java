@@ -17,4 +17,6 @@ public class StructuralModule extends Tile{
     public StructuralModule(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side, String image) {
         super(right_side, left_side, top_side, bottom_side, image);
     }
+
+
 }

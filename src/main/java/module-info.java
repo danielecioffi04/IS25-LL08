@@ -3,6 +3,7 @@ module it.polimi.galaxytrucker {
     requires javafx.fxml;
 
     requires org.controlsfx.controls;
+    requires org.json;
 
     opens it.polimi.galaxytrucker to javafx.fxml;
     exports it.polimi.galaxytrucker;

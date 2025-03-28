@@ -18,6 +18,9 @@ class NormalCargoHoldTest {
             null
     );
 
+    NormalCargoHoldTest() throws Exception {
+    }
+
     @Test
     void getN_slots() {
         assertEquals(3, cargoHold.getN_slots());

@@ -13,11 +13,10 @@ public class BatteryComponent extends Tile{
      * @param top_side    top side of the tile
      * @param bottom_side bottom side of the tile
      */
-    public BatteryComponent(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
-                            int n_batteries, int slots, String image) {
+    public BatteryComponent(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side, int slots, String image) {
         super(right_side, left_side, top_side, bottom_side, image);
-        this.n_batteries = n_batteries;
         this.slots = slots;
+        this.n_batteries = slots;
     }
 
     public int getSlots() {
@@ -35,5 +34,13 @@ public class BatteryComponent extends Tile{
         else{
             throw new Exception("Can't decrement");
         }
+    }
+
+    @Override
+    public String toString() {
+        return "BatteryComponent{" +
+                "slots=" + slots +
+                ", n_batteries=" + n_batteries +
+                "} " + super.toString();
     }
 }

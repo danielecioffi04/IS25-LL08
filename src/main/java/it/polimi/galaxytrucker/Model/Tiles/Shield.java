@@ -44,4 +44,13 @@ public class Shield extends Tile{
         return bottom_protected;
     }
 
+    @Override
+    public String toString() {
+        return "Shield{" +
+                "right_protected=" + right_protected +
+                ", left_protected=" + left_protected +
+                ", top_protected=" + top_protected +
+                ", bottom_protected=" + bottom_protected +
+                "} " + super.toString();
+    }
 }

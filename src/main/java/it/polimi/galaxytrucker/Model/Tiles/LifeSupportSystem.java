@@ -25,4 +25,11 @@ public class LifeSupportSystem extends Tile{
     public Color getColor() {
         return this.color;
     }
+
+    @Override
+    public String toString() {
+        return "LifeSupportSystem{" +
+                "color=" + color +
+                "} " + super.toString();
+    }
 }

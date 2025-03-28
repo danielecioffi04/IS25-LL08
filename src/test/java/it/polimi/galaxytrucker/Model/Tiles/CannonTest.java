@@ -26,6 +26,9 @@ class CannonTest {
             null
     );
 
+    CannonTest() throws Exception {
+    }
+
 
     @Test
     void getShootingDirection() {

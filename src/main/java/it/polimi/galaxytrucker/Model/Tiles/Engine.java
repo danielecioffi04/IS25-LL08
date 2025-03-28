@@ -57,4 +57,13 @@ public class Engine extends Tile{
             this.direction = Direction.RIGHT;
         }
     }
+
+    @Override
+    public String toString() {
+        return "Engine{" +
+                "type=" + type +
+                ", direction=" + direction +
+                ", power=" + power +
+                "} " + super.toString();
+    }
 }

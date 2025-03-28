@@ -45,4 +45,12 @@ public class CentralCabin extends Tile{
             throw new Exception("Can't decrement");
         }
     }
+
+    @Override
+    public String toString() {
+        return "CentralCabin{" +
+                "color=" + color +
+                ", n_humans=" + n_humans +
+                "} " + super.toString();
+    }
 }

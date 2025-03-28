@@ -15,7 +15,6 @@ class TileTest {
     static StructuralModule topTile;
     static StructuralModule bottomTile;
 
-
     @BeforeAll
     static void init() throws Exception {
         leftTile = new StructuralModule(
@@ -85,7 +84,7 @@ class TileTest {
     }
 
     @Test
-    void setRight_side() {
+    void setRight_side() throws Exception {
         tile.setRight_side(new Connector(3, leftTile));
         assertEquals(leftTile, tile.getRight_side().getTile());
 

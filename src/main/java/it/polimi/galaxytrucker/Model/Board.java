@@ -43,7 +43,7 @@ public class Board {
         }
     }
 
-    public void updateConnectors(Tile t, int row, int col) throws Exception {
+    private void updateConnectors(Tile t, int row, int col) throws Exception {
         t.getBottom_side().setTile(this.cells[row+1][col]);
         t.getTop_side().setTile(this.cells[row-1][col]);
         t.getLeft_side().setTile(this.cells[row][col-1]);
@@ -66,14 +66,12 @@ public class Board {
             addLostComponent(t);
             this.cells[row][col] = null;
         }
+
+        //WIP
     }
 
     public Tile[][] getCells() {
         return cells;
-    }
-
-    public void setCells(Tile[][] cells) {
-        this.cells = cells;
     }
 
     public Tile getReservingComponent1() {
@@ -94,10 +92,6 @@ public class Board {
 
     public ArrayList<Tile> getLostComponents() {
         return lostComponents;
-    }
-
-    public void setLostComponents(ArrayList<Tile> lostComponents) {
-        this.lostComponents = lostComponents;
     }
 
     //potrebbe essere inutile, per ora lo tengo

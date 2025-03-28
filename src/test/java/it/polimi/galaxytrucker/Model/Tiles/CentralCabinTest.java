@@ -58,6 +58,12 @@ class CentralCabinTest {
     }
 
     @Test
+    void setN_humans() {
+        cabin.setN_humans(1);
+        assertEquals(1, cabin.getN_humans());
+    }
+
+    @Test
     void decrementHumans() throws Exception {
         cabin.decrementHumans();
         assertEquals(1, cabin.getN_humans());

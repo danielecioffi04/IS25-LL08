@@ -1,0 +1,20 @@
+{
+  "Batteries" : [
+    {
+      "right" : 2,
+      "left" : 2,
+      "top": 0,
+      "bottom": 3,
+      "image": "imagesrc",
+      "n_slots": 2
+    },
+    {
+      "right" : 1,
+      "left" : 1,
+      "top": 0,
+      "bottom": 2,
+      "image": "imagesrc",
+      "n_slots": 2
+    }
+  ]
+}

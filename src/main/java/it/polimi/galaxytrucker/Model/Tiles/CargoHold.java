@@ -40,4 +40,12 @@ public abstract class CargoHold extends Tile{
         }
         return countTot;
     }
+
+    @Override
+    public String toString() {
+        return "CargoHold{" +
+                "n_slots=" + n_slots +
+                ", goods=" + goods +
+                "} " + super.toString();
+    }
 }

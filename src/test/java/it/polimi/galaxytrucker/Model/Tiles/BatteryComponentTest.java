@@ -11,10 +11,13 @@ class BatteryComponentTest {
             new Connector(3, null),
             new Connector(3, null),
             new Connector(3, null),
-            1,
             3,
             null
-            );
+    );
+
+    BatteryComponentTest() throws Exception {
+    }
+
 
     @Test
     void getSlots() {
@@ -23,12 +26,14 @@ class BatteryComponentTest {
 
     @Test
     void getN_batteries() {
-        assertEquals(1, battery.getN_batteries());
+        assertEquals(3, battery.getN_batteries());
     }
 
     @Test
     void decrementBatteriesWhenNoBatteries() {
         Exception exception = assertThrows(Exception.class, () -> {
+            battery.decrementBatteries();
+            battery.decrementBatteries();
             battery.decrementBatteries();
             battery.decrementBatteries();
         });
@@ -37,6 +42,8 @@ class BatteryComponentTest {
     @Test
     void decrementBatteries(){
         try {
+            battery.decrementBatteries();
+            battery.decrementBatteries();
             battery.decrementBatteries();
         } catch (Exception e) {
             throw new RuntimeException(e);

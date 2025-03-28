@@ -127,5 +127,15 @@ public abstract class Tile {
         return image;
     }
 
-
+    @Override
+    public String toString() {
+        return "Tile{" +
+                "right_side=" + right_side.toString() +
+                ", left_side=" + left_side.toString() +
+                ", top_side=" + top_side.toString() +
+                ", bottom_side=" + bottom_side.toString() +
+                ", rotation=" + rotation +
+                ", image='" + image + '\'' +
+                '}';
+    }
 }
