@@ -3,6 +3,7 @@ package it.polimi.galaxytrucker.Model;
 import it.polimi.galaxytrucker.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 /**
@@ -43,7 +44,14 @@ public class Board {
         }
     }
 
-    private void updateConnectors(Tile t, int row, int col) throws Exception {
+    /**
+     * updates all the connectors after a tile has been added
+     * @param t tile
+     * @param row row
+     * @param col col
+     * @throws Exception exc
+     */
+    public void updateConnectors(Tile t, int row, int col) throws Exception {
         t.getBottom_side().setTile(this.cells[row+1][col]);
         t.getTop_side().setTile(this.cells[row-1][col]);
         t.getLeft_side().setTile(this.cells[row][col-1]);
@@ -61,17 +69,115 @@ public class Board {
      * @param row row
      * @param col column
      */
-    public void destroyComponent(Tile t, int row, int col){
+    public void destroyComponent(Tile t, int row, int col) throws Exception {
         if(this.cells[row][col] != null){
             addLostComponent(t);
+
+            ArrayList<Tile> lostRight = new ArrayList<>();
+            ArrayList<Tile> lostLeft = new ArrayList<>();
+            ArrayList<Tile> lostTop = new ArrayList<>();
+            ArrayList<Tile> lostBottom = new ArrayList<>();
+
+            changeConnAfterDest(t);
+
+            boolean right = checkLostComponent(t.getRight_side().getTile(), lostRight);
+            boolean left = checkLostComponent(t.getLeft_side().getTile(), lostLeft);
+            boolean top = checkLostComponent(t.getTop_side().getTile(), lostTop);
+            boolean bottom = checkLostComponent(t.getBottom_side().getTile(), lostBottom);
+
+            if(!right){chainDestruction(lostRight);}
+            if(!left){chainDestruction(lostLeft);}
+            if(!top){chainDestruction(lostTop);}
+            if(!bottom){chainDestruction(lostBottom);}
+
             this.cells[row][col] = null;
         }
-
-        //WIP
+        else{
+            throw new Exception("cell not available");
+        }
     }
+
+    /**
+     * recursive method that checks if there's a path to the central cabin
+     * @param t tile that is being checked
+     * @param tilesChecked list of already checked tiles
+     * @return true or false
+     * @throws Exception exc
+     */
+
+    private boolean checkLostComponent(Tile t, ArrayList<Tile> tilesChecked) throws Exception {
+        if(t instanceof CentralCabin){
+            return true;
+        }
+
+        boolean right, left, top, bottom;
+
+        if(!tilesChecked.contains(t)){
+            tilesChecked.add(t);
+        }
+
+        if(t.getRight_side().getTile() != null && !tilesChecked.contains(t.getRight_side().getTile())) {
+            right = checkLostComponent(t.getRight_side().getTile(), tilesChecked);
+        }
+        else{
+            right = false;
+        }
+
+        if(t.getLeft_side().getTile() != null && !tilesChecked.contains(t.getLeft_side().getTile())) {
+            left = checkLostComponent(t.getLeft_side().getTile(), tilesChecked);
+        }
+        else{
+            left = false;
+        }
+
+        if(t.getTop_side().getTile() != null && !tilesChecked.contains(t.getTop_side().getTile())) {
+            top = checkLostComponent(t.getTop_side().getTile(), tilesChecked);
+        }
+        else{
+            top = false;
+        }
+
+        if(t.getBottom_side().getTile() != null && !tilesChecked.contains(t.getBottom_side().getTile())) {
+            bottom = checkLostComponent(t.getBottom_side().getTile(), tilesChecked);
+        }
+        else{
+            bottom = false;
+        }
+
+        return right || left || top || bottom;
+    }
+
+    /**
+     * this method changes the connectors of tiles that are close to the tile that has gotten destroyed
+     * @param t destroyed tile
+     * @throws Exception exc
+     */
+
+    private void changeConnAfterDest(Tile t) throws Exception {
+        if(t.getTop_side().getTile() != null) {t.getTop_side().getTile().getBottom_side().setTile(null);}
+        if(t.getRight_side().getTile() != null) {t.getRight_side().getTile().getLeft_side().setTile(null);}
+        if(t.getLeft_side().getTile() != null) {t.getLeft_side().getTile().getRight_side().setTile(null);}
+        if(t.getBottom_side().getTile() != null) {t.getBottom_side().getTile().getTop_side().setTile(null);}
+    }
+
+    /**
+     * this method destroys all the tiles that don't have a path to the central cabin
+     * @param tiles list of tiles
+     */
+    private void chainDestruction(ArrayList<Tile> tiles){
+        for (Tile tile : tiles) {
+            this.lostComponents.add(tile);
+            tile = null;
+        }
+    }
+
 
     public Tile[][] getCells() {
         return cells;
+    }
+
+    public void setCells(Tile[][] cells) {
+        this.cells = cells;
     }
 
     public Tile getReservingComponent1() {
@@ -92,6 +198,10 @@ public class Board {
 
     public ArrayList<Tile> getLostComponents() {
         return lostComponents;
+    }
+
+    public void setLostComponents(ArrayList<Tile> lostComponents) {
+        this.lostComponents = lostComponents;
     }
 
     //potrebbe essere inutile, per ora lo tengo
