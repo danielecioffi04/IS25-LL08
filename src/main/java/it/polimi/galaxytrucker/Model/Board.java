@@ -3,7 +3,6 @@ package it.polimi.galaxytrucker.Model;
 import it.polimi.galaxytrucker.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 /**
@@ -70,31 +69,28 @@ public class Board {
      * @param col column
      */
     public void destroyComponent(Tile t, int row, int col) throws Exception {
-        if(this.cells[row][col] != null){
-            addLostComponent(t);
+        if(this.cells[row][col] == null){throw new Exception("cell not available");}
 
-            ArrayList<Tile> lostRight = new ArrayList<>();
-            ArrayList<Tile> lostLeft = new ArrayList<>();
-            ArrayList<Tile> lostTop = new ArrayList<>();
-            ArrayList<Tile> lostBottom = new ArrayList<>();
+        addLostComponent(t);
 
-            changeConnAfterDest(t);
+        ArrayList<Tile> lostRight = new ArrayList<>();
+        ArrayList<Tile> lostLeft = new ArrayList<>();
+        ArrayList<Tile> lostTop = new ArrayList<>();
+        ArrayList<Tile> lostBottom = new ArrayList<>();
 
-            boolean right = checkLostComponent(t.getRight_side().getTile(), lostRight);
-            boolean left = checkLostComponent(t.getLeft_side().getTile(), lostLeft);
-            boolean top = checkLostComponent(t.getTop_side().getTile(), lostTop);
-            boolean bottom = checkLostComponent(t.getBottom_side().getTile(), lostBottom);
+        changeConnAfterDest(t);
 
-            if(!right){chainDestruction(lostRight);}
-            if(!left){chainDestruction(lostLeft);}
-            if(!top){chainDestruction(lostTop);}
-            if(!bottom){chainDestruction(lostBottom);}
+        boolean right = checkLostComponent(t.getRight_side().getTile(), lostRight);
+        boolean left = checkLostComponent(t.getLeft_side().getTile(), lostLeft);
+        boolean top = checkLostComponent(t.getTop_side().getTile(), lostTop);
+        boolean bottom = checkLostComponent(t.getBottom_side().getTile(), lostBottom);
 
-            this.cells[row][col] = null;
-        }
-        else{
-            throw new Exception("cell not available");
-        }
+        if(!right){chainDestruction(lostRight);}
+        if(!left){chainDestruction(lostLeft);}
+        if(!top){chainDestruction(lostTop);}
+        if(!bottom){chainDestruction(lostBottom);}
+
+        this.cells[row][col] = null;
     }
 
     /**
@@ -167,7 +163,7 @@ public class Board {
     private void chainDestruction(ArrayList<Tile> tiles){
         for (Tile tile : tiles) {
             this.lostComponents.add(tile);
-            tile = null;
+            tile = null; //può darsi sia sbagliato, da guardare meglio
         }
     }
 
@@ -278,6 +274,29 @@ public class Board {
     }
 
     /**
+     * counts the ship's crew
+     * @return count
+     */
+    public int countShipCrew(){
+        int count = 0;
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof CentralCabin){
+                    count += ((CentralCabin) this.cells[i][j]).getN_humans();
+                }
+                else if(this.cells[i][j] instanceof Cabin){
+                    count += ((Cabin) this.cells[i][j]).getN_humans();
+                    if(((Cabin) this.cells[i][j]).isPurpleAlien() || ((Cabin) this.cells[i][j]).isYellowAlien()){
+                        count += 2;
+                    }
+                }
+            }
+        }
+        return count;
+    }
+
+
+    /**
      * checks if there are any batteries on the board
      * @return true if there's at least one battery, false instead
      */
@@ -365,6 +384,67 @@ public class Board {
                 && (row != 5 || (col != 4 && col != 5 && col != 7 && col != 9 && col != 10))
                 && (row != 6 || (col != 4 && col != 10))
                 && (row != 9 || col != 7);
+    }
+
+    /**
+     * checks if there is any error on the board
+     * @return true if the board is ok, false if not
+     */
+    public boolean checkErrors(){
+        for(int i = 5; i < 10; i++){
+            for(int j = 4; j < 11; j++){
+                if(this.cells[i][j] == null){
+                    continue;
+                }
+
+                if(this.cells[i][j+1] != null){
+                    int rightNumber = this.cells[i][j].getRight_side().getNumber();
+                    int leftNumberNext = this.cells[i][j + 1].getLeft_side().getNumber();
+
+                    if (isValidConnectors(rightNumber, leftNumberNext)) {
+                        return false;
+                    }
+                }
+
+                if(this.cells[i][j-1] != null){
+                    int leftNumber = this.cells[i][j].getLeft_side().getNumber();
+                    int rightNumberNext = this.cells[i][j - 1].getRight_side().getNumber();
+
+                    if(isValidConnectors(leftNumber, rightNumberNext)) {
+                        return false;
+                    }
+                }
+
+                if(this.cells[i-1][j] != null){
+                    int topNumber = this.cells[i][j].getTop_side().getNumber();
+                    int bottomNumberNext = this.cells[i - 1][j].getBottom_side().getNumber();
+
+                    if(isValidConnectors(topNumber, bottomNumberNext)) {
+                        return false;
+                    }
+                }
+
+                if (this.cells[i + 1][j] != null) {
+                    int bottomNumber = this.cells[i][j].getBottom_side().getNumber();
+                    int topNumberNext = this.cells[i + 1][j].getTop_side().getNumber();
+
+                    if(isValidConnectors(bottomNumber, topNumberNext)) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * checks if two tiles are connected correctly
+     * @param a tile1's connector
+     * @param b tile2's connector
+     * @return true or false
+     */
+    private boolean isValidConnectors(int a, int b){
+        return a != 3 && b != 3 && a != b;
     }
 }
 
