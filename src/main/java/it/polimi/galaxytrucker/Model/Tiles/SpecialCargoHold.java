@@ -37,6 +37,8 @@ public class SpecialCargoHold extends CargoHold{
         });
     }
 
-
-
+    @Override
+    public String toString() {
+        return "SpecialCargoHold{} " + super.toString();
+    }
 }

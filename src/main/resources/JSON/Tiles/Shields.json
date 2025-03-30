@@ -1,0 +1,26 @@
+{
+  "Shields": [
+    {
+      "right" : 2,
+      "left" : 2,
+      "top": 0,
+      "bottom": 3,
+      "image": "imagesrc",
+      "right_protected": true,
+      "left_protected": true,
+      "top_protected": false,
+      "bottom_protected": false
+    },
+    {
+      "right" : 2,
+      "left" : 2,
+      "top": 0,
+      "bottom": 3,
+      "image": "imagesrc",
+      "right_protected": true,
+      "left_protected": false,
+      "top_protected": false,
+      "bottom_protected": true
+    }
+  ]
+}

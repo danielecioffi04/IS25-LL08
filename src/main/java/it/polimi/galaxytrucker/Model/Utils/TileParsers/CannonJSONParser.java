@@ -1,15 +1,14 @@
-package it.polimi.galaxytrucker.Model.Utils;
+package it.polimi.galaxytrucker.Model.Utils.TileParsers;
 import it.polimi.galaxytrucker.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Model.Tiles.Cannon;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 import org.json.*;
 
-import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 
 public class CannonJSONParser{
-    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream("/JSON/Cannons.json"));
+    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream("/JSON/Tiles/Cannons.json"));
     private static final JSONObject root = new JSONObject(tokener);
 
     public static ArrayList<Cannon> parse() throws Exception {

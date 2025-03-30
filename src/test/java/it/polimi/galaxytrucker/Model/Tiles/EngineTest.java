@@ -47,4 +47,19 @@ class EngineTest {
         assertEquals(CannonEngineType.SINGLE, singleEngine.getType());
         assertEquals(CannonEngineType.DOUBLE, doubleEngine.getType());
     }
+
+    @Test
+    void setRotation() throws Exception {
+        singleEngine.setRotation(90);
+        assertEquals(Direction.LEFT, singleEngine.getDirection());
+
+        singleEngine.setRotation(180);
+        assertEquals(Direction.DOWN, singleEngine.getDirection());
+
+        singleEngine.setRotation(270);
+        assertEquals(Direction.RIGHT, singleEngine.getDirection());
+
+        singleEngine.setRotation(0);
+        assertEquals(Direction.UP, singleEngine.getDirection());
+    }
 }

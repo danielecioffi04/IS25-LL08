@@ -1,8 +1,7 @@
-package it.polimi.galaxytrucker.Model.Utils;
+package it.polimi.galaxytrucker.Model.Utils.TileParsers;
 
 import org.json.JSONObject;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
 public class TileParser {

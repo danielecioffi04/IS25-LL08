@@ -51,7 +51,6 @@ class TileTest {
                 new Connector(3, leftTile),
                 new Connector(3, topTile),
                 new Connector(3, bottomTile),
-                2,
                 Color.GREEN,
                 null
         );

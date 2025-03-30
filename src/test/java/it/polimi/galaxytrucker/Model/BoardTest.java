@@ -17,7 +17,6 @@ class BoardTest {
             new Connector(3, null),
             new Connector(3, null),
             new Connector(3, null),
-            2,
             Color.GREEN,
             null
             );

@@ -34,7 +34,7 @@ public class Board {
      * @param col column
      */
     public void addComponent(Tile t, int row, int col, int rotation) throws Exception {
-        if(checkPosition(row,col) && this.cells[row][col] != null){
+        if(checkPosition(row,col) && this.cells[row][col] == null){
             t.setRotation(rotation);
             this.cells[row][col] = t;
             updateConnectors(t, row, col);

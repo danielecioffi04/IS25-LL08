@@ -1,0 +1,18 @@
+{
+  "Cabins": [
+    {
+      "right" : 2,
+      "left" : 2,
+      "top": 0,
+      "bottom": 3,
+      "image": "imagesrc"
+    },
+    {
+      "right" : 2,
+      "left" : 2,
+      "top": 0,
+      "bottom": 3,
+      "image": "imagesrc"
+    }
+  ]
+}

@@ -39,5 +39,8 @@ public class NormalCargoHold extends CargoHold {
         });
     }
 
-
+    @Override
+    public String toString() {
+        return "NormalCargoHold{} " + super.toString();
+    }
 }

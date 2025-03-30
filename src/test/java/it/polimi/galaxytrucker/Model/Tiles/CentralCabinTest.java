@@ -6,45 +6,17 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class CentralCabinTest {
+public class CentralCabinTest{
     CentralCabin cabin = new CentralCabin(
             new Connector(3, null),
             new Connector(3, null),
             new Connector(3, null),
             new Connector(3, null),
-            2,
             Color.GREEN,
             null
-            );
+    );
 
-    CentralCabinTest() throws Exception {
-    }
-
-    @Test
-    void constructorTest(){
-        Exception exception = assertThrows(Exception.class, () -> {
-            CentralCabin cabin2 = new CentralCabin(
-                    new Connector(3, null),
-                    new Connector(3, null),
-                    new Connector(3, null),
-                    new Connector(3, null),
-                    3,
-                    Color.GREEN,
-                    null
-            );
-        });
-
-        Exception exception2 = assertThrows(Exception.class, () -> {
-            CentralCabin cabin2 = new CentralCabin(
-                    new Connector(3, null),
-                    new Connector(3, null),
-                    new Connector(3, null),
-                    new Connector(3, null),
-                    -1,
-                    Color.GREEN,
-                    null
-            );
-        });
+    public CentralCabinTest() throws Exception {
     }
 
     @Test
@@ -54,33 +26,30 @@ class CentralCabinTest {
 
     @Test
     void getN_humans() {
-        assertEquals(2, cabin.getN_humans());
+        assertEquals(0, cabin.getN_humans());
     }
 
     @Test
-    void setN_humans() {
+    void setN_Humans() throws Exception {
+        cabin.setN_humans(2);
+        assertEquals(2, cabin.getN_humans());
+
         cabin.setN_humans(1);
         assertEquals(1, cabin.getN_humans());
+
+        assertThrows(Exception.class, ()->{
+            cabin.setN_humans(-1);
+        });
+
+        assertThrows(Exception.class, ()->{
+            cabin.setN_humans(3);
+        });
     }
 
     @Test
     void decrementHumans() throws Exception {
+        cabin.setN_humans(2);
         cabin.decrementHumans();
         assertEquals(1, cabin.getN_humans());
-    }
-
-    @Test
-    void decrementHumansWhenNoHumans() throws Exception {
-        CentralCabin cabin = new CentralCabin(
-                new Connector(3, null),
-                new Connector(3, null),
-                new Connector(3, null),
-                new Connector(3, null),
-                0,
-                Color.GREEN,
-                null
-        );
-
-        Exception exception = assertThrows(Exception.class, cabin::decrementHumans);
     }
 }
