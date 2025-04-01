@@ -1,15 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="myBorderPaneLoading" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="550.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.GUIMainMenuController">
-   <center>
-      <Label fx:id="myLabelLoading" alignment="CENTER" text="Loading" BorderPane.alignment="CENTER">
+<AnchorPane fx:id="myAnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="552.0" prefWidth="752.0" stylesheets="@../css/Loading.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.menu.OptionMenuController">
+   <children>
+      <Label fx:id="myLabel" layoutX="322.0" layoutY="234.0" text="Loading">
          <font>
             <Font size="30.0" />
          </font>
       </Label>
-   </center>
-</BorderPane>
+      <ImageView fitHeight="38.0" fitWidth="39.0" layoutX="357.0" layoutY="280.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../Images/loading.gif" />
+         </image>
+      </ImageView>
+   </children>
+</AnchorPane>

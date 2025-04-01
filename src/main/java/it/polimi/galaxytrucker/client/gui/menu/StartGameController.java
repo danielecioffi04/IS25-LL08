@@ -1,15 +1,18 @@
-package it.polimi.galaxytrucker.client.gui;
+package it.polimi.galaxytrucker.client.gui.menu;
 import javafx.event.ActionEvent;
 import javafx.animation.FadeTransition;
 import javafx.animation.Interpolator;
 import javafx.animation.RotateTransition;
 import javafx.animation.TranslateTransition;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.control.Label;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
 import javafx.scene.transform.Rotate;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.IOException;
@@ -17,6 +20,10 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class StartGameController implements Initializable{
+    private Stage stage;
+    private Scene scene;
+    private Parent root;
+
     @FXML
     private ImageView myImageAstronaut1;
 
@@ -29,10 +36,12 @@ public class StartGameController implements Initializable{
     @FXML
     private ImageView myImageGalaxyTrucker;
 
-    private GUIMainMenuController mainMenuController = GUIMainMenuController.getInstance();
-
     public void handleNewGame(ActionEvent event) throws IOException {
-        mainMenuController.sceneSwitcher(event);
+        root = FXMLLoader.load(getClass().getResource("/fxml/OptionMenu.fxml"));
+        stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
     }
 
 
