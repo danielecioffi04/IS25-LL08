@@ -30,7 +30,7 @@ public class ShieldJSONParser {
                     jsonShields.getJSONObject(i).getBoolean("left_protected"),
                     jsonShields.getJSONObject(i).getBoolean("top_protected"),
                     jsonShields.getJSONObject(i).getBoolean("bottom_protected"),
-                    (String) tileAttributes.get("image")
+                    "/Images/Tiles/GT-new_tiles_16_for web"+(String)tileAttributes.get("image")
             );
 
             shields.add(currentShield);

@@ -1,0 +1,45 @@
+package it.polimi.galaxytrucker.Model.Utils.TileParsers;
+
+import it.polimi.galaxytrucker.Enums.Color;
+import it.polimi.galaxytrucker.Model.Tiles.BatteryComponent;
+import it.polimi.galaxytrucker.Model.Tiles.LifeSupportSystem;
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONTokener;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class LifeSupportJSONParser {
+    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream("/JSON/Tiles/LifeSupports.json"));
+    private static final JSONObject root = new JSONObject(tokener);
+
+    public static ArrayList<LifeSupportSystem> parse() throws Exception {
+        ArrayList<LifeSupportSystem> lifeSupports = new ArrayList<>();
+
+        JSONArray jsonLifeSupports = root.getJSONArray("LifeSupports");
+
+        for(int i = 0; i< jsonLifeSupports.length() ; i++){
+            HashMap<String, Object> tileAttributes = TileParser.parseTileAttributes(jsonLifeSupports.getJSONObject(i));
+
+            Color lifeSupportColor;
+            if(jsonLifeSupports.getJSONObject(i).getString("color").equals("yellow")) lifeSupportColor = Color.YELLOW;
+            else if(jsonLifeSupports.getJSONObject(i).getString("color").equals("purple")) lifeSupportColor = Color.PURPLE;
+            else throw new Exception("Invalid color for lifeSupportSystem");
+
+            LifeSupportSystem currentLifeSupport = new LifeSupportSystem(
+                    new Connector((int) tileAttributes.get("right"), null),
+                    new Connector((int) tileAttributes.get("left"), null),
+                    new Connector((int) tileAttributes.get("top"), null),
+                    new Connector((int) tileAttributes.get("bottom"), null),
+                    lifeSupportColor,
+                    "/Images/Tiles/GT-new_tiles_16_for web"+(String)tileAttributes.get("image")
+            );
+
+            lifeSupports.add(currentLifeSupport);
+        }
+
+        return lifeSupports;
+    }
+}

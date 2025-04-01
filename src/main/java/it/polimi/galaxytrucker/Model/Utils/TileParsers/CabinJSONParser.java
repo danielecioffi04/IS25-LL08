@@ -26,7 +26,7 @@ public class CabinJSONParser {
                     new Connector((int) tileAttributes.get("left"), null),
                     new Connector((int) tileAttributes.get("top"), null),
                     new Connector((int) tileAttributes.get("bottom"), null),
-                    (String) tileAttributes.get("image")
+                    "/Images/Tiles/GT-new_tiles_16_for web"+(String)tileAttributes.get("image")
             );
 
             cabins.add(currentCabin);

@@ -23,7 +23,7 @@ public class EngineJSONParser{
             CannonEngineType engineType;
             if(cannonStringType.equals("single")) engineType = CannonEngineType.SINGLE;
             else if(cannonStringType.equals("double")) engineType = CannonEngineType.DOUBLE;
-            else throw new Exception("Invalid CannonEngineType in Cannons.JSON");
+            else throw new Exception("Invalid CannonEngineType in Engines.JSON");
 
             engines.add(new Engine(
                     new Connector((int)tileAttributes.get("right"), null),
@@ -31,7 +31,7 @@ public class EngineJSONParser{
                     new Connector((int)tileAttributes.get("top"), null),
                     new Connector((int)tileAttributes.get("bottom"), null),
                     engineType,
-                    (String) tileAttributes.get("image")
+                    "/Images/Tiles/GT-new_tiles_16_for web"+(String)tileAttributes.get("image")
             ));
         }
 
