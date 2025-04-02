@@ -11,6 +11,10 @@ class CargoHoldJSONParserTest {
 
     @Test
     void parse() throws Exception {
+        assertAll(() -> {
+            CargoHoldJSONParser.parse();
+        });
+
         ArrayList<CargoHold> parsed = CargoHoldJSONParser.parse();
 
         System.out.println(parsed.toString());

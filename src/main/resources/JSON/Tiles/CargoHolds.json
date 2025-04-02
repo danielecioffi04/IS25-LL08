@@ -1,39 +1,219 @@
 {
   "CargoHolds": [
     {
-      "right" : 2,
-      "left" : 2,
-      "top": 0,
+      "right" : 1,
+      "left" : 0,
+      "top": 2,
       "bottom": 3,
-      "image": "imagesrc",
+      "image": "18",
+      "n_slots" : 2,
+      "type": "normal"
+    },
+    {
+      "right" : 1,
+      "left" : 1,
+      "top": 2,
+      "bottom": 3,
+      "image": "19",
+      "n_slots" : 2,
+      "type": "normal"
+    },
+    {
+      "right" : 3,
+      "left" : 1,
+      "top": 2,
+      "bottom": 0,
+      "image": "20",
+      "n_slots" : 2,
+      "type": "normal"
+    },
+    {
+      "right" : 0,
+      "left" : 3,
+      "top": 0,
+      "bottom": 0,
+      "image": "21",
+      "n_slots" : 2,
+      "type": "normal"
+    },
+    {
+      "right" : 0,
+      "left" : 3,
+      "top": 0,
+      "bottom": 0,
+      "image": "22",
+      "n_slots" : 2,
+      "type": "normal"
+    },
+    {
+      "right" : 1,
+      "left" : 3,
+      "top": 0,
+      "bottom": 0,
+      "image": "23",
       "n_slots" : 2,
       "type": "normal"
     },
     {
       "right" : 2,
+      "left" : 3,
+      "top": 0,
+      "bottom": 0,
+      "image": "24",
+      "n_slots" : 2,
+      "type": "normal"
+    },
+    {
+      "right" : 1,
+      "left" : 3,
+      "top": 2,
+      "bottom": 2,
+      "image": "25",
+      "n_slots" : 2,
+      "type": "normal"
+    },
+    {
+      "right" : 0,
+      "left" : 3,
+      "top": 3,
+      "bottom": 0,
+      "image": "26",
+      "n_slots" : 2,
+      "type": "normal"
+    },
+    {
+      "right" : 0,
+      "left" : 1,
+      "top": 0,
+      "bottom": 0,
+      "image": "27",
+      "n_slots" : 3,
+      "type": "normal"
+    },
+    {
+      "right" : 0,
+      "left" : 0,
+      "top": 1,
+      "bottom": 1,
+      "image": "28",
+      "n_slots" : 3,
+      "type": "normal"
+    },
+    {
+      "right" : 0,
       "left" : 2,
       "top": 0,
-      "bottom": 3,
-      "image": "imagesrc",
+      "bottom": 0,
+      "image": "29",
+      "n_slots" : 3,
+      "type": "normal"
+    },
+    {
+      "right" : 0,
+      "left" : 0,
+      "top": 2,
+      "bottom": 2,
+      "image": "30",
+      "n_slots" : 3,
+      "type": "normal"
+    },
+    {
+      "right" : 0,
+      "left" : 1,
+      "top": 1,
+      "bottom": 2,
+      "image": "31",
+      "n_slots" : 3,
+      "type": "normal"
+    },
+    {
+      "right" : 0,
+      "left" : 2,
+      "top": 2,
+      "bottom": 1,
+      "image": "32",
       "n_slots" : 3,
       "type": "normal"
     },
     {
       "right" : 2,
-      "left" : 2,
+      "left" : 3,
       "top": 0,
-      "bottom": 3,
-      "image": "imagesrc",
+      "bottom": 1,
+      "image": "62",
+      "n_slots" : 1,
+      "type": "special"
+    },
+    {
+      "right" : 3,
+      "left" : 3,
+      "top": 0,
+      "bottom": 0,
+      "image": "63",
+      "n_slots" : 1,
+      "type": "special"
+    },
+    {
+      "right" : 1,
+      "left" : 3,
+      "top": 1,
+      "bottom": 1,
+      "image": "64",
+      "n_slots" : 1,
+      "type": "special"
+    },
+    {
+      "right" : 1,
+      "left" : 3,
+      "top": 2,
+      "bottom": 0,
+      "image": "65",
+      "n_slots" : 1,
+      "type": "special"
+    },
+    {
+      "right" : 2,
+      "left" : 3,
+      "top": 2,
+      "bottom": 2,
+      "image": "66",
+      "n_slots" : 1,
+      "type": "special"
+    },
+    {
+      "right" : 0,
+      "left" : 3,
+      "top": 3,
+      "bottom": 0,
+      "image": "67",
+      "n_slots" : 1,
+      "type": "special"
+    },
+    {
+      "right" : 0,
+      "left" : 1,
+      "top": 0,
+      "bottom": 0,
+      "image": "68",
       "n_slots" : 2,
       "type": "special"
     },
     {
       "right" : 2,
+      "left" : 1,
+      "top": 0,
+      "bottom": 0,
+      "image": "69",
+      "n_slots" : 2,
+      "type": "special"
+    },
+    {
+      "right" : 0,
       "left" : 2,
       "top": 0,
-      "bottom": 3,
-      "image": "imagesrc",
-      "n_slots" : 1,
+      "bottom": 0,
+      "image": "70",
+      "n_slots" : 2,
       "type": "special"
     }
   ]

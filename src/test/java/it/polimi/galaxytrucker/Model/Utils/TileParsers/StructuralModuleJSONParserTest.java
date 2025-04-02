@@ -11,6 +11,10 @@ class StructuralModuleJSONParserTest {
 
     @Test
     void parse() throws Exception {
+        assertAll(() -> {
+            StructuralModuleJSONParser.parse();
+        });
+
         ArrayList<StructuralModule> parsed = StructuralModuleJSONParser.parse();
         System.out.println(parsed.toString());
     }

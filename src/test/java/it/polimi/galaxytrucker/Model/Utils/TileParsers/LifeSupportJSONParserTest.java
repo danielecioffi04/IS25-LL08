@@ -11,8 +11,11 @@ class LifeSupportJSONParserTest {
 
     @Test
     void parse() throws Exception {
-        ArrayList<LifeSupportSystem> parsed = LifeSupportJSONParser.parse();
+        assertAll(() -> {
+            LifeSupportJSONParser.parse();
+        });
 
+        ArrayList<LifeSupportSystem> parsed = LifeSupportJSONParser.parse();
         System.out.println(parsed.toString());
     }
 }

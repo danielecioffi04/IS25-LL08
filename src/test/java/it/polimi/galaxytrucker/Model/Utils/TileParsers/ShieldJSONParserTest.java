@@ -10,6 +10,10 @@ class ShieldJSONParserTest {
 
     @Test
     void parse() throws Exception {
+        assertAll(() -> {
+            ShieldJSONParser.parse();
+        });
+
         ArrayList<Shield> parsed = ShieldJSONParser.parse();
 
         System.out.println(parsed.toString());

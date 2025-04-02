@@ -13,10 +13,12 @@ public class BatteryComponent extends Tile{
      * @param top_side    top side of the tile
      * @param bottom_side bottom side of the tile
      */
-    public BatteryComponent(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side, int slots, String image) {
+    public BatteryComponent(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side, int slots, String image) throws Exception {
         super(right_side, left_side, top_side, bottom_side, image);
         this.slots = slots;
         this.n_batteries = slots;
+
+        if(this.slots > 3 || this.slots < 0) throw new Exception("Invalid slots for BatteryComponent");
     }
 
     public int getSlots() {
