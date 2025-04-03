@@ -29,6 +29,11 @@ public class OptionMenuController {
     @FXML
     private Button myButtonNext;
 
+    @FXML
+    private Button myButtonTestFlight;
+
+    @FXML
+    private Button myButtonLevel2Flight;
 
 
     public void sceneSwitcher(ActionEvent event) throws IOException {
@@ -64,7 +69,22 @@ public class OptionMenuController {
         Button button = (Button) event.getSource();
         flightMode = button.getText() ;
         lobbyInfo.setFlightChoice(flightMode);
+
+        resetButtonStyle(myButtonTestFlight);
+        resetButtonStyle(myButtonLevel2Flight);
+
+        if(flightMode.equals("Test flight"))
+        {
+            myButtonTestFlight.getStyleClass().add("button-with-yellow-border");
+        }else if (flightMode.equals("Level 2 flight")){
+            myButtonLevel2Flight.getStyleClass().add("button-with-yellow-border");
+        }
+
         checkSelections ();
+    }
+
+    public void resetButtonStyle(Button button){
+        button.getStyleClass().remove("button-with-yellow-border");
     }
 
     //set Username
