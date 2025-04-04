@@ -53,4 +53,32 @@ public class Shield extends Tile{
                 ", bottom_protected=" + bottom_protected +
                 "} " + super.toString();
     }
+
+    @Override
+    public void setRotation(int rotation) throws Exception {
+        super.setRotation(rotation);
+
+        if(rotation == 90){
+            boolean temp_top = this.top_protected;
+            this.top_protected = this.right_protected;
+            this.right_protected = this.bottom_protected;
+            this.bottom_protected = this.left_protected;
+            this.left_protected = temp_top;
+        }
+        else if(rotation == 180){
+            boolean temp_top = this.top_protected;
+            boolean temp_right = this.right_protected;
+            this.top_protected = this.bottom_protected;
+            this.bottom_protected = temp_top;
+            this.right_protected = this.left_protected;
+            this.left_protected = temp_right;
+        }
+        else if(rotation == 270){
+            boolean temp_top = this.top_protected;
+            this.top_protected = this.left_protected;
+            this.left_protected = this.bottom_protected;
+            this.bottom_protected = this.right_protected;
+            this.right_protected = temp_top;
+        }
+    }
 }

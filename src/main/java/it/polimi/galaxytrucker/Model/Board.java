@@ -163,7 +163,7 @@ public class Board {
     private void chainDestruction(ArrayList<Tile> tiles){
         for (Tile tile : tiles) {
             this.lostComponents.add(tile);
-            tile = null; //può darsi sia sbagliato, da guardare meglio
+            tile = null;//può darsi sia sbagliato, da guardare meglio
         }
     }
 
@@ -390,11 +390,17 @@ public class Board {
      * checks if there is any error on the board
      * @return true if the board is ok, false if not
      */
-    public boolean checkErrors(){
+    public boolean checkErrors() throws Exception {
         for(int i = 5; i < 10; i++){
             for(int j = 4; j < 11; j++){
                 if(this.cells[i][j] == null){
                     continue;
+                }
+
+                ArrayList<Tile> notConnected = new ArrayList<>();
+
+                if(!checkLostComponent(this.cells[i][j], notConnected)){
+                    return false;
                 }
 
                 if(this.cells[i][j+1] != null){
