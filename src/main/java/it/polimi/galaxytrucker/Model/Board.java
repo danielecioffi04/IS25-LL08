@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Model;
 
 import it.polimi.galaxytrucker.Enums.CannonEngineType;
+import it.polimi.galaxytrucker.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 
 import java.util.ArrayList;
@@ -391,52 +392,28 @@ public class Board {
      * @return true if the board is ok, false if not
      */
     public boolean checkErrors() throws Exception {
-        for(int i = 5; i < 10; i++){
-            for(int j = 4; j < 11; j++){
-                if(this.cells[i][j] == null){
+        for(int row = 5; row < 10; row++){
+            for(int col = 4; col < 11; col++){
+                if(this.cells[row][col] == null){
                     continue;
                 }
 
                 ArrayList<Tile> notConnected = new ArrayList<>();
 
-                if(!checkLostComponent(this.cells[i][j], notConnected)){
+                if(!checkLostComponent(this.cells[row][col], notConnected)){
                     return false;
                 }
 
-                if(this.cells[i][j+1] != null){
-                    int rightNumber = this.cells[i][j].getRight_side().getNumber();
-                    int leftNumberNext = this.cells[i][j + 1].getLeft_side().getNumber();
-
-                    if (isValidConnectors(rightNumber, leftNumberNext)) {
-                        return false;
-                    }
+                if(!isValidEngine(row, col)){
+                    return false;
                 }
 
-                if(this.cells[i][j-1] != null){
-                    int leftNumber = this.cells[i][j].getLeft_side().getNumber();
-                    int rightNumberNext = this.cells[i][j - 1].getRight_side().getNumber();
-
-                    if(isValidConnectors(leftNumber, rightNumberNext)) {
-                        return false;
-                    }
+                if(!isValidCannon(row, col)){
+                    return false;
                 }
 
-                if(this.cells[i-1][j] != null){
-                    int topNumber = this.cells[i][j].getTop_side().getNumber();
-                    int bottomNumberNext = this.cells[i - 1][j].getBottom_side().getNumber();
-
-                    if(isValidConnectors(topNumber, bottomNumberNext)) {
-                        return false;
-                    }
-                }
-
-                if (this.cells[i + 1][j] != null) {
-                    int bottomNumber = this.cells[i][j].getBottom_side().getNumber();
-                    int topNumberNext = this.cells[i + 1][j].getTop_side().getNumber();
-
-                    if(isValidConnectors(bottomNumber, topNumberNext)) {
-                        return false;
-                    }
+                if(!checkConnectors(row, col)){
+                    return false;
                 }
             }
         }
@@ -444,13 +421,131 @@ public class Board {
     }
 
     /**
+     * checks if the connectors of a tile are all ok
+     * @param row row
+     * @param col column
+     * @return true or false
+     */
+
+    private boolean checkConnectors(int row, int col){
+        if(this.cells[row][col+1] != null){
+            int rightNumber = this.cells[row][col].getRight_side().getNumber();
+            int leftNumberNext = this.cells[row][col + 1].getLeft_side().getNumber();
+
+            if (!isValidConnectors(rightNumber, leftNumberNext)) {
+                return false;
+            }
+        }
+
+        if(this.cells[row][col-1] != null){
+            int leftNumber = this.cells[row][col].getLeft_side().getNumber();
+            int rightNumberNext = this.cells[row][col - 1].getRight_side().getNumber();
+
+            if(!isValidConnectors(leftNumber, rightNumberNext)) {
+                return false;
+            }
+        }
+
+        if(this.cells[row -1][col] != null){
+            int topNumber = this.cells[row][col].getTop_side().getNumber();
+            int bottomNumberNext = this.cells[row - 1][col].getBottom_side().getNumber();
+
+            if(!isValidConnectors(topNumber, bottomNumberNext)) {
+                return false;
+            }
+        }
+
+        if (this.cells[row + 1][col] != null) {
+            int bottomNumber = this.cells[row][col].getBottom_side().getNumber();
+            int topNumberNext = this.cells[row + 1][col].getTop_side().getNumber();
+
+            if(!isValidConnectors(bottomNumber, topNumberNext)) {
+                return false;
+            }
+        }
+        return true;
+    }
+    /**
      * checks if two tiles are connected correctly
      * @param a tile1's connector
      * @param b tile2's connector
      * @return true or false
      */
     private boolean isValidConnectors(int a, int b){
-        return a != 3 && b != 3 && a != b;
+        return a == 3 || b == 3 || a == b;
+    }
+
+    /**
+     * checks the direction of an engine and if there's something right below
+     * @param row row
+     * @param col column
+     * @return true or false
+     */
+    private boolean isValidEngine(int row, int col){
+        if(this.cells[row][col] instanceof Engine) {
+            return ((Engine) this.cells[row][col]).getDirection() == Direction.UP && this.cells[row + 1][col] == null;
+        }
+
+        return true;
+    }
+
+    /**
+     * checks if there's something in the square right in front of the cannon barrel
+     * @param row row
+     * @param col column
+     * @return true or false
+     */
+
+    private boolean isValidCannon(int row, int col){
+        if(this.cells[row][col] instanceof Cannon) {
+            if(((Cannon) this.cells[row][col]).getShootingDirection() == Direction.UP){
+                return this.cells[row-1][col] == null;
+            }
+            if(((Cannon) this.cells[row][col]).getShootingDirection() == Direction.LEFT){
+                return this.cells[row][col-1] == null;
+            }
+            if(((Cannon) this.cells[row][col]).getShootingDirection() == Direction.RIGHT){
+                return this.cells[row][col+1] == null;
+            }
+            if(((Cannon) this.cells[row][col]).getShootingDirection() == Direction.DOWN){
+                return this.cells[row+1][col] == null;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * counts exposed connectors
+     * @return count
+     */
+    public int countExposedConnectors(){
+        int count = 0;
+
+        for(int i = 5; i < 10; i++) {
+            for (int j = 4; j < 11; j++) {
+                if (this.cells[i][j] == null) {
+                    continue;
+                }
+
+                if(this.cells[i][j].getRight_side().getTile() == null && this.cells[i][j].getRight_side().getNumber() != 0){
+                    count++;
+                }
+
+                if(this.cells[i][j].getLeft_side().getTile() == null && this.cells[i][j].getLeft_side().getNumber() != 0){
+                    count++;
+                }
+
+                if(this.cells[i][j].getTop_side().getTile() == null && this.cells[i][j].getTop_side().getNumber() != 0){
+                    count++;
+                }
+
+                if(this.cells[i][j].getBottom_side().getTile() == null && this.cells[i][j].getBottom_side().getNumber() != 0){
+                    count++;
+                }
+            }
+        }
+
+        return count;
     }
 }
 
