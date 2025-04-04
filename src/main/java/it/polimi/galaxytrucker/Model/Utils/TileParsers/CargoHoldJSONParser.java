@@ -42,7 +42,7 @@ public class CargoHoldJSONParser {
                         new Connector((int) tileAttributes.get("top"), null),
                         new Connector((int) tileAttributes.get("bottom"), null),
                         n_slots,
-                        "/Images/Tiles/GT-new_tiles_16_for web"+(String)tileAttributes.get("image")
+                        "/Images/Tiles/GT-new_tiles_16_for web" +(String)tileAttributes.get("image")
                 );
             else throw new Exception("Invalid JSON type for CargoHold");
 

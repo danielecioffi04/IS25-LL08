@@ -1,7 +1,6 @@
 package it.polimi.galaxytrucker.Model.Utils.TileParsers;
 
 import it.polimi.galaxytrucker.Enums.Color;
-import it.polimi.galaxytrucker.Model.Tiles.BatteryComponent;
 import it.polimi.galaxytrucker.Model.Tiles.LifeSupportSystem;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 import org.json.JSONArray;
@@ -34,7 +33,7 @@ public class LifeSupportJSONParser {
                     new Connector((int) tileAttributes.get("top"), null),
                     new Connector((int) tileAttributes.get("bottom"), null),
                     lifeSupportColor,
-                    "/Images/Tiles/GT-new_tiles_16_for web"+(String)tileAttributes.get("image")
+                    "/Images/Tiles/GT-new_tiles_16_for web" +(String)tileAttributes.get("image")
             );
 
             lifeSupports.add(currentLifeSupport);
