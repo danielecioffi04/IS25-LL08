@@ -60,4 +60,13 @@ public class Penalty {
     public void setMeteors(ArrayList<Meteor> meteors) {
         this.meteors = meteors;
     }
+
+    @Override
+    public String toString() {
+        return "Penalty{" +
+                "effect=" + effect +
+                ", value=" + value +
+                ", meteors=" + meteors +
+                "}\n";
+    }
 }

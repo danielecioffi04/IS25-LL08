@@ -30,4 +30,14 @@ public abstract class Card {
     public CardType getType() {
         return type;
     }
+
+    @Override
+    public String toString() {
+        return "Card{" +
+                "learning=" + learning +
+                ", type=" + type +
+                ", image='" + image + '\'' +
+                ", level=" + level +
+                "}\n";
+    }
 }

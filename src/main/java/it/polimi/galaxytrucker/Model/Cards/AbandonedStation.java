@@ -38,4 +38,13 @@ public class AbandonedStation extends Card{
     public void effect() {
         //WIP
     }
+
+    @Override
+    public String toString() {
+        return "AbandonedStation{" +
+                "astronautRequirement=" + astronautRequirement +
+                ", penalty=" + penalty +
+                ", reward=" + reward +
+                "} " + super.toString();
+    }
 }

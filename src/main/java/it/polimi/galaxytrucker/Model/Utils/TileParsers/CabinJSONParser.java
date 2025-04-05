@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class CabinJSONParser {
-    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream("/JSON/Tiles.json"));
+    private static final JSONTokener tokener = new JSONTokener(CabinJSONParser.class.getResourceAsStream("/JSON/Tiles.json"));
     private static final JSONObject root = new JSONObject(tokener);
 
     public static ArrayList<Cabin> parse() throws Exception {
@@ -26,7 +26,7 @@ public class CabinJSONParser {
                     new Connector((int) tileAttributes.get("left"), null),
                     new Connector((int) tileAttributes.get("top"), null),
                     new Connector((int) tileAttributes.get("bottom"), null),
-                    "/Images/Tiles/GT-new_tiles_16_for web" +(String)tileAttributes.get("image")
+                    (String)tileAttributes.get("image")
             );
 
             cabins.add(currentCabin);

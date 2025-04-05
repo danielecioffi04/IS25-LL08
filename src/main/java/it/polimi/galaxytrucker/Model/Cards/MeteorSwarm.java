@@ -25,4 +25,11 @@ public class MeteorSwarm extends Card{
     public ArrayList<Meteor> getMeteors() {
         return meteors;
     }
+
+    @Override
+    public String toString() {
+        return "MeteorSwarm{" +
+                "meteors=" + meteors +
+                "} " + super.toString();
+    }
 }

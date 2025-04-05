@@ -25,4 +25,13 @@ public class Meteor {
     public boolean isBig() {
         return big;
     }
+
+    @Override
+    public String toString() {
+        return "Meteor{" +
+                "direction=" + direction +
+                ", type=" + type +
+                ", big=" + big +
+                "}\n";
+    }
 }

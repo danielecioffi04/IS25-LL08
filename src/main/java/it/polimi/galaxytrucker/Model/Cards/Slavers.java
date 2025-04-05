@@ -37,4 +37,14 @@ public class Slavers extends Card{
     public int getReward() {
         return reward;
     }
+
+    @Override
+    public String toString() {
+        return "Slavers{" +
+                "firepowerRequirement=" + firepowerRequirement +
+                ", astronautPenalty=" + astronautPenalty +
+                ", positionPenalty=" + positionPenalty +
+                ", reward=" + reward +
+                "} " + super.toString();
+    }
 }

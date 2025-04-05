@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class ShieldJSONParser {
-    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
+    private static final JSONTokener tokener = new JSONTokener(ShieldJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
     public static ArrayList<Shield> parse() throws Exception {
@@ -30,7 +30,7 @@ public class ShieldJSONParser {
                     jsonShields.getJSONObject(i).getBoolean("left_protected"),
                     jsonShields.getJSONObject(i).getBoolean("top_protected"),
                     jsonShields.getJSONObject(i).getBoolean("bottom_protected"),
-                    "/Images/Tiles/GT-new_tiles_16_for web" +(String)tileAttributes.get("image")
+                    (String)tileAttributes.get("image")
             );
 
             shields.add(currentShield);

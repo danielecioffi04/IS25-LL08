@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class CargoHoldJSONParser {
-    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
+    private static final JSONTokener tokener = new JSONTokener(CargoHoldJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
     public static ArrayList<CargoHold> parse() throws Exception {
@@ -42,7 +42,7 @@ public class CargoHoldJSONParser {
                         new Connector((int) tileAttributes.get("top"), null),
                         new Connector((int) tileAttributes.get("bottom"), null),
                         n_slots,
-                        "/Images/Tiles/GT-new_tiles_16_for web" +(String)tileAttributes.get("image")
+                        (String)tileAttributes.get("image")
                 );
             else throw new Exception("Invalid JSON type for CargoHold");
 

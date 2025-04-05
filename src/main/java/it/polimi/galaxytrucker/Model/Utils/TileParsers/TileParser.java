@@ -14,7 +14,7 @@ public class TileParser {
         attributes.put("left", obj.getInt("left"));
         attributes.put("top", obj.getInt("top"));
         attributes.put("bottom", obj.getInt("bottom"));
-        attributes.put("image", obj.getString("image"));
+        attributes.put("image", "/Images/Tiles/GT-new_tiles_16_for web" + obj.getString("image"));
 
         return attributes;
     };

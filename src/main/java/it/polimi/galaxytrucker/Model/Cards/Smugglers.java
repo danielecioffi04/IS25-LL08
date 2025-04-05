@@ -41,4 +41,14 @@ public class Smugglers extends Card{
     public int getDaysPenalty() {
         return daysPenalty;
     }
+
+    @Override
+    public String toString() {
+        return "Smugglers{" +
+                "firepowerRequirement=" + firepowerRequirement +
+                ", boxPenalty=" + boxPenalty +
+                ", daysPenalty=" + daysPenalty +
+                ", reward=" + reward +
+                "} " + super.toString();
+    }
 }

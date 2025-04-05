@@ -30,4 +30,12 @@ public class Planet extends Card{
     public int getPositionPenalty() {
         return positionPenalty;
     }
+
+    @Override
+    public String toString() {
+        return "Planet{" +
+                "boxes=" + boxes +
+                ", positionPenalty=" + positionPenalty +
+                "} " + super.toString();
+    }
 }

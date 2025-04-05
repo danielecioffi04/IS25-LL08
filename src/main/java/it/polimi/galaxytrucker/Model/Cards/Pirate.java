@@ -40,4 +40,14 @@ public class Pirate extends Card{
     public int getPositionPenalty() {
         return positionPenalty;
     }
+
+    @Override
+    public String toString() {
+        return "Pirate{" +
+                "firepowerRequirement=" + firepowerRequirement +
+                ", meteors=" + meteors +
+                ", reward=" + reward +
+                ", positionPenalty=" + positionPenalty +
+                "} " + super.toString();
+    }
 }

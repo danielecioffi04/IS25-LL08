@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class LifeSupportJSONParser {
-    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
+    private static final JSONTokener tokener = new JSONTokener(LifeSupportJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
     public static ArrayList<LifeSupportSystem> parse() throws Exception {
@@ -33,7 +33,7 @@ public class LifeSupportJSONParser {
                     new Connector((int) tileAttributes.get("top"), null),
                     new Connector((int) tileAttributes.get("bottom"), null),
                     lifeSupportColor,
-                    "/Images/Tiles/GT-new_tiles_16_for web" +(String)tileAttributes.get("image")
+                    (String)tileAttributes.get("image")
             );
 
             lifeSupports.add(currentLifeSupport);

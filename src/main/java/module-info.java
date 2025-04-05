@@ -4,6 +4,7 @@ module it.polimi.galaxytrucker {
 
     requires org.controlsfx.controls;
     requires org.json;
+    requires java.smartcardio;
 
     opens it.polimi.galaxytrucker to javafx.fxml;
     exports it.polimi.galaxytrucker;

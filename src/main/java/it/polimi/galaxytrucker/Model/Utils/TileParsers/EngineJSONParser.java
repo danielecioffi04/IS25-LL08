@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class EngineJSONParser{
-    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
+    private static final JSONTokener tokener = new JSONTokener(EngineJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
     public static ArrayList<Engine> parse() throws Exception {
@@ -31,7 +31,7 @@ public class EngineJSONParser{
                     new Connector((int)tileAttributes.get("top"), null),
                     new Connector((int)tileAttributes.get("bottom"), null),
                     engineType,
-                    "/Images/Tiles/GT-new_tiles_16_for web" +(String)tileAttributes.get("image")
+                    (String)tileAttributes.get("image")
             ));
         }
 

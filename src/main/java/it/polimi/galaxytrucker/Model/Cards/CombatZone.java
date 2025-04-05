@@ -27,4 +27,11 @@ public class CombatZone extends Card{
     public void effect() {
         //WIP
     }
+
+    @Override
+    public String toString() {
+        return "CombatZone{" +
+                "penaltyMap=" + penaltyMap +
+                "} " + super.toString();
+    }
 }

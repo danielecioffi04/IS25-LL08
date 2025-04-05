@@ -12,4 +12,9 @@ public class Stardust extends Card{
     public void effect() {
 
     }
+
+    @Override
+    public String toString() {
+        return "Stardust{} " + super.toString();
+    }
 }

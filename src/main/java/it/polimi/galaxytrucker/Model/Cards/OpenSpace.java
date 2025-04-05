@@ -12,4 +12,9 @@ public class OpenSpace extends Card{
     public void effect() {
 
     }
+
+    @Override
+    public String toString() {
+        return "OpenSpace{} " + super.toString();
+    }
 }

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class StructuralModuleJSONParser {
-    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
+    private static final JSONTokener tokener = new JSONTokener(StructuralModuleJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
     public static ArrayList<StructuralModule> parse() throws Exception {
@@ -26,7 +26,7 @@ public class StructuralModuleJSONParser {
                     new Connector((int) tileAttributes.get("left"), null),
                     new Connector((int) tileAttributes.get("top"), null),
                     new Connector((int) tileAttributes.get("bottom"), null),
-                    "/Images/Tiles/GT-new_tiles_16_for web" +(String)tileAttributes.get("image")
+                    (String)tileAttributes.get("image")
             );
 
             structuralModules.add(currentSM);
