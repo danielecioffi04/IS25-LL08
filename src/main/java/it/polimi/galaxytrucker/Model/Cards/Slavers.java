@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
+import it.polimi.galaxytrucker.Enums.CardLevel;
 import it.polimi.galaxytrucker.Enums.CardType;
 
 public class Slavers extends Card{
@@ -8,8 +9,8 @@ public class Slavers extends Card{
     private final int positionPenalty;
     private final int reward;
 
-    public Slavers(CardType type, String image, int firepowerRequirement, int astronautPenalty, int positionPenalty, int reward) {
-        super(type, image);
+    public Slavers(CardLevel lvl, Boolean learning, CardType type, String image, int firepowerRequirement, int astronautPenalty, int positionPenalty, int reward) {
+        super(learning, type, image, lvl);
         this.firepowerRequirement = firepowerRequirement;
         this.astronautPenalty = astronautPenalty;
         this.positionPenalty = positionPenalty;

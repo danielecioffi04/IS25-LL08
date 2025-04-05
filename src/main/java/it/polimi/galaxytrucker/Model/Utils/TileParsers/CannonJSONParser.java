@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class CannonJSONParser{
-    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream("/JSON/Tiles/Cannons.json"));
+    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
     public static ArrayList<Cannon> parse() throws Exception {

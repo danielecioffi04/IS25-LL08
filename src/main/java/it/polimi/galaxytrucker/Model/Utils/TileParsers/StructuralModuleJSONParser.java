@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class StructuralModuleJSONParser {
-    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream("/JSON/Tiles/StructuralModules.json"));
+    private static final JSONTokener tokener = new JSONTokener(CannonJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
     public static ArrayList<StructuralModule> parse() throws Exception {

@@ -1,0 +1,36 @@
+{
+  "AbandonedShips": [
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0117",
+      "astronautRequirement": 2,
+      "daysPenalty": 1,
+      "reward": 3
+    },
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0118",
+      "astronautRequirement": 3,
+      "daysPenalty": 1,
+      "reward": 4
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0117",
+      "astronautRequirement": 4,
+      "daysPenalty": 1,
+      "reward": 6
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0118",
+      "astronautRequirement": 5,
+      "daysPenalty": 2,
+      "reward": 8
+    }
+  ]
+}

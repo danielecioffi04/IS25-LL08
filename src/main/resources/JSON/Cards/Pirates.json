@@ -1,0 +1,48 @@
+{
+  "Pirates":[
+    {
+      "learning": false,
+      "level": 1,
+      "image": "013",
+      "firepowerRequirement": 5,
+      "daysPenalty": 1,
+      "reward": 4,
+      "meteors": [
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "up",
+          "big": true
+        },
+        {
+          "direction": "up",
+          "big": false
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "013",
+      "firepowerRequirement": 6,
+      "daysPenalty": 2,
+      "reward": 7,
+      "meteors": [
+        {
+          "direction": "up",
+          "big": true
+        },
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "up",
+          "big": false
+        }
+      ]
+    }
+  ]
+}

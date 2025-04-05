@@ -1,0 +1,22 @@
+{
+  "Slavers": [
+    {
+      "learning": false,
+      "level": 1,
+      "image": "01",
+      "firepowerRequirement": 6,
+      "astronautPenalty": 3,
+      "positionPenalty": 1,
+      "reward": 5
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "01",
+      "firepowerRequirement": 7,
+      "astronautPenalty": 4,
+      "positionPenalty": 2,
+      "reward": 8
+    }
+  ]
+}

@@ -1,28 +1,33 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
+import it.polimi.galaxytrucker.Enums.CardLevel;
 import it.polimi.galaxytrucker.Enums.CardType;
 import it.polimi.galaxytrucker.Enums.Color;
 
 import java.util.HashMap;
 
 public class AbandonedStation extends Card{
-    private final int requirement;
+    private final int astronautRequirement;
     private final int penalty;
     private final HashMap<Color, Integer> reward;
 
     /**
-     * @param requirement number of required astronauts
+     * @param astronautRequirement number of required astronauts
      * @param reward list of couple BoxColor - Quantity
      */
-    public AbandonedStation(String image, CardType cardType, int requirement, int penalty, HashMap<Color, Integer> reward) {
-        super(cardType, image);
-        this.requirement = requirement;
+    public AbandonedStation(CardLevel lvl, Boolean learning, String image, CardType cardType, int astronautRequirement, int penalty, HashMap<Color, Integer> reward) {
+        super(learning, cardType, image, lvl);
+        this.astronautRequirement = astronautRequirement;
         this.penalty = penalty;
         this.reward = reward;
     }
 
-    public int getRequirement() {
-        return requirement;
+    public int getPenalty() {
+        return penalty;
+    }
+
+    public int getAstronautRequirement() {
+        return astronautRequirement;
     }
 
     public HashMap<Color, Integer> getReward() {

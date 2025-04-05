@@ -1,23 +1,33 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
+import it.polimi.galaxytrucker.Enums.CardLevel;
 import it.polimi.galaxytrucker.Enums.CardType;
+import it.polimi.galaxytrucker.Enums.Color;
 import it.polimi.galaxytrucker.Enums.PenaltyRequirement;
+
+import java.util.HashMap;
 
 public class Smugglers extends Card{
     private final int firepowerRequirement;
     private final int boxPenalty;
     private final int daysPenalty;
+    private final HashMap<Color, Integer> reward;
 
-    public Smugglers(CardType type, String image, int firepowerRequirement, int boxPenalty, int daysPenalty) {
-        super(type, image);
+    public Smugglers(CardLevel lvl, Boolean learning, CardType type, String image, int firepowerRequirement, int boxPenalty, int daysPenalty, HashMap<Color, Integer> reward) {
+        super(learning, type, image, lvl);
         this.firepowerRequirement = firepowerRequirement;
         this.boxPenalty = boxPenalty;
         this.daysPenalty = daysPenalty;
+        this.reward = reward;
     }
 
     @Override
     public void effect() {
 
+    }
+
+    public HashMap<Color, Integer> getReward() {
+        return reward;
     }
 
     public int getFirepowerRequirement() {

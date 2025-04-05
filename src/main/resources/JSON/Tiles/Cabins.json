@@ -1,18 +1,123 @@
 {
   "Cabins": [
     {
+      "right" : 0,
+      "left" : 1,
+      "top": 0,
+      "bottom": 3,
+      "image": "35"
+    },
+    {
       "right" : 2,
+      "left" : 1,
+      "top": 1,
+      "bottom": 1,
+      "image": "36"
+    },
+    {
+      "right" : 2,
+      "left" : 1,
+      "top": 1,
+      "bottom": 2,
+      "image": "37"
+    },
+    {
+      "right" : 0,
+      "left" : 1,
+      "top": 2,
+      "bottom": 0,
+      "image": "38"
+    },
+    {
+      "right" : 1,
+      "left" : 1,
+      "top": 2,
+      "bottom": 0,
+      "image": "39"
+    },
+    {
+      "right" : 1,
+      "left" : 1,
+      "top": 2,
+      "bottom": 2,
+      "image": "40"
+    },
+    {
+      "right" : 1,
       "left" : 2,
       "top": 0,
       "bottom": 3,
-      "image": "imagesrc"
+      "image": "41"
     },
     {
       "right" : 2,
       "left" : 2,
+      "top": 1,
+      "bottom": 0,
+      "image": "42"
+    },
+    {
+      "right" : 1,
+      "left" : 2,
+      "top": 2,
+      "bottom": 2,
+      "image": "43"
+    },
+    {
+      "right" : 0,
+      "left" : 2,
+      "top": 3,
+      "bottom": 0,
+      "image": "44"
+    },
+    {
+      "right" : 1,
+      "left" : 3,
       "top": 0,
-      "bottom": 3,
-      "image": "imagesrc"
+      "bottom": 0,
+      "image": "45"
+    },
+    {
+      "right" : 1,
+      "left" : 3,
+      "top": 1,
+      "bottom": 1,
+      "image": "46"
+    },
+    {
+      "right" : 2,
+      "left" : 3,
+      "top": 0,
+      "bottom": 0,
+      "image": "47"
+    },
+    {
+      "right" : 0,
+      "left" : 3,
+      "top": 1,
+      "bottom": 1,
+      "image": "48"
+    },
+    {
+      "right" : 0,
+      "left" : 3,
+      "top": 1,
+      "bottom": 2,
+      "image": "49"
+    },
+    {
+      "right" : 0,
+      "left" : 3,
+      "top": 2,
+      "bottom": 2,
+      "image": "50"
+    },
+    {
+      "right" : 2,
+      "left" : 3,
+      "top": 2,
+      "bottom": 0,
+      "image": "51"
     }
   ]
 }

@@ -1,0 +1,612 @@
+{
+  "AbandonedShips": [
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0117",
+      "astronautRequirement": 2,
+      "daysPenalty": 1,
+      "reward": 3
+    },
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0118",
+      "astronautRequirement": 3,
+      "daysPenalty": 1,
+      "reward": 4
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0117",
+      "astronautRequirement": 4,
+      "daysPenalty": 1,
+      "reward": 6
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0118",
+      "astronautRequirement": 5,
+      "daysPenalty": 2,
+      "reward": 8
+    }
+  ],
+  "AbandonedStations": [
+    {
+      "learning": true,
+      "level": 1,
+      "image": "0119",
+      "astronautRequirement": 5,
+      "daysPenalty": 1,
+      "reward": {
+        "yellow": 1,
+        "green": 1,
+        "blue": 0,
+        "red": 0
+      }
+    },
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0120",
+      "astronautRequirement": 6,
+      "daysPenalty": 1,
+      "reward": {
+        "yellow": 0,
+        "green": 0,
+        "blue": 0,
+        "red": 2
+      }
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0119",
+      "astronautRequirement": 7,
+      "daysPenalty": 1,
+      "reward": {
+        "yellow": 1,
+        "green": 0,
+        "blue": 0,
+        "red": 1
+      }
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0120",
+      "astronautRequirement": 8,
+      "daysPenalty": 2,
+      "reward": {
+        "yellow": 2,
+        "green": 1,
+        "blue": 0,
+        "red": 0
+      }
+    }
+  ],
+  "CombatZones": [
+    {
+      "learning": true,
+      "level": 1,
+      "image": "0116",
+      "penalties": [
+        {
+          "penaltyRequirement": "astronauts",
+          "penaltyEffect": "position",
+          "value": 3
+        },
+        {
+          "penaltyRequirement": "engine",
+          "penaltyEffect": "astronauts",
+          "value": 2
+        },
+        {
+          "penaltyRequirement": "firepower",
+          "penaltyEffect": "meteors",
+          "meteors": [
+            {
+              "direction": "down",
+              "big": true
+            },
+            {
+              "direction": "down",
+              "big": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0116",
+      "penalties": [
+        {
+          "penaltyRequirement": "firepower",
+          "penaltyEffect": "position",
+          "value": 4
+        },
+        {
+          "penaltyRequirement": "engine",
+          "penaltyEffect": "boxes",
+          "value": 3
+        },
+        {
+          "penaltyRequirement": "astronauts",
+          "penaltyEffect": "meteors",
+          "meteors": [
+            {
+              "direction": "up",
+              "big": false
+            },
+            {
+              "direction": "left",
+              "big": false
+            },
+            {
+              "direction": "down",
+              "big": true
+            },
+            {
+              "direction": "right",
+              "big": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "MeteorSwarms": [
+    {
+      "learning": true,
+      "level": 1,
+      "image": "019",
+      "meteors": [
+        {
+          "direction": "up",
+          "big": true
+        },
+        {
+          "direction": "left",
+          "big": false
+        },
+        {
+          "direction": "right",
+          "big": false
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0110",
+      "meteors": [
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "left",
+          "big": false
+        },
+        {
+          "direction": "right",
+          "big": false
+        },
+        {
+          "direction": "down",
+          "big": false
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0111",
+      "meteors": [
+        {
+          "direction": "up",
+          "big": true
+        },
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "up",
+          "big": true
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "019",
+      "meteors": [
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "left",
+          "big": true
+        },
+        {
+          "direction": "left",
+          "big": false
+        },
+        {
+          "direction": "left",
+          "big": false
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0110",
+      "meteors": [
+        {
+          "direction": "up",
+          "big": true
+        },
+        {
+          "direction": "up",
+          "big": true
+        },
+        {
+          "direction": "down",
+          "big": false
+        },
+        {
+          "direction": "down",
+          "big": false
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0111",
+      "meteors": [
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "right",
+          "big": true
+        },
+        {
+          "direction": "right",
+          "big": false
+        },
+        {
+          "direction": "right",
+          "big": false
+        }
+      ]
+    }
+  ],
+  "Pirates":[
+    {
+      "learning": false,
+      "level": 1,
+      "image": "013",
+      "firepowerRequirement": 5,
+      "daysPenalty": 1,
+      "reward": 4,
+      "meteors": [
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "up",
+          "big": true
+        },
+        {
+          "direction": "up",
+          "big": false
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "013",
+      "firepowerRequirement": 6,
+      "daysPenalty": 2,
+      "reward": 7,
+      "meteors": [
+        {
+          "direction": "up",
+          "big": true
+        },
+        {
+          "direction": "up",
+          "big": false
+        },
+        {
+          "direction": "up",
+          "big": false
+        }
+      ]
+    }
+  ],
+  "Planets": [
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0112",
+      "positionPenalty": 3,
+      "planets": [
+        {
+          "red": 1,
+          "green": 1,
+          "yellow": 0,
+          "blue": 3
+        },
+        {
+          "red": 1,
+          "green": 0,
+          "yellow": 1,
+          "blue": 1
+        },
+        {
+          "red": 1,
+          "green": 0,
+          "yellow": 0,
+          "blue": 3
+        },
+        {
+          "red": 1,
+          "green": 1,
+          "yellow": 0,
+          "blue": 0
+        }
+      ]
+    },
+    {
+      "learning": true,
+      "level": 1,
+      "image": "0113",
+      "positionPenalty": 2,
+      "planets": [
+        {
+          "red": 2,
+          "green": 0,
+          "yellow": 0,
+          "blue": 0
+        },
+        {
+          "red": 1,
+          "green": 0,
+          "yellow": 1,
+          "blue": 2
+        },
+        {
+          "red": 0,
+          "green": 0,
+          "yellow": 1,
+          "blue": 0
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0114",
+      "positionPenalty": 3,
+      "planets": [
+        {
+          "red": 0,
+          "green": 1,
+          "yellow": 1,
+          "blue": 2
+        },
+        {
+          "red": 0,
+          "green": 0,
+          "yellow": 2,
+          "blue": 0
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0115",
+      "positionPenalty": 1,
+      "planets": [
+        {
+          "red": 0,
+          "green": 2,
+          "yellow": 0,
+          "blue": 0
+        },
+        {
+          "red": 0,
+          "green": 0,
+          "yellow": 1,
+          "blue": 0
+        },
+        {
+          "red": 0,
+          "green": 0,
+          "yellow": 0,
+          "blue": 3
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0112",
+      "positionPenalty": 4,
+      "planets": [
+        {
+          "red": 3,
+          "green": 0,
+          "yellow": 1,
+          "blue": 0
+        },
+        {
+          "red": 2,
+          "green": 2,
+          "yellow": 0,
+          "blue": 0
+        },
+        {
+          "red": 1,
+          "green": 0,
+          "yellow": 0,
+          "blue": 4
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0113",
+      "positionPenalty": 3,
+      "planets": [
+        {
+          "red": 2,
+          "green": 0,
+          "yellow": 0,
+          "blue": 0
+        },
+        {
+          "red": 0,
+          "green": 4,
+          "yellow": 0,
+          "blue": 0
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0114",
+      "positionPenalty": 2,
+      "planets": [
+        {
+          "red": 1,
+          "green": 0,
+          "yellow": 1,
+          "blue": 0
+        },
+        {
+          "red": 0,
+          "green": 1,
+          "yellow": 1,
+          "blue": 1
+        },
+        {
+          "red": 0,
+          "green": 2,
+          "yellow": 0,
+          "blue": 0
+        },
+        {
+          "red": 0,
+          "green": 0,
+          "yellow": 1,
+          "blue": 0
+        }
+      ]
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0115",
+      "positionPenalty": 3,
+      "planets": [
+        {
+          "red": 0,
+          "green": 4,
+          "yellow": 0,
+          "blue": 0
+        },
+        {
+          "red": 0,
+          "green": 0,
+          "yellow": 2,
+          "blue": 0
+        },
+        {
+          "red": 0,
+          "green": 0,
+          "yellow": 0,
+          "blue": 4
+        }
+      ]
+    }
+  ],
+  "Slavers": [
+    {
+      "learning": false,
+      "level": 1,
+      "image": "01",
+      "firepowerRequirement": 6,
+      "astronautPenalty": 3,
+      "positionPenalty": 1,
+      "reward": 5
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "01",
+      "firepowerRequirement": 7,
+      "astronautPenalty": 4,
+      "positionPenalty": 2,
+      "reward": 8
+    }
+  ],
+  "Smugglers": [
+    {
+      "learning": true,
+      "level": 1,
+      "image": "012",
+      "fierpowerRequirement": 4,
+      "boxPenalty": 2,
+      "daysPenalty": 1,
+      "reward": {
+        "yellow": 1,
+        "green": 1,
+        "blue": 1,
+        "red": 0
+      }
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "012",
+      "fierpowerRequirement": 8,
+      "boxPenalty": 1,
+      "daysPenalty": 0,
+      "reward": {
+        "yellow": 2,
+        "green": 0,
+        "blue": 0,
+        "red": 1
+      }
+    }
+  ]
+}

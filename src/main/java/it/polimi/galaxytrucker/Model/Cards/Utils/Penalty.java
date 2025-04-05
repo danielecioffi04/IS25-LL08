@@ -3,6 +3,7 @@ package it.polimi.galaxytrucker.Model.Cards.Utils;
 import it.polimi.galaxytrucker.Enums.Direction;
 import it.polimi.galaxytrucker.Enums.PenaltyEffect;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -13,7 +14,7 @@ import java.util.List;
 public class Penalty {
     private PenaltyEffect effect;
     private int value;
-    private List<HashMap<Direction, Boolean>> meteorDirections;
+    private ArrayList<Meteor> meteors;
 
     /**
      * Constructor for all effects except meteors
@@ -28,12 +29,12 @@ public class Penalty {
     /**
      * Constructor for ONLY the meteor penalty
      * @param effect
-     * @param meteorDirections list of couples <Direction, Boolean>. Direction indicates the direction from which the meteor is coming
+     * @param meteors list of couples <Direction, Boolean>. Direction indicates the direction from which the meteor is coming
      *                         Boolean indicates if it's a big meteor or not. (True = big meteor, False = small meteor)
      */
-    public Penalty(PenaltyEffect effect, List<HashMap<Direction, Boolean>> meteorDirections) {
+    public Penalty(PenaltyEffect effect, ArrayList<Meteor> meteors) {
         this.effect = effect;
-        this.meteorDirections = meteorDirections;
+        this.meteors = meteors;
     }
 
     public PenaltyEffect getEffect() {
@@ -52,11 +53,11 @@ public class Penalty {
         this.value = value;
     }
 
-    public List<HashMap<Direction, Boolean>> getMeteorDirections() {
-        return meteorDirections;
+    public ArrayList<Meteor> getMeteors() {
+        return meteors;
     }
 
-    public void setMeteorDirections(List<HashMap<Direction, Boolean>> meteorDirections) {
-        this.meteorDirections = meteorDirections;
+    public void setMeteors(ArrayList<Meteor> meteors) {
+        this.meteors = meteors;
     }
 }

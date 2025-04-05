@@ -1,4 +1,5 @@
 package it.polimi.galaxytrucker.Model.Cards;
+import it.polimi.galaxytrucker.Enums.CardLevel;
 import it.polimi.galaxytrucker.Enums.CardType;
 
 public class AbandonedShip extends Card{
@@ -6,11 +7,23 @@ public class AbandonedShip extends Card{
     private final int reward;
     private final int positionPenalty;
 
-    public AbandonedShip(String image, CardType cardType, int astronautRequirement, int reward, int positionPenalty) {
-        super(cardType, image);
+    public AbandonedShip(CardLevel lvl, Boolean learning, String image, CardType cardType, int astronautRequirement, int reward, int positionPenalty) {
+        super(learning, cardType, image, lvl);
         this.astronautRequirement = astronautRequirement;
         this.reward = reward;
         this.positionPenalty = positionPenalty;
+    }
+
+    public int getAstronautRequirement() {
+        return astronautRequirement;
+    }
+
+    public int getReward() {
+        return reward;
+    }
+
+    public int getPositionPenalty() {
+        return positionPenalty;
     }
 
     @Override

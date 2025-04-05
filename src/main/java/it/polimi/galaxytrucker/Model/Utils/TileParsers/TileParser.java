@@ -5,6 +5,8 @@ import org.json.JSONObject;
 import java.util.HashMap;
 
 public class TileParser {
+    private static final String tilePath = "/JSON/Tiles.json";
+
     static HashMap<String, Object> parseTileAttributes(JSONObject obj){
         HashMap<String, Object> attributes = new HashMap<>();
 
@@ -16,6 +18,10 @@ public class TileParser {
 
         return attributes;
     };
+
+    public static String getTilePath(){
+        return tilePath;
+    }
 
     private TileParser(){};
 }

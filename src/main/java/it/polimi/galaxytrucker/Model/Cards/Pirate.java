@@ -1,19 +1,19 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
+import it.polimi.galaxytrucker.Enums.CardLevel;
 import it.polimi.galaxytrucker.Enums.CardType;
-import it.polimi.galaxytrucker.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 
-import java.util.HashMap;
-import java.util.List;
+import java.util.ArrayList;
 
-public class Pirates extends Card{
+public class Pirate extends Card{
     private final int firepowerRequirement;
-    private final List<HashMap<Direction, Boolean>> meteors;
+    private final ArrayList<Meteor> meteors;
     private final int reward;
     private final int positionPenalty;
 
-    public Pirates(CardType type, String image, int firepowerRequirement, List<HashMap<Direction, Boolean>> meteors, int reward, int positionPenalty) {
-        super(type, image);
+    public Pirate(CardLevel lvl, Boolean learning, CardType type, String image, int firepowerRequirement, ArrayList<Meteor> meteors, int reward, int positionPenalty) {
+        super(learning, type, image, lvl);
         this.firepowerRequirement = firepowerRequirement;
         this.meteors = meteors;
         this.reward = reward;
@@ -29,7 +29,7 @@ public class Pirates extends Card{
         return firepowerRequirement;
     }
 
-    public List<HashMap<Direction, Boolean>> getMeteors() {
+    public ArrayList<Meteor> getMeteors() {
         return meteors;
     }
 

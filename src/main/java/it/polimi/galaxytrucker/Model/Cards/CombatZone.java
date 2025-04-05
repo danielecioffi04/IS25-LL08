@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
+import it.polimi.galaxytrucker.Enums.CardLevel;
 import it.polimi.galaxytrucker.Enums.CardType;
 import it.polimi.galaxytrucker.Enums.PenaltyRequirement;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Penalty;
@@ -14,8 +15,8 @@ public class CombatZone extends Card{
      * @param penaltyMap Couple PenaltyRequirement - Penalty.
      *                   i.e: PenaltyRequirement = ASTRONAUTS (who has the least amount of astronauts) Penalty = lose 2 astronauts
      */
-    public CombatZone(String image, CardType cardType, HashMap<PenaltyRequirement, Penalty> penaltyMap) {
-        super(cardType, image);
+    public CombatZone(CardLevel lvl, Boolean learning, String image, CardType cardType, HashMap<PenaltyRequirement, Penalty> penaltyMap) {
+        super(learning, cardType, image, lvl);
         this.penaltyMap = penaltyMap;
     }
 

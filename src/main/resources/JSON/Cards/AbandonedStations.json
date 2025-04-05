@@ -1,0 +1,56 @@
+{
+  "AbandonedStations": [
+    {
+      "learning": true,
+      "level": 1,
+      "image": "0119",
+      "astronautRequirement": 5,
+      "daysPenalty": 1,
+      "reward": {
+        "yellow": 1,
+        "green": 1,
+        "blue": 0,
+        "red": 0
+      }
+    },
+    {
+      "learning": false,
+      "level": 1,
+      "image": "0120",
+      "astronautRequirement": 6,
+      "daysPenalty": 1,
+      "reward": {
+        "yellow": 0,
+        "green": 0,
+        "blue": 0,
+        "red": 2
+      }
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0119",
+      "astronautRequirement": 7,
+      "daysPenalty": 1,
+      "reward": {
+        "yellow": 1,
+        "green": 0,
+        "blue": 0,
+        "red": 1
+      }
+    },
+    {
+      "learning": false,
+      "level": 2,
+      "image": "0120",
+      "astronautRequirement": 8,
+      "daysPenalty": 2,
+      "reward": {
+        "yellow": 2,
+        "green": 1,
+        "blue": 0,
+        "red": 0
+      }
+    }
+  ]
+}
