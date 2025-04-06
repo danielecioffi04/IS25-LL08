@@ -6,13 +6,13 @@ import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 
 import java.util.ArrayList;
 
-public class Pirate extends Card{
+public class Pirates extends Card{
     private final int firepowerRequirement;
     private final ArrayList<Meteor> meteors;
     private final int reward;
     private final int positionPenalty;
 
-    public Pirate(CardLevel lvl, Boolean learning, CardType type, String image, int firepowerRequirement, ArrayList<Meteor> meteors, int reward, int positionPenalty) {
+    public Pirates(CardLevel lvl, Boolean learning, CardType type, String image, int firepowerRequirement, ArrayList<Meteor> meteors, int reward, int positionPenalty) {
         super(learning, type, image, lvl);
         this.firepowerRequirement = firepowerRequirement;
         this.meteors = meteors;
@@ -43,7 +43,7 @@ public class Pirate extends Card{
 
     @Override
     public String toString() {
-        return "Pirate{" +
+        return "Pirates{" +
                 "firepowerRequirement=" + firepowerRequirement +
                 ", meteors=" + meteors +
                 ", reward=" + reward +

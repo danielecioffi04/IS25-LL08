@@ -584,7 +584,7 @@
       "learning": true,
       "level": 1,
       "image": "012",
-      "fierpowerRequirement": 4,
+      "firepowerRequirement": 4,
       "boxPenalty": 2,
       "daysPenalty": 1,
       "reward": {
@@ -598,7 +598,7 @@
       "learning": false,
       "level": 2,
       "image": "012",
-      "fierpowerRequirement": 8,
+      "firepowerRequirement": 8,
       "boxPenalty": 1,
       "daysPenalty": 0,
       "reward": {

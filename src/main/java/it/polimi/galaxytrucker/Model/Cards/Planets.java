@@ -6,13 +6,12 @@ import it.polimi.galaxytrucker.Enums.Color;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
-public class Planet extends Card{
+public class Planets extends Card{
     private final ArrayList<HashMap<Color, Integer>> boxes;
     private final int positionPenalty;
 
-    public Planet(CardLevel lvl, Boolean learning, CardType type, String image, ArrayList<HashMap<Color, Integer>> boxes, int positionPenalty) {
+    public Planets(CardLevel lvl, Boolean learning, CardType type, String image, ArrayList<HashMap<Color, Integer>> boxes, int positionPenalty) {
         super(learning, type, image, lvl);
         this.boxes = boxes;
         this.positionPenalty = positionPenalty;
@@ -33,7 +32,7 @@ public class Planet extends Card{
 
     @Override
     public String toString() {
-        return "Planet{" +
+        return "Planets{" +
                 "boxes=" + boxes +
                 ", positionPenalty=" + positionPenalty +
                 "} " + super.toString();
