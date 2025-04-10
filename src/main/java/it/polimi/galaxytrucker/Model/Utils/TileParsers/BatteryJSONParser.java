@@ -9,6 +9,9 @@ import org.json.JSONTokener;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class with static method parse that reads from JSON and creates an arraylist of Batteries
+ */
 public class BatteryJSONParser {
     private static final JSONTokener tokener = new JSONTokener(BatteryJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);

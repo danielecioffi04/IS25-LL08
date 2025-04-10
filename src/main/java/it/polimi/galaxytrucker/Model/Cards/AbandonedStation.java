@@ -41,10 +41,10 @@ public class AbandonedStation extends Card{
 
     @Override
     public String toString() {
-        return "AbandonedStation{" +
+        return "AbandonedStation: " +
                 "astronautRequirement=" + astronautRequirement +
                 ", penalty=" + penalty +
                 ", reward=" + reward +
-                "} " + super.toString();
+                super.toString();
     }
 }

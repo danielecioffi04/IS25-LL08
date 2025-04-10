@@ -40,11 +40,11 @@ public class Slavers extends Card{
 
     @Override
     public String toString() {
-        return "Slavers{" +
+        return "Slavers: " +
                 "firepowerRequirement=" + firepowerRequirement +
                 ", astronautPenalty=" + astronautPenalty +
                 ", positionPenalty=" + positionPenalty +
                 ", reward=" + reward +
-                "} " + super.toString();
+                super.toString();
     }
 }

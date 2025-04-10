@@ -7,6 +7,9 @@ import org.json.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class with static method parse that reads from JSON and creates an arraylist of Engines
+ */
 public class EngineJSONParser{
     private static final JSONTokener tokener = new JSONTokener(EngineJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);

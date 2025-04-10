@@ -10,6 +10,9 @@ import org.json.JSONTokener;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class with static method parse that reads from JSON and creates an arraylist of AbandonedShips
+ */
 public class AbandonedShipsJSONParser {
     private static final JSONTokener tokener = new JSONTokener(AbandonedShipsJSONParser.class.getResourceAsStream(CardParser.getCardPath()));
     private static final JSONObject root = new JSONObject(tokener);

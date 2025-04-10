@@ -15,6 +15,6 @@ public class Stardust extends Card{
 
     @Override
     public String toString() {
-        return "Stardust{} " + super.toString();
+        return "Stardust: " + super.toString();
     }
 }

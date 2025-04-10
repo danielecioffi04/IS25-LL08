@@ -44,11 +44,11 @@ public class Smugglers extends Card{
 
     @Override
     public String toString() {
-        return "Smugglers{" +
+        return "Smugglers: " +
                 "firepowerRequirement=" + firepowerRequirement +
                 ", boxPenalty=" + boxPenalty +
                 ", daysPenalty=" + daysPenalty +
                 ", reward=" + reward +
-                "} " + super.toString();
+                super.toString();
     }
 }

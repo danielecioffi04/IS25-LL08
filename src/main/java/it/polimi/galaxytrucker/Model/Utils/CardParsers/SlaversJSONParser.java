@@ -11,6 +11,9 @@ import org.json.JSONTokener;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class with static method parse that reads from JSON and creates an arraylist of Slavers
+ */
 public class SlaversJSONParser {
     private static final JSONTokener tokener = new JSONTokener(SlaversJSONParser.class.getResourceAsStream(CardParser.getCardPath()));
     private static final JSONObject root = new JSONObject(tokener);

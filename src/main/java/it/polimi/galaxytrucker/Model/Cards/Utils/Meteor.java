@@ -28,10 +28,9 @@ public class Meteor {
 
     @Override
     public String toString() {
-        return "Meteor{" +
+        return "Meteor: " +
                 "direction=" + direction +
                 ", type=" + type +
-                ", big=" + big +
-                "}\n";
+                ", big=" + big;
     }
 }

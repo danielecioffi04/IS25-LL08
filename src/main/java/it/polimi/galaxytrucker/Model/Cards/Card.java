@@ -8,6 +8,7 @@ public abstract class Card {
     private final CardType type;
     private final String image;
     private final CardLevel level;
+    private boolean consultable = false;
 
 
     public Card(boolean learning, CardType type, String image, CardLevel level) {
@@ -25,6 +26,18 @@ public abstract class Card {
         return image;
     }
 
+    public CardLevel getLevel() {
+        return level;
+    }
+
+    public boolean isConsultable() {
+        return consultable;
+    }
+
+    public void setConsultable(boolean consultable) {
+        this.consultable = consultable;
+    }
+
     public abstract void effect();
 
     public CardType getType() {
@@ -33,11 +46,9 @@ public abstract class Card {
 
     @Override
     public String toString() {
-        return "Card{" +
-                "learning=" + learning +
+        return "learning=" + learning +
                 ", type=" + type +
                 ", image='" + image + '\'' +
-                ", level=" + level +
-                "}\n";
+                ", level=" + level + "\n";
     }
 }

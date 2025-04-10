@@ -15,6 +15,6 @@ public class Epidemic extends Card{
 
     @Override
     public String toString() {
-        return "Epidemic{} " + super.toString();
+        return "Epidemic " + super.toString();
     }
 }

@@ -1,22 +1,135 @@
 package it.polimi.galaxytrucker.Model.Game;
 
+import it.polimi.galaxytrucker.Enums.CardLevel;
+import it.polimi.galaxytrucker.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Utils.CardParsers.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Random;
 
 public class CardDeck {
-    private ArrayList<Card> cards;
+    private final MatchType matchType;
+    private ArrayList<Card> allCards;
+    private ArrayList<Card> travelDeck;
+    private ArrayList<Card> levelOneCards;
+    private ArrayList<Card> levelTwoCards;
+    private ArrayList<Card> learningCards;
+    private Card piles[][];
+    private static Random randomGenerator = new Random();
 
-    public CardDeck() throws Exception {
-        cards.addAll(AbandonedShipsJSONParser.parse());
-        cards.addAll(AbandonedStationsJSONParser.parse());
-        cards.addAll(CombatZonesJSONParser.parse());
-        cards.addAll(MeteorSwarmJSONParser.parse());
-        cards.addAll(PiratesJSONParser.parse());
-        cards.addAll(PlanetsJSONParser.parse());
-        cards.addAll(SlaversJSONParser.parse());
-        cards.addAll(SmugglersJSONParser.parse());
-        //Add open space, epidemic etc...
+    /**
+     * Initializes all the arrays and creates decks
+     * @param matchType i.e. Learning or level two
+     * @throws Exception exception thrown if there are errors with JSONParsers
+     */
+    public CardDeck(MatchType matchType) throws Exception {
+        this.matchType = matchType;
+        allCards = new ArrayList<>();
+        travelDeck = new ArrayList<>();
+        levelOneCards = new ArrayList<>();
+        levelTwoCards = new ArrayList<>();
+        learningCards = new ArrayList<>();
+
+        allCards.addAll(AbandonedShipsJSONParser.parse());
+        allCards.addAll(AbandonedStationsJSONParser.parse());
+        allCards.addAll(CombatZonesJSONParser.parse());
+        allCards.addAll(MeteorSwarmJSONParser.parse());
+        allCards.addAll(PiratesJSONParser.parse());
+        allCards.addAll(PlanetsJSONParser.parse());
+        allCards.addAll(SlaversJSONParser.parse());
+        allCards.addAll(SmugglersJSONParser.parse());
+        allCards.addAll(NoAttributesCard.getCards());
+        setDecks();
+        createDeck();
     }
+
+    /**
+     * Divides all the cards in allCards and creates two decks, one for level one cards and another for level two cards
+     */
+    private void setDecks(){
+        for(Card card : allCards){
+            if(card.getLevel() == CardLevel.one) levelOneCards.add(card);
+            else levelTwoCards.add(card);
+
+            if(card.isLearning()) learningCards.add(card);
+        }
+    }
+
+    public void createDeck(){
+        if(matchType == MatchType.LEVEL_TWO){
+            buildPiles();
+            createLevelTwoTravelDeck();
+        }
+        else travelDeck = learningCards;
+    }
+
+    /**
+     * Creates the consultable piles for level two matches
+     */
+    private void buildPiles(){
+        piles = new Card[3][3];
+        for(int i=0 ; i<3 ; i++){
+            Card pickedCard;
+
+            pickedCard = levelOneCards.get(randomGenerator.nextInt(levelOneCards.size()));
+            pickedCard.setConsultable(true);
+            piles[i][0] = pickedCard;
+            allCards.remove(pickedCard);
+
+            pickedCard = levelTwoCards.get(randomGenerator.nextInt(levelTwoCards.size()));
+            pickedCard.setConsultable(true);
+            piles[i][1] = pickedCard;
+            allCards.remove(pickedCard);
+
+            pickedCard = levelTwoCards.get(randomGenerator.nextInt(levelTwoCards.size()));
+            pickedCard.setConsultable(true);
+            piles[i][2] = pickedCard;
+            allCards.remove(pickedCard);
+        }
+    }
+
+    private void createLevelTwoTravelDeck(){
+        Card pickedCard;
+
+        pickedCard = levelOneCards.get(randomGenerator.nextInt(levelOneCards.size()));
+        pickedCard.setConsultable(true);
+        travelDeck.add(pickedCard);
+        allCards.remove(pickedCard);
+
+        pickedCard = levelTwoCards.get(randomGenerator.nextInt(levelTwoCards.size()));
+        pickedCard.setConsultable(true);
+        travelDeck.add(pickedCard);
+        allCards.remove(pickedCard);
+
+        pickedCard = levelTwoCards.get(randomGenerator.nextInt(levelTwoCards.size()));
+        pickedCard.setConsultable(true);
+        travelDeck.add(pickedCard);
+        allCards.remove(pickedCard);
+
+        for(Card[] array : piles){
+            for(Card c : array){
+                travelDeck.add(c);
+            }
+        }
+    }
+
+    public void shuffle(){
+        Collections.shuffle(travelDeck);
+    }
+
+    public MatchType getMatchType() {
+        return matchType;
+    }
+
+    public ArrayList<Card> getTravelDeck() {
+        return travelDeck;
+    }
+
+    public Card[][] getPiles() {
+        return piles;
+    }
+
+
 }

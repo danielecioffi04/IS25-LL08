@@ -12,6 +12,9 @@ import org.json.JSONTokener;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class with static method parse that reads from JSON and creates an arraylist of Planets
+ */
 public class PlanetsJSONParser {
     private static final JSONTokener tokener = new JSONTokener(PlanetsJSONParser.class.getResourceAsStream(CardParser.getCardPath()));
     private static final JSONObject root = new JSONObject(tokener);

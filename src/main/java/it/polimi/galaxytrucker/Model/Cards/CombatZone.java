@@ -30,8 +30,8 @@ public class CombatZone extends Card{
 
     @Override
     public String toString() {
-        return "CombatZone{" +
+        return "CombatZone: " +
                 "penaltyMap=" + penaltyMap +
-                "} " + super.toString();
+                super.toString();
     }
 }

@@ -11,6 +11,9 @@ import org.json.JSONTokener;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class with static method parse that reads from JSON and creates an arraylist of CombatZones
+ */
 public class CombatZonesJSONParser {
     private static final JSONTokener tokener = new JSONTokener(CombatZonesJSONParser.class.getResourceAsStream(CardParser.getCardPath()));
     private static final JSONObject root = new JSONObject(tokener);

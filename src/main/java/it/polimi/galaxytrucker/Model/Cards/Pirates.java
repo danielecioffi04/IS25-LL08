@@ -43,11 +43,11 @@ public class Pirates extends Card{
 
     @Override
     public String toString() {
-        return "Pirates{" +
+        return "Pirates: " +
                 "firepowerRequirement=" + firepowerRequirement +
                 ", meteors=" + meteors +
                 ", reward=" + reward +
                 ", positionPenalty=" + positionPenalty +
-                "} " + super.toString();
+                super.toString();
     }
 }

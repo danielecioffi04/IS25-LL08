@@ -32,9 +32,9 @@ public class Planets extends Card{
 
     @Override
     public String toString() {
-        return "Planets{" +
+        return "Planets: " +
                 "boxes=" + boxes +
                 ", positionPenalty=" + positionPenalty +
-                "} " + super.toString();
+                super.toString();
     }
 }

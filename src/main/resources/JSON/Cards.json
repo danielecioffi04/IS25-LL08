@@ -25,7 +25,7 @@
       "reward": 6
     },
     {
-      "learning": false,
+      "learning": true,
       "level": 2,
       "image": "0118",
       "astronautRequirement": 5,

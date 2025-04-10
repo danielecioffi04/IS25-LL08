@@ -4,6 +4,9 @@ import org.json.JSONObject;
 
 import java.util.HashMap;
 
+/**
+ * Class with static method that parses all the common attribuyes between all the cards
+ */
 public class TileParser {
     private static final String tilePath = "/JSON/Tiles.json";
 

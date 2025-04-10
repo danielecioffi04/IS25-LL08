@@ -22,8 +22,4 @@ public class TileDeck {
     public ArrayList<Tile> getTiles() {
         return tiles;
     }
-
-    public void setTiles(ArrayList<Tile> tiles) {
-        this.tiles = tiles;
-    }
 }

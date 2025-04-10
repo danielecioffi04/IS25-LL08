@@ -4,7 +4,9 @@ import it.polimi.galaxytrucker.Enums.CardLevel;
 import org.json.JSONObject;
 
 import java.util.HashMap;
-
+/**
+ * Class with static method that parses all the common attributes between all the cards
+ */
 public class CardParser {
     private static final String cardPath = "/JSON/Cards.json";
 

@@ -28,8 +28,8 @@ public class MeteorSwarm extends Card{
 
     @Override
     public String toString() {
-        return "MeteorSwarm{" +
+        return "MeteorSwarm: " +
                 "meteors=" + meteors +
-                "} " + super.toString();
+                super.toString();
     }
 }

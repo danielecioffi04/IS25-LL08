@@ -15,6 +15,6 @@ public class OpenSpace extends Card{
 
     @Override
     public String toString() {
-        return "OpenSpace{} " + super.toString();
+        return "OpenSpace: " + super.toString();
     }
 }

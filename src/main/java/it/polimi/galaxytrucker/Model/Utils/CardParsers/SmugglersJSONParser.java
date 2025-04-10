@@ -11,6 +11,9 @@ import org.json.JSONTokener;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class with static method parse that reads from JSON and creates an arraylist of Smugglers
+ */
 public class SmugglersJSONParser {
     private static final JSONTokener tokener = new JSONTokener(SmugglersJSONParser.class.getResourceAsStream(CardParser.getCardPath()));
     private static final JSONObject root = new JSONObject(tokener);

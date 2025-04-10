@@ -9,6 +9,9 @@ import org.json.JSONTokener;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class with static method parse that reads from JSON and creates an arraylist of Cabins
+ */
 public class CabinJSONParser {
     private static final JSONTokener tokener = new JSONTokener(CabinJSONParser.class.getResourceAsStream("/JSON/Tiles.json"));
     private static final JSONObject root = new JSONObject(tokener);

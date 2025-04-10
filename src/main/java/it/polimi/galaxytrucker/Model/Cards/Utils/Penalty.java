@@ -63,10 +63,9 @@ public class Penalty {
 
     @Override
     public String toString() {
-        return "Penalty{" +
+        return "Penalty: " +
                 "effect=" + effect +
                 ", value=" + value +
-                ", meteors=" + meteors +
-                "}\n";
+                ", meteors=" + meteors;
     }
 }

@@ -13,6 +13,9 @@ import org.json.JSONTokener;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Class with static method parse that reads from JSON and creates an arraylist of Pirates
+ */
 public class PiratesJSONParser {
     private static final JSONTokener tokener = new JSONTokener(PiratesJSONParser.class.getResourceAsStream(CardParser.getCardPath()));
     private static final JSONObject root = new JSONObject(tokener);
