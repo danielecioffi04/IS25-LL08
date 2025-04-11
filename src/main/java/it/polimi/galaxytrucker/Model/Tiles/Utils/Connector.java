@@ -18,7 +18,7 @@ public class Connector {
     }
 
     public void setTile(Tile tile) throws Exception {
-        if(this.tile == null){
+        if(this.tile == null || tile == null){
             this.tile = tile;
         }
         else{
