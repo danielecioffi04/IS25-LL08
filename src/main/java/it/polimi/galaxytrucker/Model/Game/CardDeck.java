@@ -43,6 +43,7 @@ public class CardDeck {
         allCards.addAll(NoAttributesCard.getCards());
         setDecks();
         createDeck();
+        shuffle();
     }
 
     /**
@@ -113,6 +114,18 @@ public class CardDeck {
                 travelDeck.add(c);
             }
         }
+    }
+
+    /**
+     * Draws a random card from the travelDeck and then removes it
+     * @return
+     */
+    public Card drawCard(){
+        int randomIndex = randomGenerator.nextInt(travelDeck.size());
+        Card result = travelDeck.get(randomIndex);
+
+        travelDeck.remove(result);
+        return result;
     }
 
     public void shuffle(){

@@ -5,13 +5,14 @@ module it.polimi.galaxytrucker {
     requires org.controlsfx.controls;
     requires org.json;
     requires java.smartcardio;
+    requires java.sql;
 
     opens it.polimi.galaxytrucker to javafx.fxml;
     exports it.polimi.galaxytrucker;
-    exports it.polimi.galaxytrucker.Model;
-    opens it.polimi.galaxytrucker.Model to javafx.fxml;
     exports it.polimi.galaxytrucker.Model.Tiles;
     opens it.polimi.galaxytrucker.Model.Tiles to javafx.fxml;
     exports it.polimi.galaxytrucker.Model.Tiles.Utils;
     opens it.polimi.galaxytrucker.Model.Tiles.Utils to javafx.fxml;
+    exports it.polimi.galaxytrucker.Model.Game;
+    opens it.polimi.galaxytrucker.Model.Game to javafx.fxml;
 }

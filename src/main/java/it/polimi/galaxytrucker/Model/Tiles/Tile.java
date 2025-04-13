@@ -12,6 +12,7 @@ public abstract class Tile {
     private Connector bottom_side;
     private int rotation;
     private final String image;
+    private boolean visible = false;
 
     /**
      * Tile constructor
@@ -27,6 +28,14 @@ public abstract class Tile {
         this.bottom_side = bottom_side;
         this.image = image;
         this.rotation = 0;
+    }
+
+    public boolean isVisible() {
+        return visible;
+    }
+
+    public void setVisible(boolean visible) {
+        this.visible = visible;
     }
 
     /**

@@ -1,4 +1,4 @@
-package it.polimi.galaxytrucker.Model;
+package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Enums.Color;
 
@@ -10,13 +10,12 @@ public class Player {
     private double score;
     private int credits;
 
-    public Player(String username, Board board, Color color, int position, double score, int credits) {
+    public Player(String username, Color color) {
         this.username = username;
-        this.board = board;
+        this.board = new Board();
         this.color = color;
-        this.position = position;
-        this.score = score;
-        this.credits = credits;
+        this.score = 0;
+        this.credits = 0;
     }
 
     public String getUsername() {

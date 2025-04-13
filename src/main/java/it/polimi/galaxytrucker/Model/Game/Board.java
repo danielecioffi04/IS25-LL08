@@ -1,4 +1,4 @@
-package it.polimi.galaxytrucker.Model;
+package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Enums.Direction;
@@ -465,6 +465,7 @@ public class Board {
         }
         return true;
     }
+
     /**
      * checks if two tiles are connected correctly
      * @param a tile1's connector

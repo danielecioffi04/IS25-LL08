@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Model;
 
 import it.polimi.galaxytrucker.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Enums.Color;
+import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Tiles.Cannon;
 import it.polimi.galaxytrucker.Model.Tiles.CentralCabin;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
