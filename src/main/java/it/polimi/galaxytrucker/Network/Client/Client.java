@@ -1,7 +1,7 @@
-package it.polimi.galaxytrucker.Client;
+package it.polimi.galaxytrucker.Network.Client;
 
-import it.polimi.galaxytrucker.Utils.RequestHandler;
-import it.polimi.galaxytrucker.Utils.SocketWrapper;
+import it.polimi.galaxytrucker.Network.Utils.RequestHandler;
+import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
 
 import java.io.*;
 import java.net.Socket;

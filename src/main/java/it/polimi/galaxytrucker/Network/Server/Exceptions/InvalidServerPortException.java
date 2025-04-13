@@ -1,6 +1,6 @@
-package it.polimi.galaxytrucker.Server.Exceptions;
+package it.polimi.galaxytrucker.Network.Server.Exceptions;
 
-import it.polimi.galaxytrucker.Server.Server;
+import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
 import java.net.ServerSocket;

@@ -1,7 +1,7 @@
-package it.polimi.galaxytrucker.Server;
+package it.polimi.galaxytrucker.Network.Server;
 
-import it.polimi.galaxytrucker.Server.Exceptions.InvalidServerPortException;
-import it.polimi.galaxytrucker.Utils.SocketWrapper;
+import it.polimi.galaxytrucker.Network.Server.Exceptions.InvalidServerPortException;
+import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
 
 import java.io.*;
 import java.net.ServerSocket;

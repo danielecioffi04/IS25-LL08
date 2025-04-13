@@ -1,4 +1,4 @@
-package it.polimi.galaxytrucker.Utils;
+package it.polimi.galaxytrucker.Network.Utils;
 
 import java.io.*;
 import java.net.Socket;

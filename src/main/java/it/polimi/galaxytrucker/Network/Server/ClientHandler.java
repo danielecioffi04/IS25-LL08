@@ -1,13 +1,12 @@
-package it.polimi.galaxytrucker.Server;
+package it.polimi.galaxytrucker.Network.Server;
 
-import it.polimi.galaxytrucker.Utils.RequestHandler;
-import it.polimi.galaxytrucker.Utils.SocketWrapper;
+import it.polimi.galaxytrucker.Network.Utils.RequestHandler;
+import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
 
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
 
 public class ClientHandler implements Runnable, RequestHandler {
     private int clientNumber;

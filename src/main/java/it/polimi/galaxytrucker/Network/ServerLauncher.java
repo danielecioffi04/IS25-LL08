@@ -1,6 +1,6 @@
-package it.polimi.galaxytrucker;
+package it.polimi.galaxytrucker.Network;
 
-import it.polimi.galaxytrucker.Server.Server;
+import it.polimi.galaxytrucker.Network.Server.Server;
 
 public class ServerLauncher {
     public static void main(String[] args) {

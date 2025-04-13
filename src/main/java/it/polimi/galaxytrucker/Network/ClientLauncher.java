@@ -1,8 +1,8 @@
-package it.polimi.galaxytrucker;
+package it.polimi.galaxytrucker.Network;
 
-import it.polimi.galaxytrucker.Client.Client;
+import it.polimi.galaxytrucker.Network.Client.Client;
 
-public class ClientLauncher {
+public class gClientLauncher {
     public static void main(String args[]){
         Client client =new Client(args[0], Integer.parseInt(args[1]));
         Thread t;
