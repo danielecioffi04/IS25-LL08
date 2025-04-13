@@ -37,7 +37,7 @@ public class Board {
         if(checkPosition(row,col) && this.cells[row][col] == null){
             t.setRotation(rotation);
             this.cells[row][col] = t;
-            updateConnectors(t, row, col);
+            updateConnAfterAdd(t, row, col);
         }
         else{
             throw new Exception("cell not available");
@@ -51,26 +51,96 @@ public class Board {
      * @param col col
      * @throws Exception exc
      */
-    public void updateConnectors(Tile t, int row, int col) throws Exception {
-        t.getBottom_side().setTile(this.cells[row+1][col]);
-        t.getTop_side().setTile(this.cells[row-1][col]);
-        t.getLeft_side().setTile(this.cells[row][col-1]);
-        t.getRight_side().setTile(this.cells[row][col+1]);
+    private void updateConnAfterAdd(Tile t, int row, int col) throws Exception {
+        if(t.getBottom_side().getNumber() != 0 && this.cells[row+1][col] != null) {
+            if(this.cells[row+1][col].getTop_side().getNumber() != 0){
+                t.getBottom_side().setTile(this.cells[row+1][col]);
+                this.cells[row+1][col].getTop_side().setTile(t);
+            }
+        }
 
-        if(this.cells[row+1][col] != null){this.cells[row+1][col].getTop_side().setTile(t);}
-        if(this.cells[row-1][col] != null){this.cells[row-1][col].getBottom_side().setTile(t);}
-        if(this.cells[row][col-1] != null){this.cells[row][col-1].getRight_side().setTile(t);}
-        if(this.cells[row][col+1] != null){this.cells[row][col+1].getLeft_side().setTile(t);}
+        if(t.getTop_side().getNumber() != 0 && this.cells[row-1][col] != null) {
+            if(this.cells[row-1][col].getBottom_side().getNumber() != 0){
+                t.getTop_side().setTile(this.cells[row-1][col]);
+                this.cells[row-1][col].getBottom_side().setTile(t);
+            }
+
+        }
+
+        if(t.getLeft_side().getNumber() != 0 && this.cells[row][col-1] != null) {
+            if(this.cells[row][col-1].getRight_side().getNumber() != 0){
+                t.getLeft_side().setTile(this.cells[row][col-1]);
+                this.cells[row][col-1].getRight_side().setTile(t);
+            }
+
+        }
+
+        if(t.getRight_side().getNumber() != 0 && this.cells[row][col+1] != null) {
+            if(this.cells[row][col+1].getLeft_side().getNumber() != 0) {
+                t.getRight_side().setTile(this.cells[row][col + 1]);
+                this.cells[row][col+1].getLeft_side().setTile(t);
+            }
+        }
+    }
+
+    //FAI REMOVETILE (USATO QUANDO CI SONO ERRORI NELLA COSTRUZIONE DELLA NAVE)
+    //PER POI CAMBIARE I CONNETTORI
+
+    /**
+     * removes a selected tile
+     * @param row
+     * @param col
+     * @throws Exception
+     */
+    public void removeTile(int row, int col) throws Exception {
+        if(this.cells[row][col] != null){
+            updateConnAfterRem(row, col);
+            this.cells[row][col] = null;
+        }
+        else{
+            throw new Exception("cell is empty");
+        }
     }
 
     /**
-     * destroyComponent removes a tile from the board
-     * @param t tile that got destroyed
+     * updates all the connectors after a tile has been removed
+     * @param row
+     * @param col
+     * @throws Exception
+     */
+
+    private void updateConnAfterRem(int row, int col) throws Exception {
+        if(this.cells[row][col].getRight_side().getTile() != null){
+            this.cells[row][col].getRight_side().getTile().getLeft_side().setTile(null);
+            this.cells[row][col].getRight_side().setTile(null);
+        }
+
+        if(this.cells[row][col].getLeft_side().getTile() != null){
+            this.cells[row][col].getLeft_side().getTile().getRight_side().setTile(null);
+            this.cells[row][col].getLeft_side().setTile(null);
+        }
+
+        if(this.cells[row][col].getTop_side().getTile() != null){
+            this.cells[row][col].getTop_side().getTile().getBottom_side().setTile(null);
+            this.cells[row][col].getTop_side().setTile(null);
+        }
+
+        if(this.cells[row][col].getBottom_side().getTile() != null){
+            this.cells[row][col].getBottom_side().getTile().getTop_side().setTile(null);
+            this.cells[row][col].getBottom_side().setTile(null);
+        }
+
+    }
+
+    /**
+     * destroyComponent removes a tile that has been destroyed from the board
      * @param row row
      * @param col column
      */
-    public void destroyComponent(Tile t, int row, int col) throws Exception {
+    public void destroyComponent(int row, int col) throws Exception {
         if(this.cells[row][col] == null){throw new Exception("cell not available");}
+
+        Tile t = this.cells[row][col];
 
         addLostComponent(t);
 
@@ -79,7 +149,7 @@ public class Board {
         ArrayList<Tile> lostTop = new ArrayList<>();
         ArrayList<Tile> lostBottom = new ArrayList<>();
 
-        changeConnAfterDest(t);
+        changeConnAfterDest(t); //VEDI SE è IL CASO DI CAMBIARE ANCHE I CONNETTORI DELLA TESSERA DISTRUTTA
 
         boolean right = checkLostComponent(t.getRight_side().getTile(), lostRight);
         boolean left = checkLostComponent(t.getLeft_side().getTile(), lostLeft);
@@ -103,7 +173,7 @@ public class Board {
      */
 
     private boolean checkLostComponent(Tile t, ArrayList<Tile> tilesChecked) throws Exception {
-        if(t instanceof CentralCabin){
+        if(t instanceof CentralCabin || t == null){
             return true;
         }
 
@@ -164,10 +234,24 @@ public class Board {
     private void chainDestruction(ArrayList<Tile> tiles){
         for (Tile tile : tiles) {
             this.lostComponents.add(tile);
-            tile = null;//può darsi sia sbagliato, da guardare meglio
+            deleteTileChain(tile);
         }
     }
 
+    /**
+     * deletes a tile from the board
+     * @param tile tile to delete
+     */
+
+    private void deleteTileChain(Tile tile){
+        for(int row = 5; row < 10; row++) {
+            for (int col = 4; col < 11; col++) {
+                if(this.cells[row][col] == tile){
+                    this.cells[row][col] = null;
+                }
+            }
+        }
+    }
 
     public Tile[][] getCells() {
         return cells;
@@ -398,8 +482,11 @@ public class Board {
                     continue;
                 }
 
-                ArrayList<Tile> notConnected = new ArrayList<>();
+                if(!checkConnectors(row, col)){
+                    return false;
+                }
 
+                ArrayList<Tile> notConnected = new ArrayList<>();
                 if(!checkLostComponent(this.cells[row][col], notConnected)){
                     return false;
                 }
@@ -409,10 +496,6 @@ public class Board {
                 }
 
                 if(!isValidCannon(row, col)){
-                    return false;
-                }
-
-                if(!checkConnectors(row, col)){
                     return false;
                 }
             }
@@ -432,36 +515,28 @@ public class Board {
             int rightNumber = this.cells[row][col].getRight_side().getNumber();
             int leftNumberNext = this.cells[row][col + 1].getLeft_side().getNumber();
 
-            if (!isValidConnectors(rightNumber, leftNumberNext)) {
-                return false;
-            }
+            if (!isValidConnectors(rightNumber, leftNumberNext)) {return false;}
         }
 
         if(this.cells[row][col-1] != null){
             int leftNumber = this.cells[row][col].getLeft_side().getNumber();
             int rightNumberNext = this.cells[row][col - 1].getRight_side().getNumber();
 
-            if(!isValidConnectors(leftNumber, rightNumberNext)) {
-                return false;
-            }
+            if(!isValidConnectors(leftNumber, rightNumberNext)) {return false;}
         }
 
-        if(this.cells[row -1][col] != null){
+        if(this.cells[row - 1][col] != null){
             int topNumber = this.cells[row][col].getTop_side().getNumber();
             int bottomNumberNext = this.cells[row - 1][col].getBottom_side().getNumber();
 
-            if(!isValidConnectors(topNumber, bottomNumberNext)) {
-                return false;
-            }
+            if(!isValidConnectors(topNumber, bottomNumberNext)) {return false;}
         }
 
         if (this.cells[row + 1][col] != null) {
             int bottomNumber = this.cells[row][col].getBottom_side().getNumber();
             int topNumberNext = this.cells[row + 1][col].getTop_side().getNumber();
 
-            if(!isValidConnectors(bottomNumber, topNumberNext)) {
-                return false;
-            }
+            if(!isValidConnectors(bottomNumber, topNumberNext)) {return false;}
         }
         return true;
     }
@@ -473,7 +548,7 @@ public class Board {
      * @return true or false
      */
     private boolean isValidConnectors(int a, int b){
-        return a == 3 || b == 3 || a == b;
+        return (a == 3 && b != 0) || (b == 3 && a != 0) || a == b;
     }
 
     /**
