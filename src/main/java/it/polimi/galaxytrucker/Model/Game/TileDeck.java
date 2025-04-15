@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import it.polimi.galaxytrucker.Model.Utils.TileParsers.*;
 
 import java.sql.Array;
@@ -15,7 +16,7 @@ public class TileDeck {
     private ArrayList<Tile> hiddenTiles;
     private Random randomGenerator = new Random();
 
-    public TileDeck() throws Exception {
+    public TileDeck() throws JSONParsingException {
         visibleTiles = new ArrayList<>();
         hiddenTiles = new ArrayList<>();
 

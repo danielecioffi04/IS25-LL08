@@ -1,6 +1,8 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidHumanNumberException;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.NoHumanToRemoveException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public class CentralCabin extends Tile{
@@ -15,7 +17,7 @@ public class CentralCabin extends Tile{
      * @param bottom_side bottom side of the tile
      * @param color color of the central cabin
      */
-    public CentralCabin(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side, Color color, String image) throws Exception {
+    public CentralCabin(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side, Color color, String image) {
         super(right_side, left_side, top_side, bottom_side, image);
         this.color = color;
         this.n_humans = 0;
@@ -29,17 +31,17 @@ public class CentralCabin extends Tile{
         return n_humans;
     }
 
-    public void setN_humans(int n_humans) throws Exception {
-        if(n_humans < 0 || n_humans > 2) throw new Exception("Invalid argument human for setN_humans");
+    public void setN_humans(int n_humans) throws InvalidHumanNumberException {
+        if(n_humans < 0 || n_humans > 2) throw new InvalidHumanNumberException();
         this.n_humans = n_humans;
     }
 
-    public void decrementHumans() throws Exception {
+    public void decrementHumans() throws NoHumanToRemoveException {
         if(this.n_humans > 0){
             this.n_humans--;
         }
         else{
-            throw new Exception("Can't decrement");
+            throw new NoHumanToRemoveException();
         }
     }
 

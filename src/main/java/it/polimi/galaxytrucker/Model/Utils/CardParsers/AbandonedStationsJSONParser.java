@@ -4,6 +4,8 @@ import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Cards.AbandonedStation;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONCardLvlException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -18,7 +20,7 @@ public class AbandonedStationsJSONParser {
     private static final JSONTokener tokener = new JSONTokener(AbandonedStationsJSONParser.class.getResourceAsStream(CardParser.getCardPath()));
     private static final JSONObject root = new JSONObject(tokener);
 
-    public static ArrayList<AbandonedStation> parse() throws Exception {
+    public static ArrayList<AbandonedStation> parse() throws JSONParsingException {
         ArrayList<AbandonedStation> stations = new ArrayList<>();
 
         JSONArray jsonStations = root.getJSONArray("AbandonedStations");

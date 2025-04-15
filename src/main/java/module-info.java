@@ -10,6 +10,8 @@ module it.polimi.galaxytrucker {
     opens it.polimi.galaxytrucker to javafx.fxml;
     exports it.polimi.galaxytrucker;
     exports it.polimi.galaxytrucker.Model.Tiles;
+    exports it.polimi.galaxytrucker.Model.Cards;
+    exports it.polimi.galaxytrucker.Model.Enums;
     opens it.polimi.galaxytrucker.Model.Tiles to javafx.fxml;
     exports it.polimi.galaxytrucker.Model.Tiles.Utils;
     opens it.polimi.galaxytrucker.Model.Tiles.Utils to javafx.fxml;

@@ -62,10 +62,16 @@ public class Hourglass implements Runnable{
         return ended;
     }
 
+    public boolean isFlipped() {
+        return flipped;
+    }
+
     /**
-     * Method that flips the hourglass
+     * Method that flips the hourglass.
+     * If this method is called when the hourglass has already been flipped then this method ends without doing anything
      */
     public synchronized void flip(){
+        if(flipped) return;
         remainingTime = 60;
         flipped = true;
         System.out.println("flipped!");

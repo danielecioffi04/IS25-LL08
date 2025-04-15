@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.IncompatibleCargoHoldElementException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 import java.util.HashMap;
@@ -21,9 +22,9 @@ public class SpecialCargoHold extends CargoHold{
     }
 
     @Override
-    public void addGoods(HashMap<Color, Integer> goods) throws Exception {
+    public void addGoods(HashMap<Color, Integer> goods) throws IncompatibleCargoHoldElementException {
         if(goods.containsKey(Color.BLUE) || goods.containsKey(Color.YELLOW)){
-            throw new Exception ("Can't add blue or yellow in special CargoHold");
+            throw new IncompatibleCargoHoldElementException();
         }
 
         goods.forEach((color, count) -> {

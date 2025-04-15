@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Model.Utils.TileParsers;
 
 import it.polimi.galaxytrucker.Model.Tiles.StructuralModule;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -16,7 +17,7 @@ public class StructuralModuleJSONParser {
     private static final JSONTokener tokener = new JSONTokener(StructuralModuleJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
-    public static ArrayList<StructuralModule> parse() throws Exception {
+    public static ArrayList<StructuralModule> parse() throws JSONParsingException {
         ArrayList<StructuralModule> structuralModules = new ArrayList<>();
 
         JSONArray jsonStructuralModules = root.getJSONArray("StructuralModules");

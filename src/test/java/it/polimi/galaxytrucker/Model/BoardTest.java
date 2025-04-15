@@ -103,6 +103,10 @@ class BoardTest {
         board.addComponent(centralCabin, 7, 7, 0);
         assertEquals(centralCabin ,board.getCells()[7][7]);
 
+        assertThrows(Exception.class, () -> {
+            board.addComponent(cannon, 8,8, 0);
+        });
+
         board.addComponent(cannon, 7, 8, 90);
         assertEquals(cannon, board.getCells()[7][8]);
 

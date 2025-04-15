@@ -4,6 +4,7 @@ import it.polimi.galaxytrucker.Model.Cards.CombatZone;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Penalty;
 import it.polimi.galaxytrucker.Model.Enums.*;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -18,7 +19,7 @@ public class CombatZonesJSONParser {
     private static final JSONTokener tokener = new JSONTokener(CombatZonesJSONParser.class.getResourceAsStream(CardParser.getCardPath()));
     private static final JSONObject root = new JSONObject(tokener);
 
-    public static ArrayList<CombatZone> parse() throws Exception {
+    public static ArrayList<CombatZone> parse() throws InvalidJSONCardLvlException {
         ArrayList<CombatZone> combatZones = new ArrayList<>();
 
         JSONArray jsonCZs = root.getJSONArray("CombatZones");
@@ -43,7 +44,7 @@ public class CombatZonesJSONParser {
 
     }
 
-    private static HashMap<PenaltyRequirement, Penalty> parsePenalties(JSONObject obj) throws Exception {
+    private static HashMap<PenaltyRequirement, Penalty> parsePenalties(JSONObject obj) throws JSONParsingException {
         HashMap<PenaltyRequirement, Penalty> result = new HashMap<>();
 
         JSONArray jsonPenalties = obj.getJSONArray("penalties");
@@ -61,14 +62,14 @@ public class CombatZonesJSONParser {
                 case "astronauts" -> PenaltyEffect.ASTRONAUTS;
                 case "meteors" -> PenaltyEffect.METEORS;
                 case "boxes" -> PenaltyEffect.BOXES;
-                default -> throw new Exception("Invalid PenaltyEffect");
+                default -> throw new InvalidJSONPenaltyEffectException();
             };
 
             penaltyRequirement = switch (jsonPenaltyRequirement) {
                 case "astronauts" -> PenaltyRequirement.ASTRONAUTS;
                 case "firepower" -> PenaltyRequirement.FIREPOWER;
                 case "engine" -> PenaltyRequirement.ENGINE_POWER;
-                default -> throw new Exception("Invalid PenaltyRequirement");
+                default -> throw new InvalidJSONPenaltyRequirementException();
             };
 
             if(penaltyEffect == PenaltyEffect.METEORS){
@@ -85,7 +86,7 @@ public class CombatZonesJSONParser {
         return result;
     }
 
-    private static ArrayList<Meteor> parseMeteors(JSONObject obj) throws Exception {
+    private static ArrayList<Meteor> parseMeteors(JSONObject obj) throws InvalidJSONDirectionException {
         ArrayList<Meteor> result = new ArrayList<>();
 
         JSONArray jsonMeteors = obj.getJSONArray("meteors");
@@ -100,7 +101,7 @@ public class CombatZonesJSONParser {
                 case "down" -> Direction.DOWN;
                 case "left" -> Direction.LEFT;
                 case "right" -> Direction.RIGHT;
-                default -> throw new Exception("Invalid direction in JSON");
+                default -> throw new InvalidJSONDirectionException();
             };
 
             Meteor currentMeteor = new Meteor(direction, MeteorType.METEOR, big);

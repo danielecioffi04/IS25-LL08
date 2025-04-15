@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidLifeSupportColorException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public class LifeSupportSystem extends Tile{
@@ -14,11 +15,11 @@ public class LifeSupportSystem extends Tile{
      * @param bottom_side bottom side of the tile
      */
     public LifeSupportSystem(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side,
-                             Color color, String image) throws Exception {
+                             Color color, String image) throws InvalidLifeSupportColorException {
         super(right_side, left_side, top_side, bottom_side, image);
 
         if(color == Color.PURPLE || color == Color.YELLOW) this.color = color;
-        else throw new Exception("Invalid color for LifeSupportSystem");
+        else throw new InvalidLifeSupportColorException();
 
     }
 

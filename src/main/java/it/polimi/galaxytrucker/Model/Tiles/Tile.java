@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidRotationException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 /**
@@ -98,10 +99,10 @@ public abstract class Tile {
      * setRotation sets the rotation of the tile and also updates all the sides
      * @param rotation it's the angle of rotation
      */
-    public void setRotation(int rotation) throws Exception {
+    public void setRotation(int rotation) throws InvalidRotationException {
 
         if(rotation != 0 && rotation != 90 && rotation != 180 && rotation != 270){
-            throw new Exception ("can't set");
+            throw new InvalidRotationException();
         }
 
         this.rotation = rotation;

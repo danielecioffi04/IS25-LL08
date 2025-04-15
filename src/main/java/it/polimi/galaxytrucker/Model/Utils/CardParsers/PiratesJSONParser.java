@@ -6,6 +6,9 @@ import it.polimi.galaxytrucker.Model.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Enums.MeteorType;
 import it.polimi.galaxytrucker.Model.Cards.Pirates;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONCardLvlException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONDirectionException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -20,7 +23,7 @@ public class PiratesJSONParser {
     private static final JSONTokener tokener = new JSONTokener(PiratesJSONParser.class.getResourceAsStream(CardParser.getCardPath()));
     private static final JSONObject root = new JSONObject(tokener);
 
-    public static ArrayList<Pirates> parse() throws Exception {
+    public static ArrayList<Pirates> parse() throws JSONParsingException {
         ArrayList<Pirates> pirates = new ArrayList<>();
 
         JSONArray jsonPirates = root.getJSONArray("Pirates");
@@ -54,7 +57,7 @@ public class PiratesJSONParser {
 
 
 
-    private static ArrayList<Meteor> parseMeteors(JSONObject obj) throws Exception {
+    private static ArrayList<Meteor> parseMeteors(JSONObject obj) throws InvalidJSONDirectionException {
         ArrayList<Meteor> result = new ArrayList<>();
 
         JSONArray jsonMeteors = obj.getJSONArray("meteors");
@@ -68,7 +71,7 @@ public class PiratesJSONParser {
                 case "down" -> Direction.DOWN;
                 case "left" -> Direction.LEFT;
                 case "right" -> Direction.RIGHT;
-                default -> throw new Exception("Invalid Direction in JSON");
+                default -> throw new InvalidJSONDirectionException();
             };
 
             Meteor meteor = new Meteor(direction, MeteorType.ASTEROID, jsonMeteors.getJSONObject(i).getBoolean("big"));

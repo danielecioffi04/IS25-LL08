@@ -41,7 +41,7 @@ public class Engine extends Tile{
      * @param rotation it's the angle of rotation
      */
     @Override
-    public void setRotation(int rotation) throws Exception {
+    public void setRotation(int rotation)  {
         super.setRotation(rotation);
 
         if(this.getRotation() == 0){

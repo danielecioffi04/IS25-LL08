@@ -3,6 +3,8 @@ package it.polimi.galaxytrucker.Model.Utils.CardParsers;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Cards.Slavers;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONCardLvlException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -17,7 +19,7 @@ public class SlaversJSONParser {
     private static final JSONTokener tokener = new JSONTokener(SlaversJSONParser.class.getResourceAsStream(CardParser.getCardPath()));
     private static final JSONObject root = new JSONObject(tokener);
 
-    public static ArrayList<Slavers> parse() throws Exception {
+    public static ArrayList<Slavers> parse() throws JSONParsingException {
         ArrayList<Slavers> slavers = new ArrayList<>();
 
         JSONArray jsonSlavers = root.getJSONArray("Slavers");

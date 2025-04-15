@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Model.Tiles;
 
 import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Model.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidRotationException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 /**
@@ -54,7 +55,7 @@ public class Cannon extends Tile{
     }
 
     @Override
-    public void setRotation(int rotation) throws Exception {
+    public void setRotation(int rotation) throws InvalidRotationException {
         super.setRotation(rotation);
 
        if(this.getRotation() == 0){

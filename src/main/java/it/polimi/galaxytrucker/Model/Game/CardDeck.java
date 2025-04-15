@@ -4,6 +4,10 @@ import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Utils.CardParsers.*;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONCardLvlException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONDirectionException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
+import org.json.JSONException;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -27,7 +31,7 @@ public class CardDeck {
      * @param matchType i.e. Learning or level two
      * @throws Exception exception thrown if there are errors with JSONParsers
      */
-    public CardDeck(MatchType matchType) throws Exception {
+    public CardDeck(MatchType matchType) throws JSONParsingException {
         this.matchType = matchType;
         allCards = new ArrayList<>();
         travelDeck = new ArrayList<>();

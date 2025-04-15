@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.IncompatibleCargoHoldElementException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 import java.util.HashMap;
@@ -31,7 +32,7 @@ public abstract class CargoHold extends Tile{
         return goods;
     }
 
-    public abstract void addGoods(HashMap<Color, Integer> goods) throws Exception;
+    public abstract void addGoods(HashMap<Color, Integer> goods) throws IncompatibleCargoHoldElementException;
 
     public int countGoods(){
         int countTot = 0;

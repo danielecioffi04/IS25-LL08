@@ -2,6 +2,10 @@ package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Model.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.EmptyCellException;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidConnectorTypeException;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidTileInsertionException;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 
 import java.util.ArrayList;
@@ -33,14 +37,14 @@ public class Board {
      * @param row row
      * @param col column
      */
-    public void addComponent(Tile t, int row, int col, int rotation) throws Exception {
+    public void addComponent(Tile t, int row, int col, int rotation) throws CellNotAvailableException {
         if(checkPosition(row,col) && this.cells[row][col] == null){
             t.setRotation(rotation);
             this.cells[row][col] = t;
             updateConnAfterAdd(t, row, col);
         }
         else{
-            throw new Exception("cell not available");
+            throw new CellNotAvailableException();
         }
     }
 
@@ -49,9 +53,9 @@ public class Board {
      * @param t tile
      * @param row row
      * @param col col
-     * @throws Exception exc
+     * @throws InvalidTileInsertionException exc
      */
-    private void updateConnAfterAdd(Tile t, int row, int col) throws Exception {
+    private void updateConnAfterAdd(Tile t, int row, int col) throws InvalidTileInsertionException {
         if(t.getBottom_side().getNumber() != 0 && this.cells[row+1][col] != null) {
             if(this.cells[row+1][col].getTop_side().getNumber() != 0){
                 t.getBottom_side().setTile(this.cells[row+1][col]);
@@ -90,15 +94,15 @@ public class Board {
      * removes a selected tile
      * @param row
      * @param col
-     * @throws Exception
+     * @throws EmptyCellException
      */
-    public void removeTile(int row, int col) throws Exception {
+    public void removeTile(int row, int col) throws EmptyCellException {
         if(this.cells[row][col] != null){
             updateConnAfterRem(row, col);
             this.cells[row][col] = null;
         }
         else{
-            throw new Exception("cell is empty");
+            throw new EmptyCellException();
         }
     }
 
@@ -106,10 +110,10 @@ public class Board {
      * updates all the connectors after a tile has been removed
      * @param row
      * @param col
-     * @throws Exception
+     * @throws InvalidTileInsertionException
      */
 
-    private void updateConnAfterRem(int row, int col) throws Exception {
+    private void updateConnAfterRem(int row, int col) throws InvalidTileInsertionException {
         if(this.cells[row][col].getRight_side().getTile() != null){
             this.cells[row][col].getRight_side().getTile().getLeft_side().setTile(null);
             this.cells[row][col].getRight_side().setTile(null);
@@ -137,8 +141,8 @@ public class Board {
      * @param row row
      * @param col column
      */
-    public void destroyComponent(int row, int col) throws Exception {
-        if(this.cells[row][col] == null){throw new Exception("cell not available");}
+    public void destroyComponent(int row, int col) throws CellNotAvailableException {
+        if(this.cells[row][col] == null){throw new CellNotAvailableException();}
 
         Tile t = this.cells[row][col];
 
@@ -169,10 +173,9 @@ public class Board {
      * @param t tile that is being checked
      * @param tilesChecked list of already checked tiles
      * @return true or false
-     * @throws Exception exc
      */
 
-    private boolean checkLostComponent(Tile t, ArrayList<Tile> tilesChecked) throws Exception {
+    private boolean checkLostComponent(Tile t, ArrayList<Tile> tilesChecked) {
         if(t instanceof CentralCabin || t == null){
             return true;
         }
@@ -217,10 +220,10 @@ public class Board {
     /**
      * this method changes the connectors of tiles that are close to the tile that has gotten destroyed
      * @param t destroyed tile
-     * @throws Exception exc
+     * @throws InvalidTileInsertionException exc
      */
 
-    private void changeConnAfterDest(Tile t) throws Exception {
+    private void changeConnAfterDest(Tile t) throws InvalidTileInsertionException {
         if(t.getTop_side().getTile() != null) {t.getTop_side().getTile().getBottom_side().setTile(null);}
         if(t.getRight_side().getTile() != null) {t.getRight_side().getTile().getLeft_side().setTile(null);}
         if(t.getLeft_side().getTile() != null) {t.getLeft_side().getTile().getRight_side().setTile(null);}
@@ -475,7 +478,7 @@ public class Board {
      * checks if there is any error on the board
      * @return true if the board is ok, false if not
      */
-    public boolean checkErrors() throws Exception {
+    public boolean checkErrors() {
         for(int row = 5; row < 10; row++){
             for(int col = 4; col < 11; col++){
                 if(this.cells[row][col] == null){
