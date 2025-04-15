@@ -1,6 +1,6 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
-import it.polimi.galaxytrucker.Enums.Color;
+import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public class Cabin extends CentralCabin{

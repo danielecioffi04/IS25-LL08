@@ -1,9 +1,9 @@
 package it.polimi.galaxytrucker.Model.Utils.CardParsers;
 
-import it.polimi.galaxytrucker.Enums.CardLevel;
-import it.polimi.galaxytrucker.Enums.CardType;
-import it.polimi.galaxytrucker.Enums.Direction;
-import it.polimi.galaxytrucker.Enums.MeteorType;
+import it.polimi.galaxytrucker.Model.Enums.CardLevel;
+import it.polimi.galaxytrucker.Model.Enums.CardType;
+import it.polimi.galaxytrucker.Model.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Enums.MeteorType;
 import it.polimi.galaxytrucker.Model.Cards.Pirates;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 import org.json.JSONArray;

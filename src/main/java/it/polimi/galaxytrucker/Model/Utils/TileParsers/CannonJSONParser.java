@@ -1,5 +1,5 @@
 package it.polimi.galaxytrucker.Model.Utils.TileParsers;
-import it.polimi.galaxytrucker.Enums.CannonEngineType;
+import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Model.Tiles.Cannon;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 import org.json.*;

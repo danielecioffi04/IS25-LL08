@@ -1,7 +1,7 @@
 package it.polimi.galaxytrucker.Model.Game;
 
-import it.polimi.galaxytrucker.Enums.CannonEngineType;
-import it.polimi.galaxytrucker.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
+import it.polimi.galaxytrucker.Model.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 
 import java.util.ArrayList;

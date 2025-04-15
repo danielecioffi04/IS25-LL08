@@ -1,8 +1,8 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
-import it.polimi.galaxytrucker.Enums.CardLevel;
-import it.polimi.galaxytrucker.Enums.CardType;
-import it.polimi.galaxytrucker.Enums.Color;
+import it.polimi.galaxytrucker.Model.Enums.CardLevel;
+import it.polimi.galaxytrucker.Model.Enums.CardType;
+import it.polimi.galaxytrucker.Model.Enums.Color;
 
 import java.util.ArrayList;
 import java.util.HashMap;

@@ -1,9 +1,9 @@
 package it.polimi.galaxytrucker.Model.Utils.CardParsers;
 
-import it.polimi.galaxytrucker.Enums.*;
 import it.polimi.galaxytrucker.Model.Cards.CombatZone;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Penalty;
+import it.polimi.galaxytrucker.Model.Enums.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;

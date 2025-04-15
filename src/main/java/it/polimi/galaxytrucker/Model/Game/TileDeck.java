@@ -7,6 +7,9 @@ import java.sql.Array;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * Class that contains all the data structures to create the tiles to be used in game
+ */
 public class TileDeck {
     private ArrayList<Tile> visibleTiles;
     private ArrayList<Tile> hiddenTiles;
@@ -52,10 +55,18 @@ public class TileDeck {
         else hiddenTiles.remove(tile);
     }
 
+    /**
+     * Returns visibleTiles
+     * @return
+     */
     public ArrayList<Tile> getVisibleTiles() {
         return visibleTiles;
     }
 
+    /**
+     * Returns hidden tiles
+     * @return
+     */
     public ArrayList<Tile> getHiddenTiles() {
         return hiddenTiles;
     }

@@ -1,7 +1,7 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
-import it.polimi.galaxytrucker.Enums.CardLevel;
-import it.polimi.galaxytrucker.Enums.CardType;
+import it.polimi.galaxytrucker.Model.Enums.CardLevel;
+import it.polimi.galaxytrucker.Model.Enums.CardType;
 
 public class Epidemic extends Card{
     public Epidemic(CardLevel lvl, Boolean learning, CardType type, String image) {

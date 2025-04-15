@@ -1,7 +1,7 @@
 package it.polimi.galaxytrucker.Model.Cards.Utils;
 
-import it.polimi.galaxytrucker.Enums.Direction;
-import it.polimi.galaxytrucker.Enums.MeteorType;
+import it.polimi.galaxytrucker.Model.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Enums.MeteorType;
 
 public class Meteor {
     private final Direction direction;

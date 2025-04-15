@@ -1,11 +1,8 @@
 package it.polimi.galaxytrucker.Model.Cards.Utils;
 
-import it.polimi.galaxytrucker.Enums.Direction;
-import it.polimi.galaxytrucker.Enums.PenaltyEffect;
+import it.polimi.galaxytrucker.Model.Enums.PenaltyEffect;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 
 /**
  * Class that specifies the effect of cards.
@@ -29,7 +26,7 @@ public class Penalty {
     /**
      * Constructor for ONLY the meteor penalty
      * @param effect
-     * @param meteors list of couples <Direction, Boolean>. Direction indicates the direction from which the meteor is coming
+     * @param meteors list of couples (Direction, Boolean). Direction indicates the direction from which the meteor is coming
      *                         Boolean indicates if it's a big meteor or not. (True = big meteor, False = small meteor)
      */
     public Penalty(PenaltyEffect effect, ArrayList<Meteor> meteors) {

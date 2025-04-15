@@ -1,13 +1,10 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
-import it.polimi.galaxytrucker.Enums.CardLevel;
-import it.polimi.galaxytrucker.Enums.CardType;
-import it.polimi.galaxytrucker.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Enums.CardLevel;
+import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 
 public class MeteorSwarm extends Card{
     private final ArrayList<Meteor> meteors;

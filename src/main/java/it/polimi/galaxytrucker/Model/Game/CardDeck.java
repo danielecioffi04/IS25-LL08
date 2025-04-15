@@ -1,7 +1,7 @@
 package it.polimi.galaxytrucker.Model.Game;
 
-import it.polimi.galaxytrucker.Enums.CardLevel;
-import it.polimi.galaxytrucker.Enums.MatchType;
+import it.polimi.galaxytrucker.Model.Enums.CardLevel;
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Utils.CardParsers.*;
 
@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
 
+/**
+ * Class that contains all the data structures to create card deck used in the game
+ */
 public class CardDeck {
     private final MatchType matchType;
     private ArrayList<Card> allCards;
@@ -58,6 +61,9 @@ public class CardDeck {
         }
     }
 
+    /**
+     * Creates piles and travelDeck by calling buildPiles() and createLevelTwoTravelDeck() (if matchType = 2)
+     */
     public void createDeck(){
         if(matchType == MatchType.LEVEL_TWO){
             buildPiles();
@@ -91,6 +97,9 @@ public class CardDeck {
         }
     }
 
+    /**
+     * Creates the travel deck for games with matchType = 2
+     */
     private void createLevelTwoTravelDeck(){
         Card pickedCard;
 
@@ -128,6 +137,9 @@ public class CardDeck {
         return result;
     }
 
+    /**
+     * Shuffles the decks
+     */
     public void shuffle(){
         Collections.shuffle(travelDeck);
     }
