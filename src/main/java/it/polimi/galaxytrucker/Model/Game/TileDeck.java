@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Model.Game;
 
+import it.polimi.galaxytrucker.Model.Game.Exceptions.TileDeckAlreadyCreatedException;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import it.polimi.galaxytrucker.Model.Utils.TileParsers.*;
@@ -12,11 +13,12 @@ import java.util.Random;
  * Class that contains all the data structures to create the tiles to be used in game
  */
 public class TileDeck {
+    private static TileDeck instance;
     private ArrayList<Tile> visibleTiles;
     private ArrayList<Tile> hiddenTiles;
     private Random randomGenerator = new Random();
 
-    public TileDeck() throws JSONParsingException {
+    private TileDeck() throws JSONParsingException {
         visibleTiles = new ArrayList<>();
         hiddenTiles = new ArrayList<>();
 
@@ -28,6 +30,16 @@ public class TileDeck {
         hiddenTiles.addAll(LifeSupportJSONParser.parse());
         hiddenTiles.addAll(ShieldJSONParser.parse());
         hiddenTiles.addAll(StructuralModuleJSONParser.parse());
+    }
+
+    public static TileDeck createInstance(){
+        if(instance == null) instance = new TileDeck();
+        else throw new TileDeckAlreadyCreatedException();
+        return instance;
+    }
+
+    public static TileDeck getInstance(){
+        return instance;
     }
 
     /**

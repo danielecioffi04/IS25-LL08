@@ -2,27 +2,26 @@ package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class CardDeckTest {
-    CardDeck deckTwo = new CardDeck(MatchType.LEVEL_TWO);
-    CardDeck deckLearning = new CardDeck(MatchType.LEARNING);
+class LevelTwoCardDeckTest {
+    static CardDeck deckTwo;
 
-    CardDeckTest() throws Exception {
+    @BeforeAll
+    static void setup() throws Exception {
+        deckTwo = CardDeck.createInstance(MatchType.LEVEL_TWO);
     }
 
     @Test
     void createDeck() {
         System.out.println(deckTwo.getTravelDeck());
-        System.out.println("\n\n");
-        System.out.println(deckLearning.getTravelDeck());
 
         assertEquals(12, deckTwo.getTravelDeck().size());
-        assertEquals(8, deckLearning.getTravelDeck().size());
     }
 
     @Test
@@ -40,13 +39,11 @@ class CardDeckTest {
 
     @Test
     void getMatchType() {
-        assertEquals(MatchType.LEARNING, deckLearning.getMatchType());
         assertEquals(MatchType.LEVEL_TWO, deckTwo.getMatchType());
     }
 
     @Test
     void getPiles() {
-        assertEquals(null, deckLearning.getPiles());
         for(Card[] card : deckTwo.getPiles()){
             for(Card c : card){
                 System.out.println(c.toString());

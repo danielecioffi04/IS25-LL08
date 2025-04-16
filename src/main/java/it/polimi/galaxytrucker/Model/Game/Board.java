@@ -1,12 +1,14 @@
 package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
+import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.EmptyCellException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidConnectorTypeException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidTileInsertionException;
 import it.polimi.galaxytrucker.Model.Tiles.*;
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 import java.util.ArrayList;
 
@@ -24,11 +26,19 @@ public class Board {
     /**
      * Board constructor
      */
-    public Board() {
+    public Board(Color color) {
         this.cells = new Tile[12][12];
         this.reservingComponent1 = null;
         this.reservingComponent2 = null;
         this.lostComponents = new ArrayList<>();
+        addComponent(new CentralCabin(
+                new Connector(3, null),
+                new Connector(3, null),
+                new Connector(3, null),
+                new Connector(3, null),
+                color,
+                null
+        ), 7, 7, 0);
     }
 
     /**

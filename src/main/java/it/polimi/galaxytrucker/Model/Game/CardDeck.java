@@ -3,6 +3,7 @@ package it.polimi.galaxytrucker.Model.Game;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.CardDeckAlreadyCreatedException;
 import it.polimi.galaxytrucker.Model.Utils.CardParsers.*;
 import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONCardLvlException;
 import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONDirectionException;
@@ -17,6 +18,7 @@ import java.util.Random;
  * Class that contains all the data structures to create card deck used in the game
  */
 public class CardDeck {
+    private static CardDeck instance = null;
     private final MatchType matchType;
     private ArrayList<Card> allCards;
     private ArrayList<Card> travelDeck;
@@ -29,9 +31,9 @@ public class CardDeck {
     /**
      * Initializes all the arrays and creates decks
      * @param matchType i.e. Learning or level two
-     * @throws Exception exception thrown if there are errors with JSONParsers
+     * @throws JSONParsingException exception thrown if there are errors with JSONParsers
      */
-    public CardDeck(MatchType matchType) throws JSONParsingException {
+    private CardDeck(MatchType matchType) throws JSONParsingException {
         this.matchType = matchType;
         allCards = new ArrayList<>();
         travelDeck = new ArrayList<>();
@@ -51,6 +53,16 @@ public class CardDeck {
         setDecks();
         createDeck();
         shuffle();
+    }
+
+    public static CardDeck createInstance(MatchType matchType) throws CardDeckAlreadyCreatedException {
+        if(instance == null) instance = new CardDeck(matchType);
+        else throw new CardDeckAlreadyCreatedException();
+        return instance;
+    }
+
+    public static CardDeck getInstance(){
+        return instance;
     }
 
     /**

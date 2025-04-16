@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
+import it.polimi.galaxytrucker.Model.Game.States.ShipBuildingState;
 import it.polimi.galaxytrucker.Model.Tiles.CentralCabin;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
@@ -12,8 +13,6 @@ import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class ModelTest {
     Model model;
@@ -46,7 +45,8 @@ class ModelTest {
                 throw new RuntimeException(e);
             }
         });
-        model.buildShips();
+        model.setCurrentState(new ShipBuildingState(MatchType.LEVEL_TWO));
+        model.getCurrentState().activity();
     }
 
     void createShips() throws InterruptedException {
@@ -81,15 +81,7 @@ class ModelTest {
     void ship1(int boardNumber, Color color, String username) throws Exception {
         TileDeck tileDeck = model.getTileDeck();
 
-        Board board = new Board();
-        board.addComponent(new CentralCabin(
-                new Connector(3, null),
-                new Connector(3, null),
-                new Connector(3, null),
-                new Connector(3, null),
-                color,
-                null
-        ), 7, 7, 0);
+        Board board = new Board(color);
 
         for(int i=1 ; i<7 ; i++){
             Thread.sleep(rand.nextInt(20000));
@@ -105,7 +97,7 @@ class ModelTest {
         }
 
         System.out.println("Board " + boardNumber+": ship ended! Flipping");
-        model.getHourglass().flip();
+        ((ShipBuildingState) model.getCurrentState()).getHourglass().flip();
         model.setStartingPoint(username, 1);
         model.setBoard(username, board);
     }

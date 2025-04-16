@@ -5,6 +5,7 @@ import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidUsernameException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.ShipsNotReadyException;
+import it.polimi.galaxytrucker.Model.Game.States.State;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -13,19 +14,16 @@ import java.util.HashMap;
  * Contains all the logic of the game. Manages game phases, contains player data, current card to be played and so on
  */
 public class Model {
+    private State currentState = null;
     private static Model instance;
     private ArrayList<Player> players;
     private CardDeck cardDeck;
     private TileDeck tileDeck;
-    private Card currentCard;
     private MatchType matchType;
-    private Hourglass hourglass;
-    private Player leader = null;
 
     private Model(MatchType matchType, HashMap<String, Color> playerColors) throws Exception {
         this.matchType = matchType;
         this.players = new ArrayList<>();
-        hourglass = Hourglass.getInstance();
 
         for(int i=0 ; i<playerColors.size() ; i++){
             String username = (String) playerColors.keySet().toArray()[i];
@@ -33,9 +31,8 @@ public class Model {
             players.add(new Player(username, color));
         }
 
-        cardDeck = new CardDeck(matchType);
-        tileDeck = new TileDeck();
-        currentCard = null;
+        cardDeck = CardDeck.createInstance(matchType);
+        tileDeck = TileDeck.createInstance();
     }
 
     /**
@@ -65,20 +62,16 @@ public class Model {
         return tileDeck;
     }
 
-    public Card getCurrentCard() {
-        return currentCard;
-    }
-
-    private void setCurrentCard(Card c){
-        this.currentCard = c;
-    }
-
     public MatchType getMatchType() {
         return matchType;
     }
 
-    public Hourglass getHourglass() {
-        return hourglass;
+    public State getCurrentState() {
+        return currentState;
+    }
+
+    public void setCurrentState(State currentState) {
+        this.currentState = currentState;
     }
 
     /**
@@ -113,33 +106,10 @@ public class Model {
     }
 
     /**
-     * function that returns true only if all the boards and starting positions are set
-     * @return boolean value representing if the infos needed are ready or not
-     */
-    public boolean checkPlayerBoards() {
-        for(Player p : players){
-            if(p.getBoard() == null || p.getPosition() == -404) return false;
-        }
-        return true;
-    }
-
-    /**
-     *Ship Building phase.
-     *When this method ends the server must send all the ships infos by invoking the setStartingPoint and setBoard methods
-     *if they have not been sent within the hourglass time.
-     */
-    public boolean buildShips() throws InterruptedException {
-        Thread thread = new Thread(hourglass);
-        thread.start();
-
-        while(!checkPlayerBoards() && thread.isAlive()){} //Waits for hourglass to finish or ends when all boards are ready before time runs out
-        System.out.println("ship phase ended!");
-        return checkPlayerBoards();
-    }
-
-    /**
      * Methods that manages the phase in which players have to fix their errors
      * Checks every second if all the errors have been fixed
+     * While this method is running the players will send server the changes to
+     * apply to their ships. Once all errors are removed the game can move on
      */
     public void fixErrorsPhase() throws Exception {
         boolean ok = false;
@@ -150,12 +120,5 @@ public class Model {
                 if(p.getBoard().checkErrors()) ok = false;
             }
         }
-    }
-
-    /**
-     * Mid Game Phase
-     */
-    public void midGamePhase() throws ShipsNotReadyException {
-        if(!checkPlayerBoards()) throw new ShipsNotReadyException();
     }
 }

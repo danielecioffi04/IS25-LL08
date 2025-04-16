@@ -12,16 +12,9 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoardTest {
-    Board board = new Board();
+    Board board = new Board(Color.GREEN);
 
-    CentralCabin centralCabin = new CentralCabin(
-            new Connector(3, null),
-            new Connector(3, null),
-            new Connector(3, null),
-            new Connector(3, null),
-            Color.GREEN,
-            null
-            );
+    CentralCabin centralCabin = (CentralCabin) board.getCells()[7][7];
 
     Cannon cannon = new Cannon(
             new Connector(3, null),
@@ -100,7 +93,6 @@ class BoardTest {
 
     @Test
     void addComponent() throws Exception {
-        board.addComponent(centralCabin, 7, 7, 0);
         assertEquals(centralCabin ,board.getCells()[7][7]);
 
         assertThrows(Exception.class, () -> {
@@ -147,7 +139,6 @@ class BoardTest {
 
     @Test
     void destroyComponent() throws Exception {
-        board.addComponent(centralCabin, 7, 7, 0);
         board.addComponent(cannon, 7, 8, 0);
         board.addComponent(doubleCannon, 7, 9, 0);
         board.addComponent(cannon2, 7, 10, 0);
@@ -206,20 +197,20 @@ class BoardTest {
 
     @Test
     void countSingleFirePower() throws Exception {
-        board.addComponent(cannon, 7,7, 0);
+        board.addComponent(cannon, 7,8, 0);
         board.addComponent(cannon2, 7,9, 270);
 
-        board.addComponent(doubleCannon, 7, 8, 90);
+        board.addComponent(doubleCannon, 7, 10, 90);
 
         assertEquals(1.5, board.countSingleFirePower());
     }
 
     @Test
     void countTotalFirePower() throws Exception {
-        board.addComponent(cannon, 7,7, 0);
+        board.addComponent(cannon, 7,8, 0);
         board.addComponent(cannon2, 7,9, 270);
 
-        board.addComponent(doubleCannon, 7, 8, 90);
+        board.addComponent(doubleCannon, 7, 10, 90);
 
         assertEquals(2.5, board.countTotalFirePower());
     }
@@ -258,7 +249,6 @@ class BoardTest {
 
     @Test
     void checkLostComponent() throws Exception {
-        board.addComponent(centralCabin, 7, 7, 0);
         board.addComponent(cannon, 7, 8, 0);
         board.addComponent(doubleCannon, 7, 9, 0);
         board.addComponent(cannon2, 7, 10, 0);
@@ -313,6 +303,7 @@ class BoardTest {
 
     @Test
     void checkConnectors() throws Exception {
+        board.removeTile(7,7);
         board.addComponent(smCentral, 7, 7, 0);
         //board.addComponent(smRight, 7, 8, 0);
         board.addComponent(smLeft, 7, 6, 0);
@@ -333,15 +324,14 @@ class BoardTest {
 
     @Test
     void isValidEngine() throws Exception {
-        board.addComponent(engine, 7, 7, 0);
-        board.addComponent(smCentral, 8, 7, 0);
+        board.addComponent(engine, 8, 7, 0);
+        board.addComponent(smCentral, 9, 7, 0);
 
         //assertEquals(true, board.isValidEngine(7,7));
     }
 
     @Test
     void isValidCannon() throws Exception {
-        board.addComponent(cannon, 7, 7, 270);
         board.addComponent(smTop, 6, 7, 0);
         board.addComponent(smLeft, 7, 6, 0);
         board.addComponent(smBottom, 8, 7, 0);
@@ -352,7 +342,6 @@ class BoardTest {
 
     @Test
     void countExposedConnectors() throws Exception {
-        board.addComponent(centralCabin,7,7,0);
         board.addComponent(cannon,7,8,0);
         board.addComponent(doubleCannon,7,9,0);
         board.addComponent(cannon2,7,10,0);
@@ -367,7 +356,6 @@ class BoardTest {
 
     @Test
     void removeTile() throws Exception {
-        board.addComponent(centralCabin,7,7,0);
         board.addComponent(cannon,7,8,0);
         board.addComponent(doubleCannon,7,9,0);
         board.addComponent(cannon2,7,10,0);
