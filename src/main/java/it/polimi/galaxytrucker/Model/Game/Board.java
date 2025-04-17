@@ -472,16 +472,25 @@ public class Board {
     }
 
     /**
-     * Checks if the tile is inserted in a valid cell
+     * Checks if the tile is inserted in a valid cell and that cells has nearby tiles
      * @param row
      * @param col
      * @return
      */
     public boolean checkPosition(int row, int col) {
-        return row >= 5 && row <= 9 && col >= 4 && col <= 10
-                && (row != 5 || (col != 4 && col != 5 && col != 7 && col != 9 && col != 10))
-                && (row != 6 || (col != 4 && col != 10))
-                && (row != 9 || col != 7);
+        boolean validCellCondition = row >= 5 && row <= 9 && col >= 4 && col <= 10
+                                        && (row != 5 || (col != 4 && col != 5 && col != 7 && col != 9 && col != 10))
+                                        && (row != 6 || (col != 4 && col != 10))
+                                        && (row != 9 || col != 7);
+
+        if(!validCellCondition) return false;
+
+        boolean connectedCell = this.cells[row+1][col] != null || this.cells[row][col+1] != null
+                                || this.cells[row-1][col] != null || this.cells[row][col-1] != null;
+
+        boolean centralCabin = row == 7 && col == 7;
+
+        return centralCabin || connectedCell;
     }
 
     /**

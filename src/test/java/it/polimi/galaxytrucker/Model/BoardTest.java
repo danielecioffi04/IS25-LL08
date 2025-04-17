@@ -325,7 +325,7 @@ class BoardTest {
     @Test
     void isValidEngine() throws Exception {
         board.addComponent(engine, 8, 7, 0);
-        board.addComponent(smCentral, 9, 7, 0);
+        board.addComponent(smCentral, 6, 7, 0);
 
         //assertEquals(true, board.isValidEngine(7,7));
     }

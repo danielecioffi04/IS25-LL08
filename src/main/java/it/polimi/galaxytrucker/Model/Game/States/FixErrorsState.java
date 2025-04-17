@@ -8,6 +8,12 @@ public class FixErrorsState extends State{
 
     }
 
+    /**
+     * Methods that manages the phase in which players have to fix their errors
+     * Checks every second if all the errors have been fixed
+     * While this method is running the players will send server the changes to
+     * apply to their ships. Once all errors are removed the game can move on
+     */
     @Override
     public boolean activity() {
         boolean ok = false;
@@ -22,6 +28,6 @@ public class FixErrorsState extends State{
                 if(p.getBoard().checkErrors()) ok = false;
             }
         }
-        return false;
+        return true;
     }
 }

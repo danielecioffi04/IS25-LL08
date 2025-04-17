@@ -104,21 +104,4 @@ public class Model {
         if(player == null) throw new InvalidUsernameException();
         player.setBoard(board);
     }
-
-    /**
-     * Methods that manages the phase in which players have to fix their errors
-     * Checks every second if all the errors have been fixed
-     * While this method is running the players will send server the changes to
-     * apply to their ships. Once all errors are removed the game can move on
-     */
-    public void fixErrorsPhase() throws Exception {
-        boolean ok = false;
-        while(!ok){
-            Thread.sleep(1000);
-            ok = true;
-            for(Player p : players){
-                if(p.getBoard().checkErrors()) ok = false;
-            }
-        }
-    }
 }

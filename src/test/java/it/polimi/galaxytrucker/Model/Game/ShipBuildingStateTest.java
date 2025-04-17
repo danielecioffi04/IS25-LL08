@@ -2,10 +2,8 @@ package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
-import it.polimi.galaxytrucker.Model.Game.States.ShipBuildingState;
-import it.polimi.galaxytrucker.Model.Tiles.CentralCabin;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
-import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
@@ -14,11 +12,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
-class ModelTest {
+class ShipBuildingStateTest {
     Model model;
     Random rand = new Random();
 
-    public ModelTest() throws Exception {
+    public ShipBuildingStateTest() throws Exception {
         String username1 = "Daniele";
         String username2 = "Chiara";
         String username3 = "K";
@@ -36,7 +34,7 @@ class ModelTest {
     }
 
     @Test
-    void buildShips() throws Exception {
+    void activity() throws Exception {
         ExecutorService executor = Executors.newCachedThreadPool();
         executor.submit(() -> {
             try {
@@ -45,7 +43,7 @@ class ModelTest {
                 throw new RuntimeException(e);
             }
         });
-        model.setCurrentState(new ShipBuildingState(MatchType.LEVEL_TWO));
+        model.setCurrentState(new it.polimi.galaxytrucker.Model.Game.States.ShipBuildingState());
         model.getCurrentState().activity();
     }
 
@@ -84,8 +82,8 @@ class ModelTest {
         Board board = new Board(color);
 
         for(int i=1 ; i<7 ; i++){
-            Thread.sleep(rand.nextInt(20000));
-            System.out.println("Board " + boardNumber + ": adding component");
+            Thread.sleep(rand.nextInt(10000));
+            System.out.println("Board " + boardNumber + ": adding component in 7-"+(7+i));
             Tile randomTile = tileDeck.getRandomTile();
             try {
                 board.addComponent(randomTile, 7, 7+i, 0);
@@ -97,7 +95,7 @@ class ModelTest {
         }
 
         System.out.println("Board " + boardNumber+": ship ended! Flipping");
-        ((ShipBuildingState) model.getCurrentState()).getHourglass().flip();
+        ((it.polimi.galaxytrucker.Model.Game.States.ShipBuildingState) model.getCurrentState()).getHourglass().flip();
         model.setStartingPoint(username, 1);
         model.setBoard(username, board);
     }

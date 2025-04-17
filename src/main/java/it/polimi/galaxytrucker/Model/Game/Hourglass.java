@@ -4,6 +4,7 @@ package it.polimi.galaxytrucker.Model.Game;
  * Hourglass class implementation
  */
 public class Hourglass implements Runnable{
+    private final int defaultTime = 60;
     private final int sleepTime = 1000;
     private static Hourglass instance;
     private int remainingTime;
@@ -14,7 +15,7 @@ public class Hourglass implements Runnable{
      * Initializes remainingTime to 60
      */
     private Hourglass(){
-        remainingTime = 60;
+        remainingTime = defaultTime;
     }
 
     /**
@@ -40,7 +41,7 @@ public class Hourglass implements Runnable{
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            System.out.println("Remaining time: "+ remainingTime);
+            //System.out.println("Remaining time: "+ remainingTime);
         }
         while(remainingTime != 0){
             remainingTime -= 1;
@@ -49,7 +50,7 @@ public class Hourglass implements Runnable{
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            System.out.println("Remaining time: "+ remainingTime);
+            //System.out.println("Remaining time: "+ remainingTime);
         }
         ended = true;
     }
@@ -72,7 +73,7 @@ public class Hourglass implements Runnable{
      */
     public synchronized void flip(){
         if(flipped) return;
-        remainingTime = 60;
+        remainingTime = defaultTime;
         flipped = true;
         System.out.println("flipped!");
     }

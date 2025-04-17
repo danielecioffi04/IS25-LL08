@@ -8,7 +8,7 @@ import java.util.ArrayList;
 public class ShipBuildingState extends State{
     private Hourglass hourglass;
 
-    public ShipBuildingState(MatchType matchType){
+    public ShipBuildingState(){
         super();
         hourglass = Hourglass.getInstance();
     }
@@ -48,7 +48,6 @@ public class ShipBuildingState extends State{
 
         while(!checkPlayerBoards() && thread.isAlive()){} //Waits for hourglass to finish or ends when all boards are ready before time runs out
         System.out.println("ship phase ended!");
-        nextState();
         return checkPlayerBoards();
     }
 }
