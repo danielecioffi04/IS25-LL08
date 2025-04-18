@@ -2,6 +2,8 @@ package it.polimi.galaxytrucker.Model.Game.States;
 
 import it.polimi.galaxytrucker.Model.Game.Player;
 
+import java.util.ArrayList;
+
 public class FixErrorsState extends State{
     @Override
     public void nextState() {
@@ -25,9 +27,24 @@ public class FixErrorsState extends State{
             }
             ok = true;
             for(Player p : getPlayers()){
-                if(p.getBoard().checkErrors()) ok = false;
+                System.out.println("Checking "+p.getUsername()+" board");
+                if(!p.getBoard().checkErrors()) ok = false;
             }
         }
         return true;
+    }
+
+    /**
+     * Server invokes this method before activity() so the server can send messages to the players to fix their errors,
+     * only when the messages are sent the server invokes activity()
+     * @return
+     */
+    public ArrayList<String> getErrors() {
+        ArrayList<String> playersWithErrors = new ArrayList<>();
+        for(Player p : getPlayers()){
+            if(!p.getBoard().checkErrors()) playersWithErrors.add(p.getUsername());
+        }
+
+        return playersWithErrors;
     }
 }

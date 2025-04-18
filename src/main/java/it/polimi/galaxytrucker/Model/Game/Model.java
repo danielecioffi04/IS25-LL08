@@ -90,6 +90,19 @@ public class Model {
     }
 
     /**
+     * Returns board of the player having the given username
+     * @param username username to search
+     * @return board to be returned
+     */
+    public Board getBoard(String username){
+        for(Player p : players){
+            if(p.getUsername().equals(username)) return p.getBoard();
+        }
+        return null;
+    }
+
+
+    /**
      * sets player's board once is ready or when time runs out. This method will be invoked by the Server class
      *
      * @param username

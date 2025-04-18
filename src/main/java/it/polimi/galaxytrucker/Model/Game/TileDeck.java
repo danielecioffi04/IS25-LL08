@@ -59,6 +59,25 @@ public class TileDeck {
     }
 
     /**
+     * Returns tile having String tileImage as image path
+     * @param tileImage
+     * @return
+     */
+    public Tile getTile(String tileImage){
+        Tile res = null;
+        for(Tile t : hiddenTiles){
+            if(t.getImage().equals(tileImage)) res = t;
+        }
+        if(res == null){
+            for(Tile t : visibleTiles){
+                if(t.getImage().equals(tileImage)) res = t;
+            }
+        }
+
+        return res;
+    }
+
+    /**
      * called when a tile is used in a Ship.
      * When tile is used in a ship the tile needs to be removed from the visible (or hidden) tiles arrayList since it cannot be
      * reused by other players

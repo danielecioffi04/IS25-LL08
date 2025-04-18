@@ -5,6 +5,7 @@ it.polimi.galaxytrucker.Model.Cards.Utils
 it.polimi.galaxytrucker.Model.Enums
 it.polimi.galaxytrucker.Model.Game
 it.polimi.galaxytrucker.Model.Game.Exceptions
+it.polimi.galaxytrucker.Model.Game.States
 it.polimi.galaxytrucker.Model.Tiles
 it.polimi.galaxytrucker.Model.Tiles.Exceptions
 it.polimi.galaxytrucker.Model.Tiles.Utils
