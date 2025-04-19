@@ -9,7 +9,7 @@ public class Player {
     private final String username;
     private Board board;
     private final Color color;
-    private int position = -404; //if position == 404 then the position has not been set yet
+    private Integer position; //if position == null then the position has not been set yet
     private double score;
     private int credits;
 
@@ -19,6 +19,7 @@ public class Player {
         this.color = color;
         this.score = 0;
         this.credits = 0;
+        this.position = null;
     }
 
     public String getUsername() {
@@ -33,7 +34,7 @@ public class Player {
         return color;
     }
 
-    public int getPosition() {
+    public Integer getPosition() {
         return position;
     }
 
@@ -42,7 +43,15 @@ public class Player {
     }
 
     public void setPosition(int position) {
-        this.position = position; //to revise
+        this.position = position;
+    }
+
+    public void incrementPosition(int steps, int module){
+        this.position = (this.position + steps) % module;
+    }
+
+    public void decrementPosition(int steps, int module){
+        this.position = (this.position - steps) % module;
     }
 
     public int getCredits() {
