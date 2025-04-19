@@ -7,26 +7,26 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="myAnchorPaneStartGame" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="552.0" prefWidth="752.0" stylesheets="@../css/StartGame.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.menu.StartGameController">
+<AnchorPane fx:id="myAnchorPaneStartGame" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="552.0" prefWidth="752.0" stylesheets="@../../css/menu/StartGame.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.menu.StartGameController">
    <children>
       <ImageView fx:id="myImageAstronaut3" fitHeight="128.0" fitWidth="127.0" layoutX="-138.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../Images/astronaut3.png" />
+            <Image url="@../../Images/GUIMenu/astronaut3.png" />
          </image>
       </ImageView>
       <ImageView fx:id="myImageGalaxyTrucker" fitHeight="302.0" fitWidth="532.0" layoutX="108.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../Images/galaxy-trucker-title.png" />
+            <Image url="@../../Images/GUIMenu/galaxy-trucker-title.png" />
          </image>
       </ImageView>
       <ImageView fx:id="myImageAstronaut1" fitHeight="122.0" fitWidth="120.0" layoutX="-112.0" layoutY="276.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../Images/astronaut1.png" />
+            <Image url="@../../Images/GUIMenu/astronaut1.png" />
          </image>
       </ImageView>
       <ImageView fx:id="myImageAstronaut2" fitHeight="150.0" fitWidth="200.0" layoutX="756.0" layoutY="398.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../Images/astronaut2.png" />
+            <Image url="@../../Images/GUIMenu/astronaut2.png" />
          </image>
       </ImageView>
       <VBox fx:id="myVBox" alignment="CENTER" layoutX="255.0" layoutY="336.0" prefHeight="200.0" prefWidth="237.0" spacing="15.0">

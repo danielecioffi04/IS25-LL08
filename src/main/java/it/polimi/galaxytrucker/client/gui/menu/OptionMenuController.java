@@ -48,7 +48,7 @@ public class OptionMenuController {
 
     //METHODS TO SWITCH TO ANOTHER SCENE
     public void switchToScene(ActionEvent event, String fxmlFile) throws IOException {
-        root = FXMLLoader.load(getClass().getResource("/fxml/"+fxmlFile));
+        root = FXMLLoader.load(getClass().getResource("/fxml/menu/"+fxmlFile));
         stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setScene(scene);

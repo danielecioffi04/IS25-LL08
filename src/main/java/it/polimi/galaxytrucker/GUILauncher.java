@@ -11,7 +11,7 @@ import java.io.IOException;
 public class GUILauncher extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("/fxml/StartGame.fxml"));   //first class to get displayed
+        Parent root = FXMLLoader.load(getClass().getResource("/fxml/gameBoard/GameBoard.fxml"));   //first class to get displayed
         Scene sceneStartGame = new Scene(root);     //first scene: StartGame
         stage.setScene(sceneStartGame);
 

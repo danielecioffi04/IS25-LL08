@@ -1,5 +1,5 @@
 .root {
-    -fx-background-image: url('../Images/space-reverse.gif');
+    -fx-background-image: url('../../Images/GUIMenu/space-reverse.gif');
     -fx-background-size: cover;
     -fx-background-position: center;
 }

@@ -8,4 +8,6 @@ module it.polimi.galaxytrucker {
     exports it.polimi.galaxytrucker;
     exports it.polimi.galaxytrucker.client.gui.menu;
     opens it.polimi.galaxytrucker.client.gui.menu to javafx.fxml;
+    exports it.polimi.galaxytrucker.client.gui.gameBoard;
+    opens it.polimi.galaxytrucker.client.gui.gameBoard to javafx.fxml;
 }

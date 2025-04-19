@@ -1,0 +1,58 @@
+.root{
+    -fx-background-image: url('../../Images/GUIMenu/space-reverse.gif');
+
+}
+
+
+.button-controls{
+    -fx-background-radius: 10; /* Questo arrotonda gli angoli */
+    /*-fx-border-radius: 50;     /* Arrotonda anche i bordi se presenti */
+    -fx-background-color: linear-gradient(to top right, #F0C932, #DA8930); /* colore di sfondo più sfocatura */
+    -fx-effect: dropshadow(three-pass-box, rgb(74, 35, 35), 5, 0, 0, 5); /* ombra marrone */
+    -fx-text-fill: white;      /* Colore del testo */
+    -fx-cursor: hand;
+}
+
+.button-discard{
+    -fx-background-color: transparent;
+    -fx-background-image: url('../../Images/GUIGameBoard/discard.png');
+    -fx-background-size: contain;
+}
+
+.button-discard:hover{
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
+
+.button-leftArrow{
+    -fx-background-color: transparent;
+    -fx-background-image: url('../../Images/GUIGameBoard/leftArrow.png');
+    -fx-background-size: contain;
+}
+
+.button-leftArrow:hover{
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
+
+.button-rightArrow{
+    -fx-background-color: transparent;
+    -fx-background-image: url('../../Images/GUIGameBoard/rightArrow.png');
+    -fx-background-size: contain;
+}
+
+.button-rightArrow:hover{
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
+
+.button-keep{
+    -fx-background-color: transparent;
+    -fx-background-image: url('../../Images/GUIGameBoard/keep.png');
+    -fx-background-size: contain;
+}
+
+.button-keep:hover{
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
