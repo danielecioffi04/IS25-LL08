@@ -39,7 +39,7 @@ public class GameBoardController implements Initializable {
     private ImageView sourceTile = null;
     private ImageView selectedGridTile = null;
     private List<ImageView> lockedTiles = new ArrayList<>();
-
+    private ImageView lastPlacedTile = null;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -86,20 +86,40 @@ public class GameBoardController implements Initializable {
 
     public void handleTilePressed(MouseEvent event) {
         if (myImageCurrentTile.getImage() != null) {
+            lockAllGridPane1TilesExcept(null);  //when I press on the image, all others images in gridPane1 are blocked
             startDrag(myImageCurrentTile, event);
         }
     }
 
     public void handleGridTilePressed(MouseEvent event) {
         ImageView clickedTile = (ImageView) event.getSource();
-        // Non permettere drag di tessere bloccate
-        if (lockedTiles.contains(clickedTile)) {
+        if (lockedTiles.contains(clickedTile)) {    //if i click on a blocked tile, I can't do anithing on that
             return;
+        }
+
+        if (clickedTile.getParent() == myGridPane1) {
+            lockAllGridPane1TilesExcept(clickedTile);
+        } else {
+            lockAllGridPane1TilesExcept(null);
         }
 
         sourceTile = clickedTile;
         selectedGridTile = sourceTile;
         startDrag(sourceTile, event);
+    }
+
+    private void lockAllGridPane1TilesExcept(ImageView exception) {
+        for (Node node : myGridPane1.getChildren()) {
+            if (node instanceof ImageView) {
+                ImageView tile = (ImageView) node;
+                if (tile != exception) {
+                    lockedTiles.add(tile);
+                    tile.setOnMousePressed(null);
+                    tile.setOnMouseDragged(null);
+                    tile.setOpacity(1.0);
+                }
+            }
+        }
     }
 
     public void startDrag(ImageView source, MouseEvent event) {
@@ -160,17 +180,22 @@ public class GameBoardController implements Initializable {
                 newTile.setRotate(draggedTile.getRotate());
                 newTile.setUserData(targetGrid);
 
-                // Mantieni tutte le interazioni attive
+                // keep all the interactions on
                 newTile.setOnMousePressed(this::handleGridTilePressed);
                 newTile.setOnMouseClicked(this::handleGridTileClicked);
                 newTile.setOnMouseDragged(this::handleGridTileDragged);
                 newTile.setOnMouseReleased(this::handleGridTileReleased);
 
-
                 targetGrid.add(newTile, column, row);
-
                 selectedGridTile = newTile;
 
+                // add the tile to the blocked tiles' list
+                if (lastPlacedTile != null && lastPlacedTile.getParent() == myGridPane1) {
+                    lockedTiles.add(lastPlacedTile);
+                    lastPlacedTile.setOnMousePressed(null);
+                    lastPlacedTile.setOnMouseDragged(null);
+                }
+                lastPlacedTile = newTile;
 
                 if (sourceTile == null) {
                     myImageCurrentTile.setImage(null);
@@ -194,17 +219,18 @@ public class GameBoardController implements Initializable {
         Button sourceButton = (Button) event.getSource();
         double rotationIncrement = (sourceButton == myButtonLeftArrow) ? -90 : 90;
 
-        // 1. Ruota la tessera selezionata (se è in GridPane1 e non bloccata)
+        // if tile is in gridPane1 and is not blocked, you can rotate it
         if (selectedGridTile != null && selectedGridTile.getParent() == myGridPane1 &&
                 !lockedTiles.contains(selectedGridTile)) {
             selectedGridTile.setRotate((selectedGridTile.getRotate() + rotationIncrement) % 360);
         }
-        // 2. Ruota la tessera selezionata in GridPane2 (se non bloccata)
-        else if (selectedGridTile != null && selectedGridTile.getParent() == myGridPane2 &&
-                !lockedTiles.contains(selectedGridTile)) {
+
+        // if tile is in gridPane2 , you can rotate it
+        else if (selectedGridTile != null && selectedGridTile.getParent() == myGridPane2) {
             selectedGridTile.setRotate((selectedGridTile.getRotate() + rotationIncrement) % 360);
         }
-        // 3. Ruota la tessera corrente (nell'ImageView)
+
+        // if tile is tìin the current imageView, you can rotate it
         else if (myImageCurrentTile.getImage() != null) {
             myImageCurrentTile.setRotate((myImageCurrentTile.getRotate() + rotationIncrement) % 360);
         }
@@ -241,12 +267,6 @@ public class GameBoardController implements Initializable {
         return true;
     }
 
-
-
-
-
-
-
     public void handleDiscardButton(ActionEvent event){
         myImageCurrentTile.setImage(null);
         myImageCurrentTile.setRotate(0);
@@ -261,7 +281,7 @@ public class GameBoardController implements Initializable {
     }
 
     public void handleNewTileButton(ActionEvent event) {
-        // Blocca tutte le tessere in GridPane1
+        // block all the tiles in gridPane1
         for (Node node : myGridPane1.getChildren()) {
             if (node instanceof ImageView) {
                 ImageView tile = (ImageView) node;
@@ -275,7 +295,6 @@ public class GameBoardController implements Initializable {
 
         selectedGridTile = null;
 
-        // Pesca nuova tessera
         String imagePath = "/Images/GUIGameBoard/" + getRandomImage();
         InputStream is = getClass().getResourceAsStream(imagePath);
         if (is != null) {
@@ -284,4 +303,5 @@ public class GameBoardController implements Initializable {
             myImageCurrentTile.setRotate(0);
         }
     }
+
 }
