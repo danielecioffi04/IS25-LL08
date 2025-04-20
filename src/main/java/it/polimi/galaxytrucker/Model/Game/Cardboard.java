@@ -1,11 +1,17 @@
 package it.polimi.galaxytrucker.Model.Game;
 
+import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
+import it.polimi.galaxytrucker.Model.Enums.StartingPoint;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidStartingPoint;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidUsernameException;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.PlayerAlreadyInsertedInCardboardException;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 
 public class Cardboard {
+    private static Cardboard instance;
     private ArrayList<Player> players;
     private ArrayList<Player> losers;
     private String image;
@@ -13,7 +19,9 @@ public class Cardboard {
     private int nPositions;
     private Player leader;
 
-    public Cardboard(ArrayList<Player> players, MatchType matchType) {
+    private Cardboard(ArrayList<Player> players, MatchType matchType) {
+        this.players = new ArrayList<>();
+
         this.players.addAll(players);
         this.matchType = matchType;
 
@@ -27,6 +35,109 @@ public class Cardboard {
         }
     }
 
+    public static Cardboard createInstance(ArrayList<Player> players, MatchType matchType){
+        if(instance == null) instance = new Cardboard(players, matchType);
+        return instance;
+    }
+
+    public static Cardboard getInstance(){
+        return instance;
+    }
+
+    public ArrayList<Player> getPlayers() {
+        return players;
+    }
+
+    public ArrayList<Player> getLosers() {
+        return losers;
+    }
+
+    public String getImage() {
+        return image;
+    }
+
+    public MatchType getMatchType() {
+        return matchType;
+    }
+
+    public int getnPositions() {
+        return nPositions;
+    }
+
+    public Player getLeader() {
+        return leader;
+    }
+
+    /**
+     * Method that permits to insert a player in the cardboard. Accepted parameters are StartingPoint. FIRST , SECOND, THIRD, FOURTH
+     * If player is already inserted PlayerAlreadyInsertedInCardboardException will be thrown
+     * If we're trying to insert a player in an already occupied position then InvalidStartingPoint will be thrown
+     * @param username player to insert
+     * @param startingPoint where to insert player
+     */
+    public void insertPlayer(String username, StartingPoint startingPoint){
+        if(findPlayer(username).getPosition() != null) throw new PlayerAlreadyInsertedInCardboardException();
+
+        int integerStartingPoint = convertStartingPointToInteger(startingPoint);
+        if(checkPosition(integerStartingPoint) == null){
+            Player player = findPlayer(username);
+            player.setPosition(integerStartingPoint);
+        }
+        else throw new InvalidStartingPoint();
+
+        setLeader();
+    }
+
+    /**
+     * Method that gets invoked by insertPlayer. It updates the Leader before the actual game starts
+     */
+    private void setLeader(){
+        int first = convertStartingPointToInteger(StartingPoint.FIRST);
+        int second = convertStartingPointToInteger(StartingPoint.SECOND);
+        int third = convertStartingPointToInteger(StartingPoint.THIRD);
+        int fourth = convertStartingPointToInteger(StartingPoint.FOURTH);
+
+        Player firstPlayer = checkPosition(first);
+        Player secondPlayer = checkPosition(second);
+        Player thirdPlayer = checkPosition(third);
+        Player fourthPlayer = checkPosition(fourth);
+
+        if(firstPlayer != null)  this.leader = firstPlayer;
+        else if(secondPlayer != null)  this.leader = secondPlayer;
+        else if(thirdPlayer != null) this.leader = thirdPlayer;
+        else this.leader = fourthPlayer;
+    }
+
+    /**
+     * Converts StartingPoint to int
+     * @param startingPoint
+     * @return
+     */
+    private int convertStartingPointToInteger(StartingPoint startingPoint){
+        switch(startingPoint){
+            case StartingPoint.FIRST:
+                return 0;
+
+            case StartingPoint.SECOND:
+                if(this.matchType == MatchType.LEVEL_TWO) return 21;
+                else return 16;
+
+            case StartingPoint.THIRD:
+                if(this.matchType == MatchType.LEVEL_TWO) return 19;
+                else return 15;
+
+            case StartingPoint.FOURTH:
+                if(this.matchType == MatchType.LEVEL_TWO) return  18;
+                else return 14;
+        }
+        return 0; //unreachable
+    }
+
+    /**
+     * Modifies player positions in cardboard and handles overtakes
+     * @param username player to move
+     * @param steps steps to apply to the ship
+     */
     public void incrementPosition(String username, int steps){
         Player target = findPlayer(username);
         boolean leader = (target == this.leader);
@@ -34,11 +145,14 @@ public class Cardboard {
         for(int i=1 ; i<=steps ; i++){
             int count = 0;
             int currentPosition = target.getPosition();
-            while(checkPosition((target.getPosition()+1) % nPositions) != null){
+            while(checkPosition((currentPosition+1) % nPositions) != null){
                 if(leader){
-                    Player loser = checkPosition(target.getPosition()+1);
+                    Player loser = checkPosition(currentPosition+1);
                     losers.add(loser);
                     players.remove(loser);
+                }
+                else if(checkPosition((currentPosition+1) % nPositions) == this.leader){
+                    this.leader = target;
                 }
                 count++;
                 currentPosition++;
@@ -47,17 +161,24 @@ public class Cardboard {
         }
     }
 
+    /**
+     * Modifies player positions and hamdles overtakes
+     * @param username player to move
+     * @param steps steps to apply to the ship
+     */
     public void decrementPosition(String username, int steps){
         Player target = findPlayer(username);
         boolean leader = (target == this.leader);
+        boolean newLeaderChosen = false;
 
         for(int i=1 ; i<=steps ; i++){
             int count = 0;
             int currentPosition = target.getPosition();
-            while(checkPosition((target.getPosition()-1) % nPositions) != null){
-                if(leader){
+            while(checkPosition((currentPosition-1) % nPositions) != null){
+                if(leader && !newLeaderChosen){
                     Player newLeader = checkPosition(target.getPosition()-1);
                     this.leader = newLeader;
+                    newLeaderChosen = true;
                 }
                 count++;
                 currentPosition--;
@@ -66,7 +187,7 @@ public class Cardboard {
         }
     }
 
-    public Player findPlayer(String username){
+    private Player findPlayer(String username){
         for(Player p : players){
             if(p.getUsername().equals(username)){
                 return p;
@@ -75,11 +196,22 @@ public class Cardboard {
         throw new InvalidUsernameException();
     }
 
+    /**
+     * Returns the player in given position if it is present, null otherwise
+     * @param position position to check
+     * @return
+     */
     private Player checkPosition(int position){
         for(Player p : players){
-            if(p.getPosition() == position) return p;
+            if(p.getPosition() != null && p.getPosition() == position) return p;
         }
 
         return null;
+    }
+
+    public void printPlayerPositions(){
+        for(Player p : players){
+            System.out.println(p.getUsername()+": "+p.getPosition());
+        }
     }
 }

@@ -137,7 +137,7 @@ class ModelTest {
 
         System.out.println("Board " + username+": ship ended! Flipping");
         ((ShipBuildingState) model.getCurrentState()).getHourglass().flip();
-        model.setStartingPoint(username, 1);
+        //model.setStartingPoint(username, 1);
         model.setBoard(username, board);
     }
 
@@ -146,7 +146,7 @@ class ModelTest {
 
         System.out.println("Board " + username+": ship ended! Flipping");
         ((ShipBuildingState) model.getCurrentState()).getHourglass().flip();
-        model.setStartingPoint(username, 1);
+        //model.setStartingPoint(username, 1);
         model.setBoard(username, board);
     }
 

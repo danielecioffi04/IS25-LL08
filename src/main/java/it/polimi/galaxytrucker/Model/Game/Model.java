@@ -5,6 +5,7 @@ import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidUsernameException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.ShipsNotReadyException;
+import it.polimi.galaxytrucker.Model.Game.States.ShipBuildingState;
 import it.polimi.galaxytrucker.Model.Game.States.State;
 
 import java.util.ArrayList;
@@ -20,8 +21,9 @@ public class Model {
     private CardDeck cardDeck;
     private TileDeck tileDeck;
     private MatchType matchType;
+    private Cardboard cardboard;
 
-    private Model(MatchType matchType, HashMap<String, Color> playerColors) throws Exception {
+    private Model(MatchType matchType, HashMap<String, Color> playerColors) {
         this.matchType = matchType;
         this.players = new ArrayList<>();
 
@@ -31,8 +33,9 @@ public class Model {
             players.add(new Player(username, color));
         }
 
-        cardDeck = CardDeck.createInstance(matchType);
-        tileDeck = TileDeck.createInstance();
+        this.cardboard = Cardboard.createInstance(this.players, matchType);
+        this.cardDeck = CardDeck.createInstance(matchType);
+        this.tileDeck = TileDeck.createInstance();
     }
 
     /**
@@ -48,6 +51,11 @@ public class Model {
 
     public static Model instance(){
         return instance;
+    }
+
+    public void startGame(){
+        currentState = new ShipBuildingState();
+        currentState.activity();
     }
 
     public ArrayList<Player> getPlayers() {
@@ -74,19 +82,17 @@ public class Model {
         this.currentState = currentState;
     }
 
-    /**
-     * sets starting point when ship is ready or when time runs out. This method will be invoked by the Server class
-     * @param username
-     * @param position
-     */
-    public synchronized void setStartingPoint(String username, int position) throws InvalidUsernameException {
-        Player player = null;
-        for(Player p : players){
-            if(p.getUsername().equals(username)) player = p;
-        }
+    public Cardboard getCardboard() {
+        return cardboard;
+    }
 
-        if(player == null) throw new InvalidUsernameException();
-        player.setPosition(position);
+    public Player findPlayer(String username){
+        for(Player p : players){
+            if(p.getUsername().equals(username)){
+                return p;
+            }
+        }
+        throw new InvalidUsernameException();
     }
 
     /**

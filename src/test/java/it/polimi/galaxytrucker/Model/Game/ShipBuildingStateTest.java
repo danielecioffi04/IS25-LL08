@@ -96,7 +96,7 @@ class ShipBuildingStateTest {
 
         System.out.println("Board " + boardNumber+": ship ended! Flipping");
         ((it.polimi.galaxytrucker.Model.Game.States.ShipBuildingState) model.getCurrentState()).getHourglass().flip();
-        model.setStartingPoint(username, 1);
+        //model.setStartingPoint(username, 1);
         model.setBoard(username, board);
     }
 
