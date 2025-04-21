@@ -79,8 +79,6 @@ class CardboardTest {
         cardboard.incrementPosition("Galimba", 10);
         assertEquals(7, model.findPlayer("Galimba").getPosition());
         assertEquals(cardboard.getLeader(), model.findPlayer("Galimba"));
-
-        cardboard.printPlayerPositions();
     }
 
     @Test
@@ -89,5 +87,28 @@ class CardboardTest {
         cardboard.decrementPosition("Galimba", 4);
         assertEquals(1, model.findPlayer("Galimba").getPosition());
         assertEquals(cardboard.getLeader(), model.findPlayer("Chiara"));
+    }
+
+    @Test
+    @Order(4)
+    void getPlayers(){
+        cardboard.getPlayers();
+        cardboard.printPlayerPositions();
+        System.out.println("\n");
+        assertEquals(cardboard.getLeader(), cardboard.getPlayers().getFirst());
+
+        cardboard.incrementPosition("Galimba", 5);
+        cardboard.getPlayers();
+        cardboard.printPlayerPositions();
+        System.out.println("\n");
+        assertEquals(cardboard.getLeader(), cardboard.getPlayers().getFirst());
+
+        cardboard.incrementPosition("Galimba", 16);
+        cardboard.getPlayers();
+        cardboard.printPlayerPositions();
+        System.out.println("\n");
+        assertEquals(cardboard.getLeader(), cardboard.getPlayers().getFirst());
+        assertFalse(cardboard.getPlayers().contains(model.findPlayer("K")));
+        assertTrue(cardboard.getLosers().contains(model.findPlayer("K")));
     }
 }

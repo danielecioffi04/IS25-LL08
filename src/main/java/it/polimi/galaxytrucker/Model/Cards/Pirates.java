@@ -3,6 +3,8 @@ package it.polimi.galaxytrucker.Model.Cards;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
+import it.polimi.galaxytrucker.Model.Game.Model;
+import it.polimi.galaxytrucker.Model.Game.States.State;
 
 import java.util.ArrayList;
 
@@ -21,7 +23,7 @@ public class Pirates extends Card{
     }
 
     @Override
-    public void effect() {
+    public void effect(Model model, State currentState) {
 
     }
 

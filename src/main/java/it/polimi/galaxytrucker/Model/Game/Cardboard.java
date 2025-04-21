@@ -21,6 +21,7 @@ public class Cardboard {
 
     private Cardboard(ArrayList<Player> players, MatchType matchType) {
         this.players = new ArrayList<>();
+        this.losers = new ArrayList<>();
 
         this.players.addAll(players);
         this.matchType = matchType;
@@ -45,6 +46,9 @@ public class Cardboard {
     }
 
     public ArrayList<Player> getPlayers() {
+        players.sort(Comparator.comparingInt(
+                p -> (this.leader.getPosition() - p.getPosition() + 24) % 24
+        ));
         return players;
     }
 

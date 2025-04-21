@@ -4,6 +4,8 @@ import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.PenaltyRequirement;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Penalty;
+import it.polimi.galaxytrucker.Model.Game.Model;
+import it.polimi.galaxytrucker.Model.Game.States.State;
 
 import java.util.HashMap;
 
@@ -24,7 +26,7 @@ public class CombatZone extends Card{
         return penaltyMap;
     }
 
-    public void effect() {
+    public void effect(Model model, State currentState) {
         //WIP
     }
 
