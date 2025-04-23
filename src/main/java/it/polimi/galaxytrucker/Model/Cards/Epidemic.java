@@ -26,12 +26,14 @@ public class Epidemic extends Card{
 
                     if(tile == null) { continue; }
 
+                    boolean ok = false;
+
                     if(tile instanceof Cabin && (((Cabin) tile).getN_humans() > 0
                             || ((Cabin) tile).isPurpleAlien() || ((Cabin) tile).isYellowAlien())){
-                        checkDirections(tile, occupiedCabins);
+                        ok = checkDirections(tile, occupiedCabins);
                     }
 
-                    if(tile instanceof CentralCabin && !(tile instanceof Cabin) && ((CentralCabin)tile).getN_humans() > 0){
+                    if(!ok && tile instanceof CentralCabin && !(tile instanceof Cabin) && ((CentralCabin)tile).getN_humans() > 0){
                         checkDirections(tile, occupiedCabins);
                     }
                 }
@@ -41,57 +43,36 @@ public class Epidemic extends Card{
         }
     }
 
-    private void checkDirections(Tile tile, ArrayList<Tile> occupiedCabins){
+    private boolean checkDirections(Tile tile, ArrayList<Tile> occupiedCabins){
+        boolean ok;
+
         Tile leftTile = tile.getLeft_side().getTile();
-
-        if(leftTile != null && leftTile instanceof Cabin && (((Cabin) leftTile).getN_humans() > 0
-                || ((Cabin) leftTile).isPurpleAlien() || ((Cabin) leftTile).isYellowAlien())){
-            if(!occupiedCabins.contains(tile)) {occupiedCabins.add(tile); return;}
-        }
-
-        if(leftTile != null && leftTile instanceof CentralCabin && !(leftTile instanceof Cabin)
-                && ((CentralCabin) leftTile).getN_humans() > 0){
-            if(!occupiedCabins.contains(tile)) {occupiedCabins.add(tile); return;}
-        }
-
+        ok = checkNearTile(tile, leftTile, occupiedCabins);
+        if(ok){return true;}
 
         Tile rightTile = tile.getRight_side().getTile();
-
-        if(rightTile != null && rightTile instanceof Cabin && (((Cabin) rightTile).getN_humans() > 0
-                || ((Cabin) rightTile).isPurpleAlien() || ((Cabin) rightTile).isYellowAlien())){
-            if(!occupiedCabins.contains(tile)) {occupiedCabins.add(tile); return;}
-        }
-
-        if(rightTile != null && rightTile instanceof CentralCabin && !(rightTile instanceof Cabin)
-                && ((CentralCabin) rightTile).getN_humans() > 0){
-            if(!occupiedCabins.contains(tile)) {occupiedCabins.add(tile); return;}
-        }
-
+        ok = checkNearTile(tile, rightTile, occupiedCabins);
+        if(ok){return true;}
 
         Tile topTile = tile.getTop_side().getTile();
-
-        if(topTile != null && topTile instanceof Cabin && (((Cabin) topTile).getN_humans() > 0
-                || ((Cabin) topTile).isPurpleAlien() || ((Cabin) topTile).isYellowAlien())){
-            if(!occupiedCabins.contains(tile)) {occupiedCabins.add(tile); return;}
-        }
-
-        if(topTile != null && topTile instanceof CentralCabin && !(topTile instanceof Cabin)
-                && ((CentralCabin) topTile).getN_humans() > 0){
-            if(!occupiedCabins.contains(tile)) {occupiedCabins.add(tile); return;}
-        }
-
+        ok = checkNearTile(tile, topTile, occupiedCabins);
+        if(ok){return true;}
 
         Tile bottomTile = tile.getBottom_side().getTile();
+        return checkNearTile(tile, bottomTile, occupiedCabins);
+    }
 
-        if(bottomTile != null && bottomTile instanceof Cabin && (((Cabin) bottomTile).getN_humans() > 0
-                || ((Cabin) bottomTile).isPurpleAlien() || ((Cabin) bottomTile).isYellowAlien())){
-            if(!occupiedCabins.contains(tile)) {occupiedCabins.add(tile); return;}
+    private boolean checkNearTile(Tile tile, Tile nearTile, ArrayList<Tile> occupiedCabins){
+        if(nearTile instanceof Cabin && (((Cabin) nearTile).getN_humans() > 0
+                || ((Cabin) nearTile).isPurpleAlien() || ((Cabin) nearTile).isYellowAlien())){
+            if(!occupiedCabins.contains(tile)) {occupiedCabins.add(tile); return true;}
         }
 
-        if(bottomTile != null && bottomTile instanceof CentralCabin && !(bottomTile instanceof Cabin)
-                && ((CentralCabin) bottomTile).getN_humans() > 0){
-            if(!occupiedCabins.contains(tile)) occupiedCabins.add(tile);
+        if(nearTile instanceof CentralCabin && !(nearTile instanceof Cabin)
+                && ((CentralCabin) nearTile).getN_humans() > 0){
+            if(!occupiedCabins.contains(tile)) {occupiedCabins.add(tile); return true;}
         }
+        return false;
     }
 
     private void removeCrew(ArrayList<Tile> occupiedCabins){
