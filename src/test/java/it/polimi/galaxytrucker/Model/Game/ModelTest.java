@@ -88,7 +88,7 @@ class ModelTest {
         TileDeck tileDeck = model.getTileDeck();
         Tile t = null;
 
-        Board board = new Board(color);
+        Board board = new Board(color, MatchType.LEVEL_TWO);
 
         Thread.sleep(5000);
         t = tileDeck.getTile("/Images/Tiles/GT-new_tiles_16_for web4");
@@ -142,7 +142,7 @@ class ModelTest {
     }
 
     void ship2(String username, Color color){
-        Board board = new Board(color);
+        Board board = new Board(color, MatchType.LEVEL_TWO);
 
         System.out.println("Board " + username+": ship ended! Flipping");
         ((ShipBuildingState) model.getCurrentState()).getHourglass().flip();

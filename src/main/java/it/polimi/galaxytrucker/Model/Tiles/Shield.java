@@ -8,6 +8,8 @@ public class Shield extends Tile{
     private boolean left_protected;
     private boolean top_protected;
     private boolean bottom_protected;
+    private boolean active;
+
     /**
      * Shield's constructor
      *
@@ -43,6 +45,14 @@ public class Shield extends Tile{
 
     public boolean isBottom_protected() {
         return bottom_protected;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     @Override

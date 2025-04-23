@@ -79,7 +79,7 @@ class ShipBuildingStateTest {
     void ship1(int boardNumber, Color color, String username) throws Exception {
         TileDeck tileDeck = model.getTileDeck();
 
-        Board board = new Board(color);
+        Board board = new Board(color, MatchType.LEVEL_TWO);
 
         for(int i=1 ; i<7 ; i++){
             Thread.sleep(rand.nextInt(10000));

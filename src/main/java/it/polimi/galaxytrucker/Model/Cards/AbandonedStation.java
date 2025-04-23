@@ -1,31 +1,35 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
+import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
-import it.polimi.galaxytrucker.Model.Game.Model;
-import it.polimi.galaxytrucker.Model.Game.States.State;
+import it.polimi.galaxytrucker.Model.Game.Cardboard;
+import it.polimi.galaxytrucker.Model.Game.Player;
+import it.polimi.galaxytrucker.Model.Tiles.CargoHold;
+import javafx.util.Pair;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class AbandonedStation extends Card{
     private final int astronautRequirement;
-    private final int penalty;
+    private final int positionPenalty;
     private final HashMap<Color, Integer> reward;
 
     /**
      * @param astronautRequirement number of required astronauts
      * @param reward list of couple BoxColor - Quantity
      */
-    public AbandonedStation(CardLevel lvl, Boolean learning, String image, CardType cardType, int astronautRequirement, int penalty, HashMap<Color, Integer> reward) {
+    public AbandonedStation(CardLevel lvl, Boolean learning, String image, CardType cardType, int astronautRequirement, int positionPenalty, HashMap<Color, Integer> reward) {
         super(learning, cardType, image, lvl);
         this.astronautRequirement = astronautRequirement;
-        this.penalty = penalty;
+        this.positionPenalty = positionPenalty;
         this.reward = reward;
     }
 
-    public int getPenalty() {
-        return penalty;
+    public int getPositionPenalty() {
+        return positionPenalty;
     }
 
     public int getAstronautRequirement() {
@@ -37,15 +41,28 @@ public class AbandonedStation extends Card{
     }
 
     @Override
-    public void effect(Model model, State currentState) {
-        //WIP
+    public void effect(EffectContext ctx) {
+        Player target = ctx.getTarget();
+        Cardboard cardboard = ctx.getCardboard();
+        ArrayList<Pair<CargoHold, Color>> boxes = ctx.getBoxes();
+
+        for(Pair<CargoHold, Color> box : boxes){
+            CargoHold currentCargoHold = box.getKey();
+            Color boxToInsert = box.getValue();
+            HashMap<Color, Integer> temp = new HashMap<>();
+            temp.put(boxToInsert, 1);
+
+            currentCargoHold.addGoods(temp);
+        }
+
+        cardboard.decrementPosition(target.getUsername(), positionPenalty);
     }
 
     @Override
     public String toString() {
         return "AbandonedStation: " +
                 "astronautRequirement=" + astronautRequirement +
-                ", penalty=" + penalty +
+                ", positionPenalty=" + positionPenalty +
                 ", reward=" + reward +
                 super.toString();
     }

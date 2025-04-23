@@ -35,7 +35,7 @@ class FixErrorsStateTest {
     private void buildShips(){
         TileDeck tileDeck = TileDeck.getInstance();
 
-        Board board = new Board(Color.GREEN);
+        Board board = new Board(Color.GREEN, MatchType.LEVEL_TWO);
         board.addComponent(
                 tileDeck.getTile("/Images/Tiles/GT-new_tiles_16_for web4"),
                 7, 8, 0

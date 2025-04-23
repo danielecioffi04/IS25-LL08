@@ -8,6 +8,7 @@ public class Engine extends Tile{
     private final CannonEngineType type;
     private Direction direction = Direction.UP;
     private final int power;
+    private boolean active;
     /**
      * Engine's constructor
      *
@@ -56,6 +57,14 @@ public class Engine extends Tile{
         else if(this.getRotation() == 270){
             this.direction = Direction.RIGHT;
         }
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     @Override

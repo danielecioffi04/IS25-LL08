@@ -1,14 +1,14 @@
 package it.polimi.galaxytrucker.Model.Game;
 
-import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
-import it.polimi.galaxytrucker.Model.Enums.Color;
-import it.polimi.galaxytrucker.Model.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
+import it.polimi.galaxytrucker.Model.Enums.*;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.EmptyCellException;
-import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidConnectorTypeException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidTileInsertionException;
 import it.polimi.galaxytrucker.Model.Tiles.*;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidCannonToActivate;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+import javafx.util.Pair;
 
 import java.util.ArrayList;
 
@@ -22,12 +22,14 @@ public class Board {
     private Tile reservingComponent1;
     private Tile reservingComponent2;
     private ArrayList<Tile> lostComponents;
+    private MatchType matchType;
 
     /**
      * Board constructor
      */
-    public Board(Color color) {
-        this.cells = new Tile[12][12];
+    public Board(Color color, MatchType matchType) {
+        this.matchType = matchType;
+        this.cells = new Tile[13][13];
         this.reservingComponent1 = null;
         this.reservingComponent2 = null;
         this.lostComponents = new ArrayList<>();
@@ -184,7 +186,6 @@ public class Board {
      * @param tilesChecked list of already checked tiles
      * @return true or false
      */
-
     private boolean checkLostComponent(Tile t, ArrayList<Tile> tilesChecked) {
         if(t instanceof CentralCabin || t == null){
             return true;
@@ -307,36 +308,13 @@ public class Board {
         return this.lostComponents.size();
     }
 
-    /**
-     * counts the firepower of single cannons
-     * @return firepower
-     */
-    public double countSingleFirePower(){
-        double count = 0;
-        for(int i = 0; i < 12; i++){
-            for(int j = 0; j < 12; j++){
-                if(this.cells[i][j] instanceof Cannon && ((Cannon) this.cells[i][j]).getType() == CannonEngineType.SINGLE){
-                    count += ((Cannon) this.cells[i][j]).getFirepower();
-                }
+    private Pair<Integer, Integer> findRowCol(Tile tile){
+        for(int i=0 ; i<13 ; i++){
+            for(int j=0 ; j<13 ; j++){
+                if(this.cells[i][j] == tile) return new Pair<>(i, j);
             }
         }
-        return count;
-    }
-
-    /**
-     * counts the firepower of all the cannons combined
-     * @return firepower
-     */
-    public double countTotalFirePower(){
-        double count = countSingleFirePower();
-        for(int i = 0; i < 12; i++){
-            for(int j = 0; j < 12; j++){
-                if(this.cells[i][j] instanceof Cannon && ((Cannon) this.cells[i][j]).getType() == CannonEngineType.DOUBLE){
-                    count += ((Cannon)this.cells[i][j]).getFirepower();
-                }
-            }
-        }
-        return count;
+        return null;
     }
 
     /**
@@ -372,6 +350,101 @@ public class Board {
     }
 
     /**
+     * Activates an engine
+     */
+    public void activateEngine(BatteryComponent batteryComponent){
+        batteryComponent.decrementBatteries();
+
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof Engine && ((Engine) this.cells[i][j]).getType() == CannonEngineType.DOUBLE && !((Engine) this.cells[i][j]).isActive()){
+                    ((Engine) this.cells[i][j]).setActive(true);
+                }
+            }
+        }
+    }
+
+    /**
+     * Counts effective engine power (single + activated double engines)
+     * @return
+     */
+    public int countEffectiveEnginePower(){
+        int count = countSingleEnginePower();
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof Engine && ((Engine) this.cells[i][j]).getType() == CannonEngineType.DOUBLE && ((Engine) this.cells[i][j]).isActive()){
+                    count+= ((Engine) this.cells[i][j]).getPower();
+                    ((Engine) this.cells[i][j]).setActive(false);
+                }
+            }
+        }
+        return count;
+    }
+
+
+    /**
+     * counts the firepower of single cannons
+     * @return firepower
+     */
+    public double countSingleFirePower(){
+        double count = 0;
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof Cannon && ((Cannon) this.cells[i][j]).getType() == CannonEngineType.SINGLE){
+                    count += ((Cannon) this.cells[i][j]).getFirepower();
+                }
+            }
+        }
+        return count;
+    }
+
+    /**
+     * counts the firepower of all the cannons combined
+     * @return firepower
+     */
+    public double countTotalFirePower(){
+        double count = countSingleFirePower();
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof Cannon && ((Cannon) this.cells[i][j]).getType() == CannonEngineType.DOUBLE){
+                    count += ((Cannon)this.cells[i][j]).getFirepower();
+                }
+            }
+        }
+        return count;
+    }
+
+    /**
+     * Activates specified cannon with specified battery
+     * @param batteryComponent
+     * @param cannon
+     */
+    public void activateCannon(BatteryComponent batteryComponent, Cannon cannon){
+        batteryComponent.decrementBatteries();
+
+        if(cannon.getType() != CannonEngineType.DOUBLE) throw new InvalidCannonToActivate();
+
+        cannon.setActive(true);
+    }
+
+    /**
+     * Counts effective firepower (single + activated double cannons)
+     * @return
+     */
+    public double countEffectiveFirePower(){
+        double count = countSingleFirePower();
+        for(int i = 0; i < 12; i++){
+            for(int j = 0; j < 12; j++){
+                if(this.cells[i][j] instanceof Cannon && ((Cannon) this.cells[i][j]).getType() == CannonEngineType.DOUBLE && ((Cannon) this.cells[i][j]).isActive()){
+                    count += ((Cannon)this.cells[i][j]).getFirepower();
+                    ((Cannon) this.cells[i][j]).setActive(false);
+                }
+            }
+        }
+        return count;
+    }
+
+    /**
      * counts the ship's crew
      * @return count
      */
@@ -392,7 +465,6 @@ public class Board {
         }
         return count;
     }
-
 
     /**
      * checks if there are any batteries on the board
@@ -415,7 +487,7 @@ public class Board {
      * checks if there's a shield that protects the left side
      * @return true or false
      */
-    public boolean leftProtection(){
+    private boolean leftProtection(){
         for(int i = 0; i < 12; i++){
             for(int j = 0; j < 12; j++){
                 if(this.cells[i][j] instanceof Shield){
@@ -430,7 +502,7 @@ public class Board {
      * checks if there's a shield that protects the right side
      * @return true or false
      */
-    public boolean rightProtection(){
+    private boolean rightProtection(){
         for(int i = 0; i < 12; i++){
             for(int j = 0; j < 12; j++){
                 if(this.cells[i][j] instanceof Shield){
@@ -445,7 +517,7 @@ public class Board {
      * checks if there's a shield that protects the top side
      * @return true or false
      */
-    public boolean topProtection(){
+    private boolean topProtection(){
         for(int i = 0; i < 12; i++){
             for(int j = 0; j < 12; j++){
                 if(this.cells[i][j] instanceof Shield){
@@ -460,7 +532,7 @@ public class Board {
      * checks if there's a shield that protects the bottom side
      * @return true or false
      */
-    public boolean bottomProtection(){
+    private boolean bottomProtection(){
         for(int i = 0; i < 12; i++){
             for(int j = 0; j < 12; j++){
                 if(this.cells[i][j] instanceof Shield){
@@ -469,6 +541,69 @@ public class Board {
             }
         }
         return false;
+    }
+
+    /**
+     * Given a direction this method returns if the ship is protected
+     * @param dir direction from which the ship is hit
+     * @return whether the ship is protected or not
+     */
+    public boolean shieldProtection(Direction dir){
+        if(dir == Direction.LEFT) return leftProtection();
+        else if(dir == Direction.RIGHT) return rightProtection();
+        else if(dir == Direction.UP) return topProtection();
+        else return bottomProtection();
+    }
+
+    private Cannon findCannon(int trajectory, Direction direction){
+        Cannon foundDoubleCannon = null;
+        if(direction == Direction.UP || direction == Direction.DOWN){
+            for(int i=0 ; i<13 ; i++){
+                Tile temp = cells[i][trajectory];
+                if(temp instanceof Cannon && ((Cannon) temp).getShootingDirection() == direction){
+                    if(((Cannon) temp).getType() == CannonEngineType.SINGLE) return (Cannon) temp;
+                    else foundDoubleCannon = (Cannon) temp;
+                }
+            }
+        }
+        else{
+            for(int i=0 ; i<13 ; i++){
+                Tile temp = cells[trajectory][i];
+                if(temp instanceof Cannon && ((Cannon) temp).getShootingDirection() == direction){
+                    if(((Cannon) temp).getType() == CannonEngineType.SINGLE) return (Cannon) temp;
+                    else foundDoubleCannon = (Cannon) temp;
+                }
+            }
+        }
+        return foundDoubleCannon;
+    }
+
+    /**
+     * Given a direction this method returns the cannon that protects that trajectory
+     * @param trajectory
+     * @param direction
+     * @return
+     */
+    public Cannon cannonProtection(int trajectory, Direction direction){
+        if(direction == Direction.UP || direction == Direction.DOWN) return findCannon(trajectory, direction);
+        else{
+            if(this.matchType == MatchType.LEVEL_TWO){
+                Cannon firstRes = findCannon(trajectory-1, direction);
+                Cannon secondRes = findCannon(trajectory, direction);
+                Cannon thirdRes = findCannon(trajectory+1, direction);
+
+                if(firstRes != null && firstRes.getType() == CannonEngineType.SINGLE) return firstRes;
+                else if(secondRes != null && secondRes.getType() == CannonEngineType.SINGLE) return secondRes;
+                else if (thirdRes != null && thirdRes.getType() == CannonEngineType.SINGLE) return thirdRes;
+
+                if(firstRes != null) return firstRes;
+                else if(secondRes != null) return secondRes;
+                else return thirdRes;
+            }
+            else{
+                return findCannon(trajectory, direction);
+            }
+        }
     }
 
     /**
@@ -644,6 +779,91 @@ public class Board {
         }
 
         return count;
+    }
+
+    /**
+     * Finds the first tile that gets hit by meteor
+     * @param trajectory
+     * @param direction
+     * @return
+     */
+    public Tile findFirstHitTile(int trajectory, Direction direction){
+        switch(direction){
+            case Direction.LEFT:
+                for(int i=0 ; i<13 ; i++){
+                    if(cells[trajectory][i] != null) return cells[trajectory][i];
+                }
+                break;
+
+            case Direction.RIGHT:
+                for(int i=12 ; i>=0 ; i--){
+                    if(cells[trajectory][i] != null) return cells[trajectory][i];
+                }
+                break;
+
+            case Direction.UP:
+                for(int i=0 ; i<13 ; i++){
+                    if(cells[i][trajectory] != null) return cells[i][trajectory];
+                }
+                break;
+
+            case Direction.DOWN:
+                for(int i=12 ; i>=0 ; i--){
+                    if(cells[i][trajectory] != null) return cells[i][trajectory];
+                }
+                break;
+        }
+        return null; //no tile found
+    }
+
+    /**
+     * Method that returns the type of protection when meteor hits the ship
+     * @param trajectory from where (dice result)
+     * @param meteor type of meteor (meteor or asteroid) that hits the ship
+     * @return ProtectionType
+     */
+    public ProtectionType isTileProtected(int trajectory, Meteor meteor, Tile target){
+        if(meteor.getType() == MeteorType.ASTEROID && !meteor.isBig()){
+            if(target.getSide(meteor.getDirection()).getNumber() == 0) return ProtectionType.NOT_EXPOSED_CONNECTOR;
+            else if(shieldProtection(meteor.getDirection())) return ProtectionType.SHIELD;
+        }
+
+        if(meteor.getType() == MeteorType.ASTEROID && meteor.isBig()){
+            Cannon res = cannonProtection(trajectory, meteor.getDirection());
+            if(res == null) return ProtectionType.NOT_PROTECTED;
+            else if(res.getType() == CannonEngineType.SINGLE) return ProtectionType.SINGLE_CANNON;
+            else return ProtectionType.DOUBLE_CANNON;
+        }
+
+        if(meteor.getType() == MeteorType.METEOR && !meteor.isBig()){
+            if(shieldProtection(meteor.getDirection())) return ProtectionType.SHIELD;
+        }
+
+        return ProtectionType.NOT_PROTECTED;
+    }
+
+    public void meteorHit(int trajectory, Meteor meteor){
+        Tile target = findFirstHitTile(trajectory, meteor.getDirection());
+        Pair<Integer, Integer> rowCol = findRowCol(target);
+        int row = rowCol.getKey();
+        int col = rowCol.getValue();
+
+        ProtectionType protectionType = isTileProtected(trajectory, meteor, target);
+
+        if(protectionType == ProtectionType.NOT_PROTECTED){
+            destroyComponent(row, col);
+            return;
+        }
+
+        if(protectionType == ProtectionType.SHIELD || protectionType == ProtectionType.DOUBLE_CANNON){
+            boolean decision = false; //WIP - comunicazione con server per capire la decisione
+
+            if(!decision) destroyComponent(row, col);
+            else{
+                BatteryComponent batteryComponent = null; //WIP - comunicazione con server per scegliere batteria
+                batteryComponent.decrementBatteries();
+            }
+        }
     }
 }
 

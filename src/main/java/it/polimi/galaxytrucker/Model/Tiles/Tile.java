@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
+import it.polimi.galaxytrucker.Model.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidRotationException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
@@ -69,6 +70,13 @@ public abstract class Tile {
      */
     public Connector getBottom_side() {
         return bottom_side;
+    }
+
+    public Connector getSide(Direction dir){
+        if(dir == Direction.LEFT) return getLeft_side();
+        else if(dir == Direction.RIGHT) return getRight_side();
+        else if(dir == Direction.UP) return getTop_side();
+        else return getBottom_side();
     }
 
     /**

@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Model;
 
 import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
@@ -12,7 +13,7 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoardTest {
-    Board board = new Board(Color.GREEN);
+    Board board = new Board(Color.GREEN, MatchType.LEVEL_TWO);
 
     CentralCabin centralCabin = (CentralCabin) board.getCells()[7][7];
 
