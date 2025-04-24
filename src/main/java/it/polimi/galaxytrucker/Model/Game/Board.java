@@ -613,12 +613,18 @@ public class Board {
      * @return
      */
     public boolean checkPosition(int row, int col) {
-        boolean validCellCondition = row >= 5 && row <= 9 && col >= 4 && col <= 10
+        boolean validCellConditionLevelTwo = row >= 5 && row <= 9 && col >= 4 && col <= 10
                                         && (row != 5 || (col != 4 && col != 5 && col != 7 && col != 9 && col != 10))
                                         && (row != 6 || (col != 4 && col != 10))
                                         && (row != 9 || col != 7);
 
-        if(!validCellCondition) return false;
+        boolean validCellConditionLearning = row >= 5 && row <= 9 && col >= 5 && col <= 9
+                                            && (row != 5 || (col != 5 && col != 6 && col != 8 && col != 9))
+                                            && (row != 6 || (col != 5 && col != 9))
+                                            && (row != 9 || col != 7);
+
+        if(matchType == MatchType.LEVEL_TWO && !validCellConditionLevelTwo) return false;
+        if(matchType == MatchType.LEARNING && !validCellConditionLearning) return false;
 
         boolean connectedCell = this.cells[row+1][col] != null || this.cells[row][col+1] != null
                                 || this.cells[row-1][col] != null || this.cells[row][col-1] != null;
