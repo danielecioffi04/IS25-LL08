@@ -40,6 +40,11 @@ public class AbandonedStation extends Card{
         return reward;
     }
 
+    /**
+     * Effect that applies to only one player (target)
+     * Method receives context: target, cardboard, boxes to add and adds them to the ship
+     * @param ctx
+     */
     @Override
     public void effect(EffectContext ctx) {
         Player target = ctx.getTarget();
@@ -55,7 +60,7 @@ public class AbandonedStation extends Card{
             currentCargoHold.addGoods(temp);
         }
 
-        cardboard.decrementPosition(target.getUsername(), positionPenalty);
+        cardboard.decrementPosition(target.getUsername(), getPositionPenalty());
     }
 
     @Override

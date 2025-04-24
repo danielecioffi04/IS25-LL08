@@ -16,14 +16,12 @@ public class EffectContext {
     private Cardboard cardboard;
     private ArrayList<Pair<CentralCabin, Integer>> cabins;
     private ArrayList<Pair<CargoHold, Color>> boxes;
-    private Model model;
 
-    public EffectContext(Player target, Cardboard cardboard, ArrayList<Pair<CentralCabin, Integer>> cabins, ArrayList<Pair<CargoHold, Color>> boxes, Model model, int diceResult) {
+    public EffectContext(Player target, Cardboard cardboard, ArrayList<Pair<CentralCabin, Integer>> cabins, ArrayList<Pair<CargoHold, Color>> boxes) {
         this.target = target;
         this.cardboard = cardboard;
         this.cabins = cabins;
         this.boxes = boxes;
-        this.model = model;
     }
 
     public Player getTarget() {
