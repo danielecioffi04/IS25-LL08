@@ -58,10 +58,15 @@ public class CombatZone extends Card{
                         try {
                             currentCabin.decrementHumans();
                         } catch (NoHumanToRemoveException e) {
-                            Cabin cabin = ((Cabin) currentCabin);
-                            if(cabin.isYellowAlien()) cabin.removeYellowAlien();
-                            else if(cabin.isPurpleAlien()) cabin.removePurpleAlien();
-                            break;
+                            if(currentCabin instanceof Cabin ){
+                                Cabin cabin = ((Cabin) currentCabin);
+                                if(cabin.isYellowAlien()) cabin.removeYellowAlien();
+                                else if(cabin.isPurpleAlien()) cabin.removePurpleAlien();
+                            }
+                            else{
+                                throw new NoHumanToRemoveException();
+                            }
+                            //break;
                         }
                     }
                 }

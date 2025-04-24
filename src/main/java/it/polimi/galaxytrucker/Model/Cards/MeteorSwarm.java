@@ -8,6 +8,7 @@ import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class MeteorSwarm extends Card{
     private final ArrayList<Meteor> meteors;
@@ -19,7 +20,16 @@ public class MeteorSwarm extends Card{
 
     @Override
     public void effect(EffectContext ctx) {
+        Random rand = new Random();
+        int dice;
 
+        for(Meteor meteor : meteors) {
+            dice = rand.nextInt(11)+2;
+
+            for(Player target : ctx.getCardboard().getPlayers()){
+                target.getBoard().meteorHit(dice, meteor);
+            }
+        }
     }
 
     public ArrayList<Meteor> getMeteors() {

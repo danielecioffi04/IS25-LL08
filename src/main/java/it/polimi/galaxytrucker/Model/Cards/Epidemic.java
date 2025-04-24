@@ -18,7 +18,7 @@ public class Epidemic extends Card{
     @Override
     public void effect(EffectContext ctx) {
         for(Player target : ctx.getCardboard().getPlayers()){
-            ArrayList<Tile> occupiedCabins = new ArrayList<Tile>();
+            ArrayList<Tile> occupiedCabins = new ArrayList<>();
 
             for(int row = 5; row < 10; row++){
                 for(int col = 4; col < 11; col++){
