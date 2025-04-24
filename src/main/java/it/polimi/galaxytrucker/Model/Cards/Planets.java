@@ -6,6 +6,8 @@ import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
+import it.polimi.galaxytrucker.Model.Tiles.CargoHold;
+import javafx.util.Pair;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,9 +22,27 @@ public class Planets extends Card{
         this.positionPenalty = positionPenalty;
     }
 
+    /**
+     * Effect that applies to only one player
+     * Method receives context: target, boxes to add and adds them to the target's board
+     * @param ctx
+     */
     @Override
     public void effect(EffectContext ctx) {
+        Player target = ctx.getTarget();
+        Cardboard cardboard = ctx.getCardboard();
+        ArrayList<Pair<CargoHold, Color>> boxes = ctx.getBoxes();
 
+        for(Pair<CargoHold, Color> box : boxes){
+            CargoHold currentCargoHold = box.getKey();
+            Color boxToInsert = box.getValue();
+            HashMap<Color, Integer> temp = new HashMap<>();
+            temp.put(boxToInsert, 1);
+
+            currentCargoHold.addGoods(temp);
+        }
+
+        cardboard.decrementPosition(target.getUsername(), getPositionPenalty());
     }
 
     public ArrayList<HashMap<Color, Integer>> getBoxes() {

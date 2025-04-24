@@ -112,6 +112,11 @@ public class Cardboard {
         else this.leader = fourthPlayer;
     }
 
+    public void setLoser(Player p){
+        players.remove(p);
+        losers.add(p);
+    }
+
     /**
      * Converts StartingPoint to int
      * @param startingPoint

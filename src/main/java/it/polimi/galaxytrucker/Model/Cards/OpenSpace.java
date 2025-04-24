@@ -11,9 +11,23 @@ public class OpenSpace extends Card{
         super(learning, type, image, lvl);
     }
 
+    /**
+     * Effect that applies to every player.
+     * Every player increments his position by his enginePower
+     * @param ctx
+     */
     @Override
     public void effect(EffectContext ctx) {
-
+        Cardboard cardboard = ctx.getCardboard();
+        for(Player p : cardboard.getPlayers()){
+            String username = p.getUsername();
+            int steps = p.getBoard().countEffectiveEnginePower();
+            if(steps == 0){
+                cardboard.setLoser(p);
+                return;
+            }
+            cardboard.incrementPosition(username, steps);
+        }
     }
 
     @Override
