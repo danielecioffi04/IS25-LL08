@@ -1,8 +1,11 @@
-package it.polimi.galaxytrucker.Model.Game;
+package it.polimi.galaxytrucker.Model.Game.States;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
-import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
+import it.polimi.galaxytrucker.Model.Enums.StartingPoint;
+import it.polimi.galaxytrucker.Model.Game.Board;
+import it.polimi.galaxytrucker.Model.Game.Model;
+import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import org.junit.jupiter.api.Test;
 
@@ -96,7 +99,12 @@ class ShipBuildingStateTest {
 
         System.out.println("Board " + boardNumber+": ship ended! Flipping");
         ((it.polimi.galaxytrucker.Model.Game.States.ShipBuildingState) model.getCurrentState()).getHourglass().flip();
-        //model.setStartingPoint(username, 1);
+        StartingPoint startingPoint;
+        if(boardNumber == 0) startingPoint = StartingPoint.FIRST;
+        else if(boardNumber == 1) startingPoint = StartingPoint.SECOND;
+        else if(boardNumber == 2) startingPoint = StartingPoint.THIRD;
+        else startingPoint = StartingPoint.FOURTH;
+        model.getCardboard().insertPlayer(username, startingPoint);
         model.setBoard(username, board);
     }
 

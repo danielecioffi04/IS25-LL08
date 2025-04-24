@@ -31,7 +31,7 @@ public class ShipBuildingState extends State{
      */
     public boolean checkPlayerBoards() {
         for(Player p : getPlayers()){
-            if(p.getBoard() == null || p.getPosition() == -404) return false;
+            if(p.getBoard() == null || p.getPosition() == null) return false;
         }
         return true;
     }
