@@ -13,6 +13,12 @@
     -fx-cursor: hand;
 }
 
+.button-controls:hover{
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+
+}
+
 .button-discard{
     -fx-background-color: transparent;
     -fx-background-image: url('../../Images/GUIGameBoard/discard.png');
@@ -55,4 +61,18 @@
 .button-keep:hover{
     -fx-scale-x: 1.15;
     -fx-scale-y: 1.15;
+}
+
+.border-pane {
+    -fx-background-color: #533087;
+    -fx-background-radius: 10;
+}
+
+.scroll-pane {
+    -fx-background-color: #533087;
+}
+
+
+.border-pane-label{
+    -fx-effect: dropshadow(three-pass-box, rgb(53, 43, 85), 5, 0, 0, 5);
 }

@@ -11,7 +11,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 
 import java.io.InputStream;
 import java.net.URL;
@@ -33,6 +35,10 @@ public class GameBoardController implements Initializable {
     private Button myButtonRightArrow;
     @FXML
     private GridPane myGridPane2;
+    @FXML
+    private BorderPane myBorderPaneDiscardedTiles;
+    @FXML
+    private HBox myHBoxDiscardedTiles;
 
     private ImageView draggedTile = null;
     private double dragOffsetX, dragOffsetY;
@@ -40,12 +46,15 @@ public class GameBoardController implements Initializable {
     private ImageView selectedGridTile = null;
     private List<ImageView> lockedTiles = new ArrayList<>();
     private ImageView lastPlacedTile = null;
+    private ImageView selectedDiscardedTile = null;     //variable for manage discarded tiles in the scrollPane
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         setupTileDragAndDrop();
         setupGridTileDragAndDrop(myGridPane1);
         setupGridTileDragAndDrop(myGridPane2);
+
+        myBorderPaneDiscardedTiles.setVisible(false);
     }
 
     public void setupTileDragAndDrop() {
@@ -230,7 +239,7 @@ public class GameBoardController implements Initializable {
             selectedGridTile.setRotate((selectedGridTile.getRotate() + rotationIncrement) % 360);
         }
 
-        // if tile is tìin the current imageView, you can rotate it
+        // if tile is in the current imageView, you can rotate it
         else if (myImageCurrentTile.getImage() != null) {
             myImageCurrentTile.setRotate((myImageCurrentTile.getRotate() + rotationIncrement) % 360);
         }
@@ -266,6 +275,11 @@ public class GameBoardController implements Initializable {
         }
         return true;
     }
+
+
+
+
+    //              -       DISCARD         -
 
     public void handleDiscardButton(ActionEvent event){
         myImageCurrentTile.setImage(null);
@@ -303,5 +317,90 @@ public class GameBoardController implements Initializable {
             myImageCurrentTile.setRotate(0);
         }
     }
+
+
+
+
+
+
+    //              -   VIEW DISCARDED TILES    -
+    public void handleViewDiscardedTilesButton(ActionEvent event){
+        myBorderPaneDiscardedTiles.setVisible(true);
+        updateDiscardedTilesImages();
+    }
+
+    // METODO TEMPORANEOOOO : ottengo lista di nomi di tessere scartate
+    public List<String> getDiscardedCardsFromModel() {
+        List<String> discardedCardsName = List.of(
+                "GT-new_tiles_16_for web.jpg",
+                "GT-new_tiles_16_for web2.jpg",
+                "GT-new_tiles_16_for web3.jpg",
+                "GT-new_tiles_16_for web.jpg",
+                "GT-new_tiles_16_for web2.jpg",
+                "GT-new_tiles_16_for web3.jpg"
+        );
+        return discardedCardsName;
+    }
+
+    private void updateDiscardedTilesImages() {
+
+        List<String> discardedCards = getDiscardedCardsFromModel(); // Metodo da implementare da model
+
+        //clear HBox in case new tiles were discarded
+        myHBoxDiscardedTiles.getChildren().clear();
+
+        //add every image in the list returned by the model
+        for (String imageName : discardedCards) {
+            Image image = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/"+imageName));
+            ImageView imageView = new ImageView(image);
+            imageView.setFitWidth(160);
+            imageView.setFitHeight(160);
+            imageView.setPreserveRatio(true);
+            imageView.setUserData(imageName);       //memorize the image's name of the tile in the userData
+            imageView.setOnMouseClicked(this::handleDiscardedTileClick);    //initialize event's handler on the tile
+
+            myHBoxDiscardedTiles.getChildren().add(imageView);
+         }
+
+    }
+
+    public void handleDiscardedTileClick(MouseEvent event) {
+        ImageView clickedTile = (ImageView) event.getSource();
+
+        // when clicked on the same tile go back to normal opacity
+        if (clickedTile == selectedDiscardedTile) {
+            selectedDiscardedTile = null;
+            clickedTile.setOpacity(1.0);
+        } else {
+            // if it's not the first tile i clicked on, set the previous clicked tile to the normal opacity
+            if (selectedDiscardedTile != null) {
+                selectedDiscardedTile.setOpacity(1.0);
+            }
+
+            // update the new tile
+            selectedDiscardedTile = clickedTile;
+            clickedTile.setOpacity(0.7);
+        }
+    }
+
+
+    public void handleBackButton(ActionEvent event){
+        if (selectedDiscardedTile != null) {
+            String selectedImageName = (String) selectedDiscardedTile.getUserData();
+
+            myImageCurrentTile.setImage(selectedDiscardedTile.getImage());
+            myImageCurrentTile.setRotate(0);
+
+            System.out.println("Serveeeer update the list of discarded tile. there is no more" +selectedImageName );
+
+            selectedDiscardedTile.setOpacity(1.0);
+            selectedDiscardedTile = null;
+
+            selectedGridTile = null;    //must be null, in order to rotate it in the grid
+        }
+
+        myBorderPaneDiscardedTiles.setVisible(false);
+    }
+
 
 }
