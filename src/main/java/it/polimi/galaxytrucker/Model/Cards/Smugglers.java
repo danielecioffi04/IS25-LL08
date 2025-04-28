@@ -5,6 +5,8 @@ import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.Player;
+import it.polimi.galaxytrucker.Model.Tiles.CargoHold;
+import javafx.util.Pair;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,14 +14,14 @@ import java.util.HashMap;
 public class Smugglers extends Card{
     private final int firepowerRequirement;
     private final int boxPenalty;
-    private final int daysPenalty;
+    private final int positionPenalty;
     private final HashMap<Color, Integer> reward;
 
-    public Smugglers(CardLevel lvl, Boolean learning, CardType type, String image, int firepowerRequirement, int boxPenalty, int daysPenalty, HashMap<Color, Integer> reward) {
+    public Smugglers(CardLevel lvl, Boolean learning, CardType type, String image, int firepowerRequirement, int boxPenalty, int positionPenalty, HashMap<Color, Integer> reward) {
         super(learning, type, image, lvl);
         this.firepowerRequirement = firepowerRequirement;
         this.boxPenalty = boxPenalty;
-        this.daysPenalty = daysPenalty;
+        this.positionPenalty = positionPenalty;
         this.reward = reward;
     }
 
@@ -43,11 +45,45 @@ public class Smugglers extends Card{
     }
 
     private void applyPenalty(EffectContext ctx, ArrayList<Player> losers){
-        
+        for(Player target : losers){
+            int count = 2;
+
+            int goodsRemoved = target.getBoard().goodsToRemove(Color.RED, count);
+            count -= goodsRemoved;
+            if(count == 0){continue;}
+
+            goodsRemoved = target.getBoard().goodsToRemove(Color.YELLOW, count);
+            count -= goodsRemoved;
+            if(count == 0){continue;}
+
+            goodsRemoved = target.getBoard().goodsToRemove(Color.GREEN, count);
+            count -= goodsRemoved;
+            if(count == 0){continue;}
+
+            goodsRemoved = target.getBoard().goodsToRemove(Color.BLUE, count);
+            count -= goodsRemoved;
+            if(count == 0){continue;}
+
+            target.getBoard().removeBatteries(count);
+        }
     }
 
     private void applyReward(EffectContext ctx, Player winner){
+        ArrayList<Pair<CargoHold, Color>> boxes = ctx.getBoxes();
 
+        boolean winnerAccepted = true; //WIP
+        if(!winnerAccepted){return;}
+
+        for(Pair<CargoHold, Color> box : boxes){
+            CargoHold currentCargoHold = box.getKey();
+            Color boxToInsert = box.getValue();
+            HashMap<Color, Integer> temp = new HashMap<>();
+            temp.put(boxToInsert, 1);
+
+            currentCargoHold.addGoods(temp);
+        }
+
+        ctx.getCardboard().decrementPosition(winner, positionPenalty);
     }
 
     public HashMap<Color, Integer> getReward() {
@@ -62,8 +98,8 @@ public class Smugglers extends Card{
         return boxPenalty;
     }
 
-    public int getDaysPenalty() {
-        return daysPenalty;
+    public int getPositionPenalty() {
+        return positionPenalty;
     }
 
     @Override
@@ -71,7 +107,7 @@ public class Smugglers extends Card{
         return "Smugglers: " +
                 "firepowerRequirement=" + firepowerRequirement +
                 ", boxPenalty=" + boxPenalty +
-                ", daysPenalty=" + daysPenalty +
+                ", daysPenalty=" + positionPenalty +
                 ", reward=" + reward +
                 super.toString();
     }

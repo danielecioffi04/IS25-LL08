@@ -11,6 +11,7 @@ import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 import javafx.util.Pair;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * Ship board, it contains the cells where the components will be placed, the reserving components and
@@ -871,5 +872,45 @@ public class Board {
             }
         }
     }
+
+    public int goodsToRemove(Color colorToCheck, int goodsToRemove){
+        int goodsRemoved = 0;
+
+        for(int row = 5; row < 10; row++) {
+            if(goodsRemoved == goodsToRemove) break;
+
+            for (int col = 4; col < 11; col++) {
+                if(goodsRemoved == goodsToRemove) break;
+
+                if(this.cells[row][col] instanceof CargoHold){
+                    HashMap<Color, Integer> goods = ((CargoHold) this.cells[row][col]).getGoods();
+                    goods.forEach((color, count) -> {
+                        if(color == colorToCheck && count > 0){
+                            count--;  //--> comunicazione alla gui per togliere le immagini delle risorse che vengono rimosse
+                        }
+                    });
+                    goodsRemoved++;
+                }
+            }
+        }
+
+        return goodsRemoved;
+    }
+
+    public void removeBatteries(int batteriesToRemove){
+        int batteriesRemoved = 0;
+
+        for(int row = 5; row < 10; row++) {
+            if (batteriesRemoved == batteriesToRemove) return;
+            for (int col = 4; col < 11; col++) {
+                if(batteriesRemoved == batteriesToRemove) return;
+                if(this.cells[row][col] instanceof BatteryComponent && ((BatteryComponent) this.cells[row][col]).getN_batteries() > 0){
+                    ((BatteryComponent) this.cells[row][col]).decrementBatteries();
+                    batteriesRemoved++;
+                }
+            }
+        }
+    }
+
 }
 
