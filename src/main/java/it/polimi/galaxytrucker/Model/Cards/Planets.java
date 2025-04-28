@@ -42,7 +42,7 @@ public class Planets extends Card{
             currentCargoHold.addGoods(temp);
         }
 
-        cardboard.decrementPosition(target.getUsername(), getPositionPenalty());
+        cardboard.decrementPosition(target, getPositionPenalty());
     }
 
     public ArrayList<HashMap<Color, Integer>> getBoxes() {

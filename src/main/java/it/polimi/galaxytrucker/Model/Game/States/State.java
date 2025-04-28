@@ -2,7 +2,6 @@ package it.polimi.galaxytrucker.Model.Game.States;
 
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Model.Game.TileDeck;
 
 import java.util.ArrayList;
 
@@ -10,12 +9,10 @@ import java.util.ArrayList;
  * Abstract State class
  */
 public abstract class State {
-    private final Model context;
-    private ArrayList<Player> players;
+    private final Model model;
 
-    public State() {
-        this.context = Model.instance();
-        this.players = Model.instance().getPlayers();
+    public State(){
+        model = Model.instance();
     }
 
     /**
@@ -25,15 +22,11 @@ public abstract class State {
 
     /**
      * Activity that the current state needs to execute
-     * @return result of the activity
+     * @return result of the handleAction
      */
-    public abstract boolean activity();
+    public abstract boolean handleAction();
 
-    public ArrayList<Player> getPlayers() {
-        return players;
-    }
-
-    public Model getContext() {
-        return context;
+    public Model getModel() {
+        return model;
     }
 }

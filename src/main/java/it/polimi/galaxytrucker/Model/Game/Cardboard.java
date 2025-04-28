@@ -1,10 +1,8 @@
 package it.polimi.galaxytrucker.Model.Game;
 
-import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Enums.StartingPoint;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidStartingPoint;
-import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidUsernameException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.PlayerAlreadyInsertedInCardboardException;
 
 import java.util.ArrayList;
@@ -45,7 +43,7 @@ public class Cardboard {
         return instance;
     }
 
-    public ArrayList<Player> getPlayers() {
+    public ArrayList<Player> getOrderedPlayers() {
         players.sort(Comparator.comparingInt(
                 p -> (this.leader.getPosition() - p.getPosition() + 24) % 24
         ));
@@ -76,16 +74,15 @@ public class Cardboard {
      * Method that permits to insert a player in the cardboard. Accepted parameters are StartingPoint. FIRST , SECOND, THIRD, FOURTH
      * If player is already inserted PlayerAlreadyInsertedInCardboardException will be thrown
      * If we're trying to insert a player in an already occupied position then InvalidStartingPoint will be thrown
-     * @param username player to insert
+     * @param target player to insert
      * @param startingPoint where to insert player
      */
-    public void insertPlayer(String username, StartingPoint startingPoint){
-        if(findPlayer(username).getPosition() != null) throw new PlayerAlreadyInsertedInCardboardException();
+    public void insertPlayer(Player target, StartingPoint startingPoint){
+        if(target.getPosition() != null) throw new PlayerAlreadyInsertedInCardboardException();
 
         int integerStartingPoint = convertStartingPointToInteger(startingPoint);
         if(checkPosition(integerStartingPoint) == null){
-            Player player = findPlayer(username);
-            player.setPosition(integerStartingPoint);
+            target.setPosition(integerStartingPoint);
         }
         else throw new InvalidStartingPoint();
 
@@ -144,11 +141,10 @@ public class Cardboard {
 
     /**
      * Modifies player positions in cardboard and handles overtakes
-     * @param username player to move
+     * @param target player to move
      * @param steps steps to apply to the ship
      */
-    public void incrementPosition(String username, int steps){
-        Player target = findPlayer(username);
+    public void incrementPosition(Player target, int steps){
         boolean leader = (target == this.leader);
 
         for(int i=1 ; i<=steps ; i++){
@@ -172,11 +168,10 @@ public class Cardboard {
 
     /**
      * Modifies player positions and hamdles overtakes
-     * @param username player to move
+     * @param target player to move
      * @param steps steps to apply to the ship
      */
-    public void decrementPosition(String username, int steps){
-        Player target = findPlayer(username);
+    public void decrementPosition(Player target, int steps){
         boolean leader = (target == this.leader);
         boolean newLeaderChosen = false;
 
@@ -194,15 +189,6 @@ public class Cardboard {
             }
             target.decrementPosition(count+1, nPositions);
         }
-    }
-
-    private Player findPlayer(String username){
-        for(Player p : players){
-            if(p.getUsername().equals(username)){
-                return p;
-            }
-        }
-        throw new InvalidUsernameException();
     }
 
     /**

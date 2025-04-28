@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
+import it.polimi.galaxytrucker.Model.Game.States.FixErrorsState;
 import it.polimi.galaxytrucker.Model.Game.States.ShipBuildingState;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import org.junit.jupiter.api.Test;
@@ -47,10 +48,10 @@ class ModelTest {
             }
         });
 
-        model.getCurrentState().activity();
+        model.getCurrentState().handleAction();
         executor.shutdown();
         executor.awaitTermination(60, TimeUnit.SECONDS);
-        model.getCurrentState().nextState();
+        //model.getCurrentState().nextState();
 
         ExecutorService fixErrors = Executors.newCachedThreadPool();
         fixErrors.submit(()->{
@@ -60,7 +61,9 @@ class ModelTest {
                 throw new RuntimeException(e);
             }
         });
-        boolean res = model.getCurrentState().activity();
+        if(model.getCurrentState() instanceof FixErrorsState) System.out.println("errors state");
+        else System.out.println("ERROR");
+        boolean res = model.getCurrentState().handleAction();
         assertTrue(res);
     }
 
@@ -138,7 +141,7 @@ class ModelTest {
         System.out.println("Board " + username+": ship ended! Flipping");
         ((ShipBuildingState) model.getCurrentState()).getHourglass().flip();
         //model.setStartingPoint(username, 1);
-        model.setBoard(username, board);
+        model.setBoard(Model.instance().findPlayer(username), board);
     }
 
     void ship2(String username, Color color){
@@ -147,7 +150,7 @@ class ModelTest {
         System.out.println("Board " + username+": ship ended! Flipping");
         ((ShipBuildingState) model.getCurrentState()).getHourglass().flip();
         //model.setStartingPoint(username, 1);
-        model.setBoard(username, board);
+        model.setBoard(Model.instance().findPlayer(username), board);
     }
 
     void fixErrors(String username) throws InterruptedException {

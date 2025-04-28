@@ -5,7 +5,6 @@ import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 import it.polimi.galaxytrucker.Model.Enums.*;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Penalty;
 import it.polimi.galaxytrucker.Model.Game.Cardboard;
-import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Model.Tiles.Cabin;
 import it.polimi.galaxytrucker.Model.Tiles.CargoHold;
@@ -98,9 +97,9 @@ public class CombatZone extends Card{
 
         switch (penReq){
             case PenaltyRequirement.ASTRONAUTS:
-                target = cardboard.getPlayers().getFirst();
+                target = cardboard.getOrderedPlayers().getFirst();
                 min = target.getBoard().countShipCrew();
-                for(Player p : cardboard.getPlayers()){
+                for(Player p : cardboard.getOrderedPlayers()){
                     if(p.getBoard().countShipCrew() < min){
                         target = p;
                         min = target.getBoard().countShipCrew();
@@ -109,10 +108,10 @@ public class CombatZone extends Card{
                 break;
 
             case PenaltyRequirement.ENGINE_POWER:
-                target = cardboard.getPlayers().getFirst();
+                target = cardboard.getOrderedPlayers().getFirst();
                 min = target.getBoard().countEffectiveEnginePower();
 
-                for(Player p : cardboard.getPlayers()){
+                for(Player p : cardboard.getOrderedPlayers()){
                     if(p.getBoard().countEffectiveEnginePower() < min){
                         target = p;
                         min = target.getBoard().countEffectiveEnginePower();
@@ -121,9 +120,9 @@ public class CombatZone extends Card{
                 break;
 
             case PenaltyRequirement.FIREPOWER:
-                target = cardboard.getPlayers().getFirst();
+                target = cardboard.getOrderedPlayers().getFirst();
                 double minFP = target.getBoard().countEffectiveFirePower();
-                for(Player p : cardboard.getPlayers()){
+                for(Player p : cardboard.getOrderedPlayers()){
                     if(p.getBoard().countEffectiveFirePower() < minFP){
                         target = p;
                         minFP = target.getBoard().countEffectiveFirePower();

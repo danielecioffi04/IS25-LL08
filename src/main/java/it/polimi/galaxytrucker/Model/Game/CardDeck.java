@@ -146,6 +146,7 @@ public class CardDeck {
      * @return
      */
     public Card drawCard(){
+        if(travelDeck.size() == 0) return null;
         int randomIndex = randomGenerator.nextInt(travelDeck.size());
         Card result = travelDeck.get(randomIndex);
 

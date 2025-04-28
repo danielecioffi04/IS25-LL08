@@ -40,43 +40,43 @@ class CardboardTest {
     @Test
     @Order(1)
     void insertPlayer() {
-        cardboard.insertPlayer("Daniele", StartingPoint.FIRST);
+        cardboard.insertPlayer(model.findPlayer("Daniele"), StartingPoint.FIRST);
         assertEquals(0, model.findPlayer("Daniele").getPosition());
 
-        cardboard.insertPlayer("Chiara", StartingPoint.SECOND);
+        cardboard.insertPlayer(model.findPlayer("Chiara"), StartingPoint.SECOND);
         assertEquals(21, model.findPlayer("Chiara").getPosition());
 
         assertThrows(PlayerAlreadyInsertedInCardboardException.class, () -> {
-            cardboard.insertPlayer("Chiara", StartingPoint.SECOND);
+            cardboard.insertPlayer(Model.instance().findPlayer("Chiara"), StartingPoint.SECOND);
         });
 
-        cardboard.insertPlayer("K", StartingPoint.THIRD);
+        cardboard.insertPlayer(model.findPlayer("K"), StartingPoint.THIRD);
         assertEquals(19, model.findPlayer("K").getPosition());
 
         assertThrows(InvalidStartingPoint.class, ()->{
-            cardboard.insertPlayer("Galimba", StartingPoint.THIRD);
+            cardboard.insertPlayer(model.findPlayer("Galimba"), StartingPoint.THIRD);
         });
 
-        cardboard.insertPlayer("Galimba", StartingPoint.FOURTH);
+        cardboard.insertPlayer(model.findPlayer("Galimba"), StartingPoint.FOURTH);
         assertEquals(18, model.findPlayer("Galimba").getPosition());
     }
 
     @Test
     @Order(2)
     void incrementPosition() {
-        cardboard.incrementPosition("Daniele", 2);
+        cardboard.incrementPosition(model.findPlayer("Daniele"), 2);
         assertEquals(2, model.findPlayer("Daniele").getPosition());
         assertEquals(cardboard.getLeader(), model.findPlayer("Daniele"));
 
-        cardboard.incrementPosition("Chiara", 3);
+        cardboard.incrementPosition(model.findPlayer("Chiara"), 3);
         assertEquals(0, model.findPlayer("Chiara").getPosition());
         assertEquals(cardboard.getLeader(), model.findPlayer("Daniele"));
 
-        cardboard.incrementPosition("Chiara", 3);
+        cardboard.incrementPosition(model.findPlayer("Chiara"), 3);
         assertEquals(4, model.findPlayer("Chiara").getPosition());
         assertEquals(cardboard.getLeader(), model.findPlayer("Chiara"));
 
-        cardboard.incrementPosition("Galimba", 10);
+        cardboard.incrementPosition(model.findPlayer("galimba"), 10);
         assertEquals(7, model.findPlayer("Galimba").getPosition());
         assertEquals(cardboard.getLeader(), model.findPlayer("Galimba"));
     }
@@ -84,31 +84,31 @@ class CardboardTest {
     @Test
     @Order(3)
     void decrementPosition() {
-        cardboard.decrementPosition("Galimba", 4);
+        cardboard.decrementPosition(model.findPlayer("Galimba"), 4);
         assertEquals(1, model.findPlayer("Galimba").getPosition());
         assertEquals(cardboard.getLeader(), model.findPlayer("Chiara"));
     }
 
     @Test
     @Order(4)
-    void getPlayers(){
-        cardboard.getPlayers();
+    void getOrderedPlayers(){
+        cardboard.getOrderedPlayers();
         cardboard.printPlayerPositions();
         System.out.println("\n");
-        assertEquals(cardboard.getLeader(), cardboard.getPlayers().getFirst());
+        assertEquals(cardboard.getLeader(), cardboard.getOrderedPlayers().getFirst());
 
-        cardboard.incrementPosition("Galimba", 5);
-        cardboard.getPlayers();
+        cardboard.incrementPosition(model.findPlayer("Galimba"), 5);
+        cardboard.getOrderedPlayers();
         cardboard.printPlayerPositions();
         System.out.println("\n");
-        assertEquals(cardboard.getLeader(), cardboard.getPlayers().getFirst());
+        assertEquals(cardboard.getLeader(), cardboard.getOrderedPlayers().getFirst());
 
-        cardboard.incrementPosition("Galimba", 16);
-        cardboard.getPlayers();
+        cardboard.incrementPosition(model.findPlayer("Galimba"), 16);
+        cardboard.getOrderedPlayers();
         cardboard.printPlayerPositions();
         System.out.println("\n");
-        assertEquals(cardboard.getLeader(), cardboard.getPlayers().getFirst());
-        assertFalse(cardboard.getPlayers().contains(model.findPlayer("K")));
+        assertEquals(cardboard.getLeader(), cardboard.getOrderedPlayers().getFirst());
+        assertFalse(cardboard.getOrderedPlayers().contains(model.findPlayer("K")));
         assertTrue(cardboard.getLosers().contains(model.findPlayer("K")));
     }
 }

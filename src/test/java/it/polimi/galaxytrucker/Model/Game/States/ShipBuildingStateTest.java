@@ -37,7 +37,7 @@ class ShipBuildingStateTest {
     }
 
     @Test
-    void activity() throws Exception {
+    void handleAction() throws Exception {
         ExecutorService executor = Executors.newCachedThreadPool();
         executor.submit(() -> {
             try {
@@ -47,7 +47,7 @@ class ShipBuildingStateTest {
             }
         });
         model.setCurrentState(new it.polimi.galaxytrucker.Model.Game.States.ShipBuildingState());
-        model.getCurrentState().activity();
+        model.getCurrentState().handleAction();
     }
 
     void createShips() throws InterruptedException {
@@ -104,8 +104,8 @@ class ShipBuildingStateTest {
         else if(boardNumber == 1) startingPoint = StartingPoint.SECOND;
         else if(boardNumber == 2) startingPoint = StartingPoint.THIRD;
         else startingPoint = StartingPoint.FOURTH;
-        model.getCardboard().insertPlayer(username, startingPoint);
-        model.setBoard(username, board);
+        model.getCardboard().insertPlayer(Model.instance().findPlayer(username), startingPoint);
+        model.setBoard(Model.instance().findPlayer(username), board);
     }
 
 

@@ -57,11 +57,11 @@ class FixErrorsStateTest {
                 6, 9, 0
         );
 
-        model.setBoard("Daniele", board);
+        model.setBoard(Model.instance().findPlayer("Daniele"), board);
     }
 
     @Test
-    void activity() {
+    void handleAction() {
         ExecutorService executor = Executors.newCachedThreadPool();
         executor.submit(() -> {
             try {
@@ -71,7 +71,7 @@ class FixErrorsStateTest {
             }
         });
 
-        boolean result = model.getCurrentState().activity();
+        boolean result = model.getCurrentState().handleAction();
 
         assertTrue(result);
     }

@@ -30,7 +30,7 @@ public class Slavers extends Card{
         Player winner = null;
         ArrayList<Player> losers = new ArrayList<>();
 
-        for(Player target : ctx.getCardboard().getPlayers()){
+        for(Player target : ctx.getCardboard().getOrderedPlayers()){
             if(target.getBoard().countEffectiveFirePower() > firepowerRequirement){
                 winner = target;
                 break;
@@ -78,7 +78,7 @@ public class Slavers extends Card{
         boolean winnerAccepted = true; //WIP
         if(winnerAccepted){
             winner.setCredits(winner.getCredits() + reward);
-            ctx.getCardboard().decrementPosition(winner.getUsername(), positionPenalty);
+            ctx.getCardboard().decrementPosition(winner, positionPenalty);
         }
     }
 

@@ -2,26 +2,23 @@ package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
-import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidUsernameException;
-import it.polimi.galaxytrucker.Model.Game.Exceptions.ShipsNotReadyException;
-import it.polimi.galaxytrucker.Model.Game.States.ShipBuildingState;
 import it.polimi.galaxytrucker.Model.Game.States.State;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * Contains all the logic of the game. Manages game phases, contains player data, current card to be played and so on
+ * Contains all the game data.
  */
 public class Model {
-    private State currentState = null;
     private static Model instance;
     private ArrayList<Player> players;
     private CardDeck cardDeck;
     private TileDeck tileDeck;
     private MatchType matchType;
     private Cardboard cardboard;
+    private State currentState;
 
     private Model(MatchType matchType, HashMap<String, Color> playerColors) {
         this.matchType = matchType;
@@ -53,11 +50,6 @@ public class Model {
         return instance;
     }
 
-    public void startGame(){
-        currentState = new ShipBuildingState();
-        currentState.activity();
-    }
-
     public ArrayList<Player> getPlayers() {
         return players;
     }
@@ -74,16 +66,16 @@ public class Model {
         return matchType;
     }
 
+    public Cardboard getCardboard() {
+        return cardboard;
+    }
+
     public State getCurrentState() {
         return currentState;
     }
 
     public void setCurrentState(State currentState) {
         this.currentState = currentState;
-    }
-
-    public Cardboard getCardboard() {
-        return cardboard;
     }
 
     public Player findPlayer(String username){
@@ -111,16 +103,10 @@ public class Model {
     /**
      * sets player's board once is ready or when time runs out. This method will be invoked by the Server class
      *
-     * @param username
+     * @param player
      * @param board
      */
-    public void setBoard(String username, Board board) throws InvalidUsernameException {
-        Player player = null;
-        for(Player p : players){
-            if(p.getUsername().equals(username)) player = p;
-        }
-
-        if(player == null) throw new InvalidUsernameException();
+    public void setBoard(Player player, Board board) throws InvalidUsernameException {
         player.setBoard(board);
     }
 }

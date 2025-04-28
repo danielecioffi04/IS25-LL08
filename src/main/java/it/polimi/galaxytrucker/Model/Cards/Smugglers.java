@@ -4,7 +4,6 @@ import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
-import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
 
 import java.util.ArrayList;
@@ -29,7 +28,7 @@ public class Smugglers extends Card{
         Player winner = null;
         ArrayList<Player> losers = new ArrayList<>();
 
-        for(Player target : ctx.getCardboard().getPlayers()){
+        for(Player target : ctx.getCardboard().getOrderedPlayers()){
             if(target.getBoard().countEffectiveFirePower() > firepowerRequirement){
                 winner = target;
                 break;

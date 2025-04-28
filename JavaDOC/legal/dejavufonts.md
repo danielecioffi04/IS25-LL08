@@ -2,14 +2,14 @@
 
 ### DejaVu License
 <pre>
-Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.
-Glyphs imported from Arev fonts are (c) Tavmjong Bah (see below)
+Fonts are (card) Bitstream (see below). DejaVu changes are in public domain.
+Glyphs imported from Arev fonts are (card) Tavmjong Bah (see below)
 
 
 Bitstream Vera Fonts Copyright
 ------------------------------
 
-Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is
+Copyright (card) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is
 a trademark of Bitstream, Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -56,7 +56,7 @@ org.
 Arev Fonts Copyright
 ------------------------------
 
-Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
+Copyright (card) 2006 by Tavmjong Bah. All Rights Reserved.
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of the fonts accompanying this license ("Fonts") and
@@ -103,15 +103,15 @@ from Tavmjong Bah. For further information, contact: tavmjong @ free
 
 TeX Gyre DJV Math
 -----------------
-Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.
+Fonts are (card) Bitstream (see below). DejaVu changes are in public domain.
 
 Math extensions done by B. Jackowski, P. Strzelczyk and P. Pianowski
 (on behalf of TeX users groups) are in public domain.
 
-Letters imported from Euler Fraktur from AMSfonts are (c) American
+Letters imported from Euler Fraktur from AMSfonts are (card) American
 Mathematical Society (see below).
 Bitstream Vera Fonts Copyright
-Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera
+Copyright (card) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera
 is a trademark of Bitstream, Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

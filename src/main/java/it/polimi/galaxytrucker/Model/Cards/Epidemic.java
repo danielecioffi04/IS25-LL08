@@ -3,7 +3,6 @@ package it.polimi.galaxytrucker.Model.Cards;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
-import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.NoHumanToRemoveException;
@@ -17,7 +16,7 @@ public class Epidemic extends Card{
 
     @Override
     public void effect(EffectContext ctx) {
-        for(Player target : ctx.getCardboard().getPlayers()){
+        for(Player target : ctx.getCardboard().getOrderedPlayers()){
             ArrayList<Tile> occupiedCabins = new ArrayList<>();
 
             for(int row = 5; row < 10; row++){

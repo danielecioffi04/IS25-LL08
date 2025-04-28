@@ -60,7 +60,7 @@ public class AbandonedStation extends Card{
             currentCargoHold.addGoods(temp);
         }
 
-        cardboard.decrementPosition(target.getUsername(), getPositionPenalty());
+        cardboard.decrementPosition(target, getPositionPenalty());
     }
 
     @Override

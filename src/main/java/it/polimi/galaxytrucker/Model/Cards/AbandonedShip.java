@@ -62,7 +62,7 @@ public class AbandonedShip extends Card{
             }
         }
 
-        cardboard.decrementPosition(target.getUsername(), getPositionPenalty());
+        cardboard.decrementPosition(target, getPositionPenalty());
     }
 
     @Override

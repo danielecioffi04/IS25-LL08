@@ -19,14 +19,13 @@ public class OpenSpace extends Card{
     @Override
     public void effect(EffectContext ctx) {
         Cardboard cardboard = ctx.getCardboard();
-        for(Player p : cardboard.getPlayers()){
-            String username = p.getUsername();
+        for(Player p : cardboard.getOrderedPlayers()){
             int steps = p.getBoard().countEffectiveEnginePower();
             if(steps == 0){
                 cardboard.setLoser(p);
                 return;
             }
-            cardboard.incrementPosition(username, steps);
+            cardboard.incrementPosition(p, steps);
         }
     }
 

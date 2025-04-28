@@ -4,7 +4,6 @@ import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
-import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
 
 import java.util.ArrayList;
@@ -26,7 +25,7 @@ public class MeteorSwarm extends Card{
         for(Meteor meteor : meteors) {
             dice = rand.nextInt(11)+2;
 
-            for(Player target : ctx.getCardboard().getPlayers()){
+            for(Player target : ctx.getCardboard().getOrderedPlayers()){
                 target.getBoard().meteorHit(dice, meteor);
             }
         }

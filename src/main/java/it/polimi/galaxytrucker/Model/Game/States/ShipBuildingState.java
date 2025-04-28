@@ -22,7 +22,7 @@ public class ShipBuildingState extends State{
      */
     @Override
     public void nextState() {
-        getContext().setCurrentState(new FixErrorsState());
+        getModel().setCurrentState(new FixErrorsState());
     }
 
     /**
@@ -30,7 +30,7 @@ public class ShipBuildingState extends State{
      * @return boolean value representing if the infos needed are ready or not
      */
     public boolean checkPlayerBoards() {
-        for(Player p : getPlayers()){
+        for(Player p : getModel().getPlayers()){
             if(p.getBoard() == null || p.getPosition() == null) return false;
         }
         return true;
@@ -42,12 +42,13 @@ public class ShipBuildingState extends State{
      *if they have not been sent within the hourglass time.
      */
     @Override
-    public boolean activity() {
+    public boolean handleAction() {
         Thread thread = new Thread(hourglass);
         thread.start();
 
         while(!checkPlayerBoards() && thread.isAlive()){} //Waits for hourglass to finish or ends when all boards are ready before time runs out
         System.out.println("ship phase ended!");
+        nextState();
         return checkPlayerBoards();
     }
 }
