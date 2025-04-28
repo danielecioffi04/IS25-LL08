@@ -4,6 +4,8 @@ import it.polimi.galaxytrucker.Model.Tiles.CargoHold;
 import it.polimi.galaxytrucker.Model.Tiles.NormalCargoHold;
 import it.polimi.galaxytrucker.Model.Tiles.SpecialCargoHold;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONCarhoHoldTypeException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -18,7 +20,7 @@ public class CargoHoldJSONParser {
     private static final JSONTokener tokener = new JSONTokener(CargoHoldJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
-    public static ArrayList<CargoHold> parse() throws Exception {
+    public static ArrayList<CargoHold> parse() throws JSONParsingException {
         ArrayList<CargoHold> cargoHolds = new ArrayList<>();
 
         JSONArray jsonCargos = root.getJSONArray("CargoHolds");
@@ -47,7 +49,7 @@ public class CargoHoldJSONParser {
                         n_slots,
                         (String)tileAttributes.get("image")
                 );
-            else throw new Exception("Invalid JSON type for CargoHold");
+            else throw new InvalidJSONCarhoHoldTypeException();
 
             cargoHolds.add(currentCargo);
         }

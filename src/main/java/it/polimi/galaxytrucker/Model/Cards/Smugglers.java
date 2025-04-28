@@ -1,10 +1,12 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
-import it.polimi.galaxytrucker.Enums.CardLevel;
-import it.polimi.galaxytrucker.Enums.CardType;
-import it.polimi.galaxytrucker.Enums.Color;
-import it.polimi.galaxytrucker.Enums.PenaltyRequirement;
+import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
+import it.polimi.galaxytrucker.Model.Enums.CardLevel;
+import it.polimi.galaxytrucker.Model.Enums.CardType;
+import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Game.Player;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Smugglers extends Card{
@@ -22,7 +24,29 @@ public class Smugglers extends Card{
     }
 
     @Override
-    public void effect() {
+    public void effect(EffectContext ctx) {
+        Player winner = null;
+        ArrayList<Player> losers = new ArrayList<>();
+
+        for(Player target : ctx.getCardboard().getOrderedPlayers()){
+            if(target.getBoard().countEffectiveFirePower() > firepowerRequirement){
+                winner = target;
+                break;
+            }
+            else if (target.getBoard().countEffectiveFirePower() < firepowerRequirement){
+                losers.add(target);
+            }
+        }
+
+        applyPenalty(ctx, losers);
+        applyReward(ctx, winner);
+    }
+
+    private void applyPenalty(EffectContext ctx, ArrayList<Player> losers){
+        
+    }
+
+    private void applyReward(EffectContext ctx, Player winner){
 
     }
 

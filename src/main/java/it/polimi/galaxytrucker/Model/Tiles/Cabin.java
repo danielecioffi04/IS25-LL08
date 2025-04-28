@@ -1,6 +1,8 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
-import it.polimi.galaxytrucker.Enums.Color;
+import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.AlienAlreadyInCabinException;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.NoAlienException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public class Cabin extends CentralCabin{
@@ -15,7 +17,7 @@ public class Cabin extends CentralCabin{
      * @param bottom_side bottom side of the tile
      *
      */
-    public Cabin(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side, String image) throws Exception {
+    public Cabin(Connector right_side, Connector left_side, Connector top_side, Connector bottom_side, String image) {
         super(right_side, left_side, top_side, bottom_side, Color.WHITE, image);
         this.yellowAlien = false;
         this.purpleAlien = false;
@@ -29,31 +31,31 @@ public class Cabin extends CentralCabin{
         return purpleAlien;
     }
 
-    public void insertYellowAlien() throws Exception {
-        if(this.yellowAlien) throw new Exception("YellowAlien is already in cabin");
+    public void insertYellowAlien() throws AlienAlreadyInCabinException {
+        if(this.yellowAlien) throw new AlienAlreadyInCabinException();
 
         this.yellowAlien = true;
     }
 
-    public void insertPurpleAlien() throws Exception {
-        if(this.purpleAlien) throw new Exception("PurpleAlien is already in cabin");
+    public void insertPurpleAlien() throws AlienAlreadyInCabinException {
+        if(this.purpleAlien) throw new AlienAlreadyInCabinException();
         this.purpleAlien = true;
     }
 
-    public void removeYellowAlien() throws Exception {
+    public void removeYellowAlien() throws NoAlienException {
         if (this.yellowAlien) {
             this.yellowAlien = false;
         } else {
-            throw new Exception("Can't remove");
+            throw new NoAlienException();
         }
     }
 
-    public void removePurpleAlien() throws Exception {
+    public void removePurpleAlien() throws NoAlienException {
         if(this.purpleAlien){
             this.purpleAlien = false;
         }
         else{
-            throw new Exception("Can't remove");
+            throw new NoAlienException();
         }
     }
 

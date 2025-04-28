@@ -1,7 +1,9 @@
 package it.polimi.galaxytrucker.Model.Utils.TileParsers;
-import it.polimi.galaxytrucker.Enums.CannonEngineType;
+import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
 import it.polimi.galaxytrucker.Model.Tiles.Engine;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONCannonEngineTypeException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import org.json.*;
 
 import java.util.ArrayList;
@@ -14,7 +16,7 @@ public class EngineJSONParser{
     private static final JSONTokener tokener = new JSONTokener(EngineJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
-    public static ArrayList<Engine> parse() throws Exception {
+    public static ArrayList<Engine> parse() throws JSONParsingException {
         ArrayList<Engine> engines = new ArrayList<>();
 
         JSONArray jsonEngines = root.getJSONArray("Engines");
@@ -26,7 +28,7 @@ public class EngineJSONParser{
             CannonEngineType engineType;
             if(cannonStringType.equals("single")) engineType = CannonEngineType.SINGLE;
             else if(cannonStringType.equals("double")) engineType = CannonEngineType.DOUBLE;
-            else throw new Exception("Invalid CannonEngineType in Engines.JSON");
+            else throw new InvalidJSONCannonEngineTypeException();
 
             engines.add(new Engine(
                     new Connector((int)tileAttributes.get("right"), null),

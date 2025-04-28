@@ -1,7 +1,8 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
-import it.polimi.galaxytrucker.Enums.CannonEngineType;
-import it.polimi.galaxytrucker.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
+import it.polimi.galaxytrucker.Model.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidRotationException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 /**
@@ -12,6 +13,8 @@ public class Cannon extends Tile{
     private Direction shootingDirection = Direction.UP;
     private final int defaultFirepower;
     private double firepower;
+    private boolean active;
+
     /**
      * Cannon's constructor
      *
@@ -54,7 +57,7 @@ public class Cannon extends Tile{
     }
 
     @Override
-    public void setRotation(int rotation) throws Exception {
+    public void setRotation(int rotation) throws InvalidRotationException {
         super.setRotation(rotation);
 
        if(this.getRotation() == 0){
@@ -74,6 +77,14 @@ public class Cannon extends Tile{
             this.setFirepower((double) defaultFirepower/2);
             this.setShootingDirection(Direction.RIGHT);
         }
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     @Override

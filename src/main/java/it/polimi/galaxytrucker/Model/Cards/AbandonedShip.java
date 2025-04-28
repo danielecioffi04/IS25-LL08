@@ -1,6 +1,18 @@
 package it.polimi.galaxytrucker.Model.Cards;
-import it.polimi.galaxytrucker.Enums.CardLevel;
-import it.polimi.galaxytrucker.Enums.CardType;
+import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
+import it.polimi.galaxytrucker.Model.Enums.CardLevel;
+import it.polimi.galaxytrucker.Model.Enums.CardType;
+import it.polimi.galaxytrucker.Model.Game.Cardboard;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidEffectContextException;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.RequirementNotMetException;
+import it.polimi.galaxytrucker.Model.Game.Player;
+import it.polimi.galaxytrucker.Model.Tiles.Cabin;
+import it.polimi.galaxytrucker.Model.Tiles.CentralCabin;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.NoHumanToRemoveException;
+import javafx.util.Pair;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class AbandonedShip extends Card{
     private final int astronautRequirement;
@@ -27,8 +39,30 @@ public class AbandonedShip extends Card{
     }
 
     @Override
-    public void effect() {
+    public void effect(EffectContext ctx) {
+        Player target = ctx.getTarget();
+        ArrayList<Pair<CentralCabin, Integer>> cabins = ctx.getCabins();
+        Cardboard cardboard = ctx.getCardboard();
 
+        if(target == null || cabins == null || cardboard == null) throw new InvalidEffectContextException();
+
+        for(Pair<CentralCabin, Integer> pair : cabins){
+            CentralCabin currentCabin = pair.getKey();
+            int nCrewToRemove = pair.getValue();
+
+            for(int i=0 ; i<nCrewToRemove ; i++){
+                try {
+                    currentCabin.decrementHumans();
+                } catch (NoHumanToRemoveException e) {
+                    Cabin cabin = ((Cabin) currentCabin);
+                    if(cabin.isYellowAlien()) cabin.removeYellowAlien();
+                    else if(cabin.isPurpleAlien()) cabin.removePurpleAlien();
+                    break;
+                }
+            }
+        }
+
+        cardboard.decrementPosition(target, getPositionPenalty());
     }
 
     @Override

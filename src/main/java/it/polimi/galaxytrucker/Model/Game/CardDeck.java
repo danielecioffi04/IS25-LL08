@@ -1,15 +1,24 @@
 package it.polimi.galaxytrucker.Model.Game;
 
-import it.polimi.galaxytrucker.Enums.CardLevel;
-import it.polimi.galaxytrucker.Enums.MatchType;
+import it.polimi.galaxytrucker.Model.Enums.CardLevel;
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.CardDeckAlreadyCreatedException;
 import it.polimi.galaxytrucker.Model.Utils.CardParsers.*;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONCardLvlException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONDirectionException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
+import org.json.JSONException;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
 
+/**
+ * Class that contains all the data structures to create card deck used in the game
+ */
 public class CardDeck {
+    private static CardDeck instance = null;
     private final MatchType matchType;
     private ArrayList<Card> allCards;
     private ArrayList<Card> travelDeck;
@@ -22,9 +31,9 @@ public class CardDeck {
     /**
      * Initializes all the arrays and creates decks
      * @param matchType i.e. Learning or level two
-     * @throws Exception exception thrown if there are errors with JSONParsers
+     * @throws JSONParsingException exception thrown if there are errors with JSONParsers
      */
-    public CardDeck(MatchType matchType) throws Exception {
+    private CardDeck(MatchType matchType) throws JSONParsingException {
         this.matchType = matchType;
         allCards = new ArrayList<>();
         travelDeck = new ArrayList<>();
@@ -43,6 +52,17 @@ public class CardDeck {
         allCards.addAll(NoAttributesCard.getCards());
         setDecks();
         createDeck();
+        shuffle();
+    }
+
+    public static CardDeck createInstance(MatchType matchType) throws CardDeckAlreadyCreatedException {
+        if(instance == null) instance = new CardDeck(matchType);
+        else throw new CardDeckAlreadyCreatedException();
+        return instance;
+    }
+
+    public static CardDeck getInstance(){
+        return instance;
     }
 
     /**
@@ -57,6 +77,9 @@ public class CardDeck {
         }
     }
 
+    /**
+     * Creates piles and travelDeck by calling buildPiles() and createLevelTwoTravelDeck() (if matchType = 2)
+     */
     public void createDeck(){
         if(matchType == MatchType.LEVEL_TWO){
             buildPiles();
@@ -90,6 +113,9 @@ public class CardDeck {
         }
     }
 
+    /**
+     * Creates the travel deck for games with matchType = 2
+     */
     private void createLevelTwoTravelDeck(){
         Card pickedCard;
 
@@ -115,6 +141,22 @@ public class CardDeck {
         }
     }
 
+    /**
+     * Draws a random card from the travelDeck and then removes it
+     * @return
+     */
+    public Card drawCard(){
+        if(travelDeck.size() == 0) return null;
+        int randomIndex = randomGenerator.nextInt(travelDeck.size());
+        Card result = travelDeck.get(randomIndex);
+
+        travelDeck.remove(result);
+        return result;
+    }
+
+    /**
+     * Shuffles the decks
+     */
     public void shuffle(){
         Collections.shuffle(travelDeck);
     }

@@ -1,7 +1,8 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
-import it.polimi.galaxytrucker.Enums.CardLevel;
-import it.polimi.galaxytrucker.Enums.CardType;
+import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
+import it.polimi.galaxytrucker.Model.Enums.CardLevel;
+import it.polimi.galaxytrucker.Model.Enums.CardType;
 
 public abstract class Card {
     private final boolean learning;
@@ -38,7 +39,7 @@ public abstract class Card {
         this.consultable = consultable;
     }
 
-    public abstract void effect();
+    public abstract void effect(EffectContext ctx);
 
     public CardType getType() {
         return type;

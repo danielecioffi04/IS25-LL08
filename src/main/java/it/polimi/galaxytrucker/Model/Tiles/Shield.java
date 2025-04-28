@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidRotationException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public class Shield extends Tile{
@@ -7,6 +8,8 @@ public class Shield extends Tile{
     private boolean left_protected;
     private boolean top_protected;
     private boolean bottom_protected;
+    private boolean active;
+
     /**
      * Shield's constructor
      *
@@ -44,6 +47,14 @@ public class Shield extends Tile{
         return bottom_protected;
     }
 
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
     @Override
     public String toString() {
         return "Shield{" +
@@ -55,7 +66,7 @@ public class Shield extends Tile{
     }
 
     @Override
-    public void setRotation(int rotation) throws Exception {
+    public void setRotation(int rotation) throws InvalidRotationException {
         super.setRotation(rotation);
 
         if(rotation == 90){

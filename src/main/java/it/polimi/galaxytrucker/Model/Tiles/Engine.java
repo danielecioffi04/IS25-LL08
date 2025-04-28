@@ -1,13 +1,14 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
-import it.polimi.galaxytrucker.Enums.CannonEngineType;
-import it.polimi.galaxytrucker.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
+import it.polimi.galaxytrucker.Model.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
 public class Engine extends Tile{
     private final CannonEngineType type;
     private Direction direction = Direction.UP;
     private final int power;
+    private boolean active;
     /**
      * Engine's constructor
      *
@@ -41,7 +42,7 @@ public class Engine extends Tile{
      * @param rotation it's the angle of rotation
      */
     @Override
-    public void setRotation(int rotation) throws Exception {
+    public void setRotation(int rotation)  {
         super.setRotation(rotation);
 
         if(this.getRotation() == 0){
@@ -56,6 +57,14 @@ public class Engine extends Tile{
         else if(this.getRotation() == 270){
             this.direction = Direction.RIGHT;
         }
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     @Override

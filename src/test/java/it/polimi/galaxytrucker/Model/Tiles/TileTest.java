@@ -1,8 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
-import it.polimi.galaxytrucker.Enums.Color;
+import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 

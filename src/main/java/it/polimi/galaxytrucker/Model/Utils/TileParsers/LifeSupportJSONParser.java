@@ -1,8 +1,11 @@
 package it.polimi.galaxytrucker.Model.Utils.TileParsers;
 
-import it.polimi.galaxytrucker.Enums.Color;
+import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidConnectorTypeException;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidLifeSupportColorException;
 import it.polimi.galaxytrucker.Model.Tiles.LifeSupportSystem;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -17,7 +20,7 @@ public class LifeSupportJSONParser {
     private static final JSONTokener tokener = new JSONTokener(LifeSupportJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
-    public static ArrayList<LifeSupportSystem> parse() throws Exception {
+    public static ArrayList<LifeSupportSystem> parse() throws JSONParsingException {
         ArrayList<LifeSupportSystem> lifeSupports = new ArrayList<>();
 
         JSONArray jsonLifeSupports = root.getJSONArray("LifeSupports");
@@ -28,7 +31,7 @@ public class LifeSupportJSONParser {
             Color lifeSupportColor;
             if(jsonLifeSupports.getJSONObject(i).getString("color").equals("yellow")) lifeSupportColor = Color.YELLOW;
             else if(jsonLifeSupports.getJSONObject(i).getString("color").equals("purple")) lifeSupportColor = Color.PURPLE;
-            else throw new Exception("Invalid color for lifeSupportSystem");
+            else throw new InvalidLifeSupportColorException();
 
             LifeSupportSystem currentLifeSupport = new LifeSupportSystem(
                     new Connector((int) tileAttributes.get("right"), null),

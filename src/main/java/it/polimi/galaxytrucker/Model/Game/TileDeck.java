@@ -1,25 +1,105 @@
 package it.polimi.galaxytrucker.Model.Game;
 
+import it.polimi.galaxytrucker.Model.Game.Exceptions.TileDeckAlreadyCreatedException;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import it.polimi.galaxytrucker.Model.Utils.TileParsers.*;
 
+import java.sql.Array;
 import java.util.ArrayList;
+import java.util.Random;
 
+/**
+ * Class that contains all the data structures to create the tiles to be used in game
+ */
 public class TileDeck {
-    private ArrayList<Tile> tiles;
+    private static TileDeck instance;
+    private ArrayList<Tile> visibleTiles;
+    private ArrayList<Tile> hiddenTiles;
+    private Random randomGenerator = new Random();
 
-    public TileDeck() throws Exception {
-        tiles.addAll(BatteryJSONParser.parse());
-        tiles.addAll(CabinJSONParser.parse());
-        tiles.addAll(CannonJSONParser.parse());
-        tiles.addAll(CargoHoldJSONParser.parse());
-        tiles.addAll(EngineJSONParser.parse());
-        tiles.addAll(LifeSupportJSONParser.parse());
-        tiles.addAll(ShieldJSONParser.parse());
-        tiles.addAll(StructuralModuleJSONParser.parse());
+    private TileDeck() throws JSONParsingException {
+        visibleTiles = new ArrayList<>();
+        hiddenTiles = new ArrayList<>();
+
+        hiddenTiles.addAll(BatteryJSONParser.parse());
+        hiddenTiles.addAll(CabinJSONParser.parse());
+        hiddenTiles.addAll(CannonJSONParser.parse());
+        hiddenTiles.addAll(CargoHoldJSONParser.parse());
+        hiddenTiles.addAll(EngineJSONParser.parse());
+        hiddenTiles.addAll(LifeSupportJSONParser.parse());
+        hiddenTiles.addAll(ShieldJSONParser.parse());
+        hiddenTiles.addAll(StructuralModuleJSONParser.parse());
     }
 
-    public ArrayList<Tile> getTiles() {
-        return tiles;
+    public static TileDeck createInstance(){
+        if(instance == null) instance = new TileDeck();
+        else throw new TileDeckAlreadyCreatedException();
+        return instance;
+    }
+
+    public static TileDeck getInstance(){
+        return instance;
+    }
+
+    /**
+     * Returns a random tile, this method is used when the player takes a tile from the deck.
+     * Since the tile has been picked it also need to be set to visible=true and moved to the right arrayList
+     * @return random tile to be returned
+     */
+    public Tile getRandomTile(){
+        int randomIndex = randomGenerator.nextInt(hiddenTiles.size());
+        Tile result = hiddenTiles.get(randomIndex);
+        result.setVisible(true);
+
+        visibleTiles.add(result);
+        hiddenTiles.remove(result);
+
+        return result;
+    }
+
+    /**
+     * Returns tile having String tileImage as image path
+     * @param tileImage
+     * @return
+     */
+    public Tile getTile(String tileImage){
+        Tile res = null;
+        for(Tile t : hiddenTiles){
+            if(t.getImage().equals(tileImage)) res = t;
+        }
+        if(res == null){
+            for(Tile t : visibleTiles){
+                if(t.getImage().equals(tileImage)) res = t;
+            }
+        }
+
+        return res;
+    }
+
+    /**
+     * called when a tile is used in a Ship.
+     * When tile is used in a ship the tile needs to be removed from the visible (or hidden) tiles arrayList since it cannot be
+     * reused by other players
+     */
+    public void removeTile(Tile tile){
+        if(tile.isVisible()) visibleTiles.remove(tile);
+        else hiddenTiles.remove(tile);
+    }
+
+    /**
+     * Returns visibleTiles
+     * @return
+     */
+    public ArrayList<Tile> getVisibleTiles() {
+        return visibleTiles;
+    }
+
+    /**
+     * Returns hidden tiles
+     * @return
+     */
+    public ArrayList<Tile> getHiddenTiles() {
+        return hiddenTiles;
     }
 }

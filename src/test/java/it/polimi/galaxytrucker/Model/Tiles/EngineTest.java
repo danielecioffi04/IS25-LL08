@@ -1,7 +1,7 @@
 package it.polimi.galaxytrucker.Model.Tiles;
 
-import it.polimi.galaxytrucker.Enums.CannonEngineType;
-import it.polimi.galaxytrucker.Enums.Direction;
+import it.polimi.galaxytrucker.Model.Enums.CannonEngineType;
+import it.polimi.galaxytrucker.Model.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 import org.junit.jupiter.api.Test;
 

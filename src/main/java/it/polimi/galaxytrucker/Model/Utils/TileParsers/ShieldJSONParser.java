@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Model.Utils.TileParsers;
 
 import it.polimi.galaxytrucker.Model.Tiles.Shield;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -16,7 +17,7 @@ public class ShieldJSONParser {
     private static final JSONTokener tokener = new JSONTokener(ShieldJSONParser.class.getResourceAsStream(TileParser.getTilePath()));
     private static final JSONObject root = new JSONObject(tokener);
 
-    public static ArrayList<Shield> parse() throws Exception {
+    public static ArrayList<Shield> parse() throws JSONParsingException {
         ArrayList<Shield> shields = new ArrayList<>();
 
         JSONArray jsonShields = root.getJSONArray("Shields");
