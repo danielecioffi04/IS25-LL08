@@ -3,7 +3,6 @@ package it.polimi.galaxytrucker.Model.Game;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidUsernameException;
-import it.polimi.galaxytrucker.Model.Game.States.State;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,7 +17,6 @@ public class Model {
     private TileDeck tileDeck;
     private MatchType matchType;
     private Cardboard cardboard;
-    private State currentState;
 
     private Model(MatchType matchType, HashMap<String, Color> playerColors) {
         this.matchType = matchType;
@@ -68,14 +66,6 @@ public class Model {
 
     public Cardboard getCardboard() {
         return cardboard;
-    }
-
-    public State getCurrentState() {
-        return currentState;
-    }
-
-    public void setCurrentState(State currentState) {
-        this.currentState = currentState;
     }
 
     public Player findPlayer(String username){
