@@ -48,7 +48,8 @@ public class GameBoardController implements Initializable {
     private ImageView myImageCard2;
     @FXML
     private ImageView myImageCard3;
-
+    @FXML
+    private AnchorPane myAnchorPaneMissionCards;
 
     private ImageView draggedTile = null;
     private double dragOffsetX, dragOffsetY;
@@ -69,6 +70,7 @@ public class GameBoardController implements Initializable {
         setupGridTileDragAndDrop(myGridPane2);
 
         myBorderPaneDiscardedTiles.setVisible(false);
+        myAnchorPaneMissionCards.setVisible(false);
     }
 
     public void setupTileDragAndDrop() {
@@ -435,6 +437,7 @@ public class GameBoardController implements Initializable {
 
 
     public void viewMissionCards(ActionEvent event) {
+        myAnchorPaneMissionCards.setVisible(true);
         Button clickedButton = (Button) event.getSource();
 
         // if cards are visible and I re-clicked on the same block of mission cards, i make them invisible
@@ -444,6 +447,7 @@ public class GameBoardController implements Initializable {
             myImageCard3.setImage(null);
             missionCardsVisible = false;
             currentMissionButton = null;
+            myAnchorPaneMissionCards.setVisible(false);
             return;
         }
 
