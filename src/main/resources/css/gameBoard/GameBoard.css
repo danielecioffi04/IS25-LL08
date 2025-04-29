@@ -76,3 +76,14 @@
 .border-pane-label{
     -fx-effect: dropshadow(three-pass-box, rgb(53, 43, 85), 5, 0, 0, 5);
 }
+
+.button-mission-cards {
+    -fx-background-image: url('../../Images/GUIGameBoard/GT-cards_I_IT_0121_rotated.jpg');
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+
+.button-mission-cards:hover{
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}

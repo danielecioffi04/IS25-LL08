@@ -17,10 +17,7 @@ import javafx.scene.layout.HBox;
 
 import java.io.InputStream;
 import java.net.URL;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.ResourceBundle;
-import java.util.Random;
+import java.util.*;
 
 public class GameBoardController implements Initializable {
     @FXML
@@ -39,6 +36,19 @@ public class GameBoardController implements Initializable {
     private BorderPane myBorderPaneDiscardedTiles;
     @FXML
     private HBox myHBoxDiscardedTiles;
+    @FXML
+    private Button myButtonMissionCard1;
+    @FXML
+    private Button myButtonMissionCard2;
+    @FXML
+    private Button myButtonMissionCard3;
+    @FXML
+    private ImageView myImageCard1;
+    @FXML
+    private ImageView myImageCard2;
+    @FXML
+    private ImageView myImageCard3;
+
 
     private ImageView draggedTile = null;
     private double dragOffsetX, dragOffsetY;
@@ -46,7 +56,11 @@ public class GameBoardController implements Initializable {
     private ImageView selectedGridTile = null;
     private List<ImageView> lockedTiles = new ArrayList<>();
     private ImageView lastPlacedTile = null;
-    private ImageView selectedDiscardedTile = null;     //variable for manage discarded tiles in the scrollPane
+    private ImageView selectedDiscardedTile = null;     // variable for manage discarded tiles in the scrollPane
+    // variables for manage the view of mission cards
+    private Button currentMissionButton = null;
+    private boolean missionCardsVisible = false;
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -226,8 +240,13 @@ public class GameBoardController implements Initializable {
 
     public void rotateTile(ActionEvent event) {
         Button sourceButton = (Button) event.getSource();
-        double rotationIncrement = (sourceButton == myButtonLeftArrow) ? -90 : 90;
+        double rotationIncrement;
 
+        if (sourceButton == myButtonLeftArrow) {
+            rotationIncrement = -90;
+        } else {
+            rotationIncrement = 90;
+        }
         // if tile is in gridPane1 and is not blocked, you can rotate it
         if (selectedGridTile != null && selectedGridTile.getParent() == myGridPane1 &&
                 !lockedTiles.contains(selectedGridTile)) {
@@ -360,7 +379,7 @@ public class GameBoardController implements Initializable {
             imageView.setOnMouseClicked(this::handleDiscardedTileClick);    //initialize event's handler on the tile
 
             myHBoxDiscardedTiles.getChildren().add(imageView);
-         }
+        }
 
     }
 
@@ -384,7 +403,7 @@ public class GameBoardController implements Initializable {
     }
 
 
-    public void handleBackButton(ActionEvent event){
+    public void backButton(ActionEvent event){
         if (selectedDiscardedTile != null) {
             String selectedImageName = (String) selectedDiscardedTile.getUserData();
 
@@ -401,6 +420,64 @@ public class GameBoardController implements Initializable {
 
         myBorderPaneDiscardedTiles.setVisible(false);
     }
+
+
+
+    //          -   VIEW MISSION CARDS  -
+    // metodo TEMPORANEO che dovrà essere implementato da model : mi restituisce l'arrayList di immagini delle mission cards
+    public String[] getMissionCards(int CardsBlockNum) {
+        return new String[]{
+                "/Images/GUIGameBoard/GT-cards_II_IT_01.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_012.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_013.jpg",  // block 0
+                "/Images/GUIGameBoard/GT-cards_II_IT_014.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_01.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_012.jpg",     // block 1
+                "/Images/GUIGameBoard/GT-cards_II_IT_013.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_014.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_01.jpg"      // block 2
+        };
+    }
+
+
+    public void viewMissionCards(ActionEvent event) {
+        Button clickedButton = (Button) event.getSource();
+
+        // if cards are visible and I re-clicked on the same block of mission cards, i make them invisible
+        if (missionCardsVisible && clickedButton == currentMissionButton) {
+            myImageCard1.setImage(null);
+            myImageCard2.setImage(null);
+            myImageCard3.setImage(null);
+            missionCardsVisible = false;
+            currentMissionButton = null;
+            return;
+        }
+
+        // else, visualize the cards
+        int baseIndex = 0;
+
+        if (clickedButton == myButtonMissionCard1) {
+            baseIndex = 0;
+        } else if (clickedButton == myButtonMissionCard2) {
+            baseIndex = 3;
+        } else if (clickedButton == myButtonMissionCard3) {
+            baseIndex = 6;
+        }
+
+        String[] listMissionCards = getMissionCards(0);
+
+        Image image0 = new Image(getClass().getResourceAsStream(listMissionCards[baseIndex]));
+        Image image1 = new Image(getClass().getResourceAsStream(listMissionCards[baseIndex + 1]));
+        Image image2 = new Image(getClass().getResourceAsStream(listMissionCards[baseIndex + 2]));
+
+        myImageCard1.setImage(image0);
+        myImageCard2.setImage(image1);
+        myImageCard3.setImage(image2);
+
+        // update the state of visibility of the cards
+        missionCardsVisible = true;
+        currentMissionButton = clickedButton;
+    }
+
+
+
+
+
+
 
 
 }
