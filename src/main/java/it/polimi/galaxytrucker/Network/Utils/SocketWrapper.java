@@ -7,7 +7,6 @@ import java.util.Scanner;
 /**
  * SocketWrapper, contains socket and I/O streams
  */
-
 public class SocketWrapper {
     private Socket socket;
     private ObjectOutputStream out;

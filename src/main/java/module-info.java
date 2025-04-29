@@ -8,7 +8,6 @@ module it.polimi.galaxytrucker {
     requires java.sql;
 
     opens it.polimi.galaxytrucker to javafx.fxml;
-    opens it.polimi.galaxytrucker.Model to javafx.fxml;
     exports it.polimi.galaxytrucker.Model.Tiles;
     exports it.polimi.galaxytrucker.Model.Tiles.Exceptions;
     exports it.polimi.galaxytrucker.Model.Cards;
@@ -20,6 +19,8 @@ module it.polimi.galaxytrucker {
     exports it.polimi.galaxytrucker.Model.Game;
     exports it.polimi.galaxytrucker.Model.Game.Exceptions;
     opens it.polimi.galaxytrucker.Model.Game to javafx.fxml;
-    exports it.polimi.galaxytrucker.Network;
-    opens it.polimi.galaxytrucker.Network to javafx.fxml;
+    exports it.polimi.galaxytrucker.Network.Client;
+    exports it.polimi.galaxytrucker.Network.Server;
+    exports it.polimi.galaxytrucker.Network.Utils;
+    exports it.polimi.galaxytrucker;
 }

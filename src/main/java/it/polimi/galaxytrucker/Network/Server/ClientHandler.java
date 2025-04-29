@@ -1,59 +1,76 @@
 package it.polimi.galaxytrucker.Network.Server;
 
-import it.polimi.galaxytrucker.Network.Utils.RequestHandler;
+import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Network.Utils.DataObject;
+import it.polimi.galaxytrucker.Network.Utils.MessageIO;
 import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
+import it.polimi.galaxytrucker.Utils.ColorParser;
 
 import java.io.IOException;
-import java.io.ObjectOutputStream;
-import java.util.HashMap;
-import java.util.Map;
+import java.net.Socket;
 
-public class ClientHandler implements Runnable, RequestHandler {
-    private int clientNumber;
-    private SocketWrapper socketWrapper;
-    private final Map<String, Runnable> voidMethodMap;
+public class ClientHandler implements Runnable, MessageIO {
+    private final Server server;
+    private final int ID;
+    private String username;
+    private Color color;
+    private final SocketWrapper socketWrapper;
 
-    public ClientHandler(SocketWrapper socketWrapper, int clientNumber){
-        this.socketWrapper = socketWrapper;
-        this.clientNumber = clientNumber;
-        voidMethodMap = new HashMap<>();
+    public ClientHandler(Server server, int ID, Socket socket) {
+        this.server = server;
+        this.ID = ID;
+        this.socketWrapper = new SocketWrapper(socket);
     }
 
-    /**
-     * Handles client requests
-     */
-    @Override
-    public void run() {
-        System.out.println("Client #"+ clientNumber + ": running");
-        ObjectOutputStream out = socketWrapper.getOut();
-
-        //Activate client
-        try {
-            out.writeUTF("request:initializeSendRequestExecutor");
-            out.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        messageListener(this);
+    public Server getServer() {
+        return server;
     }
 
-    public void handleResponse(String response){
-        System.out.println("Client #" + clientNumber +": "+response);
+    public int getID() {
+        return ID;
     }
 
-    public int getClientNumber() {
-        return clientNumber;
+    public String getUsername() {
+        return username;
     }
 
-    public void setClientNumber(int clientNumber) {
-        this.clientNumber = clientNumber;
-    }
-
-    public Map<String, Runnable> getVoidMethodMap() {
-        return voidMethodMap;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public SocketWrapper getSocketWrapper() {
         return socketWrapper;
+    }
+
+    public Color getColor() {
+        return color;
+    }
+
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
+    public void receiveUserInfo() throws IOException {
+        String username = receiveString(socketWrapper);
+        String color = receiveString(socketWrapper);
+
+        boolean usernameCondition = server.checkUsername(username);
+        boolean colorCondition = server.checkColor(color);
+
+        if(usernameCondition && colorCondition){
+            sendString(socketWrapper, "ok");
+            return;
+        }
+
+        if(!usernameCondition && !colorCondition) sendString(socketWrapper, "Username and color already taken");
+        else if(!usernameCondition) sendString(socketWrapper, "Username already taken");
+        else sendString(socketWrapper, "Color already taken");
+    }
+
+    @Override
+    public void run() {
+        while(!Thread.interrupted()){
+            //Handle request
+        }
     }
 }
