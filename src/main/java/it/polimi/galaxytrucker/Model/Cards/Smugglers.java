@@ -46,7 +46,7 @@ public class Smugglers extends Card{
 
     private void applyPenalty(EffectContext ctx, ArrayList<Player> losers){
         for(Player target : losers){
-            int count = 2;
+            int count = this.boxPenalty;
 
             int goodsRemoved = target.getBoard().goodsToRemove(Color.RED, count);
             count -= goodsRemoved;
@@ -69,18 +69,18 @@ public class Smugglers extends Card{
     }
 
     private void applyReward(EffectContext ctx, Player winner){
-        ArrayList<Pair<CargoHold, Color>> boxes = ctx.getBoxes();
-
         boolean winnerAccepted = true; //WIP
         if(!winnerAccepted){return;}
 
-        for(Pair<CargoHold, Color> box : boxes){
-            CargoHold currentCargoHold = box.getKey();
-            Color boxToInsert = box.getValue();
-            HashMap<Color, Integer> temp = new HashMap<>();
-            temp.put(boxToInsert, 1);
+        for (HashMap.Entry<Color, Integer> entry : reward.entrySet()) {
 
-            currentCargoHold.addGoods(temp);
+            Color color = entry.getKey();
+            int count = entry.getValue();
+
+            while(count > 0){
+                winner.getBoard().placeGoods(color);
+                count--;
+            }
         }
 
         ctx.getCardboard().decrementPosition(winner, positionPenalty);

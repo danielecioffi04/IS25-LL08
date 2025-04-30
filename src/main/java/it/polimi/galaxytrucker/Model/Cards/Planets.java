@@ -30,19 +30,22 @@ public class Planets extends Card{
     @Override
     public void effect(EffectContext ctx) {
         Player target = ctx.getTarget();
-        Cardboard cardboard = ctx.getCardboard();
-        ArrayList<Pair<CargoHold, Color>> boxes = ctx.getBoxes();
+        int planet = ctx.getPlanet();
 
-        for(Pair<CargoHold, Color> box : boxes){
-            CargoHold currentCargoHold = box.getKey();
-            Color boxToInsert = box.getValue();
-            HashMap<Color, Integer> temp = new HashMap<>();
-            temp.put(boxToInsert, 1);
+        HashMap<Color, Integer> goods = boxes.get(planet);
 
-            currentCargoHold.addGoods(temp);
+        for (HashMap.Entry<Color, Integer> entry : goods.entrySet()) {
+
+            Color color = entry.getKey();
+            int count = entry.getValue();
+
+            while(count > 0){
+                target.getBoard().placeGoods(color);
+                count--;
+            }
         }
 
-        cardboard.decrementPosition(target, getPositionPenalty());
+        ctx.getCardboard().decrementPosition(target, positionPenalty);
     }
 
     public ArrayList<HashMap<Color, Integer>> getBoxes() {

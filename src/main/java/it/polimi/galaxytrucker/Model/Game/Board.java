@@ -790,9 +790,9 @@ public class Board {
 
     /**
      * Finds the first tile that gets hit by meteor
-     * @param trajectory
-     * @param direction
-     * @return
+     * @param trajectory trajectory of the meteor
+     * @param direction direction of the meteor
+     * @return the first tile to be hit by the meteor (null if there are no tiles)
      */
     public Tile findFirstHitTile(int trajectory, Direction direction){
         switch(direction){
@@ -849,6 +849,11 @@ public class Board {
         return ProtectionType.NOT_PROTECTED;
     }
 
+    /**
+     * this method manages meteors
+     * @param trajectory trajectory of the meteor
+     * @param meteor meteor
+     */
     public void meteorHit(int trajectory, Meteor meteor){
         Tile target = findFirstHitTile(trajectory, meteor.getDirection());
         Pair<Integer, Integer> rowCol = findRowCol(target);
@@ -873,6 +878,12 @@ public class Board {
         }
     }
 
+    /**
+     * this method removes goods from the ship of whoever loses to Smugglers
+     * @param colorToCheck color of the goods to remove
+     * @param goodsToRemove number of goods to remove
+     * @return it returns the number of goods removed
+     */
     public int goodsToRemove(Color colorToCheck, int goodsToRemove){
         int goodsRemoved = 0;
 
@@ -897,6 +908,36 @@ public class Board {
         return goodsRemoved;
     }
 
+    /**
+     * adds a box of goods to the board
+     * @param color color of the box to add
+     * @return true if the board is full, false if not
+     */
+    public void placeGoods(Color color){
+        for(int row = 5; row < 10; row++){
+            for(int col = 4; col < 11; col++){
+                Tile tile = this.cells[row][col];
+
+                if(color == Color.GREEN && tile instanceof CargoHold && ((CargoHold) tile).countGoods() < ((CargoHold) tile).getN_slots()){
+                    ((CargoHold) tile).addGood(color);
+                }
+
+                if(color == Color.RED && tile instanceof SpecialCargoHold && ((SpecialCargoHold) tile).countGoods() < ((SpecialCargoHold) tile).getN_slots()){
+                    ((SpecialCargoHold) tile).addGood(color);
+                }
+
+                if((color == Color.YELLOW || color == Color.BLUE) && tile instanceof NormalCargoHold &&
+                        ((NormalCargoHold)tile). countGoods() < ((NormalCargoHold)tile).getN_slots()){
+                    ((NormalCargoHold) tile).addGood(color);
+                }
+            }
+        }
+    }
+
+    /**
+     * this method remove batteries from the ship if there aren't enough boxes to remove
+     * @param batteriesToRemove number of batteries to remove
+     */
     public void removeBatteries(int batteriesToRemove){
         int batteriesRemoved = 0;
 

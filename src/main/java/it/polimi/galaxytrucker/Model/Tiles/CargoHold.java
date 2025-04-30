@@ -4,6 +4,7 @@ import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.IncompatibleCargoHoldElementException;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidGoodsToRemoveException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+import javafx.util.Pair;
 
 import java.util.HashMap;
 
@@ -33,7 +34,26 @@ public abstract class CargoHold extends Tile{
         return goods;
     }
 
-    public abstract void addGoods(HashMap<Color, Integer> goods) throws IncompatibleCargoHoldElementException;
+    //public abstract void addGoods(HashMap<Color, Integer> goods) throws IncompatibleCargoHoldElementException;
+
+    /**
+     * adds a single box of goods to the ship
+     * @param color good to add
+     * @throws IncompatibleCargoHoldElementException
+     */
+    public void addGood(Color color) throws IncompatibleCargoHoldElementException{
+        if(color != Color.GREEN){
+            throw new IncompatibleCargoHoldElementException();
+        }
+
+        if(this.countGoods() >= this.getN_slots()){
+            System.out.println("Full");
+        }
+        else{
+            if(getGoods().get(color) != null) getGoods().put(color, getGoods().get(color) + 1);
+            getGoods().putIfAbsent(color, 1);
+        }
+    };
 
     public void removeGoods(HashMap<Color, Integer> goods) {
         goods.forEach((color, count) -> {
