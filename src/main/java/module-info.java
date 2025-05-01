@@ -22,10 +22,10 @@ module it.polimi.galaxytrucker {
     opens it.polimi.galaxytrucker.Model.Game to javafx.fxml;
     opens it.polimi.galaxytrucker.Network to javafx.fxml;
     exports it.polimi.galaxytrucker;
-    exports it.polimi.galaxytrucker.client.gui.menu;
-    opens it.polimi.galaxytrucker.client.gui.menu to javafx.fxml;
-    exports it.polimi.galaxytrucker.client.gui.gameBoard;
-    opens it.polimi.galaxytrucker.client.gui.gameBoard to javafx.fxml;
+    exports it.polimi.galaxytrucker.GUI.menu;
+    opens it.polimi.galaxytrucker.GUI.menu to javafx.fxml;
+    exports it.polimi.galaxytrucker.GUI.gameBoard;
+    opens it.polimi.galaxytrucker.GUI.gameBoard to javafx.fxml;
     exports it.polimi.galaxytrucker.Network.Client;
     exports it.polimi.galaxytrucker.Network.Server;
     exports it.polimi.galaxytrucker.Network.Utils;

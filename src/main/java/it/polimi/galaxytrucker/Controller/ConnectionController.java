@@ -5,12 +5,11 @@ import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameReq
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
-import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
 import it.polimi.galaxytrucker.Utils.ColorParser;
-import it.polimi.galaxytrucker.View.GUI.Menu.LobbyInfo;
+import it.polimi.galaxytrucker.Utils.LobbyInfo;
 
 public class ConnectionController extends Controller{
     private static ConnectionController instance;

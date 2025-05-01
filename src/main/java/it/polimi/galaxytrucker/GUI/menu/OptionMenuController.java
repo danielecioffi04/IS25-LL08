@@ -1,4 +1,4 @@
-package it.polimi.galaxytrucker.client.gui.menu;
+package it.polimi.galaxytrucker.GUI.menu;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

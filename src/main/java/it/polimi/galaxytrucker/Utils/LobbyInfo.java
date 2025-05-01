@@ -1,4 +1,4 @@
-package it.polimi.galaxytrucker.View.GUI.Menu;
+package it.polimi.galaxytrucker.Utils;
 
 import java.io.Serializable;
 

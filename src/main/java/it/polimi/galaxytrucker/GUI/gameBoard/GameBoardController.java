@@ -1,4 +1,4 @@
-package it.polimi.galaxytrucker.client.gui.gameBoard;
+package it.polimi.galaxytrucker.GUI.gameBoard;
 
 import javafx.collections.ListChangeListener;
 import javafx.event.ActionEvent;

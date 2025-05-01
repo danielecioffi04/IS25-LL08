@@ -1,4 +1,4 @@
-package it.polimi.galaxytrucker.client.gui.menu;
+package it.polimi.galaxytrucker.GUI.menu;
 
 public class LobbyInfo {
     private int players = 0;

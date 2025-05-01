@@ -10,7 +10,7 @@ import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameRes
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 import it.polimi.galaxytrucker.Network.Server.Server;
 import it.polimi.galaxytrucker.Utils.ColorParser;
-import it.polimi.galaxytrucker.View.GUI.Menu.LobbyInfo;
+import it.polimi.galaxytrucker.Utils.LobbyInfo;
 import org.junit.jupiter.api.*;
 
 import java.io.IOException;
