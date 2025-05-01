@@ -1,15 +1,9 @@
 package it.polimi.galaxytrucker.Network.Client;
 
-import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
-import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.Request;
-import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
-import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
 import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
-import it.polimi.galaxytrucker.Utils.ColorParser;
-import it.polimi.galaxytrucker.View.GUI.Menu.LobbyInfo;
 
 import java.io.IOException;
 import java.net.Socket;

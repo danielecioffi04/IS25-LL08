@@ -4,7 +4,9 @@ import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.IsMatchReadyResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
@@ -101,5 +103,9 @@ public class ConnectionController extends Controller{
             }
             return new JoinGameResponse(true, joinGameResponseCause);
         }
+    }
+
+    public IsMatchReadyResponse isMatchReadyResponse(){
+        return new IsMatchReadyResponse(isMatchReady());
     }
 }
