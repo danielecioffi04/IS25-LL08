@@ -4,8 +4,6 @@ module it.polimi.galaxytrucker {
 
     requires org.controlsfx.controls;
     requires org.json;
-    requires java.smartcardio;
-    requires java.sql;
 
     opens it.polimi.galaxytrucker to javafx.fxml;
     opens it.polimi.galaxytrucker.Model to javafx.fxml;
@@ -22,4 +20,9 @@ module it.polimi.galaxytrucker {
     opens it.polimi.galaxytrucker.Model.Game to javafx.fxml;
     exports it.polimi.galaxytrucker.Network;
     opens it.polimi.galaxytrucker.Network to javafx.fxml;
+    exports it.polimi.galaxytrucker;
+    exports it.polimi.galaxytrucker.client.gui.menu;
+    opens it.polimi.galaxytrucker.client.gui.menu to javafx.fxml;
+    exports it.polimi.galaxytrucker.client.gui.gameBoard;
+    opens it.polimi.galaxytrucker.client.gui.gameBoard to javafx.fxml;
 }

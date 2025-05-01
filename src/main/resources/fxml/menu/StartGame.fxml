@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="myAnchorPaneStartGame" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="552.0" prefWidth="752.0" stylesheets="@../../css/menu/StartGame.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.client.gui.menu.StartGameController">
+   <children>
+      <ImageView fx:id="myImageAstronaut3" fitHeight="128.0" fitWidth="127.0" layoutX="-138.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../Images/GUIMenu/astronaut3.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="myImageGalaxyTrucker" fitHeight="302.0" fitWidth="532.0" layoutX="108.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../Images/GUIMenu/galaxy-trucker-title.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="myImageAstronaut1" fitHeight="122.0" fitWidth="120.0" layoutX="-112.0" layoutY="276.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../Images/GUIMenu/astronaut1.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="myImageAstronaut2" fitHeight="150.0" fitWidth="200.0" layoutX="756.0" layoutY="398.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../Images/GUIMenu/astronaut2.png" />
+         </image>
+      </ImageView>
+      <VBox fx:id="myVBox" alignment="CENTER" layoutX="255.0" layoutY="336.0" prefHeight="200.0" prefWidth="237.0" spacing="15.0">
+         <children>
+            <Button fx:id="myButtonNewGame" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNewGame" prefHeight="58.0" prefWidth="206.0" styleClass="rounded-button" text="NEW GAME" textAlignment="CENTER">
+               <font>
+                  <Font name="Impact" size="30.0" />
+               </font>
+            </Button>
+            <Button fx:id="myButtonJoin" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="rounded-button" text="JOIN" textAlignment="CENTER">
+               <font>
+                  <Font name="Impact" size="30.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

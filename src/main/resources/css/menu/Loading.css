@@ -1,0 +1,10 @@
+.root {
+    -fx-background-image: url('../../Images/GUIMenu/space-reverse.gif');
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+
+.label{
+    -fx-text-fill: white;
+}
+

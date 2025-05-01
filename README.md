@@ -19,7 +19,7 @@ GalaxyTrucker/
 │── src/
 │   ├── main/
 │   │   ├── java/it/polimi/galaxytrucker/
-│   │   │   ├── client/       # Implementazione Client (GUI/TUI)
+│   │   │   ├── it.polimi.galaxytrucker.client/       # Implementazione Client (GUI/TUI)
 │   │   │   ├── server/       # Implementazione Server
 │   │   │   ├── model/        # Logica del gioco (Model)
 │   │   │   ├── controller/   # Gestione della logica (Controller)
