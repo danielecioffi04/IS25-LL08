@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Network.Client;
 
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MessageAcknowledgement;
+import it.polimi.galaxytrucker.Network.Messages.MessageListener;
 import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
@@ -9,12 +10,15 @@ import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
 
 import java.io.IOException;
 import java.net.Socket;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Client implements NetworkIO {
     private final Map<String, CompletableFuture<Response>> pendingRequests;
+    private final List<MessageListener> listeners = new CopyOnWriteArrayList<>();
     private SocketWrapper socketWrapper;
 
     public Client(String hostname, int port) throws IOException {
@@ -48,6 +52,17 @@ public class Client implements NetworkIO {
         listener.start();
     }
 
+    public Response sendRequest(Request request) throws IOException, ClassNotFoundException {
+        CompletableFuture<Response> future = new CompletableFuture<>();
+        pendingRequests.put(request.getRequestID(), future);
+        sendRequest(this.socketWrapper, request);
+        return future.join();
+    }
+
+    public void addMessageListener(MessageListener listener) {
+        listeners.add(listener);
+    }
+
     private void handleResponse(Response response) {
         CompletableFuture<Response> future = pendingRequests.remove(response.getRequestID());
         if (future != null) {
@@ -60,12 +75,8 @@ public class Client implements NetworkIO {
     private void handleMessage(Message message) throws IOException {
         System.out.println("received message from server: "+message.toString());
         sendMessageAck(this.socketWrapper, new MessageAcknowledgement());
-    }
-
-    public Response sendRequest(Request request) throws IOException, ClassNotFoundException {
-        CompletableFuture<Response> future = new CompletableFuture<>();
-        pendingRequests.put(request.getRequestID(), future);
-        sendRequest(this.socketWrapper, request);
-        return future.join();
+        for (MessageListener listener : listeners) {
+            listener.onMessageReceived(message);
+        }
     }
 }

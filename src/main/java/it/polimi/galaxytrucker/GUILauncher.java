@@ -1,5 +1,7 @@
 package it.polimi.galaxytrucker;
 
+import it.polimi.galaxytrucker.GUI.menu.StartGameController;
+import it.polimi.galaxytrucker.Network.Client.Client;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -9,19 +11,28 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class GUILauncher extends Application {
+    private static String hostname;
+    private static int port;
+
     @Override
     public void start(Stage stage) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource("/fxml/gameBoard/GameBoard.fxml"));   //first class to get displayed
-        Scene sceneStartGame = new Scene(root);     //first scene: StartGame
+        Client client = new Client(hostname, port);
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/StartGame.fxml"));
+        Parent root = loader.load();
+
+        StartGameController controller = loader.getController();
+        controller.setClient(client);
+
+        Scene sceneStartGame = new Scene(root);
         stage.setScene(sceneStartGame);
-
         stage.setResizable(false);
-
         stage.show();
-
     }
 
     public static void main(String[] args) {
+        hostname = args[0];
+        port = Integer.parseInt(args[1]);
         launch();
     }
 }

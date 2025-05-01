@@ -1,4 +1,7 @@
 package it.polimi.galaxytrucker.GUI.menu;
+import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Messages.MessageListener;
 import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -16,7 +19,8 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class StartGameController implements Initializable{
+public class StartGameController implements Initializable, MessageListener {
+    private Client client;
     private Stage stage;
     private Scene scene;
     private Parent root;
@@ -83,6 +87,17 @@ public class StartGameController implements Initializable{
 
     }
 
+    public Client getClient() {
+        return client;
+    }
 
+    public void setClient(Client client) {
+        this.client = client;
+        client.addMessageListener(this);
+    }
 
+    @Override
+    public void onMessageReceived(Message message) {
+        //Handlersg
+    }
 }
