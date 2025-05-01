@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Network.Client;
 
 import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Messages.MessageAcknowledgement;
 import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
@@ -56,8 +57,9 @@ public class Client implements NetworkIO {
         }
     }
 
-    private void handleMessage(Message message){
-        
+    private void handleMessage(Message message) throws IOException {
+        System.out.println("received message from server: "+message.toString());
+        sendMessageAck(this.socketWrapper, new MessageAcknowledgement());
     }
 
     public Response sendRequest(Request request) throws IOException, ClassNotFoundException {

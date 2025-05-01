@@ -1,4 +1,6 @@
 package it.polimi.galaxytrucker.Network.Messages;
 
-public abstract class Message {
+import java.io.Serializable;
+
+public abstract class Message implements Serializable {
 }

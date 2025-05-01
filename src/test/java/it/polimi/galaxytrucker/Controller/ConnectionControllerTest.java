@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
@@ -79,7 +80,7 @@ class ConnectionControllerTest {
 
     @Test
     @Order(4)
-    void joinGame2() throws IOException, ClassNotFoundException {
+    void joinGame2() throws IOException, ClassNotFoundException, InterruptedException {
         c3 = new Client(hostname, port);
         String username = "Daniele";
         String color = "Yellow";
@@ -87,5 +88,7 @@ class ConnectionControllerTest {
         JoinGameResponse response = (JoinGameResponse) c3.sendRequest(new JoinGameRequest(username, ColorParser.parseString(color)));
         assertFalse(response.isOk());
         assertEquals(response.getCause(), JoinGameResponseCause.FULL);
+
+        server.broadcastMessage(new LobbyReadyMessage());
     }
 }

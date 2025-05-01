@@ -1,6 +1,8 @@
 package it.polimi.galaxytrucker.Network.Server;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Messages.MessageAcknowledgement;
 import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
@@ -8,18 +10,22 @@ import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
 
 import java.io.IOException;
 import java.net.Socket;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
-public class ClientHandler implements Runnable, NetworkIO {
+public class ClientHandler implements NetworkIO {
     private final Server server;
     private final int ID;
+    private final SocketWrapper socketWrapper;
     private String username;
     private Color color;
-    private final SocketWrapper socketWrapper;
+    private CompletableFuture<Boolean> currentFuture;
 
     public ClientHandler(Server server, int ID, Socket socket) {
         this.server = server;
         this.ID = ID;
         this.socketWrapper = new SocketWrapper(socket);
+        startListenerThread();
     }
 
     public Server getServer() {
@@ -50,36 +56,46 @@ public class ClientHandler implements Runnable, NetworkIO {
         this.color = color;
     }
 
-    public boolean sendMessage(Request request) throws IOException {
-        sendRequest(this.socketWrapper, request);
-        return receiveBoolean(this.socketWrapper);
+    public boolean sendMessage(Message message) throws IOException {
+        if(currentFuture != null) return false;
+
+        sendMessage(this.socketWrapper, message);
+        currentFuture = new CompletableFuture<>();
+
+        currentFuture.orTimeout(1, TimeUnit.SECONDS)
+                .exceptionally(ex -> {
+                    System.err.println("Timeout ended: " + ex);
+                    return false;
+                });
+
+        return currentFuture.join();
     }
 
-    @Override
-    public void run() {
-        try {
-            while (true) {
-                try {
-                    Request request = receiveRequest(this.socketWrapper);
-                    if (request == null) {
-                        // Null indicates the client disconnected or an error occurred
-                        break;
-                    }
-                    Response response = request.handle(this);
-                    sendResponse(this.socketWrapper, response);
-                } catch (IOException | ClassNotFoundException e) {
-                    System.err.println("Error while handling client request: " + e.getMessage());
-                    break; // Exit loop on exception
-                }
-            }
-        } finally {
-            // Ensure cleanup resources on disconnection
+    private void startListenerThread() {
+        Thread listener = new Thread(() -> {
             try {
-                System.out.println("Closing connection for client ID: " + this.ID);
-                this.socketWrapper.getSocket().close();
-            } catch (IOException e) {
-                System.err.println("Error closing socket for client ID: " + this.ID + " - " + e.getMessage());
+                while (true) {
+                    Object obj = receiveObject(this.socketWrapper);
+
+                    if (obj instanceof Request) {
+                        handleRequest((Request) obj);
+                    } else if (obj instanceof MessageAcknowledgement) {
+                        currentFuture.complete((true));
+                    } else {
+                        System.err.println("Unknown message received: " + obj);
+                    }
+                }
+            } catch (IOException | ClassNotFoundException e) {
+                e.printStackTrace();
             }
-        }
+        });
+
+        listener.setDaemon(true);
+        listener.start();
+    }
+
+    private void handleRequest(Request request) throws IOException {
+        Response response = request.handle(this);
+        sendResponse(this.socketWrapper, response);
     }
 }

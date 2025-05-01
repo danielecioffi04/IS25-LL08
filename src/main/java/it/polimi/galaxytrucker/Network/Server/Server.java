@@ -3,6 +3,8 @@ package it.polimi.galaxytrucker.Network.Server;
 import it.polimi.galaxytrucker.Controller.ConnectionController;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.LobbyReadyMessage;
+import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
 
 import java.io.IOException;
@@ -14,12 +16,10 @@ public class Server implements NetworkIO {
     private final ServerSocket serverSocket;
     private int currentId = 0;
     private static ArrayList<ClientHandler> clientHandlers;
-    private static ArrayList<Thread> clientThreads;
 
     public Server(int port) throws IOException {
         this.serverSocket = new ServerSocket(port);
         this.clientHandlers = new ArrayList<>();
-        this.clientThreads = new ArrayList<>();
         Thread acceptConnectionThread = new Thread(() -> {
             try {
                 acceptConnections();
@@ -37,9 +37,14 @@ public class Server implements NetworkIO {
             Socket socket = serverSocket.accept();
             ClientHandler clientHandler = new ClientHandler(this, currentId++, socket);
             clientHandlers.add(clientHandler);
-            Thread t = new Thread(clientHandler);
-            clientThreads.add(t);
-            t.start();
+        }
+    }
+
+    public void broadcastMessage(Message message) throws IOException {
+        for(ClientHandler c : clientHandlers){
+            System.out.println(c.getUsername());
+            boolean response = c.sendMessage(message);
+            if(!response) System.err.println("Client didn't receive the message");
         }
     }
 

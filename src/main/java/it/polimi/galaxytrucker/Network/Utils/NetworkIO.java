@@ -1,5 +1,7 @@
 package it.polimi.galaxytrucker.Network.Utils;
 
+import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Messages.MessageAcknowledgement;
 import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 
@@ -9,26 +11,21 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public interface NetworkIO {
-    default void sendObject(SocketWrapper socketWrapper, Object object) throws IOException {
+    default void sendMessage(SocketWrapper socketWrapper, Message message) throws IOException {
         ObjectOutputStream out = socketWrapper.getOut();
-        out.writeObject(object);
+        out.writeObject(message);
+        out.flush();
+    }
+
+    default void sendMessageAck(SocketWrapper socketWrapper, MessageAcknowledgement messageAck) throws IOException {
+        ObjectOutputStream out = socketWrapper.getOut();
+        out.writeObject(messageAck);
         out.flush();
     }
 
     default Object receiveObject(SocketWrapper socketWrapper) throws IOException, ClassNotFoundException {
         ObjectInputStream in = socketWrapper.getIn();
         return in.readObject();
-    }
-
-    default void sendBoolean(SocketWrapper socketWrapper, Boolean bool) throws IOException {
-        ObjectOutputStream out = socketWrapper.getOut();
-        out.writeBoolean(bool);
-        out.flush();
-    }
-
-    default Boolean receiveBoolean(SocketWrapper socketWrapper) throws IOException {
-        ObjectInputStream in = socketWrapper.getIn();
-        return in.readBoolean();
     }
 
     default void sendRequest(SocketWrapper socketWrapper, Request request) throws IOException {
