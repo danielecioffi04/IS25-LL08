@@ -34,12 +34,41 @@ public class Cabin extends CentralCabin{
     public void insertYellowAlien() throws AlienAlreadyInCabinException {
         if(this.yellowAlien) throw new AlienAlreadyInCabinException();
 
-        this.yellowAlien = true;
+        if(this.getLeft_side().getTile() instanceof LifeSupportSystem && ((LifeSupportSystem)this.getLeft_side().getTile()).getColor() == Color.YELLOW) {
+            this.yellowAlien = true;
+            return;
+        }
+        if(this.getRight_side().getTile() instanceof LifeSupportSystem && ((LifeSupportSystem)this.getRight_side().getTile()).getColor() == Color.YELLOW) {
+            this.yellowAlien = true;
+            return;
+        }
+        if(this.getTop_side().getTile() instanceof LifeSupportSystem && ((LifeSupportSystem)this.getTop_side().getTile()).getColor() == Color.YELLOW) {
+            this.yellowAlien = true;
+            return;
+        }
+        if(this.getBottom_side().getTile() instanceof LifeSupportSystem && ((LifeSupportSystem)this.getBottom_side().getTile()).getColor() == Color.YELLOW) {
+            this.yellowAlien = true;
+        }
     }
 
     public void insertPurpleAlien() throws AlienAlreadyInCabinException {
         if(this.purpleAlien) throw new AlienAlreadyInCabinException();
-        this.purpleAlien = true;
+
+        if(this.getLeft_side().getTile() instanceof LifeSupportSystem && ((LifeSupportSystem)this.getLeft_side().getTile()).getColor() == Color.PURPLE) {
+            this.purpleAlien = true;
+            return;
+        }
+        if(this.getRight_side().getTile() instanceof LifeSupportSystem && ((LifeSupportSystem)this.getRight_side().getTile()).getColor() == Color.PURPLE) {
+            this.purpleAlien = true;
+            return;
+        }
+        if(this.getTop_side().getTile() instanceof LifeSupportSystem && ((LifeSupportSystem)this.getTop_side().getTile()).getColor() == Color.PURPLE) {
+            this.purpleAlien = true;
+            return;
+        }
+        if(this.getBottom_side().getTile() instanceof LifeSupportSystem && ((LifeSupportSystem)this.getBottom_side().getTile()).getColor() == Color.PURPLE) {
+            this.purpleAlien = true;
+        }
     }
 
     public void removeYellowAlien() throws NoAlienException {

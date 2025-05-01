@@ -44,29 +44,14 @@ public class Slavers extends Card{
         applyReward(ctx, winner);
     }
 
-    //WIP
     private void applyPenalty(EffectContext ctx, ArrayList<Player> losers){
-        ArrayList<Pair<CentralCabin, Integer>> cabins = ctx.getCabins(); //BISOGNA CAPIRE COME GESTIRE LE CABINE CHE VENGONO SCELTE DAI PLAYER
+        ArrayList<Pair<CentralCabin, Integer>> cabins = ctx.getCabins();
 
-        //PROBABILE COMUNICAZIONE SERVER/CLIENT
-
-        for(Pair<CentralCabin, Integer> pair : cabins){
-            CentralCabin currentCabin = pair.getKey();
-            int nCrewToRemove = pair.getValue();
-
-            for(int i=0 ; i<nCrewToRemove ; i++){
-                try {
-                    currentCabin.decrementHumans();
-                } catch (NoHumanToRemoveException e) {
-                    if(currentCabin instanceof Cabin){
-                        Cabin cabin = ((Cabin) currentCabin);
-                        if(cabin.isYellowAlien()) cabin.removeYellowAlien();
-                        else if(cabin.isPurpleAlien()) cabin.removePurpleAlien();
-                    }
-                    else{
-                        throw new NoHumanToRemoveException();
-                    }
-                }
+        for(Player target : losers){
+            boolean hasAstronauts = true;
+            for (int i = 0; i < astronautPenalty; i++){
+                if(hasAstronauts){hasAstronauts = target.getBoard().removeCrew();}
+                else{break;}
             }
         }
     }
