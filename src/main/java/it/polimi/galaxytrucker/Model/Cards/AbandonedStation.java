@@ -48,19 +48,19 @@ public class AbandonedStation extends Card{
     @Override
     public void effect(EffectContext ctx) {
         Player target = ctx.getTarget();
-        Cardboard cardboard = ctx.getCardboard();
-        ArrayList<Pair<CargoHold, Color>> boxes = ctx.getBoxes();
 
-        for(Pair<CargoHold, Color> box : boxes){
-            CargoHold currentCargoHold = box.getKey();
-            Color boxToInsert = box.getValue();
-            HashMap<Color, Integer> temp = new HashMap<>();
-            temp.put(boxToInsert, 1);
+        for (HashMap.Entry<Color, Integer> entry : reward.entrySet()) {
 
-            currentCargoHold.addGoods(temp);
+            Color color = entry.getKey();
+            int count = entry.getValue();
+
+            while(count > 0){
+                target.getBoard().placeGoods(color);
+                count--;
+            }
         }
 
-        cardboard.decrementPosition(target, getPositionPenalty());
+        ctx.getCardboard().decrementPosition(target, positionPenalty);
     }
 
     @Override

@@ -21,6 +21,7 @@ public class SpecialCargoHold extends CargoHold{
         super(right_side, left_side, top_side, bottom_side, n_slots, image);
     }
 
+    /*
     @Override
     public void addGoods(HashMap<Color, Integer> goods) throws IncompatibleCargoHoldElementException {
         if(goods.containsKey(Color.BLUE) || goods.containsKey(Color.YELLOW)){
@@ -36,6 +37,27 @@ public class SpecialCargoHold extends CargoHold{
                 getGoods().put(color, count);
             }
         });
+    }
+    */
+
+    /**
+     * adds a single box of goods to the ship
+     * @param color good to add
+     * @throws IncompatibleCargoHoldElementException
+     */
+    @Override
+    public void addGood(Color color) throws IncompatibleCargoHoldElementException {
+        if (color == Color.YELLOW || color == Color.BLUE){
+            throw new IncompatibleCargoHoldElementException();
+        }
+
+        if(this.countGoods() >= this.getN_slots()){
+            System.out.println("Full");
+        }
+        else{
+            if(getGoods().get(color) != null) getGoods().put(color, getGoods().get(color) + 1);
+            getGoods().putIfAbsent(color, 1);
+        }
     }
 
     @Override

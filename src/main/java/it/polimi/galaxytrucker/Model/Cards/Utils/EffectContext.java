@@ -16,12 +16,14 @@ public class EffectContext {
     private Cardboard cardboard;
     private ArrayList<Pair<CentralCabin, Integer>> cabins;
     private ArrayList<Pair<CargoHold, Color>> boxes;
+    private int planet;
 
-    public EffectContext(Player target, Cardboard cardboard, ArrayList<Pair<CentralCabin, Integer>> cabins, ArrayList<Pair<CargoHold, Color>> boxes) {
+    public EffectContext(Player target, Cardboard cardboard, ArrayList<Pair<CentralCabin, Integer>> cabins, ArrayList<Pair<CargoHold, Color>> boxes, int planet) {
         this.target = target;
         this.cardboard = cardboard;
         this.cabins = cabins;
         this.boxes = boxes;
+        this.planet = planet;
     }
 
     public Player getTarget() {
@@ -54,5 +56,13 @@ public class EffectContext {
 
     public void setBoxes(ArrayList<Pair<CargoHold, Color>> boxes) {
         this.boxes = boxes;
+    }
+
+    public int getPlanet() {
+        return planet;
+    }
+
+    public void setPlanet(int planet) {
+        this.planet = planet;
     }
 }
