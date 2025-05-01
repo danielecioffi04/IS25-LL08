@@ -11,6 +11,7 @@ public class JoinGameRequest extends Request {
     private Color color;
 
     public JoinGameRequest(String username, Color color) {
+        super();
         this.username = username;
         this.color = color;
     }

@@ -10,6 +10,7 @@ public class ChooseDoubleCannonRequest extends Request {
     private String image;
 
     public ChooseDoubleCannonRequest(int row, int col, String image) {
+        super();
         this.row = row;
         this.col = col;
         this.image = image;

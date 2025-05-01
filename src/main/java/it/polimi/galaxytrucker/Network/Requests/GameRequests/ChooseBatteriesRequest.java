@@ -11,6 +11,7 @@ public class ChooseBatteriesRequest extends Request {
     private String image;
 
     public ChooseBatteriesRequest(int row, int col, String image) {
+        super();
         this.row = row;
         this.col = col;
         this.image = image;

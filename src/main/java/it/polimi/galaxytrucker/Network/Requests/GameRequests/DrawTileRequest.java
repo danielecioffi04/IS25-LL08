@@ -8,6 +8,7 @@ public class DrawTileRequest extends Request {
     private String image;
 
     public DrawTileRequest(String image) {
+        super();
         this.image = image;
     }
 

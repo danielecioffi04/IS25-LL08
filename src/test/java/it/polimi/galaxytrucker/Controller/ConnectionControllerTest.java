@@ -3,10 +3,8 @@ package it.polimi.galaxytrucker.Controller;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
-import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.IsMatchReadyRequest;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
-import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.IsMatchReadyResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 import it.polimi.galaxytrucker.Network.Server.Server;
@@ -55,9 +53,6 @@ class ConnectionControllerTest {
         assertTrue(ConnectionController.getInstance().isMatchCreated());
         assertTrue(Server.isUsernameTaken("Daniele"));
         assertTrue(Server.isColorTaken(ColorParser.parseString("yellow")));
-
-        IsMatchReadyResponse response1 = (IsMatchReadyResponse) c1.sendRequest(new IsMatchReadyRequest());
-        assertFalse(response1.isOk());
     }
 
     @Test
@@ -80,9 +75,6 @@ class ConnectionControllerTest {
         response = (JoinGameResponse) c2.sendRequest(new JoinGameRequest(username, ColorParser.parseString(color)));
         assertTrue(response.isOk());
         assertNull(response.getCause());
-
-        IsMatchReadyResponse response1 = (IsMatchReadyResponse) c2.sendRequest(new IsMatchReadyRequest());
-        assertTrue(response1.isOk());
     }
 
     @Test

@@ -9,6 +9,7 @@ public class DrawCardRequest extends Request {
     private Card card;
 
     public DrawCardRequest(Card card) {
+        super();
         this.card = card;
     }
 

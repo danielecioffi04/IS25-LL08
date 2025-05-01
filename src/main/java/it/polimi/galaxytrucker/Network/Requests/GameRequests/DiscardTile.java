@@ -6,6 +6,10 @@ import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
 public class DiscardTile extends Request {
 
+    public DiscardTile() {
+        super();
+    }
+
     @Override
     public Response handle(ClientHandler clientHandler) {
         return null;

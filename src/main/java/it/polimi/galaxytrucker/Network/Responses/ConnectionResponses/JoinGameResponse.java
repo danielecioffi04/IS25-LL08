@@ -7,7 +7,8 @@ public class JoinGameResponse extends Response {
     private boolean ok;
     private JoinGameResponseCause cause;
 
-    public JoinGameResponse(boolean ok, JoinGameResponseCause cause) {
+    public JoinGameResponse(String requestID, boolean ok, JoinGameResponseCause cause) {
+        super(requestID);
         this.ok = ok;
         this.cause = cause;
     }

@@ -5,6 +5,10 @@ import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
 public class DeclineRewardRequest extends Request {
+    public DeclineRewardRequest() {
+        super();
+    }
+
     @Override
     public Response handle(ClientHandler clientHandler) {
         return null;

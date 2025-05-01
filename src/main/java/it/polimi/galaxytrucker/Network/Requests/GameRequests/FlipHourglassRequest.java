@@ -6,6 +6,10 @@ import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
 public class FlipHourglassRequest extends Request {
 
+    public FlipHourglassRequest() {
+        super();
+    }
+
     @Override
     public Response handle(ClientHandler clientHandler) {
         return null;

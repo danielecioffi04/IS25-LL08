@@ -4,7 +4,6 @@ import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
-import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.IsMatchReadyResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
@@ -56,9 +55,11 @@ public class ConnectionController extends Controller{
 
     public CreateGameResponse createNewGame(ClientHandler clientHandler, CreateGameRequest createGameRequest){
         CreateGameResponse response;
-        if(matchCreated) response = new CreateGameResponse(false);
+        String requestID = createGameRequest.getRequestID();
+
+        if(matchCreated) response = new CreateGameResponse(requestID,false);
         else{
-            response = new CreateGameResponse(true);
+            response = new CreateGameResponse(requestID, true);
 
             this.currentPlayers++;
             this.maxPlayers = createGameRequest.getLobbyInfo().getPlayers();
@@ -76,22 +77,24 @@ public class ConnectionController extends Controller{
     }
 
     public JoinGameResponse joinGame(ClientHandler clientHandler, JoinGameRequest joinGameRequest){
-        if(!matchCreated) return new JoinGameResponse(false, JoinGameResponseCause.NO_LOBBY);
+        String requestID = joinGameRequest.getRequestID();
 
-        if(matchReady) return new JoinGameResponse(false, JoinGameResponseCause.FULL);
+        if(!matchCreated) return new JoinGameResponse(requestID, false, JoinGameResponseCause.NO_LOBBY);
+
+        if(matchReady) return new JoinGameResponse(requestID, false, JoinGameResponseCause.FULL);
 
         JoinGameResponseCause joinGameResponseCause = null;
         if(Server.isUsernameTaken(joinGameRequest.getUsername()) && Server.isColorTaken(joinGameRequest.getColor())){
             joinGameResponseCause = JoinGameResponseCause.USERNAME_AND_COLOR_TAKEN;
-            return new JoinGameResponse(false, joinGameResponseCause);
+            return new JoinGameResponse(requestID, false, joinGameResponseCause);
         }
         else if(Server.isUsernameTaken(joinGameRequest.getUsername())){
             joinGameResponseCause = JoinGameResponseCause.USERNAME_TAKEN;
-            return new JoinGameResponse(false, joinGameResponseCause);
+            return new JoinGameResponse(requestID, false, joinGameResponseCause);
         }
         else if(Server.isColorTaken(joinGameRequest.getColor())){
             joinGameResponseCause = JoinGameResponseCause.COLOR_TAKEN;
-            return new JoinGameResponse(false, joinGameResponseCause);
+            return new JoinGameResponse(requestID, false, joinGameResponseCause);
         }
         else {
             clientHandler.setUsername(joinGameRequest.getUsername());
@@ -101,11 +104,7 @@ public class ConnectionController extends Controller{
             if(currentPlayers == maxPlayers){
                 matchReady = true;
             }
-            return new JoinGameResponse(true, joinGameResponseCause);
+            return new JoinGameResponse(requestID, true, joinGameResponseCause);
         }
-    }
-
-    public IsMatchReadyResponse isMatchReadyResponse(){
-        return new IsMatchReadyResponse(isMatchReady());
     }
 }

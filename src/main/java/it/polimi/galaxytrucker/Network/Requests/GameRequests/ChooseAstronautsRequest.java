@@ -10,6 +10,7 @@ public class ChooseAstronautsRequest extends Request {
     private String image;
 
     public ChooseAstronautsRequest(int row, int col, String image) {
+        super();
         this.row = row;
         this.col = col;
         this.image = image;

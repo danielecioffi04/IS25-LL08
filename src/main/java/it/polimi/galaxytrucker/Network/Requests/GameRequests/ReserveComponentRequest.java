@@ -8,6 +8,7 @@ public class ReserveComponentRequest extends Request {
     private String image;
 
     public ReserveComponentRequest(String image) {
+        super();
         this.image = image;
     }
 

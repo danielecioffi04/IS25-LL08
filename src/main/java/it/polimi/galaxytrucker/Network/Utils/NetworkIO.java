@@ -9,6 +9,28 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public interface NetworkIO {
+    default void sendObject(SocketWrapper socketWrapper, Object object) throws IOException {
+        ObjectOutputStream out = socketWrapper.getOut();
+        out.writeObject(object);
+        out.flush();
+    }
+
+    default Object receiveObject(SocketWrapper socketWrapper) throws IOException, ClassNotFoundException {
+        ObjectInputStream in = socketWrapper.getIn();
+        return in.readObject();
+    }
+
+    default void sendBoolean(SocketWrapper socketWrapper, Boolean bool) throws IOException {
+        ObjectOutputStream out = socketWrapper.getOut();
+        out.writeBoolean(bool);
+        out.flush();
+    }
+
+    default Boolean receiveBoolean(SocketWrapper socketWrapper) throws IOException {
+        ObjectInputStream in = socketWrapper.getIn();
+        return in.readBoolean();
+    }
+
     default void sendRequest(SocketWrapper socketWrapper, Request request) throws IOException {
         ObjectOutputStream out = socketWrapper.getOut();
         out.writeObject(request);

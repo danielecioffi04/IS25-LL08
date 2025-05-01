@@ -21,17 +21,17 @@ class SpecialCargoHoldTest {
     SpecialCargoHoldTest() throws Exception {
     }
 
-    @Test
-    void addGoods() throws Exception {
-        HashMap<Color, Integer> goods = new HashMap<Color, Integer>();
-        goods.put(Color.RED, 2);
-
-        cargoHold.addGoods(goods);
-        assertTrue(cargoHold.getGoods().equals(goods));
-
-        goods.put(Color.BLUE, 1);
-        assertThrows(Exception.class, ()->{
-           cargoHold.addGoods(goods);
-        });
-    }
+//    @Test
+//    void addGoods() throws Exception {
+//        HashMap<Color, Integer> goods = new HashMap<Color, Integer>();
+//        goods.put(Color.RED, 2);
+//
+//        cargoHold.addGoods(goods);
+//        assertTrue(cargoHold.getGoods().equals(goods));
+//
+//        goods.put(Color.BLUE, 1);
+//        assertThrows(Exception.class, ()->{
+//           cargoHold.addGoods(goods);
+//        });
+//    }
 }

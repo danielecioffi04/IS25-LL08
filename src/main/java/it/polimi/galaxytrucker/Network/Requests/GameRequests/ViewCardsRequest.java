@@ -10,6 +10,7 @@ public class ViewCardsRequest extends Request {
     private ArrayList<String> images;
 
     public ViewCardsRequest(ArrayList<String> images) {
+        super();
         this.images = images;
     }
 

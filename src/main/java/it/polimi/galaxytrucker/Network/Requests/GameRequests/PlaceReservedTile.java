@@ -11,6 +11,7 @@ public class PlaceReservedTile extends Request {
     private String image;
 
     public PlaceReservedTile(String image, int rotation, int col, int row) {
+        super();
         this.image = image;
         this.rotation = rotation;
         this.col = col;

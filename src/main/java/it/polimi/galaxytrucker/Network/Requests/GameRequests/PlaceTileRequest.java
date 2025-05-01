@@ -11,6 +11,7 @@ public class PlaceTileRequest extends Request {
     private String image;
 
     public PlaceTileRequest(String image, int rotation, int col, int row) {
+        super();
         this.image = image;
         this.rotation = rotation;
         this.col = col;

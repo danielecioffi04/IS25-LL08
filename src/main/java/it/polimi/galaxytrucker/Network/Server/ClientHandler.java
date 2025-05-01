@@ -8,7 +8,6 @@ import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
 
 import java.io.IOException;
 import java.net.Socket;
-import java.util.ArrayList;
 
 public class ClientHandler implements Runnable, NetworkIO {
     private final Server server;
@@ -49,6 +48,11 @@ public class ClientHandler implements Runnable, NetworkIO {
 
     public void setColor(Color color) {
         this.color = color;
+    }
+
+    public boolean sendMessage(Request request) throws IOException {
+        sendRequest(this.socketWrapper, request);
+        return receiveBoolean(this.socketWrapper);
     }
 
     @Override

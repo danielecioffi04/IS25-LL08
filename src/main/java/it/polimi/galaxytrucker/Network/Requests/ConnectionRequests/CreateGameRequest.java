@@ -10,6 +10,7 @@ public class CreateGameRequest extends Request {
     private LobbyInfo lobbyInfo;
 
     public CreateGameRequest(LobbyInfo lobbyInfo) {
+        super();
         this.lobbyInfo = lobbyInfo;
     }
 
