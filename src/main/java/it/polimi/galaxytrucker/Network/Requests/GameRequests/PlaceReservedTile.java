@@ -1,6 +1,10 @@
-package it.polimi.galaxytrucker.Network.Client.Requests;
+package it.polimi.galaxytrucker.Network.Requests.GameRequests;
 
-public class PlaceReservedTile {
+import it.polimi.galaxytrucker.Network.Requests.Request;
+import it.polimi.galaxytrucker.Network.Responses.Response;
+import it.polimi.galaxytrucker.Network.Server.ClientHandler;
+
+public class PlaceReservedTile extends Request {
     private int row;
     private int col;
     private int rotation;
@@ -27,5 +31,10 @@ public class PlaceReservedTile {
 
     public String getImage() {
         return image;
+    }
+
+    @Override
+    public Response handle(ClientHandler clientHandler) {
+        return null;
     }
 }

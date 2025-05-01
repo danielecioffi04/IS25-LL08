@@ -1,7 +1,11 @@
-package it.polimi.galaxytrucker.Network.Client.Requests;
+package it.polimi.galaxytrucker.Network.Requests.GameRequests;
+
+import it.polimi.galaxytrucker.Network.Requests.Request;
+import it.polimi.galaxytrucker.Network.Responses.Response;
+import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
 //PROBABILE CHE NON SERVA
-public class ChooseBatteriesRequest {
+public class ChooseBatteriesRequest extends Request {
     private int row;
     private int col;
     private String image;
@@ -22,5 +26,10 @@ public class ChooseBatteriesRequest {
 
     public String getImage() {
         return image;
+    }
+
+    @Override
+    public Response handle(ClientHandler clientHandler) {
+        return null;
     }
 }

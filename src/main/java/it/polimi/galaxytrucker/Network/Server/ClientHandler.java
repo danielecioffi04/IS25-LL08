@@ -1,15 +1,16 @@
 package it.polimi.galaxytrucker.Network.Server;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
-import it.polimi.galaxytrucker.Network.Utils.DataObject;
-import it.polimi.galaxytrucker.Network.Utils.MessageIO;
+import it.polimi.galaxytrucker.Network.Requests.Request;
+import it.polimi.galaxytrucker.Network.Responses.Response;
+import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
 import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
-import it.polimi.galaxytrucker.Utils.ColorParser;
 
 import java.io.IOException;
 import java.net.Socket;
+import java.util.ArrayList;
 
-public class ClientHandler implements Runnable, MessageIO {
+public class ClientHandler implements Runnable, NetworkIO {
     private final Server server;
     private final int ID;
     private String username;
@@ -50,27 +51,31 @@ public class ClientHandler implements Runnable, MessageIO {
         this.color = color;
     }
 
-    public void receiveUserInfo() throws IOException {
-        String username = receiveString(socketWrapper);
-        String color = receiveString(socketWrapper);
-
-        boolean usernameCondition = server.checkUsername(username);
-        boolean colorCondition = server.checkColor(color);
-
-        if(usernameCondition && colorCondition){
-            sendString(socketWrapper, "ok");
-            return;
-        }
-
-        if(!usernameCondition && !colorCondition) sendString(socketWrapper, "Username and color already taken");
-        else if(!usernameCondition) sendString(socketWrapper, "Username already taken");
-        else sendString(socketWrapper, "Color already taken");
-    }
-
     @Override
     public void run() {
-        while(!Thread.interrupted()){
-            //Handle request
+        try {
+            while (true) {
+                try {
+                    Request request = receiveRequest(this.socketWrapper);
+                    if (request == null) {
+                        // Null indicates the client disconnected or an error occurred
+                        break;
+                    }
+                    Response response = request.handle(this);
+                    sendResponse(this.socketWrapper, response);
+                } catch (IOException | ClassNotFoundException e) {
+                    System.err.println("Error while handling client request: " + e.getMessage());
+                    break; // Exit loop on exception
+                }
+            }
+        } finally {
+            // Ensure cleanup resources on disconnection
+            try {
+                System.out.println("Closing connection for client ID: " + this.ID);
+                this.socketWrapper.getSocket().close();
+            } catch (IOException e) {
+                System.err.println("Error closing socket for client ID: " + this.ID + " - " + e.getMessage());
+            }
         }
     }
 }

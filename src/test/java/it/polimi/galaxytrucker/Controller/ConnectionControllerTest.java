@@ -1,87 +1,87 @@
 package it.polimi.galaxytrucker.Controller;
 
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 import it.polimi.galaxytrucker.Network.Server.Server;
+import it.polimi.galaxytrucker.Utils.ColorParser;
 import it.polimi.galaxytrucker.View.GUI.Menu.LobbyInfo;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
-import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class ConnectionControllerTest {
-    private int port = 6689;
+    private static Server server;
+    private static int port = 65478;
+    private static String hostname = "localhost";
+
+    @BeforeAll
+    static void initServer() throws IOException {
+        server = new Server(port);
+    }
 
     @Test
-    void start() throws IOException, ClassNotFoundException, InterruptedException {
-        Server server = new Server(port);
-        Thread client1 = new Thread(() -> {
-            try {
-                clientActions1();
-            } catch (IOException | InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        });
-        Thread client2 = new Thread(() -> {
-            try {
-                clientActions2();
-            } catch (IOException | InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        });
-        Thread client3 = new Thread(() -> {
-            try {
-                clientActions3();
-            } catch (IOException | InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        });
-        client1.start();
-        client2.start();
-        client3.start();
+    @Order(1)
+    void joinGame0() throws IOException, ClassNotFoundException {
+        Client c = new Client(hostname, port);
+        String username = "Daniele";
+        String color = "Yellow";
 
-        Controller controller = new Controller(server);
-        controller.start();
-        client1.join();
-        client2.join();
-        client3.join();
+        JoinGameResponse response = c.joinGame(username, color);
+        assertFalse(response.isOk());
+        assertEquals(response.getCause(), JoinGameResponseCause.NO_LOBBY);
     }
 
-    void clientActions1() throws IOException, InterruptedException {
-        Thread.sleep(500);
-        Client client = new Client("127.0.0.1", port);
-        String response = client.joinGame();
-        assertEquals(response, "No match to join");
-        System.out.println(response);
+    @Test
+    @Order(2)
+    void createNewGame() throws IOException, ClassNotFoundException {
+        Client c1 = new Client(hostname, port);
+        LobbyInfo lobbyInfo = new LobbyInfo(2, "learning", "Daniele", "yellow");
 
-        Thread.sleep(500);
-        response = client.createNewGame();
-        assertEquals(response, "ok");
-        System.out.println(response);
-
-        Thread.sleep(500);
-        LobbyInfo lobbyInfo = new LobbyInfo(3, "learning", "", "");
-        boolean ack = client.sendLobbyInfo(lobbyInfo);
-        assertTrue(ack);
-        System.out.println(ack);
+        CreateGameResponse response = c1.createNewGame(lobbyInfo);
+        assertTrue(response.isOk());
+        assertEquals(ConnectionController.getInstance().getMatchType(), MatchType.LEARNING);
+        assertTrue(ConnectionController.getInstance().isMatchCreated());
+        assertTrue(Server.isUsernameTaken("Daniele"));
+        assertTrue(Server.isColorTaken(ColorParser.parseString("yellow")));
     }
 
-    void clientActions2() throws IOException, InterruptedException {
-        Client client = new Client("127.0.0.1", port);
+    @Test
+    @Order(3)
+    void joinGame1() throws IOException, ClassNotFoundException {
+        Client c = new Client(hostname, port);
+        String username = "Daniele";
+        String color = "Yellow";
 
-        Thread.sleep(1700);
-        String response = client.joinGame();
-        assertEquals(response, "ok");
-        System.out.println(response);
+        JoinGameResponse response = c.joinGame(username, color);
+        assertFalse(response.isOk());
+        assertEquals(response.getCause(), JoinGameResponseCause.USERNAME_AND_COLOR_TAKEN);
+
+        color = "red";
+        response = c.joinGame(username, color);
+        assertFalse(response.isOk());
+        assertEquals(response.getCause(), JoinGameResponseCause.USERNAME_TAKEN);
+
+        username = "Chiara";
+        response = c.joinGame(username, color);
+        assertTrue(response.isOk());
+        assertNull(response.getCause());
     }
 
-    void clientActions3() throws IOException, InterruptedException {
-        Client client = new Client("127.0.0.1", port);
+    @Test
+    @Order(4)
+    void joinGame2() throws IOException, ClassNotFoundException {
+        Client c = new Client(hostname, port);
+        String username = "Daniele";
+        String color = "Yellow";
 
-        Thread.sleep(1800);
-        String response = client.joinGame();
-        assertEquals(response, "ok");
-        System.out.println(response);
+        JoinGameResponse response = c.joinGame(username, color);
+        assertFalse(response.isOk());
+        assertEquals(response.getCause(), JoinGameResponseCause.FULL);
     }
 }
