@@ -2,6 +2,8 @@ package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
+import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
@@ -32,7 +34,7 @@ class ConnectionControllerTest {
         String username = "Daniele";
         String color = "Yellow";
 
-        JoinGameResponse response = c.joinGame(username, color);
+        JoinGameResponse response = (JoinGameResponse) c.sendRequest(new JoinGameRequest(username, ColorParser.parseString(color)));
         assertFalse(response.isOk());
         assertEquals(response.getCause(), JoinGameResponseCause.NO_LOBBY);
     }
@@ -40,10 +42,10 @@ class ConnectionControllerTest {
     @Test
     @Order(2)
     void createNewGame() throws IOException, ClassNotFoundException {
-        Client c1 = new Client(hostname, port);
+        Client c = new Client(hostname, port);
         LobbyInfo lobbyInfo = new LobbyInfo(2, "learning", "Daniele", "yellow");
 
-        CreateGameResponse response = c1.createNewGame(lobbyInfo);
+        CreateGameResponse response = (CreateGameResponse) c.sendRequest(new CreateGameRequest(lobbyInfo));
         assertTrue(response.isOk());
         assertEquals(ConnectionController.getInstance().getMatchType(), MatchType.LEARNING);
         assertTrue(ConnectionController.getInstance().isMatchCreated());
@@ -58,17 +60,17 @@ class ConnectionControllerTest {
         String username = "Daniele";
         String color = "Yellow";
 
-        JoinGameResponse response = c.joinGame(username, color);
+        JoinGameResponse response = (JoinGameResponse) c.sendRequest(new JoinGameRequest(username, ColorParser.parseString(color)));
         assertFalse(response.isOk());
         assertEquals(response.getCause(), JoinGameResponseCause.USERNAME_AND_COLOR_TAKEN);
 
         color = "red";
-        response = c.joinGame(username, color);
+        response = (JoinGameResponse) c.sendRequest(new JoinGameRequest(username, ColorParser.parseString(color)));
         assertFalse(response.isOk());
         assertEquals(response.getCause(), JoinGameResponseCause.USERNAME_TAKEN);
 
         username = "Chiara";
-        response = c.joinGame(username, color);
+        response = (JoinGameResponse) c.sendRequest(new JoinGameRequest(username, ColorParser.parseString(color)));
         assertTrue(response.isOk());
         assertNull(response.getCause());
     }
@@ -80,7 +82,7 @@ class ConnectionControllerTest {
         String username = "Daniele";
         String color = "Yellow";
 
-        JoinGameResponse response = c.joinGame(username, color);
+        JoinGameResponse response = (JoinGameResponse) c.sendRequest(new JoinGameRequest(username, ColorParser.parseString(color)));
         assertFalse(response.isOk());
         assertEquals(response.getCause(), JoinGameResponseCause.FULL);
     }

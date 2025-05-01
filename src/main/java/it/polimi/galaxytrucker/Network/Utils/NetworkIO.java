@@ -9,34 +9,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public interface NetworkIO {
-    default boolean receiveBoolean(SocketWrapper socketWrapper) throws IOException {
-        ObjectInputStream in = socketWrapper.getIn();
-        return in.readBoolean();
-    }
-
-    default String receiveString(SocketWrapper socketWrapper) throws IOException {
-        ObjectInputStream in = socketWrapper.getIn();
-        return in.readUTF();
-    }
-
-    default void sendBoolean(SocketWrapper socketWrapper, boolean bool) throws IOException {
-        ObjectOutputStream out = socketWrapper.getOut();
-        out.writeBoolean(bool);
-        out.flush();
-    }
-
-    default void sendPing(SocketWrapper socketWrapper) throws IOException {
-        ObjectOutputStream out = socketWrapper.getOut();
-        out.write(1);
-        out.flush();
-    }
-
-    default void sendString(SocketWrapper socketWrapper, String string) throws IOException{
-        ObjectOutputStream out = socketWrapper.getOut();
-        out.writeUTF(string);
-        out.flush();
-    }
-
     default void sendRequest(SocketWrapper socketWrapper, Request request) throws IOException {
         ObjectOutputStream out = socketWrapper.getOut();
         out.writeObject(request);

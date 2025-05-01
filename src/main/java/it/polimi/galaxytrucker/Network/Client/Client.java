@@ -2,8 +2,10 @@ package it.polimi.galaxytrucker.Network.Client;
 
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
+import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
 import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
 import it.polimi.galaxytrucker.Utils.ColorParser;
@@ -24,17 +26,8 @@ public class Client implements NetworkIO {
         this.socketWrapper = new SocketWrapper(dataSocket);
     }
 
-    public CreateGameResponse createNewGame(LobbyInfo lobbyInfo) throws IOException, ClassNotFoundException {
-        sendRequest(this.socketWrapper, new CreateGameRequest(lobbyInfo));
-        CreateGameResponse response = (CreateGameResponse) receiveResponse(this.socketWrapper);
-
-        return response;
-    }
-
-    public JoinGameResponse joinGame(String username, String color) throws IOException, ClassNotFoundException {
-        sendRequest(this.socketWrapper, new JoinGameRequest(username, ColorParser.parseString(color)));
-        JoinGameResponse response = (JoinGameResponse) receiveResponse(this.socketWrapper);
-
-        return response;
+    public Response sendRequest(Request request) throws IOException, ClassNotFoundException {
+        sendRequest(this.socketWrapper, request);
+        return receiveResponse(this.socketWrapper);
     }
 }

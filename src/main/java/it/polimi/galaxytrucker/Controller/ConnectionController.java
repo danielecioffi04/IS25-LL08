@@ -5,14 +5,11 @@ import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameReq
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
-import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
 import it.polimi.galaxytrucker.Utils.ColorParser;
 import it.polimi.galaxytrucker.View.GUI.Menu.LobbyInfo;
-
-import java.util.ArrayList;
 
 public class ConnectionController extends Controller{
     private static ConnectionController instance;
@@ -20,6 +17,7 @@ public class ConnectionController extends Controller{
     private int currentPlayers = 0;
     private MatchType matchType;
     private int maxPlayers;
+    private boolean matchReady = false;
 
     private ConnectionController(Server server) {
         super(server);
@@ -50,6 +48,10 @@ public class ConnectionController extends Controller{
         return maxPlayers;
     }
 
+    public boolean isMatchReady() {
+        return matchReady;
+    }
+
     public CreateGameResponse createNewGame(ClientHandler clientHandler, CreateGameRequest createGameRequest){
         CreateGameResponse response;
         if(matchCreated) response = new CreateGameResponse(false);
@@ -74,8 +76,7 @@ public class ConnectionController extends Controller{
     public JoinGameResponse joinGame(ClientHandler clientHandler, JoinGameRequest joinGameRequest){
         if(!matchCreated) return new JoinGameResponse(false, JoinGameResponseCause.NO_LOBBY);
 
-        if(currentPlayers == maxPlayers) return new JoinGameResponse(false, JoinGameResponseCause.FULL);
-
+        if(matchReady) return new JoinGameResponse(false, JoinGameResponseCause.FULL);
 
         JoinGameResponseCause joinGameResponseCause = null;
         if(Server.isUsernameTaken(joinGameRequest.getUsername()) && Server.isColorTaken(joinGameRequest.getColor())){
@@ -94,6 +95,10 @@ public class ConnectionController extends Controller{
             clientHandler.setUsername(joinGameRequest.getUsername());
             clientHandler.setColor(joinGameRequest.getColor());
             currentPlayers++;
+
+            if(currentPlayers == maxPlayers){
+                matchReady = true;
+            }
             return new JoinGameResponse(true, joinGameResponseCause);
         }
     }
