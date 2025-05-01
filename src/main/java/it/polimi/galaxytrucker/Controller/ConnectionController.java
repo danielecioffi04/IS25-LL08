@@ -1,0 +1,110 @@
+package it.polimi.galaxytrucker.Controller;
+
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
+import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
+import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.Response;
+import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
+import it.polimi.galaxytrucker.Network.Server.ClientHandler;
+import it.polimi.galaxytrucker.Network.Server.Server;
+import it.polimi.galaxytrucker.Utils.ColorParser;
+import it.polimi.galaxytrucker.View.GUI.Menu.LobbyInfo;
+
+public class ConnectionController extends Controller{
+    private static ConnectionController instance;
+    private boolean matchCreated = false;
+    private int currentPlayers = 0;
+    private MatchType matchType;
+    private int maxPlayers;
+    private boolean matchReady = false;
+
+    private ConnectionController(Server server) {
+        super(server);
+    }
+
+    public static ConnectionController getInstance(Server server){
+        if(instance == null) instance = new ConnectionController(server);
+        return instance;
+    }
+
+    public static ConnectionController getInstance(){
+        return instance;
+    }
+
+    public boolean isMatchCreated() {
+        return matchCreated;
+    }
+
+    public int getCurrentPlayers() {
+        return currentPlayers;
+    }
+
+    public MatchType getMatchType() {
+        return matchType;
+    }
+
+    public int getMaxPlayers() {
+        return maxPlayers;
+    }
+
+    public boolean isMatchReady() {
+        return matchReady;
+    }
+
+    public CreateGameResponse createNewGame(ClientHandler clientHandler, CreateGameRequest createGameRequest){
+        CreateGameResponse response;
+        String requestID = createGameRequest.getRequestID();
+
+        if(matchCreated) response = new CreateGameResponse(requestID,false);
+        else{
+            response = new CreateGameResponse(requestID, true);
+
+            this.currentPlayers++;
+            this.maxPlayers = createGameRequest.getLobbyInfo().getPlayers();
+
+            LobbyInfo lobbyInfo = createGameRequest.getLobbyInfo();
+            clientHandler.setUsername(lobbyInfo.getUsername());
+            clientHandler.setColor(ColorParser.parseString(lobbyInfo.getColorChoice()));
+            if(lobbyInfo.getFlightChoice().equals("learning")) this.matchType = MatchType.LEARNING;
+            else this.matchType = MatchType.LEVEL_TWO;
+
+            matchCreated = true;
+        }
+
+        return response;
+    }
+
+    public JoinGameResponse joinGame(ClientHandler clientHandler, JoinGameRequest joinGameRequest){
+        String requestID = joinGameRequest.getRequestID();
+
+        if(!matchCreated) return new JoinGameResponse(requestID, false, JoinGameResponseCause.NO_LOBBY);
+
+        if(matchReady) return new JoinGameResponse(requestID, false, JoinGameResponseCause.FULL);
+
+        JoinGameResponseCause joinGameResponseCause = null;
+        if(Server.isUsernameTaken(joinGameRequest.getUsername()) && Server.isColorTaken(joinGameRequest.getColor())){
+            joinGameResponseCause = JoinGameResponseCause.USERNAME_AND_COLOR_TAKEN;
+            return new JoinGameResponse(requestID, false, joinGameResponseCause);
+        }
+        else if(Server.isUsernameTaken(joinGameRequest.getUsername())){
+            joinGameResponseCause = JoinGameResponseCause.USERNAME_TAKEN;
+            return new JoinGameResponse(requestID, false, joinGameResponseCause);
+        }
+        else if(Server.isColorTaken(joinGameRequest.getColor())){
+            joinGameResponseCause = JoinGameResponseCause.COLOR_TAKEN;
+            return new JoinGameResponse(requestID, false, joinGameResponseCause);
+        }
+        else {
+            clientHandler.setUsername(joinGameRequest.getUsername());
+            clientHandler.setColor(joinGameRequest.getColor());
+            currentPlayers++;
+
+            if(currentPlayers == maxPlayers){
+                matchReady = true;
+            }
+            return new JoinGameResponse(requestID, true, joinGameResponseCause);
+        }
+    }
+}

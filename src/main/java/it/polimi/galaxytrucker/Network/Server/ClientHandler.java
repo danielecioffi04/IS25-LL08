@@ -1,59 +1,101 @@
 package it.polimi.galaxytrucker.Network.Server;
 
-import it.polimi.galaxytrucker.Network.Utils.RequestHandler;
+import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Messages.MessageAcknowledgement;
+import it.polimi.galaxytrucker.Network.Requests.Request;
+import it.polimi.galaxytrucker.Network.Responses.Response;
+import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
 import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
 
 import java.io.IOException;
-import java.io.ObjectOutputStream;
-import java.util.HashMap;
-import java.util.Map;
+import java.net.Socket;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
-public class ClientHandler implements Runnable, RequestHandler {
-    private int clientNumber;
-    private SocketWrapper socketWrapper;
-    private final Map<String, Runnable> voidMethodMap;
+public class ClientHandler implements NetworkIO {
+    private final Server server;
+    private final int ID;
+    private final SocketWrapper socketWrapper;
+    private String username;
+    private Color color;
+    private CompletableFuture<Boolean> currentFuture;
 
-    public ClientHandler(SocketWrapper socketWrapper, int clientNumber){
-        this.socketWrapper = socketWrapper;
-        this.clientNumber = clientNumber;
-        voidMethodMap = new HashMap<>();
+    public ClientHandler(Server server, int ID, Socket socket) {
+        this.server = server;
+        this.ID = ID;
+        this.socketWrapper = new SocketWrapper(socket);
+        startListenerThread();
     }
 
-    /**
-     * Handles client requests
-     */
-    @Override
-    public void run() {
-        System.out.println("Client #"+ clientNumber + ": running");
-        ObjectOutputStream out = socketWrapper.getOut();
-
-        //Activate client
-        try {
-            out.writeUTF("request:initializeSendRequestExecutor");
-            out.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        messageListener(this);
+    public Server getServer() {
+        return server;
     }
 
-    public void handleResponse(String response){
-        System.out.println("Client #" + clientNumber +": "+response);
+    public int getID() {
+        return ID;
     }
 
-    public int getClientNumber() {
-        return clientNumber;
+    public String getUsername() {
+        return username;
     }
 
-    public void setClientNumber(int clientNumber) {
-        this.clientNumber = clientNumber;
-    }
-
-    public Map<String, Runnable> getVoidMethodMap() {
-        return voidMethodMap;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public SocketWrapper getSocketWrapper() {
         return socketWrapper;
+    }
+
+    public Color getColor() {
+        return color;
+    }
+
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
+    public boolean sendMessage(Message message) throws IOException {
+        if(currentFuture != null) return false;
+
+        sendMessage(this.socketWrapper, message);
+        currentFuture = new CompletableFuture<>();
+
+        currentFuture.orTimeout(1, TimeUnit.SECONDS)
+                .exceptionally(ex -> {
+                    System.err.println("Timeout ended: " + ex);
+                    return false;
+                });
+
+        return currentFuture.join();
+    }
+
+    private void startListenerThread() {
+        Thread listener = new Thread(() -> {
+            try {
+                while (true) {
+                    Object obj = receiveObject(this.socketWrapper);
+
+                    if (obj instanceof Request) {
+                        handleRequest((Request) obj);
+                    } else if (obj instanceof MessageAcknowledgement) {
+                        currentFuture.complete((true));
+                    } else {
+                        System.err.println("Unknown message received: " + obj);
+                    }
+                }
+            } catch (IOException | ClassNotFoundException e) {
+                e.printStackTrace();
+            }
+        });
+
+        listener.setDaemon(true);
+        listener.start();
+    }
+
+    private void handleRequest(Request request) throws IOException {
+        Response response = request.handle(this);
+        sendResponse(this.socketWrapper, response);
     }
 }
