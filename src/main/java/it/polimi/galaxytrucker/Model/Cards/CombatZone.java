@@ -44,47 +44,46 @@ public class CombatZone extends Card{
 
     private void applyPenalty(EffectContext ctx, Penalty penalty, Player target){
         Cardboard cardboard = ctx.getCardboard();
-        ArrayList<Pair<CentralCabin, Integer>> cabins = ctx.getCabins();
-        ArrayList<Pair<CargoHold, Color>> boxes = ctx.getBoxes();
 
         switch (penalty.getEffect()){
-            case PenaltyEffect.ASTRONAUTS:
-                for(Pair<CentralCabin, Integer> pair : cabins){
-                    CentralCabin currentCabin = pair.getKey();
-                    int nCrewToRemove = pair.getValue();
+            case PenaltyEffect.POSITION:
+                cardboard.decrementPosition(target, penalty.getValue());
+                break;
 
-                    for(int i=0 ; i<nCrewToRemove ; i++){
-                        try {
-                            currentCabin.decrementHumans();
-                        } catch (NoHumanToRemoveException e) {
-                            if(currentCabin instanceof Cabin ){
-                                Cabin cabin = ((Cabin) currentCabin);
-                                if(cabin.isYellowAlien()) cabin.removeYellowAlien();
-                                else if(cabin.isPurpleAlien()) cabin.removePurpleAlien();
-                            }
-                            else{
-                                throw new NoHumanToRemoveException();
-                            }
-                            //break;
-                        }
-                    }
+            case PenaltyEffect.ASTRONAUTS:
+                int nCrewToRemove = penalty.getValue();
+                boolean hasAstronauts = true;
+                for (int i = 0; i < nCrewToRemove; i++){
+                    if(hasAstronauts){hasAstronauts = target.getBoard().removeCrew();}
+                    else{break;}
                 }
                 break;
 
             case PenaltyEffect.BOXES:
-                for(Pair<CargoHold, Color> box : boxes){
-                    CargoHold currentCargoHold = box.getKey();
-                    Color boxToInsert = box.getValue();
-                    HashMap<Color, Integer> temp = new HashMap<>();
-                    temp.put(boxToInsert, 1);
+                int count = penalty.getValue();
 
-                    currentCargoHold.removeGoods(temp);
-                }
+                int goodsRemoved = target.getBoard().goodsToRemove(Color.RED, count);
+                count -= goodsRemoved;
+                if(count == 0){break;}
+
+                goodsRemoved = target.getBoard().goodsToRemove(Color.YELLOW, count);
+                count -= goodsRemoved;
+                if(count == 0){break;}
+
+                goodsRemoved = target.getBoard().goodsToRemove(Color.GREEN, count);
+                count -= goodsRemoved;
+                if(count == 0){break;}
+
+                goodsRemoved = target.getBoard().goodsToRemove(Color.BLUE, count);
+                count -= goodsRemoved;
+                if(count == 0){break;}
+
+                target.getBoard().removeBatteries(count);
                 break;
 
             case PenaltyEffect.METEORS:
                 for(Meteor meteor : penalty.getMeteors()){
-                    Random rand = new Random(); //DA CAMBIARE - comunicazione con server per far lanciare dadi
+                    Random rand = new Random();
                     target.getBoard().meteorHit(rand.nextInt(11)+2, meteor);
                 }
                 break;

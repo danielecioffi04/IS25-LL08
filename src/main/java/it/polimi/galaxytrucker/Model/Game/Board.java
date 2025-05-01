@@ -7,6 +7,7 @@ import it.polimi.galaxytrucker.Model.Game.Exceptions.EmptyCellException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidTileInsertionException;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidCannonToActivate;
+import it.polimi.galaxytrucker.Model.Tiles.Exceptions.NoBatteryToRemoveException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 import javafx.util.Pair;
 
@@ -318,16 +319,30 @@ public class Board {
         return null;
     }
 
+    private boolean checkEngines(){
+        for(int row = 5; row < 10; row++) {
+            for (int col = 4; col < 11; col++) {
+                if(this.cells[row][col] instanceof Engine){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /**
      * counts the engine power of single engines
      * @return power
      */
     public int countSingleEnginePower(){
         int count = 0;
-        for(int i = 0; i < 12; i++){
-            for(int j = 0; j < 12; j++){
-                if(this.cells[i][j] instanceof Engine && ((Engine) this.cells[i][j]).getType() == CannonEngineType.SINGLE){
-                    count += ((Engine) this.cells[i][j]).getPower();
+        for(int row = 0; row < 12; row++){
+            for(int col = 0; col < 12; col++){
+                if(this.cells[row][col] instanceof Engine && ((Engine) this.cells[row][col]).getType() == CannonEngineType.SINGLE){
+                    count += ((Engine) this.cells[row][col]).getPower();
+                }
+                if(this.cells[row][col] instanceof Cabin && ((Cabin) this.cells[row][col]).isYellowAlien() && this.checkEngines()){
+                    count += 2;
                 }
             }
         }
@@ -353,8 +368,10 @@ public class Board {
     /**
      * Activates an engine
      */
-    public void activateEngine(BatteryComponent batteryComponent){
-        batteryComponent.decrementBatteries();
+    public void activateEngine(){
+        if(!this.hasBatteries()) throw new NoBatteryToRemoveException();
+
+        this.useBatteries();
 
         for(int i = 0; i < 12; i++){
             for(int j = 0; j < 12; j++){
@@ -382,6 +399,16 @@ public class Board {
         return count;
     }
 
+    private boolean checkCannons(){
+        for(int row = 5; row < 10; row++) {
+            for (int col = 4; col < 11; col++) {
+                if(this.cells[row][col] instanceof Cannon){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
     /**
      * counts the firepower of single cannons
@@ -389,10 +416,13 @@ public class Board {
      */
     public double countSingleFirePower(){
         double count = 0;
-        for(int i = 0; i < 12; i++){
-            for(int j = 0; j < 12; j++){
-                if(this.cells[i][j] instanceof Cannon && ((Cannon) this.cells[i][j]).getType() == CannonEngineType.SINGLE){
-                    count += ((Cannon) this.cells[i][j]).getFirepower();
+        for(int row = 5; row < 10; row++){
+            for(int col = 4; col < 11; col++){
+                if(this.cells[row][col] instanceof Cannon && ((Cannon) this.cells[row][col]).getType() == CannonEngineType.SINGLE){
+                    count += ((Cannon) this.cells[row][col]).getFirepower();
+                }
+                if(this.cells[row][col] instanceof Cabin && ((Cabin) this.cells[row][col]).isPurpleAlien() && this.checkCannons()){
+                    count += 2;
                 }
             }
         }
@@ -415,17 +445,32 @@ public class Board {
         return count;
     }
 
+
     /**
      * Activates specified cannon with specified battery
-     * @param batteryComponent
      * @param cannon
      */
-    public void activateCannon(BatteryComponent batteryComponent, Cannon cannon){
-        batteryComponent.decrementBatteries();
 
+    public void activateCannon(Cannon cannon){
+        if(!this.hasBatteries()) throw new NoBatteryToRemoveException();
         if(cannon.getType() != CannonEngineType.DOUBLE) throw new InvalidCannonToActivate();
 
+        this.useBatteries();
+
         cannon.setActive(true);
+    }
+
+    /**
+     * Uses a battery
+     */
+    private void useBatteries(){
+        for(int row = 5; row < 10; row++){
+            for(int col = 4; col < 11; col++){
+                if(this.cells[row][col] instanceof BatteryComponent && ((BatteryComponent) this.cells[row][col]).getN_batteries() < ((BatteryComponent) this.cells[row][col]).getSlots()){
+                    ((BatteryComponent) this.cells[row][col]).decrementBatteries();
+                }
+            }
+        }
     }
 
     /**
@@ -459,12 +504,45 @@ public class Board {
                 else if(this.cells[i][j] instanceof Cabin){
                     count += ((Cabin) this.cells[i][j]).getN_humans();
                     if(((Cabin) this.cells[i][j]).isPurpleAlien() || ((Cabin) this.cells[i][j]).isYellowAlien()){
-                        count += 2;
+                        count++;
                     }
                 }
             }
         }
         return count;
+    }
+
+    public boolean removeCrew(){
+        if(this.removeAliens()) return true;
+        return this.removeAstronauts();
+    }
+
+    private boolean removeAstronauts(){
+        for(int row = 5; row < 10; row++){
+            for(int col = 4; col < 11; col++){
+                if(this.cells[row][col] instanceof CentralCabin && ((CentralCabin) this.cells[row][col]).getN_humans() > 0){
+                    ((CentralCabin) this.cells[row][col]).decrementHumans();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean removeAliens(){
+        for(int row = 5; row < 10; row++){
+            for(int col = 4; col < 11; col++){
+                if(this.cells[row][col] instanceof Cabin && ((Cabin)this.cells[row][col]).isPurpleAlien()){
+                    ((Cabin) this.cells[row][col]).removePurpleAlien();
+                    return true;
+                }
+                if(this.cells[row][col] instanceof Cabin && ((Cabin)this.cells[row][col]).isYellowAlien()){
+                    ((Cabin) this.cells[row][col]).removeYellowAlien();
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**

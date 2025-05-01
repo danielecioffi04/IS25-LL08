@@ -41,25 +41,14 @@ public class AbandonedShip extends Card{
     @Override
     public void effect(EffectContext ctx) {
         Player target = ctx.getTarget();
-        ArrayList<Pair<CentralCabin, Integer>> cabins = ctx.getCabins();
         Cardboard cardboard = ctx.getCardboard();
 
-        if(target == null || cabins == null || cardboard == null) throw new InvalidEffectContextException();
+        if(target == null || cardboard == null) throw new InvalidEffectContextException();
 
-        for(Pair<CentralCabin, Integer> pair : cabins){
-            CentralCabin currentCabin = pair.getKey();
-            int nCrewToRemove = pair.getValue();
-
-            for(int i=0 ; i<nCrewToRemove ; i++){
-                try {
-                    currentCabin.decrementHumans();
-                } catch (NoHumanToRemoveException e) {
-                    Cabin cabin = ((Cabin) currentCabin);
-                    if(cabin.isYellowAlien()) cabin.removeYellowAlien();
-                    else if(cabin.isPurpleAlien()) cabin.removePurpleAlien();
-                    break;
-                }
-            }
+        boolean hasAstronauts = true;
+        for (int i = 0; i < astronautRequirement; i++){
+            if(hasAstronauts){hasAstronauts = target.getBoard().removeCrew();}
+            else{break;}
         }
 
         cardboard.decrementPosition(target, getPositionPenalty());
