@@ -63,6 +63,10 @@ public class Client implements NetworkIO {
         listeners.add(listener);
     }
 
+    public void removeMessageListener(MessageListener listener){
+        listeners.remove(listener);
+    }
+
     private void handleResponse(Response response) {
         CompletableFuture<Response> future = pendingRequests.remove(response.getRequestID());
         if (future != null) {
@@ -73,7 +77,6 @@ public class Client implements NetworkIO {
     }
 
     private void handleMessage(Message message) throws IOException {
-        System.out.println("received message from server: "+message.toString());
         sendMessageAck(this.socketWrapper, new MessageAcknowledgement());
         for (MessageListener listener : listeners) {
             listener.onMessageReceived(message);

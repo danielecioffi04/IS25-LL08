@@ -1,5 +1,9 @@
 package it.polimi.galaxytrucker.GUI.menu;
 
+import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Messages.MessageListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,7 +18,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 
-public class OptionMenuController {
+public class OptionMenuController extends GUIController {
     private Stage stage;
     private Scene scene;
     private Parent root;
@@ -35,7 +39,6 @@ public class OptionMenuController {
     @FXML
     private Button myButtonLevel2Flight;
 
-
     public void sceneSwitcher(ActionEvent event) throws IOException {
         Button button = (Button)event.getSource();
         if(button.getText().equals("Next")){
@@ -48,7 +51,12 @@ public class OptionMenuController {
 
     //METHODS TO SWITCH TO ANOTHER SCENE
     public void switchToScene(ActionEvent event, String fxmlFile) throws IOException {
-        root = FXMLLoader.load(getClass().getResource("/fxml/menu/"+fxmlFile));
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = FXMLLoader.load(getClass().getResource("/fxml/menu/"+fxmlFile));
+        GUIController controller = loader.getController();
+        controller.setClient(getClient());
+
+        root = loader.load();
         stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setScene(scene);
@@ -112,4 +120,8 @@ public class OptionMenuController {
         }
     }
 
+    @Override
+    public void onMessageReceived(Message message) {
+        System.out.println(message);
+    }
 }

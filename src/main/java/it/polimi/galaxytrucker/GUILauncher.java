@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker;
 
+import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.GUI.menu.StartGameController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import javafx.application.Application;
@@ -21,7 +22,7 @@ public class GUILauncher extends Application {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/StartGame.fxml"));
         Parent root = loader.load();
 
-        StartGameController controller = loader.getController();
+        GUIController controller = loader.getController();
         controller.setClient(client);
 
         Scene sceneStartGame = new Scene(root);

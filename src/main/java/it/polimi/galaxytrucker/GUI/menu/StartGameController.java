@@ -1,4 +1,5 @@
 package it.polimi.galaxytrucker.GUI.menu;
+import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MessageListener;
@@ -19,8 +20,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class StartGameController implements Initializable, MessageListener {
-    private Client client;
+public class StartGameController extends GUIController implements Initializable {
     private Stage stage;
     private Scene scene;
     private Parent root;
@@ -38,7 +38,14 @@ public class StartGameController implements Initializable, MessageListener {
     private ImageView myImageGalaxyTrucker;
 
     public void handleNewGame(ActionEvent event) throws IOException {
-        root = FXMLLoader.load(getClass().getResource("/fxml/menu/OptionMenu.fxml"));
+        getClient().removeMessageListener(this);
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/OptionMenu.fxml"));
+        root = loader.load();
+
+        GUIController optionMenuController = loader.getController();
+        optionMenuController.setClient(getClient());
+
         stage = (Stage)((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setScene(scene);
@@ -87,17 +94,8 @@ public class StartGameController implements Initializable, MessageListener {
 
     }
 
-    public Client getClient() {
-        return client;
-    }
-
-    public void setClient(Client client) {
-        this.client = client;
-        client.addMessageListener(this);
-    }
-
     @Override
     public void onMessageReceived(Message message) {
-        //Handlersg
+        System.out.println(message);
     }
 }
