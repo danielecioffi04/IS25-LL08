@@ -1,17 +1,32 @@
 package it.polimi.galaxytrucker.Controller;
 
-import it.polimi.galaxytrucker.Model.Enums.Color;
-import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
-import java.util.HashMap;
-
 public class ShipBuildingController extends Controller{
-    Model model;
+    private static ShipBuildingController instance;
+    private Model model;
+    private boolean shipPhaseEnded = false;
 
-    public ShipBuildingController(Server server, MatchType matchType, HashMap<String, Color> playerColors) throws Exception {
+    private ShipBuildingController(Server server) {
         super(server);
-        model = Model.instance(null, null);
+        model = Model.instance(ConnectionController.getInstance().getMatchType(), Server.getPlayerInfos());
+    }
+
+    public static ShipBuildingController getInstance(Server server) {
+        if(instance == null) instance = new ShipBuildingController(server);
+        return instance;
+    }
+
+    public static ShipBuildingController getInstance(){
+        return instance;
+    }
+
+    public Model getModel() {
+        return model;
+    }
+
+    public boolean isShipPhaseEnded() {
+        return shipPhaseEnded;
     }
 }

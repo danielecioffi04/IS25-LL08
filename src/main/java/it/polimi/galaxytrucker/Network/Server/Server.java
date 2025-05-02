@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Network.Server;
 
 import it.polimi.galaxytrucker.Controller.ConnectionController;
 import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
 
@@ -9,6 +10,7 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * Accepts connections, endpoint to all clientHandlers infos and can broadcast messages
@@ -81,5 +83,15 @@ public class Server implements NetworkIO {
         }
 
         return false;
+    }
+
+    public static HashMap<String, Color> getPlayerInfos(){
+        HashMap<String, Color> result = new HashMap<>();
+
+        for(ClientHandler c : clientHandlers){
+            if(c.getUsername() != null) result.put(c.getUsername(), c.getColor());
+        }
+
+        return result;
     }
 }
