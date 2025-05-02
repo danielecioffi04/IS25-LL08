@@ -4,6 +4,9 @@ import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MessageListener;
+import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.Response;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -39,10 +42,13 @@ public class OptionMenuController extends GUIController {
     @FXML
     private Button myButtonLevel2Flight;
 
-    public void sceneSwitcher(ActionEvent event) throws IOException {
+    public void sceneSwitcher(ActionEvent event) throws IOException, ClassNotFoundException {
         Button button = (Button)event.getSource();
         if(button.getText().equals("Next")){
-            switchToScene(event, "Loading.fxml");
+            Client client = getClient();
+            CreateGameResponse response = (CreateGameResponse) client.sendRequest(new CreateGameRequest(lobbyInfo));
+            if(response.isOk()) switchToScene(event, "Loading.fxml");
+            else System.out.println("Lobby full!");
         }
         else if(button.getText().equals("Back")){
             switchToScene(event, "StartGame.fxml");
@@ -52,11 +58,12 @@ public class OptionMenuController extends GUIController {
     //METHODS TO SWITCH TO ANOTHER SCENE
     public void switchToScene(ActionEvent event, String fxmlFile) throws IOException {
         getClient().removeMessageListener(this);
-        FXMLLoader loader = FXMLLoader.load(getClass().getResource("/fxml/menu/"+fxmlFile));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/"+fxmlFile));
+
+        root = loader.load();
         GUIController controller = loader.getController();
         controller.setClient(getClient());
 
-        root = loader.load();
         stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
         stage.setScene(scene);

@@ -1,10 +1,11 @@
 package it.polimi.galaxytrucker.Network.Requests.ConnectionRequests;
 
 import it.polimi.galaxytrucker.Controller.ConnectionController;
+import it.polimi.galaxytrucker.GUI.menu.LobbyInfo;
 import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
-import it.polimi.galaxytrucker.Utils.LobbyInfo;
+
 
 public class CreateGameRequest extends Request {
     private LobbyInfo lobbyInfo;

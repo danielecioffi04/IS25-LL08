@@ -52,7 +52,6 @@ public class StartGameController extends GUIController implements Initializable 
         stage.show();
     }
 
-
     //metodo per la transizione
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {

@@ -9,7 +9,7 @@ public class ServerLauncher {
     public static void main(String[] args) throws IOException, ClassNotFoundException, InterruptedException {
         Server server = new Server(Integer.parseInt(args[0]));
         while(true){
-            Thread.sleep(10000);
+            Thread.sleep(15000);
             server.broadcastMessage(new LobbyReadyMessage());
         }
     }

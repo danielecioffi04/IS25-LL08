@@ -9,7 +9,7 @@ import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
 import it.polimi.galaxytrucker.Utils.ColorParser;
-import it.polimi.galaxytrucker.Utils.LobbyInfo;
+import it.polimi.galaxytrucker.GUI.menu.LobbyInfo;
 
 public class ConnectionController extends Controller{
     private static ConnectionController instance;
