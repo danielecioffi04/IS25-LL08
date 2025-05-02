@@ -26,6 +26,7 @@ public class CardDeck {
     private ArrayList<Card> levelTwoCards;
     private ArrayList<Card> learningCards;
     private Card piles[][];
+    private boolean visiblePiles[];
     private static Random randomGenerator = new Random();
 
     /**
@@ -40,6 +41,7 @@ public class CardDeck {
         levelOneCards = new ArrayList<>();
         levelTwoCards = new ArrayList<>();
         learningCards = new ArrayList<>();
+        visiblePiles = new boolean[3];
 
         allCards.addAll(AbandonedShipsJSONParser.parse());
         allCards.addAll(AbandonedStationsJSONParser.parse());
@@ -111,6 +113,30 @@ public class CardDeck {
             piles[i][2] = pickedCard;
             allCards.remove(pickedCard);
         }
+    }
+
+    /**
+     * Retrieves a pile of cards at the specified index if it is marked as visible.
+     * Sets the visibility of the pile to false after retrieval.
+     *
+     * @param x the index of the pile to retrieve
+     * @return the array of cards at the given index if the pile is visible, otherwise null
+     */
+    public Card[] getPile(int x){
+        if(visiblePiles[x]){
+            visiblePiles[x] = false;
+            return piles[x];
+        }
+        return null;
+    }
+
+    /**
+     * Marks the pile at the specified index as visible.
+     *
+     * @param x the index of the pile to set as visible
+     */
+    public void setPileVisible(int x){
+        visiblePiles[x] = true;
     }
 
     /**

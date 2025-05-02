@@ -5,7 +5,6 @@ import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import it.polimi.galaxytrucker.Model.Utils.TileParsers.*;
 
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -51,6 +50,7 @@ public class TileDeck {
         int randomIndex = randomGenerator.nextInt(hiddenTiles.size());
         Tile result = hiddenTiles.get(randomIndex);
         result.setVisible(true);
+        result.setPickable(false);
 
         visibleTiles.add(result);
         hiddenTiles.remove(result);
@@ -77,21 +77,31 @@ public class TileDeck {
         return res;
     }
 
+    public void discardTile(Tile t){
+        t.setPickable(true);
+    }
+
     /**
      * called when a tile is used in a Ship.
      * When tile is used in a ship the tile needs to be removed from the visible (or hidden) tiles arrayList since it cannot be
      * reused by other players
      */
-    public void removeTile(Tile tile){
+    public void useTile(Tile tile){
         if(tile.isVisible()) visibleTiles.remove(tile);
         else hiddenTiles.remove(tile);
     }
 
     /**
-     * Returns visibleTiles
+     * Returns visible and pickable Tiles
      * @return
      */
-    public ArrayList<Tile> getVisibleTiles() {
+    public ArrayList<Tile> getPickableCards() {
+        ArrayList<Tile> result = new ArrayList<>();
+
+        for(Tile t : visibleTiles){
+            if(t.isPickable()) result.add(t);
+        }
+
         return visibleTiles;
     }
 
