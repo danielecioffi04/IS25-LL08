@@ -13,6 +13,9 @@ import java.net.Socket;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Class that handles a single client connection. It receives requests and satisfies them
+ */
 public class ClientHandler implements NetworkIO {
     private final Server server;
     private final int ID;
@@ -56,6 +59,11 @@ public class ClientHandler implements NetworkIO {
         this.color = color;
     }
 
+    /**
+     * Method that sends a message to the client
+     * @param message message object to be sent
+     * @return acknowledgement
+     */
     public boolean sendMessage(Message message) throws IOException {
         if(currentFuture != null) return false;
 
@@ -71,6 +79,9 @@ public class ClientHandler implements NetworkIO {
         return currentFuture.join();
     }
 
+    /**
+     * Thread that listens to async requests
+     */
     private void startListenerThread() {
         Thread listener = new Thread(() -> {
             try {
@@ -94,6 +105,12 @@ public class ClientHandler implements NetworkIO {
         listener.start();
     }
 
+    /**
+     * Handles an incoming request from the client by processing it and sending back a response.
+     *
+     * @param request the request object sent by the client. It encapsulates the data and
+     *                logic necessary to generate an appropriate response based on the server's state.
+     */
     private void handleRequest(Request request) throws IOException {
         Response response = request.handle(this);
         sendResponse(this.socketWrapper, response);

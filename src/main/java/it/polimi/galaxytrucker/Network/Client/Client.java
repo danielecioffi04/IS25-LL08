@@ -29,10 +29,16 @@ public class Client implements NetworkIO {
         startListenerThread();
     }
 
+    /**
+     * Thread that listens to asynchronous requests
+     */
     private void startListenerThread() {
         Thread listener = new Thread(() -> {
             try {
                 while (true) {
+                    /**
+                     * Received object can be Response or Message and has to be handled differently
+                     */
                     Object obj = receiveObject(this.socketWrapper);
 
                     if (obj instanceof Response) {
@@ -52,21 +58,41 @@ public class Client implements NetworkIO {
         listener.start();
     }
 
-    public Response sendRequest(Request request) throws IOException, ClassNotFoundException {
+    /**
+     * Sends request to Server and waits for the response
+     * @param request request to be sent
+     * @return response
+     */
+    public Response sendRequest(Request request) throws IOException {
         CompletableFuture<Response> future = new CompletableFuture<>();
         pendingRequests.put(request.getRequestID(), future);
         sendRequest(this.socketWrapper, request);
+        /**
+         * When the listener thread receives the corresponding response it completes the future and unlocks future.join()
+         */
         return future.join();
     }
 
+    /**
+     * Adds a listener object (a GUI Controller) that listens to asyn messages
+     * @param listener
+     */
     public void addMessageListener(MessageListener listener) {
         listeners.add(listener);
     }
 
+    /**
+     * Removes a listener
+     * @param listener
+     */
     public void removeMessageListener(MessageListener listener){
         listeners.remove(listener);
     }
 
+    /**
+     * Completes the corresponding future
+     * @param response
+     */
     private void handleResponse(Response response) {
         CompletableFuture<Response> future = pendingRequests.remove(response.getRequestID());
         if (future != null) {

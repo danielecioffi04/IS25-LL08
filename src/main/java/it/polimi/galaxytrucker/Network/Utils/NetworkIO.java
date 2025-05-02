@@ -10,6 +10,9 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
+/**
+ * Default methods used for sending objects across the network
+ */
 public interface NetworkIO {
     default void sendMessage(SocketWrapper socketWrapper, Message message) throws IOException {
         ObjectOutputStream out = socketWrapper.getOut();

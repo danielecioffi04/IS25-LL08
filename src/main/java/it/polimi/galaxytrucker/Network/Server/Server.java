@@ -10,6 +10,9 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 
+/**
+ * Accepts connections, endpoint to all clientHandlers infos and can broadcast messages
+ */
 public class Server implements NetworkIO {
     private final ServerSocket serverSocket;
     private int currentId = 0;
@@ -28,6 +31,10 @@ public class Server implements NetworkIO {
         acceptConnectionThread.start();
     }
 
+    /**
+     * Thread that listens to connections and accepts them.
+     * Careates the connectionController instance once this method is called
+     */
     private void acceptConnections() throws IOException {
         ConnectionController.getInstance(this);
 
@@ -38,6 +45,10 @@ public class Server implements NetworkIO {
         }
     }
 
+    /**
+     * Sends a message to all clients
+     * @param message message to broadcast
+     */
     public void broadcastMessage(Message message) throws IOException {
         for(ClientHandler c : clientHandlers){
             System.out.println(c.getUsername());
@@ -46,6 +57,11 @@ public class Server implements NetworkIO {
         }
     }
 
+    /**
+     * checks if username is already taken
+     * @param username
+     * @return
+     */
     public static boolean isUsernameTaken(String username){
         for(ClientHandler c : clientHandlers){
             if(c.getUsername() != null && c.getUsername().equals(username)) return true;
@@ -54,6 +70,11 @@ public class Server implements NetworkIO {
         return false;
     }
 
+    /**
+     * checks is color is already taken
+     * @param color
+     * @return
+     */
     public static boolean isColorTaken(Color color){
         for(ClientHandler c : clientHandlers){
             if(c.getColor() == color) return true;

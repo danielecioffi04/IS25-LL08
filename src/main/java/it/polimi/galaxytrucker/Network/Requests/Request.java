@@ -6,6 +6,9 @@ import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import java.io.Serializable;
 import java.util.UUID;
 
+/**
+ * Requests sent by the client
+ */
 public abstract class Request implements Serializable {
     public final String requestID;
 
