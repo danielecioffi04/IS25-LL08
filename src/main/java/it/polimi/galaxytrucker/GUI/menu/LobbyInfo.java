@@ -31,7 +31,8 @@ public class LobbyInfo implements Serializable {
     }
 
     public void setFlightChoice(String flightChoice) {
-        this.flightChoice = flightChoice;
+        if(flightChoice.equals("Test flight")) this.flightChoice = "learning";
+        else this.flightChoice = "level two";
     }
 
     public String getUsername() {

@@ -482,6 +482,6 @@ public class GameBoardController extends GUIController implements Initializable 
 
     @Override
     public void onMessageReceived(Message message) {
-        
+
     }
 }
