@@ -87,3 +87,40 @@
     -fx-scale-x: 1.15;
     -fx-scale-y: 1.15;
 }
+
+.anchor-pane-mission-cards {
+    -fx-background-color: #533087;
+    -fx-background-radius: 10;
+}
+
+.image-mission-cards {
+    -fx-effect: dropshadow(three-pass-box, rgb(53, 43, 85), 5, 0, 7, 7);
+}
+
+.mission-cards-label{
+    -fx-effect: dropshadow(three-pass-box, rgb(53, 43, 85), 5, 0, 0, 5);
+}
+
+.button-hourglass{
+    -fx-background-color: transparent;
+    -fx-background-image: url('../../Images/GUIGameBoard/hourglass.png');
+    -fx-background-size: contain;
+}
+
+.button-hourglass:hover{
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
+
+.anchor-pane-choose-position-menu {
+    -fx-background-color: #533087;
+    -fx-background-radius: 10;
+}
+
+.choose-position-label{
+    -fx-effect: dropshadow(three-pass-box, rgb(53, 43, 85), 5, 0, 0, 5);
+}
+
+.choose-position-radio-button{
+    -fx-effect: dropshadow(three-pass-box, rgb(53, 43, 85), 5, 0, 0, 5);
+}

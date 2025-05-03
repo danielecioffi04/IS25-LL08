@@ -1,12 +1,20 @@
 package it.polimi.galaxytrucker.GUI.gameBoard;
 
+import javafx.animation.RotateTransition;
+import javafx.animation.TranslateTransition;
 import javafx.collections.ListChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -14,7 +22,11 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.transform.Rotate;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import java.util.*;
@@ -50,6 +62,16 @@ public class GameBoardController implements Initializable {
     private ImageView myImageCard3;
     @FXML
     private AnchorPane myAnchorPaneMissionCards;
+    @FXML
+    private Button myButtonHourglass;
+    @FXML
+    private Label myLabelMissionCards;
+    @FXML
+    private AnchorPane myAnchorPaneChoosePosition;
+    @FXML
+    private Button myButtonNextMenu;
+    @FXML
+    private ToggleGroup positionGroup;
 
     private ImageView draggedTile = null;
     private double dragOffsetX, dragOffsetY;
@@ -62,6 +84,12 @@ public class GameBoardController implements Initializable {
     private Button currentMissionButton = null;
     private boolean missionCardsVisible = false;
 
+    private int position = 0;
+
+    private Stage stage;
+    private Scene scene;
+    private Parent root;
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -71,12 +99,17 @@ public class GameBoardController implements Initializable {
 
         myBorderPaneDiscardedTiles.setVisible(false);
         myAnchorPaneMissionCards.setVisible(false);
+        myAnchorPaneChoosePosition.setVisible(false);
+
+
     }
 
     public void setupTileDragAndDrop() {
         myImageCurrentTile.setOnMousePressed(this::handleTilePressed);
         myImageCurrentTile.setOnMouseDragged(this::handleTileDragged);
         myImageCurrentTile.setOnMouseReleased(this::handleTileReleased);
+
+
     }
 
     public void setupGridTileDragAndDrop(GridPane gridPane) {
@@ -445,6 +478,7 @@ public class GameBoardController implements Initializable {
             myImageCard1.setImage(null);
             myImageCard2.setImage(null);
             myImageCard3.setImage(null);
+            myLabelMissionCards.setText(null);
             missionCardsVisible = false;
             currentMissionButton = null;
             myAnchorPaneMissionCards.setVisible(false);
@@ -456,10 +490,13 @@ public class GameBoardController implements Initializable {
 
         if (clickedButton == myButtonMissionCard1) {
             baseIndex = 0;
+            myLabelMissionCards.setText("Pile deck 1");
         } else if (clickedButton == myButtonMissionCard2) {
             baseIndex = 3;
+            myLabelMissionCards.setText("Pile deck 2");
         } else if (clickedButton == myButtonMissionCard3) {
             baseIndex = 6;
+            myLabelMissionCards.setText("Pile deck 3");
         }
 
         String[] listMissionCards = getMissionCards(0);
@@ -480,7 +517,58 @@ public class GameBoardController implements Initializable {
 
 
 
+    //      -   HOURGLASS   -
+    public void animationHourglass (Button button){
+        RotateTransition rotate = new RotateTransition();
+        rotate.setNode(button);
+        rotate.setDuration(Duration.millis(700));
+        rotate.setCycleCount(1);
+        rotate.setByAngle(180);
+        rotate.setAxis(Rotate.Z_AXIS);
+        rotate.play();
+    }
 
+    public void rotateHourglass(ActionEvent event){
+        // have to do some controls if the hourglass arrives to 0, and if it was already flipped once
+        animationHourglass(myButtonHourglass);
+    }
+
+
+
+
+
+    //          -   END ASSEMBLY    -
+    public void endAssembly(ActionEvent event){
+        myAnchorPaneChoosePosition.setVisible(true);
+    }
+
+    public void setPosition(ActionEvent event) throws IOException {
+        RadioButton rButton = (RadioButton) event.getSource();
+        String text = rButton.getText();
+        position = Integer.parseInt(text);
+
+        if(position != 0){
+            myButtonNextMenu.setDisable(false);
+        }
+    }
+
+    public void backToAssembly(ActionEvent event) throws IOException{
+        position = 0;
+        myButtonNextMenu.setDisable(true);
+        myAnchorPaneChoosePosition.setVisible(false);
+
+        if (positionGroup != null) {
+            positionGroup.selectToggle(null);
+        }
+    }
+
+    public void switchToNextScene(ActionEvent event) throws IOException {
+        root = FXMLLoader.load(getClass().getResource("/fxml/gameBoard/LoadingGameBoard.fxml"));
+        stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
 
 
 
