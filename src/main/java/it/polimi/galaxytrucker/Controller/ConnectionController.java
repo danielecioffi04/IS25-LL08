@@ -23,12 +23,12 @@ public class ConnectionController extends Controller{
         super(server);
     }
 
-    public static ConnectionController getInstance(Server server){
+    public static synchronized ConnectionController getInstance(Server server){
         if(instance == null) instance = new ConnectionController(server);
         return instance;
     }
 
-    public static ConnectionController getInstance(){
+    public static synchronized ConnectionController getInstance(){
         return instance;
     }
 

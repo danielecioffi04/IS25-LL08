@@ -130,5 +130,10 @@
             </Button>
          </children>
       </HBox>
+      <Label fx:id="errorLabel" alignment="CENTER" layoutX="106.0" layoutY="107.0" opacity="0.0" prefHeight="17.0" prefWidth="548.0" text="Label" textFill="RED">
+         <font>
+            <Font name="Impact" size="18.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

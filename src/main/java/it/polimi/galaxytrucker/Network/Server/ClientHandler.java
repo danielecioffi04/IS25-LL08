@@ -97,7 +97,8 @@ public class ClientHandler implements NetworkIO {
                     }
                 }
             } catch (IOException | ClassNotFoundException e) {
-                e.printStackTrace();
+                System.err.println("Client "+getID()+" disconnected");
+                //e.printStackTrace();
             }
         });
 
