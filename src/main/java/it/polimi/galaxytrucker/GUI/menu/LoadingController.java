@@ -1,6 +1,10 @@
 package it.polimi.galaxytrucker.GUI.menu;
 
+import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
+import it.polimi.galaxytrucker.Network.Messages.Message;
 import javafx.animation.*;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -15,10 +19,14 @@ import javafx.scene.transform.Rotate;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class LoadingController implements Initializable {
+public class LoadingController extends GUIController implements Initializable {
+    private Stage stage;
+    private Scene scene;
+    private Parent root;
 
     @FXML
     private ImageView myImageViewAstr1_1;
@@ -51,6 +59,19 @@ public class LoadingController implements Initializable {
 
     }
 
+    public void switchScene() throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/GameBoard.fxml"));
+
+        root = loader.load();
+        GUIController controller = loader.getController();
+        controller.setClient(getClient());
+        stage = (Stage) (myImageViewAstr1_1.getScene().getWindow());
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+
     void animationMoves (Node image, int delay, int Xdirection, int Ydirection){
         TranslateTransition translate = new TranslateTransition();
         translate.setNode(image);
@@ -71,5 +92,22 @@ public class LoadingController implements Initializable {
         rotate.setAxis(Rotate.Z_AXIS);
         rotate.play();
 
+    }
+
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
+
+    @Override
+    public void onMessageReceived(Message message) {
+        if(message instanceof LobbyReadyMessage){
+            Platform.runLater(()->{
+                try {
+                    switchScene();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
     }
 }

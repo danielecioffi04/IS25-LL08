@@ -15,6 +15,7 @@ public abstract class Tile {
     private int rotation;
     private final String image;
     private boolean visible = false;
+    private boolean pickable = true;
 
     /**
      * Tile constructor
@@ -155,5 +156,13 @@ public abstract class Tile {
                 ", rotation=" + rotation +
                 ", image='" + image + '\'' +
                 '}';
+    }
+
+    public boolean isPickable() {
+        return pickable;
+    }
+
+    public void setPickable(boolean pickable) {
+        this.pickable = pickable;
     }
 }

@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.Network.Client;
 
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MessageAcknowledgement;
+import it.polimi.galaxytrucker.Network.Messages.MessageListener;
 import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
@@ -9,12 +10,15 @@ import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
 
 import java.io.IOException;
 import java.net.Socket;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Client implements NetworkIO {
     private final Map<String, CompletableFuture<Response>> pendingRequests;
+    private final List<MessageListener> listeners = new CopyOnWriteArrayList<>();
     private SocketWrapper socketWrapper;
 
     public Client(String hostname, int port) throws IOException {
@@ -25,10 +29,16 @@ public class Client implements NetworkIO {
         startListenerThread();
     }
 
+    /**
+     * Thread that listens to asynchronous requests
+     */
     private void startListenerThread() {
         Thread listener = new Thread(() -> {
             try {
                 while (true) {
+                    /**
+                     * Received object can be Response or Message and has to be handled differently
+                     */
                     Object obj = receiveObject(this.socketWrapper);
 
                     if (obj instanceof Response) {
@@ -48,6 +58,41 @@ public class Client implements NetworkIO {
         listener.start();
     }
 
+    /**
+     * Sends request to Server and waits for the response
+     * @param request request to be sent
+     * @return response
+     */
+    public Response sendRequest(Request request) throws IOException {
+        CompletableFuture<Response> future = new CompletableFuture<>();
+        pendingRequests.put(request.getRequestID(), future);
+        sendRequest(this.socketWrapper, request);
+        /**
+         * When the listener thread receives the corresponding response it completes the future and unlocks future.join()
+         */
+        return future.join();
+    }
+
+    /**
+     * Adds a listener object (a GUI Controller) that listens to asyn messages
+     * @param listener
+     */
+    public void addMessageListener(MessageListener listener) {
+        listeners.add(listener);
+    }
+
+    /**
+     * Removes a listener
+     * @param listener
+     */
+    public void removeMessageListener(MessageListener listener){
+        listeners.remove(listener);
+    }
+
+    /**
+     * Completes the corresponding future
+     * @param response
+     */
     private void handleResponse(Response response) {
         CompletableFuture<Response> future = pendingRequests.remove(response.getRequestID());
         if (future != null) {
@@ -58,14 +103,10 @@ public class Client implements NetworkIO {
     }
 
     private void handleMessage(Message message) throws IOException {
-        System.out.println("received message from server: "+message.toString());
+        System.out.println("Received message");
         sendMessageAck(this.socketWrapper, new MessageAcknowledgement());
-    }
-
-    public Response sendRequest(Request request) throws IOException, ClassNotFoundException {
-        CompletableFuture<Response> future = new CompletableFuture<>();
-        pendingRequests.put(request.getRequestID(), future);
-        sendRequest(this.socketWrapper, request);
-        return future.join();
+        for (MessageListener listener : listeners) {
+            listener.onMessageReceived(message);
+        }
     }
 }

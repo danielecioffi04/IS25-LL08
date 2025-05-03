@@ -2,6 +2,9 @@ package it.polimi.galaxytrucker.Network.Responses;
 
 import java.io.Serializable;
 
+/**
+ * Responses sent by the server
+ */
 public abstract class Response implements Serializable {
     private String requestID;
 

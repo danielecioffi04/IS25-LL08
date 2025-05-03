@@ -2,6 +2,9 @@ package it.polimi.galaxytrucker.Utils;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
 
+/**
+ * Parses a string to color
+ */
 public class ColorParser {
     public static Color parseString(String str){
         return switch (str.toLowerCase()) {

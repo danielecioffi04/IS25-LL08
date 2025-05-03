@@ -4,8 +4,8 @@ import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 
 public class JoinGameResponse extends Response {
-    private boolean ok;
-    private JoinGameResponseCause cause;
+    private final boolean ok;
+    private final JoinGameResponseCause cause;
 
     public JoinGameResponse(String requestID, boolean ok, JoinGameResponseCause cause) {
         super(requestID);

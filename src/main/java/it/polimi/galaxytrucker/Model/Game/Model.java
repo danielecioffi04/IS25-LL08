@@ -39,7 +39,7 @@ public class Model {
      * @return instance to be returner
      * @throws Exception exception thrown from the constuctor
      */
-    public static Model instance(MatchType matchType, HashMap<String, Color> playerColors) throws Exception {
+    public static Model instance(MatchType matchType, HashMap<String, Color> playerColors) {
         if(instance == null) instance = new Model(matchType, playerColors);
         return instance;
     }

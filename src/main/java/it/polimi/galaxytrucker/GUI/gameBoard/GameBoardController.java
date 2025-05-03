@@ -2,6 +2,8 @@ package it.polimi.galaxytrucker.GUI.gameBoard;
 
 import javafx.animation.RotateTransition;
 import javafx.animation.TranslateTransition;
+import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.Network.Messages.Message;
 import javafx.collections.ListChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -31,7 +33,7 @@ import java.io.InputStream;
 import java.net.URL;
 import java.util.*;
 
-public class GameBoardController implements Initializable {
+public class GameBoardController extends GUIController implements Initializable {
     @FXML
     private AnchorPane myAnchorPane;
     @FXML
@@ -515,7 +517,10 @@ public class GameBoardController implements Initializable {
     }
 
 
+    @Override
+    public void onMessageReceived(Message message) {
 
+    }
 
     //      -   HOURGLASS   -
     public void animationHourglass (Button button){
