@@ -91,7 +91,7 @@
             <Button fx:id="myButtonMissionCard2" layoutX="1154.0" layoutY="142.0" mnemonicParsing="false" onAction="#viewMissionCards" prefHeight="95.0" prefWidth="150.0" styleClass="button-mission-cards" stylesheets="@../../css/gameBoard/GameBoard.css" />
             <Button fx:id="myButtonMissionCard3" layoutX="1154.0" layoutY="255.0" mnemonicParsing="false" onAction="#viewMissionCards" prefHeight="95.0" prefWidth="150.0" styleClass="button-mission-cards" stylesheets="@../../css/gameBoard/GameBoard.css" />
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#511ba1a4" height="95.0" layoutX="22.0" layoutY="14.0" smooth="false" stroke="TRANSPARENT" strokeType="INSIDE" width="190.0" />
-            <Label fx:id="myLabelTime" alignment="CENTER" layoutX="117.0" layoutY="14.0" prefHeight="95.0" prefWidth="82.0" text="Time" textAlignment="CENTER" textFill="WHITE">
+            <Label fx:id="myLabelTime" alignment="CENTER" layoutX="117.0" layoutY="14.0" prefHeight="95.0" prefWidth="82.0" textAlignment="CENTER" textFill="WHITE">
                <font>
                   <Font name="Impact" size="24.0" />
                </font>

@@ -26,13 +26,17 @@ public class ShipBuildingController extends Controller{
     private Hourglass hourglass;
     private boolean shipPhaseEnded = false;
 
-    private ShipBuildingController(Server server) {
+    private ShipBuildingController(Server server) throws IOException {
         super(server);
         model = Model.instance(MatchType.LEVEL_TWO, Server.getPlayerInfos());
         hourglass = Hourglass.getInstance(server);
+
+        // DA LEVARE
+        startShipPhase();
+
     }
 
-    public static ShipBuildingController getInstance(Server server) {
+    public static ShipBuildingController getInstance(Server server) throws IOException {
         if(instance == null) instance = new ShipBuildingController(server);
         return instance;
     }
@@ -143,6 +147,8 @@ public class ShipBuildingController extends Controller{
     public Response endShip(EndShipRequest request){
         return new EndShipResponse(request.getRequestID(), true);
     }
+
+
 
 
 }

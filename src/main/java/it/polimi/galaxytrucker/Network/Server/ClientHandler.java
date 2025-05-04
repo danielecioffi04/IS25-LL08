@@ -75,7 +75,7 @@ public class ClientHandler implements NetworkIO {
         System.out.println("message sent to "+getUsername());
         currentFuture = new CompletableFuture<>();
 
-        currentFuture.orTimeout(1, TimeUnit.SECONDS)
+        currentFuture.orTimeout(5, TimeUnit.SECONDS)
                 .exceptionally(ex -> {
                     System.err.println("Timeout ended: " + ex);
                     return false;

@@ -1,6 +1,8 @@
 package it.polimi.galaxytrucker.GUI.gameBoard;
 
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
+import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DiscardTileRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
@@ -12,6 +14,7 @@ import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingRespo
 import javafx.animation.RotateTransition;
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Messages.Message;
+import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -82,6 +85,8 @@ public class GameBoardController extends GUIController implements Initializable 
     private Button myButtonNextMenu;
     @FXML
     private ToggleGroup positionGroup;
+    @FXML
+    private Label myLabelTime;
 
     private ImageView draggedTile = null;
     private double dragOffsetX, dragOffsetY;
@@ -630,6 +635,12 @@ public class GameBoardController extends GUIController implements Initializable 
 
     @Override
     public void onMessageReceived(Message message) {
+        if(message instanceof HourglassUpdatedMessage){
+            Platform.runLater(()->{
+                HourglassUpdatedMessage hourglassMessage = (HourglassUpdatedMessage) message;
+                myLabelTime.setText(Integer.toString(hourglassMessage.getRemainingTime()));
+            });
+        }
 
     }
 

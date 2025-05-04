@@ -11,7 +11,7 @@ public class MainController{
     ShipBuildingController shipBuildingController;
     FixErrorsController fixErrorsController;
 
-    public MainController(Server server){
+    public MainController(Server server) throws IOException {
         this.server = server;
         connectionController = ConnectionController.getInstance(server);
         shipBuildingController = ShipBuildingController.getInstance(server); //DA LEVARE
