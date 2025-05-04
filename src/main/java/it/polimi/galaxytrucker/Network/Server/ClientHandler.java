@@ -11,6 +11,7 @@ import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
 import java.io.IOException;
 import java.net.Socket;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -75,13 +76,16 @@ public class ClientHandler implements NetworkIO {
         System.out.println("message sent to "+getUsername());
         currentFuture = new CompletableFuture<>();
 
-        currentFuture.orTimeout(2, TimeUnit.SECONDS)
-                .exceptionally(ex -> {
-                    System.err.println("Timeout ended: " + ex);
-                    return false;
-                });
+        // Imposta il timeout
+        currentFuture.orTimeout(2, TimeUnit.SECONDS);
 
-        return currentFuture.join();
+        try {
+            currentFuture.join();
+            return true;
+        } catch (CompletionException e) {
+            System.err.println("Timeout");
+            return false;
+        }
     }
 
     /**
