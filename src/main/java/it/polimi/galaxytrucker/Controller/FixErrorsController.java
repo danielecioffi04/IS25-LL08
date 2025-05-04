@@ -19,6 +19,7 @@ public class FixErrorsController extends Controller {
     private static FixErrorsController instance;
     private Model model;
     private boolean checkErrorsEnded = false;
+    private int readyPlayers=0;
 
     private FixErrorsController(Server server) {
         super(server);
@@ -61,6 +62,8 @@ public class FixErrorsController extends Controller {
 
         boolean success = board.checkErrors();
 
+        if(success) readyPlayers++;
+        if(readyPlayers == ConnectionController.getInstance().getMaxPlayers()) checkErrorsEnded = true;
         return new EndFixingResponse(request.getRequestID(), success);
     }
 }

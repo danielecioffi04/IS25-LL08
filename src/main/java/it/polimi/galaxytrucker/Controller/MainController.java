@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
+import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseEndedMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
@@ -19,6 +20,7 @@ public class MainController{
     public void start() throws InterruptedException, IOException {
         waitForPlayers();
         waitForShipPhase();
+        waitForCheckErrorsPhase();
     }
 
     public void waitForPlayers() throws InterruptedException, IOException {
@@ -36,9 +38,10 @@ public class MainController{
         }
     }
 
-    public void waitForCheckErrorsPhase() throws InterruptedException{
+    public void waitForCheckErrorsPhase() throws InterruptedException, IOException {
         while(!fixErrorsController.isCheckErrorsEnded()){
             Thread.sleep(500);
         }
+        server.broadcastMessage(new ErrorPhaseEndedMessage());
     }
 }
