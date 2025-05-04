@@ -28,7 +28,8 @@ public class MainController{
         shipBuildingController = ShipBuildingController.getInstance(server);
     }
 
-    public void waitForShipPhase() throws InterruptedException {
+    public void waitForShipPhase() throws InterruptedException, IOException {
+        shipBuildingController.startShipPhase();
         while(!shipBuildingController.isShipPhaseEnded()){
             Thread.sleep(500);
         }

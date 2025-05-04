@@ -1,11 +1,8 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
-import it.polimi.galaxytrucker.Model.Game.Board;
-import it.polimi.galaxytrucker.Model.Game.CardDeck;
+import it.polimi.galaxytrucker.Model.Game.*;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
-import it.polimi.galaxytrucker.Model.Game.Model;
-import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DiscardTileRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
@@ -19,11 +16,13 @@ import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class ShipBuildingController extends Controller{
     private static ShipBuildingController instance;
     private Model model;
+    private Hourglass hourglass;
     private boolean shipPhaseEnded = false;
 
     private ShipBuildingController(Server server) {
@@ -46,6 +45,11 @@ public class ShipBuildingController extends Controller{
 
     public boolean isShipPhaseEnded() {
         return shipPhaseEnded;
+    }
+
+    public void startShipPhase() throws IOException {
+        Thread t = new Thread(hourglass);
+        t.start();
     }
 
     public Response drawTile(DrawTileRequest request){
@@ -79,7 +83,7 @@ public class ShipBuildingController extends Controller{
         }
     }
 
-    public Response PlaceTileRequest(ClientHandler clientHandler, PlaceTileRequest request){
+    public Response placeTile(ClientHandler clientHandler, PlaceTileRequest request){
         TileDeck tileDeck = model.getTileDeck();
         Tile t = tileDeck.getTile(request.getImage());
         Board board = model.getBoard(clientHandler.getUsername());

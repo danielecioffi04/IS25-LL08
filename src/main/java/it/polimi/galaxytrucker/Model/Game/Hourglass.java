@@ -1,5 +1,10 @@
 package it.polimi.galaxytrucker.Model.Game;
 
+import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
+import it.polimi.galaxytrucker.Network.Server.Server;
+
+import java.io.IOException;
+
 /**
  * Hourglass class implementation
  */
@@ -10,20 +15,22 @@ public class Hourglass implements Runnable{
     private int remainingTime;
     private boolean flipped = false;
     private boolean ended = false;
+    private Server server;
 
     /**
      * Initializes remainingTime to 60
      */
-    private Hourglass(){
+    private Hourglass(Server server){
         remainingTime = defaultTime;
+        this.server = server;
     }
 
     /**
      * Singleton getInstance()
      * @return
      */
-    public static Hourglass getInstance(){
-        if(instance == null) instance = new Hourglass();
+    public static Hourglass getInstance(Server server){
+        if(instance == null) instance = new Hourglass(server);
         return instance;
     }
 
@@ -34,7 +41,14 @@ public class Hourglass implements Runnable{
     public void run() {
         while(!flipped){
             if(remainingTime <= 0) remainingTime = 0;
-            else remainingTime -= 1;
+            else{
+                remainingTime -= 1;
+                try {
+                    server.broadcastMessage(new HourglassUpdatedMessage(remainingTime));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
 
             try {
                 Thread.sleep(sleepTime);
@@ -45,6 +59,11 @@ public class Hourglass implements Runnable{
         }
         while(remainingTime != 0){
             remainingTime -= 1;
+            try {
+                server.broadcastMessage(new HourglassUpdatedMessage(remainingTime));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
             try {
                 Thread.sleep(sleepTime);
             } catch (InterruptedException e) {
@@ -71,10 +90,11 @@ public class Hourglass implements Runnable{
      * Method that flips the hourglass.
      * If this method is called when the hourglass has already been flipped then this method ends without doing anything
      */
-    public synchronized void flip(){
-        if(flipped) return;
+    public synchronized boolean flip(){
+        if(flipped || remainingTime != 0) return false;
         remainingTime = defaultTime;
         flipped = true;
         System.out.println("flipped!");
+        return true;
     }
 }
