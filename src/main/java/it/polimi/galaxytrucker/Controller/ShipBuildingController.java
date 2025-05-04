@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Game.CardDeck;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
@@ -28,7 +29,7 @@ public class ShipBuildingController extends Controller{
 
     private ShipBuildingController(Server server) {
         super(server);
-        model = Model.instance(ConnectionController.getInstance().getMatchType(), Server.getPlayerInfos());
+        model = Model.instance(MatchType.LEVEL_TWO, Server.getPlayerInfos());
     }
 
     public static ShipBuildingController getInstance(Server server) {

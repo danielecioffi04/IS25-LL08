@@ -10,7 +10,7 @@ import java.util.ArrayList;
 public class ViewCardsRequest extends Request {
     private final int pileNumber;
 
-    public ViewCardsRequest(ArrayList<String> images, int pileNumber) {
+    public ViewCardsRequest(int pileNumber) {
         super();
         this.pileNumber = pileNumber;
     }

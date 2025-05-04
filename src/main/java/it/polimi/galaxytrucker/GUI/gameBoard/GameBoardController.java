@@ -1,7 +1,13 @@
 package it.polimi.galaxytrucker.GUI.gameBoard;
 
+import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DiscardTileRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.ViewCardsRequest;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DiscardTileResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.ViewCardsResponse;
 import javafx.animation.RotateTransition;
-import javafx.animation.TranslateTransition;
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import javafx.collections.ListChangeListener;
@@ -335,12 +341,32 @@ public class GameBoardController extends GUIController implements Initializable 
 
 
 
-    //              -       DISCARD         -
 
-    public void handleDiscardButton(ActionEvent event){
-        myImageCurrentTile.setImage(null);
-        myImageCurrentTile.setRotate(0);
+
+
+    //              -       DISCARD TILE        -
+
+    public void handleDiscardButton(ActionEvent event) throws IOException {
+        Client client = getClient();
+        DiscardTileResponse response = (DiscardTileResponse) client.sendRequest(new DiscardTileRequest("/Images/Tiles/"+myImageCurrentTile.getImage() + ".jpg"));
+        if(response.isOk()){
+            myImageCurrentTile.setImage(null);
+            myImageCurrentTile.setRotate(0);
+        }
+        else {
+            System.out.println("Problem: Client is not able to discard this tile");
+        }
     }
+
+
+
+
+
+
+
+
+
+    //              -       DRAW TILE         -
 
     public static int getRandomNumber() {
         return new Random().nextInt(4) + 2;  // 2-5
@@ -373,6 +399,9 @@ public class GameBoardController extends GUIController implements Initializable 
             myImageCurrentTile.setRotate(0);
         }
     }
+
+
+
 
 
 
@@ -460,18 +489,16 @@ public class GameBoardController extends GUIController implements Initializable 
 
 
 
+
+
+
+
+
+
+
+
     //          -   VIEW MISSION CARDS  -
-    // metodo TEMPORANEO che dovrà essere implementato da model : mi restituisce l'arrayList di immagini delle mission cards
-    public String[] getMissionCards(int CardsBlockNum) {
-        return new String[]{
-                "/Images/GUIGameBoard/GT-cards_II_IT_01.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_012.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_013.jpg",  // block 0
-                "/Images/GUIGameBoard/GT-cards_II_IT_014.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_01.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_012.jpg",     // block 1
-                "/Images/GUIGameBoard/GT-cards_II_IT_013.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_014.jpg", "/Images/GUIGameBoard/GT-cards_II_IT_01.jpg"      // block 2
-        };
-    }
-
-
-    public void viewMissionCards(ActionEvent event) {
+    public void viewMissionCards(ActionEvent event) throws IOException {
         myAnchorPaneMissionCards.setVisible(true);
         Button clickedButton = (Button) event.getSource();
 
@@ -488,39 +515,59 @@ public class GameBoardController extends GUIController implements Initializable 
         }
 
         // else, visualize the cards
-        int baseIndex = 0;
 
         if (clickedButton == myButtonMissionCard1) {
-            baseIndex = 0;
             myLabelMissionCards.setText("Pile deck 1");
+            setImageMissionCard(0);
+
         } else if (clickedButton == myButtonMissionCard2) {
-            baseIndex = 3;
             myLabelMissionCards.setText("Pile deck 2");
+            setImageMissionCard(1);
+
         } else if (clickedButton == myButtonMissionCard3) {
-            baseIndex = 6;
             myLabelMissionCards.setText("Pile deck 3");
+            setImageMissionCard(2);
         }
-
-        String[] listMissionCards = getMissionCards(0);
-
-        Image image0 = new Image(getClass().getResourceAsStream(listMissionCards[baseIndex]));
-        Image image1 = new Image(getClass().getResourceAsStream(listMissionCards[baseIndex + 1]));
-        Image image2 = new Image(getClass().getResourceAsStream(listMissionCards[baseIndex + 2]));
-
-        myImageCard1.setImage(image0);
-        myImageCard2.setImage(image1);
-        myImageCard3.setImage(image2);
 
         // update the state of visibility of the cards
         missionCardsVisible = true;
         currentMissionButton = clickedButton;
     }
 
+    public void setImageMissionCard(int pileIndex) throws IOException {
+        Client client = getClient();
+        ViewCardsResponse response = (ViewCardsResponse) client.sendRequest(new ViewCardsRequest(pileIndex));
 
-    @Override
-    public void onMessageReceived(Message message) {
+        if(response.isOk()) {
+            ArrayList<String> listMissionCards = response.getImages();
+
+            Image image0 = new Image(getClass().getResourceAsStream("/Images/Cards/"+listMissionCards.get(0)+".jpg"));
+            Image image1 = new Image(getClass().getResourceAsStream("/Images/Cards/"+listMissionCards.get(1)+".jpg"));
+            Image image2 = new Image(getClass().getResourceAsStream("/Images/Cards/"+listMissionCards.get(2)+".jpg"));
+
+            myImageCard1.setImage(image0);
+            myImageCard2.setImage(image1);
+            myImageCard3.setImage(image2);
+
+        }else {
+            System.out.println("Problem: Client can't receive mission cards'pile ");
+        }
+
+
 
     }
+
+
+
+
+
+
+
+
+
+
+
+
 
     //      -   HOURGLASS   -
     public void animationHourglass (Button button){
@@ -537,6 +584,9 @@ public class GameBoardController extends GUIController implements Initializable 
         // have to do some controls if the hourglass arrives to 0, and if it was already flipped once
         animationHourglass(myButtonHourglass);
     }
+
+
+
 
 
 
@@ -575,6 +625,11 @@ public class GameBoardController extends GUIController implements Initializable 
         stage.show();
     }
 
+
+    @Override
+    public void onMessageReceived(Message message) {
+
+    }
 
 
 }
