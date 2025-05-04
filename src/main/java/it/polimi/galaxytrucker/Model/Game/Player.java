@@ -10,14 +10,12 @@ public class Player {
     private Board board;
     private final Color color;
     private Integer position; //if position == null then the position has not been set yet
-    private double score;
     private int credits;
 
     public Player(String username, Color color) {
         this.username = username;
         this.board = null;
         this.color = color;
-        this.score = 0;
         this.credits = 0;
         this.position = null;
     }
@@ -36,10 +34,6 @@ public class Player {
 
     public Integer getPosition() {
         return position;
-    }
-
-    public double getScore() {
-        return score;
     }
 
     public void setPosition(int position) {
@@ -73,7 +67,6 @@ public class Player {
                 ", board=" + board +
                 ", color=" + color +
                 ", position=" + position +
-                ", score=" + score +
                 ", credits=" + credits +
                 '}';
     }
