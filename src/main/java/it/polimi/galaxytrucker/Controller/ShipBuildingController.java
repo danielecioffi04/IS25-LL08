@@ -3,15 +3,12 @@ package it.polimi.galaxytrucker.Controller;
 import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Game.*;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFull;
+import it.polimi.galaxytrucker.Model.Game.Model;
+import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DiscardTileRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.PlaceTileRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.ViewCardsRequest;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DiscardTileResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DrawTileResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.PlaceTileResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.ViewCardsResponse;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
@@ -95,4 +92,24 @@ public class ShipBuildingController extends Controller{
 
         return new PlaceTileResponse(request.getRequestID(), true);
     }
+
+    public Response reserveComponent(ClientHandler clientHandler, ReserveComponentRequest request){
+        TileDeck tileDeck = model.getTileDeck();
+        Tile t = tileDeck.getTile(request.getImage());
+        Board board = model.getBoard(clientHandler.getUsername());
+
+        try{
+            board.reserveComponent(t);
+        }catch(ReserveComponentsAlreadyFull e){
+            return new ReserveComponentResponse(request.getRequestID(), false);
+        }
+
+        return new ReserveComponentResponse(request.getRequestID(), true);
+    }
+
+    public Response endShip(EndShipRequest request){
+        return new EndShipResponse(request.getRequestID(), true);
+    }
+
+
 }

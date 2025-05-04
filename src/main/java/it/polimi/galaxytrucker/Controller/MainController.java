@@ -9,6 +9,7 @@ public class MainController{
     private Server server;
     ConnectionController connectionController;
     ShipBuildingController shipBuildingController;
+    FixErrorsController fixErrorsController;
 
     public MainController(Server server){
         this.server = server;
@@ -31,6 +32,12 @@ public class MainController{
     public void waitForShipPhase() throws InterruptedException, IOException {
         shipBuildingController.startShipPhase();
         while(!shipBuildingController.isShipPhaseEnded()){
+            Thread.sleep(500);
+        }
+    }
+
+    public void waitForCheckErrorsPhase() throws InterruptedException{
+        while(!fixErrorsController.isCheckErrorsEnded()){
             Thread.sleep(500);
         }
     }
