@@ -5,6 +5,7 @@ import it.polimi.galaxytrucker.Model.Enums.*;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.EmptyCellException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidTileInsertionException;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFull;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidCannonToActivate;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.NoBatteryToRemoveException;
@@ -1031,5 +1032,17 @@ public class Board {
         }
     }
 
+    public void reserveComponent(Tile tile){
+       if(this.reservingComponent1 == null){
+           this.reservingComponent1 = tile;
+       }
+       else if(this.reservingComponent2 == null){
+           this.reservingComponent2 = tile;
+       }
+       else{
+           throw new ReserveComponentsAlreadyFull();
+       }
+
+    }
 }
 
