@@ -28,7 +28,7 @@ public class ShipBuildingController extends Controller{
 
     private ShipBuildingController(Server server) {
         super(server);
-        model = Model.instance(MatchType.LEVEL_TWO, Server.getPlayerInfos());
+        model = Model.instance(ConnectionController.getInstance().getMatchType(), Server.getPlayerInfos());
         hourglass = Hourglass.getInstance(server);
     }
 

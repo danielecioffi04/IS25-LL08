@@ -14,7 +14,6 @@ public class MainController{
     public MainController(Server server){
         this.server = server;
         connectionController = ConnectionController.getInstance(server);
-        shipBuildingController = ShipBuildingController.getInstance(server); //DA LEVARE
     }
 
     public void start() throws InterruptedException, IOException {
