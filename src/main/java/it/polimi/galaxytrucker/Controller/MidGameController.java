@@ -1,14 +1,26 @@
 package it.polimi.galaxytrucker.Controller;
 
+import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Game.Board;
+import it.polimi.galaxytrucker.Model.Game.CardDeck;
 import it.polimi.galaxytrucker.Model.Game.Model;
+import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.EndFixingRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.DrawCardRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.SeeOtherEnginepowersRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.SeeOtherFirepowersRequest;
 import it.polimi.galaxytrucker.Network.Requests.Utils.TileWrapper;
+import it.polimi.galaxytrucker.Network.Responses.MidGameResponses.DrawCardResponse;
 import it.polimi.galaxytrucker.Network.Responses.MidGameResponses.GetBoardResponse;
+import it.polimi.galaxytrucker.Network.Responses.MidGameResponses.SeeOtherEnginePowersResponse;
+import it.polimi.galaxytrucker.Network.Responses.MidGameResponses.SeeOtherFirepowersResponse;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
+
+import java.util.ArrayList;
 
 public class MidGameController extends Controller {
     private static MidGameController instance;
@@ -50,5 +62,48 @@ public class MidGameController extends Controller {
         }
 
         return new GetBoardResponse(request.getRequestID(), tiles);
+    }
+
+    public Response drawCard(ClientHandler clientHandler, DrawCardRequest request){
+        CardDeck cardDeck = model.getCardDeck();
+        Card card = cardDeck.drawCard();
+        String image = null;
+        CardType type = null;
+
+        if(card != null){
+            image = card.getImage();
+            type = card.getType();
+        }
+        else{
+            midGameEnded = true;
+        }
+
+        return new DrawCardResponse(request.getRequestID(), image, type);
+    }
+
+    public Response seeOtherFirepowers(ClientHandler clientHandler, SeeOtherFirepowersRequest request){
+        ArrayList<Player> players = model.getPlayers();
+        double[] firepowers = new double[players.size() - 1];
+        int i = 0;
+
+        for(Player player : players){
+            firepowers[i] = player.getBoard().countEffectiveFirePower();
+            i++;
+        }
+
+        return new SeeOtherFirepowersResponse(request.getRequestID(), firepowers);
+    }
+
+    public Response seeOtherEnginePowers(ClientHandler clientHandler, SeeOtherEnginepowersRequest request){
+        ArrayList<Player> players = model.getPlayers();
+        int[] enginePowers = new int[players.size() - 1];
+        int i = 0;
+
+        for(Player player : players){
+            enginePowers[i] = player.getBoard().countEffectiveEnginePower();
+            i++;
+        }
+
+        return new SeeOtherEnginePowersResponse(request.getRequestID(), enginePowers);
     }
 }
