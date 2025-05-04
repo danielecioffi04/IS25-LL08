@@ -12,6 +12,7 @@ import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingRespo
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
+import it.polimi.galaxytrucker.Utils.FileNameExtractor;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -52,7 +53,8 @@ public class ShipBuildingController extends Controller{
 
     public Response drawTile(DrawTileRequest request){
         TileDeck tileDeck = model.getTileDeck();
-        Tile tile = tileDeck.getRandomTile();
+        String tileName = FileNameExtractor.parseFileName(request.getImage());
+        Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
 
         DrawTileResponse response = new DrawTileResponse(request.getRequestID(), tile.getImage());
         return response;
@@ -60,7 +62,8 @@ public class ShipBuildingController extends Controller{
 
     public Response discardTile(DiscardTileRequest request){
         TileDeck tileDeck = model.getTileDeck();
-        Tile tile = tileDeck.getTile(request.getImage());
+        String tileName = FileNameExtractor.parseFileName(request.getImage());
+        Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
         tileDeck.discardTile(tile);
 
         DiscardTileResponse response = new DiscardTileResponse(request.getRequestID(), true);
@@ -83,10 +86,11 @@ public class ShipBuildingController extends Controller{
 
     public Response placeTile(ClientHandler clientHandler, PlaceTileRequest request){
         TileDeck tileDeck = model.getTileDeck();
-        Tile t = tileDeck.getTile(request.getImage());
+        String tileName = FileNameExtractor.parseFileName(request.getImage());
+        Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
         Board board = model.getBoard(clientHandler.getUsername());
         try {
-            board.addComponent(t, request.getRow(), request.getCol(), request.getRotation());
+            board.addComponent(tile, request.getRow(), request.getCol(), request.getRotation());
         } catch (CellNotAvailableException e) {
             return new PlaceTileResponse(request.getRequestID(), false);
         }
@@ -96,11 +100,12 @@ public class ShipBuildingController extends Controller{
 
     public Response reserveComponent(ClientHandler clientHandler, ReserveComponentRequest request){
         TileDeck tileDeck = model.getTileDeck();
-        Tile t = tileDeck.getTile(request.getImage());
+        String tileName = FileNameExtractor.parseFileName(request.getImage());
+        Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
         Board board = model.getBoard(clientHandler.getUsername());
 
         try{
-            board.reserveComponent(t);
+            board.reserveComponent(tile);
         }catch(ReserveComponentsAlreadyFull e){
             return new ReserveComponentResponse(request.getRequestID(), false);
         }
