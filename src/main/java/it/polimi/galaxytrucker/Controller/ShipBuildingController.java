@@ -19,6 +19,7 @@ import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingRespo
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
+import it.polimi.galaxytrucker.Utils.FileNameExtractor;
 
 import java.util.ArrayList;
 
@@ -59,7 +60,8 @@ public class ShipBuildingController extends Controller{
 
     public Response discardTile(DiscardTileRequest request){
         TileDeck tileDeck = model.getTileDeck();
-        Tile tile = tileDeck.getTile(request.getImage());
+        String tileName = FileNameExtractor.parseFileName(request.getImage());
+        Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
         tileDeck.discardTile(tile);
 
         DiscardTileResponse response = new DiscardTileResponse(request.getRequestID(), true);
