@@ -7,7 +7,6 @@ import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFul
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
-import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
@@ -54,8 +53,7 @@ public class ShipBuildingController extends Controller{
 
     public Response drawTile(DrawTileRequest request){
         TileDeck tileDeck = model.getTileDeck();
-        String tileName = FileNameExtractor.parseFileName(request.getImage());
-        Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
+        Tile tile = tileDeck.getRandomTile();
 
         DrawTileResponse response = new DrawTileResponse(request.getRequestID(), tile.getImage());
         return response;
@@ -125,6 +123,18 @@ public class ShipBuildingController extends Controller{
         cardDeck.setPileVisible(request.getPile());
 
         return new StopViewingCardsResponse(request.getRequestID(), true);
+    }
+
+    public Response getVisibleTiles(ClientHandler clientHandler, GetVisibleTilesRequest request){
+        TileDeck tileDeck = model.getTileDeck();
+        ArrayList<Tile> tiles = tileDeck.getPickableCards();
+        ArrayList<String> images = new ArrayList<>();
+
+        for(Tile t : tiles){
+            images.add(t.getImage());
+        }
+
+        return new GetVisibleCardsResponse(request.getRequestID(), images);
     }
 
     public Response endShip(EndShipRequest request){
