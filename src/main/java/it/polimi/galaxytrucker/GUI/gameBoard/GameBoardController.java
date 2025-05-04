@@ -3,9 +3,11 @@ package it.polimi.galaxytrucker.GUI.gameBoard;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DiscardTileRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.ViewCardsRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DiscardTileResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DrawTileResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.ViewCardsResponse;
 import javafx.animation.RotateTransition;
 import it.polimi.galaxytrucker.GUI.GUIController;
@@ -368,15 +370,7 @@ public class GameBoardController extends GUIController implements Initializable 
 
     //              -       DRAW TILE         -
 
-    public static int getRandomNumber() {
-        return new Random().nextInt(4) + 2;  // 2-5
-    }
-
-    public String getRandomImage(){
-        return "GT-new_tiles_16_for web" + getRandomNumber() + ".jpg";
-    }
-
-    public void handleNewTileButton(ActionEvent event) {
+    public void handleNewTileButton(ActionEvent event) throws IOException {
         // block all the tiles in gridPane1
         for (Node node : myGridPane1.getChildren()) {
             if (node instanceof ImageView) {
@@ -391,14 +385,22 @@ public class GameBoardController extends GUIController implements Initializable 
 
         selectedGridTile = null;
 
-        String imagePath = "/Images/GUIGameBoard/" + getRandomImage();
-        InputStream is = getClass().getResourceAsStream(imagePath);
-        if (is != null) {
-            Image image = new Image(is);
-            myImageCurrentTile.setImage(image);
-            myImageCurrentTile.setRotate(0);
+        Client client = getClient();
+        DrawTileResponse response = (DrawTileResponse) client.sendRequest(new DrawTileRequest());
+
+        if (response == null){
+            System.out.println("Problem : the response for a draw tile is null");
+        }else {
+            String imageName = response.getTileImage();
+            InputStream is = getClass().getResourceAsStream(imageName + ".jpg");
+            if (is != null) {
+                Image image = new Image(is);
+                myImageCurrentTile.setImage(image);
+                myImageCurrentTile.setRotate(0);
+            }
         }
     }
+
 
 
 
