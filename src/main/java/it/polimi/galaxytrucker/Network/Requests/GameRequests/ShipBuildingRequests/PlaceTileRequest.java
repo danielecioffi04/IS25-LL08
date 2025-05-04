@@ -38,6 +38,6 @@ public class PlaceTileRequest extends Request {
     @Override
     public Response handle(ClientHandler clientHandler) {
         ShipBuildingController shipBuildingController = ShipBuildingController.getInstance();
-        return shipBuildingController.PlaceTileRequest(clientHandler,this);
+        return shipBuildingController.placeTile(clientHandler,this);
     }
 }

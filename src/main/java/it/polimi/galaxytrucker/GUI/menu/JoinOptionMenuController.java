@@ -2,11 +2,13 @@ package it.polimi.galaxytrucker.GUI.menu;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 import it.polimi.galaxytrucker.Utils.ColorParser;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -42,7 +44,8 @@ public class JoinOptionMenuController extends GUIController {
         if(button.getText().equals("Next")){
             Client client = getClient();
             JoinGameResponse response = (JoinGameResponse) client.sendRequest(new JoinGameRequest(username, ColorParser.parseString(color)));
-            if(response.isOk()) switchToScene(event, "Loading.fxml");
+            if(response.isOk() && !response.isCanSkipLoading()) switchToScene(event, "Loading.fxml");
+            else if(response.isOk() && response.isCanSkipLoading()) switchToGame();
             else displayError(response);
         }
         else if(button.getText().equals("Back")){
@@ -62,6 +65,24 @@ public class JoinOptionMenuController extends GUIController {
         scene = new Scene(root);
         stage.setScene(scene);
         stage.show();
+    }
+
+    public void switchToGame() throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/GameBoard.fxml"));
+
+        root = loader.load();
+        GUIController controller = loader.getController();
+        controller.setClient(getClient());
+
+        try {
+            stage = (Stage) myButtonNext.getScene().getWindow();
+            scene = new Scene(root);
+            stage.setScene(scene);
+            stage.show();
+        } catch (NullPointerException e) {
+
+        }
     }
 
     public void displayError(JoinGameResponse response){
@@ -101,7 +122,15 @@ public class JoinOptionMenuController extends GUIController {
 
     @Override
     public void onMessageReceived(Message message) {
-
+        if(message instanceof LobbyReadyMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToGame();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
     }
 }
 

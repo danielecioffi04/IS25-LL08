@@ -31,6 +31,10 @@ public class ClientHandler implements NetworkIO {
         startListenerThread();
     }
 
+    public CompletableFuture<Boolean> getCurrentFuture() {
+        return currentFuture;
+    }
+
     public Server getServer() {
         return server;
     }
@@ -65,9 +69,10 @@ public class ClientHandler implements NetworkIO {
      * @return acknowledgement
      */
     public boolean sendMessage(Message message) throws IOException {
-        if(currentFuture != null) return false;
+        if(currentFuture != null && !currentFuture.isDone()) return false;
 
         sendMessage(this.socketWrapper, message);
+        System.out.println("message sent to "+getUsername());
         currentFuture = new CompletableFuture<>();
 
         currentFuture.orTimeout(1, TimeUnit.SECONDS)
@@ -98,7 +103,6 @@ public class ClientHandler implements NetworkIO {
                 }
             } catch (IOException | ClassNotFoundException e) {
                 System.err.println("Client "+getID()+" disconnected");
-                //e.printStackTrace();
             }
         });
 

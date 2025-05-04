@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.GUI.gameBoard;
 
+import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import javafx.animation.RotateTransition;
 import javafx.animation.TranslateTransition;
 import it.polimi.galaxytrucker.GUI.GUIController;
@@ -519,7 +520,9 @@ public class GameBoardController extends GUIController implements Initializable 
 
     @Override
     public void onMessageReceived(Message message) {
-
+        if(message instanceof HourglassUpdatedMessage){
+            System.out.println(((HourglassUpdatedMessage) message).getRemainingTime());
+        }
     }
 
     //      -   HOURGLASS   -
