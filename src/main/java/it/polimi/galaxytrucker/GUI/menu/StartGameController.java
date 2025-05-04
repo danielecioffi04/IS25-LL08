@@ -39,8 +39,21 @@ public class StartGameController extends GUIController implements Initializable 
 
     public void handleNewGame(ActionEvent event) throws IOException {
         getClient().removeMessageListener(this);
-
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/OptionMenu.fxml"));
+        root = loader.load();
+
+        GUIController optionMenuController = loader.getController();
+        optionMenuController.setClient(getClient());
+
+        stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public void handleJoinGame(ActionEvent event) throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/JoinOptionMenu.fxml"));
         root = loader.load();
 
         GUIController optionMenuController = loader.getController();

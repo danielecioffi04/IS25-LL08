@@ -6,15 +6,8 @@ import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
 public class DrawTileRequest extends Request {
-    private String image;
-
     public DrawTileRequest() {
         super();
-        this.image = image;
-    }
-
-    public String getImage() {
-        return image;
     }
 
     @Override

@@ -73,6 +73,7 @@ public class TileDeck {
                 if(t.getImage().equals(tileImage)) res = t;
             }
         }
+        res.setPickable(false);
 
         return res;
     }

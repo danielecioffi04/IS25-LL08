@@ -1,36 +1,35 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Game.*;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Game.CardDeck;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFull;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DiscardTileRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.PlaceTileRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.ViewCardsRequest;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DiscardTileResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DrawTileResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.PlaceTileResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.ViewCardsResponse;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
 import it.polimi.galaxytrucker.Utils.FileNameExtractor;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class ShipBuildingController extends Controller{
     private static ShipBuildingController instance;
     private Model model;
+    private Hourglass hourglass;
     private boolean shipPhaseEnded = false;
 
     private ShipBuildingController(Server server) {
         super(server);
         model = Model.instance(MatchType.LEVEL_TWO, Server.getPlayerInfos());
+        hourglass = Hourglass.getInstance(server);
     }
 
     public static ShipBuildingController getInstance(Server server) {
@@ -48,6 +47,11 @@ public class ShipBuildingController extends Controller{
 
     public boolean isShipPhaseEnded() {
         return shipPhaseEnded;
+    }
+
+    public void startShipPhase() throws IOException {
+        Thread t = new Thread(hourglass);
+        t.start();
     }
 
     public Response drawTile(DrawTileRequest request){
@@ -82,16 +86,63 @@ public class ShipBuildingController extends Controller{
         }
     }
 
-    public Response PlaceTileRequest(ClientHandler clientHandler, PlaceTileRequest request){
+    public Response placeTile(ClientHandler clientHandler, PlaceTileRequest request){
         TileDeck tileDeck = model.getTileDeck();
-        Tile t = tileDeck.getTile(request.getImage());
+        String tileName = FileNameExtractor.parseFileName(request.getImage());
+        Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
         Board board = model.getBoard(clientHandler.getUsername());
         try {
-            board.addComponent(t, request.getRow(), request.getCol(), request.getRotation());
+            board.addComponent(tile, request.getRow(), request.getCol(), request.getRotation());
         } catch (CellNotAvailableException e) {
             return new PlaceTileResponse(request.getRequestID(), false);
         }
 
         return new PlaceTileResponse(request.getRequestID(), true);
     }
+
+    public Response reserveComponent(ClientHandler clientHandler, ReserveComponentRequest request){
+        TileDeck tileDeck = model.getTileDeck();
+        String tileName = FileNameExtractor.parseFileName(request.getImage());
+        Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
+        Board board = model.getBoard(clientHandler.getUsername());
+
+        try{
+            board.reserveComponent(tile);
+        }catch(ReserveComponentsAlreadyFull e){
+            return new ReserveComponentResponse(request.getRequestID(), false);
+        }
+
+        return new ReserveComponentResponse(request.getRequestID(), true);
+    }
+
+    public Response flipHourglass(ClientHandler clientHandler, FlipHourglassRequest request){
+        boolean result = hourglass.flip();
+        if(result) return new FlipHourglassResponse(request.getRequestID(), true);
+        else return new FlipHourglassResponse(request.getRequestID(), false); //Hourglass already flipped
+    }
+
+    public Response stopViewingPile(ClientHandler clientHandler, StopViewingCardsRequest request){
+        CardDeck cardDeck = model.getCardDeck();
+        cardDeck.setPileVisible(request.getPile());
+
+        return new StopViewingCardsResponse(request.getRequestID(), true);
+    }
+
+    public Response getVisibleTiles(ClientHandler clientHandler, GetVisibleTilesRequest request){
+        TileDeck tileDeck = model.getTileDeck();
+        ArrayList<Tile> tiles = tileDeck.getPickableCards();
+        ArrayList<String> images = new ArrayList<>();
+
+        for(Tile t : tiles){
+            images.add(t.getImage());
+        }
+
+        return new GetVisibleCardsResponse(request.getRequestID(), images);
+    }
+
+    public Response endShip(EndShipRequest request){
+        return new EndShipResponse(request.getRequestID(), true);
+    }
+
+
 }

@@ -23,12 +23,12 @@ public class ConnectionController extends Controller{
         super(server);
     }
 
-    public static ConnectionController getInstance(Server server){
+    public static synchronized ConnectionController getInstance(Server server){
         if(instance == null) instance = new ConnectionController(server);
         return instance;
     }
 
-    public static ConnectionController getInstance(){
+    public static synchronized ConnectionController getInstance(){
         return instance;
     }
 
@@ -78,32 +78,35 @@ public class ConnectionController extends Controller{
     public JoinGameResponse joinGame(ClientHandler clientHandler, JoinGameRequest joinGameRequest){
         String requestID = joinGameRequest.getRequestID();
 
-        if(!matchCreated) return new JoinGameResponse(requestID, false, JoinGameResponseCause.NO_LOBBY);
+        if(!matchCreated) return new JoinGameResponse(requestID, false, false, JoinGameResponseCause.NO_LOBBY);
 
-        if(matchReady) return new JoinGameResponse(requestID, false, JoinGameResponseCause.FULL);
+        if(matchReady) return new JoinGameResponse(requestID, false, false, JoinGameResponseCause.FULL);
 
         JoinGameResponseCause joinGameResponseCause = null;
         if(Server.isUsernameTaken(joinGameRequest.getUsername()) && Server.isColorTaken(joinGameRequest.getColor())){
             joinGameResponseCause = JoinGameResponseCause.USERNAME_AND_COLOR_TAKEN;
-            return new JoinGameResponse(requestID, false, joinGameResponseCause);
+            return new JoinGameResponse(requestID, false, false, joinGameResponseCause);
         }
         else if(Server.isUsernameTaken(joinGameRequest.getUsername())){
             joinGameResponseCause = JoinGameResponseCause.USERNAME_TAKEN;
-            return new JoinGameResponse(requestID, false, joinGameResponseCause);
+            return new JoinGameResponse(requestID, false, false, joinGameResponseCause);
         }
         else if(Server.isColorTaken(joinGameRequest.getColor())){
             joinGameResponseCause = JoinGameResponseCause.COLOR_TAKEN;
-            return new JoinGameResponse(requestID, false, joinGameResponseCause);
+            return new JoinGameResponse(requestID, false, false, joinGameResponseCause);
         }
         else {
             clientHandler.setUsername(joinGameRequest.getUsername());
             clientHandler.setColor(joinGameRequest.getColor());
             currentPlayers++;
 
+            boolean canSkipLoading = false;
+
             if(currentPlayers == maxPlayers){
                 matchReady = true;
+                canSkipLoading = true;
             }
-            return new JoinGameResponse(requestID, true, joinGameResponseCause);
+            return new JoinGameResponse(requestID, true, canSkipLoading, joinGameResponseCause);
         }
     }
 }

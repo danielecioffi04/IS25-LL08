@@ -14,6 +14,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -42,13 +43,19 @@ public class OptionMenuController extends GUIController {
     @FXML
     private Button myButtonLevel2Flight;
 
+    @FXML
+    private Label errorLabel;
+
     public void sceneSwitcher(ActionEvent event) throws IOException, ClassNotFoundException {
         Button button = (Button)event.getSource();
         if(button.getText().equals("Next")){
             Client client = getClient();
             CreateGameResponse response = (CreateGameResponse) client.sendRequest(new CreateGameRequest(lobbyInfo));
             if(response.isOk()) switchToScene(event, "Loading.fxml");
-            else System.out.println("Lobby full!");
+            else{
+                errorLabel.setText("Error: a match has already been created");
+                errorLabel.setOpacity(1);
+            }
         }
         else if(button.getText().equals("Back")){
             switchToScene(event, "StartGame.fxml");

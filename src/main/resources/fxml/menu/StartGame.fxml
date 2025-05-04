@@ -36,7 +36,7 @@
                   <Font name="Impact" size="30.0" />
                </font>
             </Button>
-            <Button fx:id="myButtonJoin" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="rounded-button" text="JOIN" textAlignment="CENTER">
+            <Button fx:id="myButtonJoin" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleJoinGame" styleClass="rounded-button" text="JOIN" textAlignment="CENTER">
                <font>
                   <Font name="Impact" size="30.0" />
                </font>
