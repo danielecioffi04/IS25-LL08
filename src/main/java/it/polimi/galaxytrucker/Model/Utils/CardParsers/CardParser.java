@@ -24,8 +24,8 @@ public class CardParser {
 
         String image;
         String jsonImage = obj.getString("image");
-        if(level == CardLevel.one) image = "GT-cards_I_IT_"+jsonImage;
-        else image = "GT-cards_II_IT_"+jsonImage;
+        if(level == CardLevel.one) image = "/Images/Cards/GT-cards_I_IT_"+jsonImage;
+        else image = "/Images/CardsGT-cards_II_IT_"+jsonImage;
 
         attributes.put("level", level);
         attributes.put("image", image);
