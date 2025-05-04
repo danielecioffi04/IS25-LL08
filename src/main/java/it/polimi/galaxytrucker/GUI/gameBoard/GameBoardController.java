@@ -392,9 +392,9 @@ public class GameBoardController extends GUIController implements Initializable 
             System.out.println("Problem : the response for a draw tile is null");
         }else {
             String imageName = response.getTileImage();
-            InputStream is = getClass().getResourceAsStream(imageName + ".jpg");
-            if (is != null) {
-                Image image = new Image(is);
+            URL imageUrl = getClass().getResource(imageName + ".jpg");
+            if (imageUrl != null) {
+                Image image = new Image(imageUrl.toExternalForm());
                 myImageCurrentTile.setImage(image);
                 myImageCurrentTile.setRotate(0);
             }
