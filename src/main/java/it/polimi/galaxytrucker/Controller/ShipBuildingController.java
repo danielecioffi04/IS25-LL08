@@ -7,6 +7,7 @@ import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFul
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
+import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
@@ -111,6 +112,19 @@ public class ShipBuildingController extends Controller{
         }
 
         return new ReserveComponentResponse(request.getRequestID(), true);
+    }
+
+    public Response flipHourglass(ClientHandler clientHandler, FlipHourglassRequest request){
+        boolean result = hourglass.flip();
+        if(result) return new FlipHourglassResponse(request.getRequestID(), true);
+        else return new FlipHourglassResponse(request.getRequestID(), false); //Hourglass already flipped
+    }
+
+    public Response stopViewingPile(ClientHandler clientHandler, StopViewingCardsRequest request){
+        CardDeck cardDeck = model.getCardDeck();
+        cardDeck.setPileVisible(request.getPile());
+
+        return new StopViewingCardsResponse(request.getRequestID(), true);
     }
 
     public Response endShip(EndShipRequest request){
