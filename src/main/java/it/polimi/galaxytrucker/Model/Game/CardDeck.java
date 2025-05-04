@@ -42,6 +42,9 @@ public class CardDeck {
         levelTwoCards = new ArrayList<>();
         learningCards = new ArrayList<>();
         visiblePiles = new boolean[3];
+        visiblePiles[0] = true;
+        visiblePiles[1] = true;
+        visiblePiles[2] = true;
 
         allCards.addAll(AbandonedShipsJSONParser.parse());
         allCards.addAll(AbandonedStationsJSONParser.parse());
