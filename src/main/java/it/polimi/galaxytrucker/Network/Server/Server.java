@@ -55,7 +55,12 @@ public class Server implements NetworkIO {
         for(ClientHandler c : clientHandlers){
             System.out.println(c.getUsername());
             boolean response = c.sendMessage(message);
-            if(!response) System.err.println("Client didn't receive the message");
+            if(!response){
+                while(!response) {
+                    System.err.println("Client "+ c.getID() +" didn't receive the message, sending again...");
+                    response = c.sendMessage(message);
+                }
+            }
         }
     }
 
