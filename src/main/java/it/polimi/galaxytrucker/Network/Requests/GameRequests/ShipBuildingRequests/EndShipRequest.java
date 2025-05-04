@@ -6,13 +6,20 @@ import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
 public class EndShipRequest extends Request {
-    public EndShipRequest() {
+    private int position;
+
+    public EndShipRequest(int position) {
         super();
+        this.position = position;
+    }
+
+    public int getPosition() {
+        return position;
     }
 
     @Override
     public Response handle(ClientHandler clientHandler) {
         ShipBuildingController shipBuildingController = ShipBuildingController.getInstance();
-        return shipBuildingController.endShip(this);
+        return shipBuildingController.endShip(clientHandler, this);
     }
 }

@@ -1,11 +1,12 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Enums.StartingPoint;
 import it.polimi.galaxytrucker.Model.Game.*;
-import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Game.CardDeck;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidStartingPoint;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFull;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.TileDeck;
@@ -140,8 +141,28 @@ public class ShipBuildingController extends Controller{
         return new GetVisibleCardsResponse(request.getRequestID(), images);
     }
 
-    public Response endShip(EndShipRequest request){
+    public Response endShip(ClientHandler clientHandler, EndShipRequest request){
+        Cardboard cardboard = model.getCardboard();
+        Player target = model.findPlayer(clientHandler.getUsername());
+        StartingPoint startingPoint = parseStartingPoint(request.getPosition());
+
+        try {
+            cardboard.insertPlayer(target, startingPoint);
+        } catch (InvalidStartingPoint e) {
+            return new EndShipResponse(request.getRequestID(), false);
+        }
+
         return new EndShipResponse(request.getRequestID(), true);
+    }
+
+    private StartingPoint parseStartingPoint(int position){
+        switch (position){
+            case 1: return StartingPoint.FIRST;
+            case 2: return StartingPoint.SECOND;
+            case 3: return StartingPoint.THIRD;
+            case 4: return StartingPoint.FOURTH;
+            default: return null;
+        }
     }
 
 
