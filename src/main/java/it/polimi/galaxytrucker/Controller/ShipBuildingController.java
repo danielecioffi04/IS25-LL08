@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Enums.StartingPoint;
 import it.polimi.galaxytrucker.Model.Game.*;
 import it.polimi.galaxytrucker.Model.Game.Board;
@@ -30,7 +31,7 @@ public class ShipBuildingController extends Controller{
 
     private ShipBuildingController(Server server) throws IOException {
         super(server);
-        model = Model.instance(ConnectionController.getInstance().getMatchType(), Server.getPlayerInfos());
+        model = Model.instance(MatchType.LEVEL_TWO, Server.getPlayerInfos());
         hourglass = Hourglass.getInstance(server);
 
         // DA LEVARE

@@ -19,7 +19,7 @@ public class GUILauncher extends Application {
     public void start(Stage stage) throws IOException {
         Client client = new Client(hostname, port);
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/StartGame.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/GameBoard.fxml"));
         Parent root = loader.load();
 
         GUIController controller = loader.getController();

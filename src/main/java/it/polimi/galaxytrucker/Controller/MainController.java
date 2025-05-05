@@ -15,6 +15,7 @@ public class MainController{
     public MainController(Server server) throws IOException {
         this.server = server;
         connectionController = ConnectionController.getInstance(server);
+        shipBuildingController = ShipBuildingController.getInstance(server);
     }
 
     public void start() throws InterruptedException, IOException {
