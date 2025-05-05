@@ -6,10 +6,12 @@ import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUp
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DiscardTileRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.FlipHourglassRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.ViewCardsRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DiscardTileResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DrawTileResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.FlipHourglassResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.ViewCardsResponse;
 import javafx.animation.RotateTransition;
 import it.polimi.galaxytrucker.GUI.GUIController;
@@ -115,6 +117,7 @@ public class GameBoardController extends GUIController implements Initializable 
         myBorderPaneDiscardedTiles.setVisible(false);
         myAnchorPaneMissionCards.setVisible(false);
         myAnchorPaneChoosePosition.setVisible(false);
+        myButtonHourglass.setDisable(true);
 
 
     }
@@ -587,11 +590,15 @@ public class GameBoardController extends GUIController implements Initializable 
         rotate.play();
     }
 
-    public void rotateHourglass(ActionEvent event){
-        // have to do some controls if the hourglass arrives to 0, and if it was already flipped once
-        animationHourglass(myButtonHourglass);
+    public void rotateHourglass (ActionEvent event) throws IOException {
+        Client client = getClient();
+        FlipHourglassResponse response = (FlipHourglassResponse) client.sendRequest(new FlipHourglassRequest());
+        if (response.isOk() == true){
+            animationHourglass(myButtonHourglass);
+        }else {
+            myButtonHourglass.setDisable(true);
+        }
     }
-
 
 
 
@@ -639,6 +646,10 @@ public class GameBoardController extends GUIController implements Initializable 
             Platform.runLater(()->{
                 HourglassUpdatedMessage hourglassMessage = (HourglassUpdatedMessage) message;
                 myLabelTime.setText(Integer.toString(hourglassMessage.getRemainingTime()));
+
+                if(Integer.parseInt(myLabelTime.getText()) == 0){
+                    myButtonHourglass.setDisable(false);
+                }
             });
         }
 
