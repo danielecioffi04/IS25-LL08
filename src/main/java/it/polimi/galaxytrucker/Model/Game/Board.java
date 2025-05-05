@@ -36,14 +36,18 @@ public class Board {
         this.reservingComponent1 = null;
         this.reservingComponent2 = null;
         this.lostComponents = new ArrayList<>();
-        addComponent(new CentralCabin(
-                new Connector(3, null),
-                new Connector(3, null),
-                new Connector(3, null),
-                new Connector(3, null),
-                color,
-                null
-        ), 7, 7, 0);
+
+        String centralCabinImage;
+
+        switch (color){
+            case Color.GREEN -> centralCabinImage = "/Images/Tiles/GT-new_tiles_16_for web34";
+            case Color.BLUE -> centralCabinImage = "/Images/Tiles/GT-new_tiles_16_for web33";
+            case Color.RED -> centralCabinImage = "/Images/Tiles/GT-new_tiles_16_for web52";
+            case Color.YELLOW -> centralCabinImage = "/Images/Tiles/GT-new_tiles_16_for web61";
+            default -> centralCabinImage = null;
+        }
+
+        addComponent(TileDeck.getInstance().getTile(centralCabinImage), 7, 7, 0);
     }
 
     /**

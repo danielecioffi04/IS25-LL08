@@ -11,6 +11,7 @@ import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFul
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
+import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
@@ -139,6 +140,13 @@ public class ShipBuildingController extends Controller{
         }
 
         return new GetVisibleCardsResponse(request.getRequestID(), images);
+    }
+
+    public Response getCentralCabin(ClientHandler clientHandler, GetCentralTileRequest request){
+        Board board = model.getBoard(clientHandler.getUsername());
+        Tile centralCabin = board.getCells()[7][7];
+
+        return new GetCentralTileResponse(request.getRequestID(), centralCabin.getImage());
     }
 
     public Response endShip(ClientHandler clientHandler, EndShipRequest request){
