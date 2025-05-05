@@ -86,6 +86,10 @@ public class Hourglass implements Runnable{
         return flipped;
     }
 
+    public int getRemainingTime() {
+        return remainingTime;
+    }
+
     /**
      * Method that flips the hourglass.
      * If this method is called when the hourglass has already been flipped then this method ends without doing anything

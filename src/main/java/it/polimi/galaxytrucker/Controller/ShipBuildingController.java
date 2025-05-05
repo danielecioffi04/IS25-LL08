@@ -1,15 +1,17 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Enums.StartingPoint;
 import it.polimi.galaxytrucker.Model.Game.*;
-import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Game.CardDeck;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidStartingPoint;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFull;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
+import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
@@ -28,7 +30,7 @@ public class ShipBuildingController extends Controller{
 
     private ShipBuildingController(Server server) throws IOException {
         super(server);
-        model = Model.instance(MatchType.LEVEL_TWO, Server.getPlayerInfos());
+        model = Model.instance(ConnectionController.getInstance().getMatchType(), Server.getPlayerInfos());
         hourglass = Hourglass.getInstance(server);
 
         // DA LEVARE
@@ -144,8 +146,35 @@ public class ShipBuildingController extends Controller{
         return new GetVisibleCardsResponse(request.getRequestID(), images);
     }
 
-    public Response endShip(EndShipRequest request){
+    public Response getCentralCabin(ClientHandler clientHandler, GetCentralTileRequest request){
+        Board board = model.getBoard(clientHandler.getUsername());
+        Tile centralCabin = board.getCells()[7][7];
+
+        return new GetCentralTileResponse(request.getRequestID(), centralCabin.getImage());
+    }
+
+    public Response endShip(ClientHandler clientHandler, EndShipRequest request){
+        Cardboard cardboard = model.getCardboard();
+        Player target = model.findPlayer(clientHandler.getUsername());
+        StartingPoint startingPoint = parseStartingPoint(request.getPosition());
+
+        try {
+            cardboard.insertPlayer(target, startingPoint);
+        } catch (InvalidStartingPoint e) {
+            return new EndShipResponse(request.getRequestID(), false);
+        }
+
         return new EndShipResponse(request.getRequestID(), true);
+    }
+
+    private StartingPoint parseStartingPoint(int position){
+        switch (position){
+            case 1: return StartingPoint.FIRST;
+            case 2: return StartingPoint.SECOND;
+            case 3: return StartingPoint.THIRD;
+            case 4: return StartingPoint.FOURTH;
+            default: return null;
+        }
     }
 
 

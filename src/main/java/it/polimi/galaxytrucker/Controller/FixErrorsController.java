@@ -4,6 +4,7 @@ import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.EmptyCellException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFull;
 import it.polimi.galaxytrucker.Model.Game.Model;
+import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.EndFixingRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.RemoveTileRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.PlaceTileRequest;
@@ -18,6 +19,7 @@ public class FixErrorsController extends Controller {
     private static FixErrorsController instance;
     private Model model;
     private boolean checkErrorsEnded = false;
+    private int readyPlayers=0;
 
     private FixErrorsController(Server server) {
         super(server);
@@ -43,6 +45,7 @@ public class FixErrorsController extends Controller {
 
     public Response removeTile(ClientHandler clientHandler, RemoveTileRequest request){
         Board board = model.getBoard(clientHandler.getUsername());
+        Player target = model.findPlayer(clientHandler.getUsername());
 
         try{
             board.removeTile(request.getRow(), request.getCol());
@@ -50,6 +53,7 @@ public class FixErrorsController extends Controller {
             return new RemoveTileResponse(request.getRequestID(), false);
         }
 
+        target.setCredits(target.getCredits() - 1);
         return new RemoveTileResponse(request.getRequestID(), true);
     }
 
@@ -58,6 +62,8 @@ public class FixErrorsController extends Controller {
 
         boolean success = board.checkErrors();
 
+        if(success) readyPlayers++;
+        if(readyPlayers == ConnectionController.getInstance().getMaxPlayers()) checkErrorsEnded = true;
         return new EndFixingResponse(request.getRequestID(), success);
     }
 }
