@@ -37,12 +37,8 @@ public class ShipBuildingController extends Controller{
 
     private ShipBuildingController(Server server) throws IOException {
         super(server);
-        model = Model.instance(MatchType.LEVEL_TWO, Server.getPlayerInfos());
+        model = Model.instance(ConnectionController.getInstance().getMatchType(), Server.getPlayerInfos());
         hourglass = Hourglass.getInstance(server);
-
-        // DA LEVARE
-        startShipPhase();
-
     }
 
     public static ShipBuildingController getInstance(Server server) throws IOException {
