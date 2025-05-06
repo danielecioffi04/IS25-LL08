@@ -3,6 +3,7 @@ package it.polimi.galaxytrucker.Network.Requests;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.UUID;
 
@@ -20,5 +21,5 @@ public abstract class Request implements Serializable {
         return requestID;
     }
 
-    public abstract Response handle(ClientHandler clientHandler);
+    public abstract Response handle(ClientHandler clientHandler) throws IOException;
 }

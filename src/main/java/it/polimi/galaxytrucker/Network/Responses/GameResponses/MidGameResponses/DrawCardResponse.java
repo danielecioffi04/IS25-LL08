@@ -1,4 +1,4 @@
-package it.polimi.galaxytrucker.Network.Responses.MidGameResponses;
+package it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses;
 
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Network.Responses.Response;

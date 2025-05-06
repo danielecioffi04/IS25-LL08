@@ -102,8 +102,16 @@ public class Client implements NetworkIO {
         }
     }
 
+    /**
+     * Handles an incoming message received from the server.
+     * This method sends an acknowledgment back to the server
+     * to confirm receipt of the message and notifies all registered
+     * listeners about the received message.
+     *
+     * @param message the incoming message to handle. It is an instance of {@code Message}.
+     * @throws IOException if an I/O error occurs while sending the acknowledgment.
+     */
     private void handleMessage(Message message) throws IOException {
-        System.out.println(message);
         sendMessageAck(this.socketWrapper, new MessageAcknowledgement());
         for (MessageListener listener : listeners) {
             listener.onMessageReceived(message);

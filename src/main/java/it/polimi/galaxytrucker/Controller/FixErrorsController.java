@@ -15,6 +15,11 @@ import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
+/**
+ * FixErrorsController manages the game phase where players address mistakes on their boards. This class
+ * implements functionality for modifying game boards, verifying errors, and coordinating the transition
+ * to the next phase once all players have completed their tasks.
+ */
 public class FixErrorsController extends Controller {
     private static FixErrorsController instance;
     private Model model;
