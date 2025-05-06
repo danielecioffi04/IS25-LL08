@@ -21,6 +21,12 @@ import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.util.ArrayList;
 
+/**
+ * Controls the mid-game phase of the game, handling operations such as retrieving the board state,
+ * drawing cards, and fetching firepower or engine power of other players.
+ * This class follows a singleton design pattern to ensure only one instance exists during the execution.
+ * Extends the abstract {@code Controller} class for server-related functionalities.
+ */
 public class MidGameController extends Controller {
     private static MidGameController instance;
     private Model model;

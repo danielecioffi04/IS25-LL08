@@ -22,6 +22,12 @@ import it.polimi.galaxytrucker.Utils.FileNameExtractor;
 import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * Controller for managing the ship-building phase of the game. This class facilitates
+ * interaction between the client and the underlying game model during the ship-building phase.
+ * It provides methods for drawing tiles, placing components, reserving components, handling the hourglass
+ * mechanics, and ending the ship-building process.
+ */
 public class ShipBuildingController extends Controller{
     private static ShipBuildingController instance;
     private Model model;

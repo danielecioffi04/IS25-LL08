@@ -11,6 +11,12 @@ import it.polimi.galaxytrucker.Network.Server.Server;
 import it.polimi.galaxytrucker.Utils.ColorParser;
 import it.polimi.galaxytrucker.GUI.menu.LobbyInfo;
 
+/**
+ * ConnectionController is a singleton class responsible for managing connections and
+ * game creation or joining logic in a server environment. It handles requests from
+ * clients to create or join a game and ensures proper synchronization of game state
+ * between multiple clients.
+ */
 public class ConnectionController extends Controller{
     private static ConnectionController instance;
     private boolean matchCreated = false;
