@@ -99,6 +99,8 @@ public class ShipBuildingController extends Controller{
             return new PlaceTileResponse(request.getRequestID(), false);
         }
 
+        if(tile == board.getReservingComponent1()){board.setReservingComponent1(null);}
+        if(tile == board.getReservingComponent2()){board.setReservingComponent2(null);}
         return new PlaceTileResponse(request.getRequestID(), true);
     }
 
