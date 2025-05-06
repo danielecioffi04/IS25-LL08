@@ -6,6 +6,11 @@ import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
 
+/**
+ * MainController serves as the central control unit for handling the game's core phases and
+ * managing the flow of communication between different controllers. It interacts with the server,
+ * connection, ship-building, and error-checking controllers to execute the game's main sequence.
+ */
 public class MainController{
     private Server server;
     ConnectionController connectionController;
