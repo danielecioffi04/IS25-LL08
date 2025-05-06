@@ -4,15 +4,9 @@ import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DiscardTileRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.FlipHourglassRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.ViewCardsRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DiscardTileResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DrawTileResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.FlipHourglassResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.ViewCardsResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
 import javafx.animation.RotateTransition;
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Messages.Message;
@@ -100,8 +94,8 @@ public class GameBoardController extends GUIController implements Initializable 
     // variables for manage the view of mission cards
     private Button currentMissionButton = null;
     private boolean missionCardsVisible = false;
-
     private int position = 0;
+    private int pileIndex;
 
     private Stage stage;
     private Scene scene;
@@ -357,15 +351,20 @@ public class GameBoardController extends GUIController implements Initializable 
     //              -       DISCARD TILE        -
 
     public void handleDiscardButton(ActionEvent event) throws IOException {
-        Client client = getClient();
-        DiscardTileResponse response = (DiscardTileResponse) client.sendRequest(new DiscardTileRequest(myImageCurrentTile.getImage().getUrl()));
-        if(response.isOk()){
-            myImageCurrentTile.setImage(null);
-            myImageCurrentTile.setRotate(0);
+        if (myImageCurrentTile.getImage() != null){
+            Client client = getClient();
+            DiscardTileResponse response = (DiscardTileResponse) client.sendRequest(new DiscardTileRequest(myImageCurrentTile.getImage().getUrl()));
+            if(response.isOk()){
+                myImageCurrentTile.setImage(null);
+                myImageCurrentTile.setRotate(0);
+            }
+            else {
+                System.out.println("Problem: Client is not able to discard this tile");
+            }
+        }else {
+            System.out.println("there is no tile to discard");
         }
-        else {
-            System.out.println("Problem: Client is not able to discard this tile");
-        }
+
     }
 
 
@@ -520,23 +519,40 @@ public class GameBoardController extends GUIController implements Initializable 
             myLabelMissionCards.setText(null);
             missionCardsVisible = false;
             currentMissionButton = null;
+            myButtonMissionCard1.setDisable(false);
+            myButtonMissionCard2.setDisable(false);
+            myButtonMissionCard3.setDisable(false);
             myAnchorPaneMissionCards.setVisible(false);
+
+            Client client = getClient();
+            StopViewingCardsResponse response = (StopViewingCardsResponse) client.sendRequest(new StopViewingCardsRequest(pileIndex));
+
+
             return;
         }
 
         // else, visualize the cards
 
         if (clickedButton == myButtonMissionCard1) {
+            myButtonMissionCard2.setDisable(true);
+            myButtonMissionCard3.setDisable(true);
             myLabelMissionCards.setText("Pile deck 1");
-            setImageMissionCard(0);
+            pileIndex = 0;
+            setImageMissionCard(pileIndex);
 
         } else if (clickedButton == myButtonMissionCard2) {
+            myButtonMissionCard1.setDisable(true);
+            myButtonMissionCard3.setDisable(true);
             myLabelMissionCards.setText("Pile deck 2");
-            setImageMissionCard(1);
+            pileIndex = 1;
+            setImageMissionCard(pileIndex);
 
         } else if (clickedButton == myButtonMissionCard3) {
+            myButtonMissionCard1.setDisable(true);
+            myButtonMissionCard2.setDisable(true);
             myLabelMissionCards.setText("Pile deck 3");
-            setImageMissionCard(2);
+            pileIndex = 2;
+            setImageMissionCard(pileIndex);
         }
 
         // update the state of visibility of the cards
