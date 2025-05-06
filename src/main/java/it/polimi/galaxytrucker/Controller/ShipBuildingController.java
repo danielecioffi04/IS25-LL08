@@ -11,7 +11,7 @@ import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFul
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
-import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.DiscardedTilesUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
@@ -132,7 +132,7 @@ public class ShipBuildingController extends Controller{
 
     public Response getVisibleTiles(ClientHandler clientHandler, GetVisibleTilesRequest request){
         TileDeck tileDeck = model.getTileDeck();
-        ArrayList<Tile> tiles = tileDeck.getPickableCards();
+        ArrayList<Tile> tiles = tileDeck.getPickableTiles();
         ArrayList<String> images = new ArrayList<>();
 
         for(Tile t : tiles){
@@ -161,6 +161,35 @@ public class ShipBuildingController extends Controller{
         }
 
         return new EndShipResponse(request.getRequestID(), true);
+    }
+
+    public Response viewDiscardedTiles(ViewDiscardedTilesRequest request){
+        TileDeck tileDeck = model.getTileDeck();
+        ArrayList<Tile> tiles = tileDeck.getPickableTiles();
+        ArrayList<String> images = new ArrayList<>();
+
+        for(Tile t : tiles){
+            images.add(t.getImage());
+        }
+
+        return new ViewDiscardedTilesResponse(request.getRequestID(), images);
+    }
+
+    public Response chooseDiscardedTile(ChooseDiscardedTileRequest request) throws IOException {
+        TileDeck tileDeck = model.getTileDeck();
+        String tileName = FileNameExtractor.parseFileName(request.getImage());
+        Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
+        tileDeck.setNotPickable(tile);
+
+        ArrayList<Tile> tiles = tileDeck.getPickableTiles();
+        ArrayList<String> images = new ArrayList<>();
+
+        for(Tile t : tiles){
+            images.add(t.getImage());
+        }
+
+        getServer().broadcastMessage(new DiscardedTilesUpdatedMessage(images));
+        return new ChooseDiscardedTileResponse(request.getRequestID(), true);
     }
 
     private StartingPoint parseStartingPoint(int position){

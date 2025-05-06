@@ -78,6 +78,10 @@ public class TileDeck {
         return res;
     }
 
+    public void setNotPickable(Tile t){
+        t.setPickable(false);
+    }
+
     public void discardTile(Tile t){
         t.setPickable(true);
     }
@@ -96,7 +100,7 @@ public class TileDeck {
      * Returns visible and pickable Tiles
      * @return
      */
-    public ArrayList<Tile> getPickableCards() {
+    public ArrayList<Tile> getPickableTiles() {
         ArrayList<Tile> result = new ArrayList<>();
 
         for(Tile t : visibleTiles){

@@ -103,7 +103,6 @@ public class Client implements NetworkIO {
     }
 
     private void handleMessage(Message message) throws IOException {
-        System.out.println(message);
         sendMessageAck(this.socketWrapper, new MessageAcknowledgement());
         for (MessageListener listener : listeners) {
             listener.onMessageReceived(message);
