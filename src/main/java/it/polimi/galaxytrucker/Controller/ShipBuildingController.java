@@ -134,13 +134,6 @@ public class ShipBuildingController extends Controller{
         else return new FlipHourglassResponse(request.getRequestID(), false); //Hourglass already flipped
     }
 
-    public Response stopViewingPile(ClientHandler clientHandler, StopViewingCardsRequest request){
-        CardDeck cardDeck = model.getCardDeck();
-        cardDeck.setPileVisible(request.getPile());
-
-        return new StopViewingCardsResponse(request.getRequestID(), true);
-    }
-
     public Response getVisibleTiles(ClientHandler clientHandler, GetVisibleTilesRequest request){
         TileDeck tileDeck = model.getTileDeck();
         ArrayList<Tile> tiles = tileDeck.getPickableTiles();

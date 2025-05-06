@@ -525,9 +525,6 @@ public class GameBoardController extends GUIController implements Initializable 
             myButtonMissionCard3.setDisable(false);
             myAnchorPaneMissionCards.setVisible(false);
 
-            Client client = getClient();
-            StopViewingCardsResponse response = (StopViewingCardsResponse) client.sendRequest(new StopViewingCardsRequest(pileIndex));
-
 
             return;
         }
