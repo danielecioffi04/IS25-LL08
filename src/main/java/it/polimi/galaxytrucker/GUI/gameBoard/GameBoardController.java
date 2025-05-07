@@ -595,6 +595,12 @@ public class GameBoardController extends GUIController implements Initializable 
 
 
 
+
+
+
+
+
+
     //      -   HOURGLASS   -
     public void animationHourglass (Button button){
         RotateTransition rotate = new RotateTransition();
