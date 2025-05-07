@@ -2,10 +2,10 @@ package it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResp
 
 import it.polimi.galaxytrucker.Network.Responses.Response;
 
-public class StopViewingCardsResponse extends Response {
+public class ChooseDiscardedTileResponse extends Response {
     private final boolean ok;
 
-    public StopViewingCardsResponse(String requestID, boolean ok) {
+    public ChooseDiscardedTileResponse(String requestID, boolean ok) {
         super(requestID);
         this.ok = ok;
     }

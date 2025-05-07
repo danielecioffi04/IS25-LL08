@@ -445,7 +445,8 @@ public class GameBoardController extends GUIController implements Initializable 
 
         //add every image in the list returned by the model
         for (String imageName : discardedCards) {
-            Image image = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/"+imageName));
+            URL imageUrl = getClass().getResource("/Images/GUIGameBoard/"+imageName);
+            Image image = new Image(imageUrl.toExternalForm());
             ImageView imageView = new ImageView(image);
             imageView.setFitWidth(160);
             imageView.setFitHeight(160);
@@ -523,9 +524,6 @@ public class GameBoardController extends GUIController implements Initializable 
             myButtonMissionCard2.setDisable(false);
             myButtonMissionCard3.setDisable(false);
             myAnchorPaneMissionCards.setVisible(false);
-
-            Client client = getClient();
-            StopViewingCardsResponse response = (StopViewingCardsResponse) client.sendRequest(new StopViewingCardsRequest(pileIndex));
 
 
             return;

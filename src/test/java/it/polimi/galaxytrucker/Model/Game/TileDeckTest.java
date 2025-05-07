@@ -10,7 +10,7 @@ class TileDeckTest {
     void getRandomTile() {
         TileDeck tileDeck = TileDeck.getInstance();
         Tile tile = tileDeck.getRandomTile();
-        assertTrue(tileDeck.getPickableCards().contains(tile));
+        assertTrue(tileDeck.getPickableTiles().contains(tile));
         assertFalse(tileDeck.getHiddenTiles().contains(tile));
     }
 
@@ -19,22 +19,22 @@ class TileDeckTest {
         TileDeck tileDeck = TileDeck.getInstance();
         Tile tile = tileDeck.getRandomTile();
         tileDeck.useTile(tile);
-        assertFalse(tileDeck.getPickableCards().contains(tile));
+        assertFalse(tileDeck.getPickableTiles().contains(tile));
         assertFalse(tileDeck.getHiddenTiles().contains(tile));
     }
 
     @Test
-    void getPickableCards() {
+    void getPickableTiles() {
         TileDeck tileDeck = TileDeck.getInstance();
         Tile tile = tileDeck.getRandomTile();
         Tile tile2 = tileDeck.getRandomTile();
         Tile tile3 = tileDeck.getRandomTile();
 
         assertAll(() -> {
-            tileDeck.getPickableCards();
+            tileDeck.getPickableTiles();
         });
 
-        assertEquals(7, tileDeck.getPickableCards().size()); //Expected 7 because getRandomTile() has been called 7 times before this test is executed
+        assertEquals(7, tileDeck.getPickableTiles().size()); //Expected 7 because getRandomTile() has been called 7 times before this test is executed
     }
 
     @Test

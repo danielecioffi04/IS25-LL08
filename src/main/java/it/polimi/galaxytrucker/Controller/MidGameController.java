@@ -6,22 +6,27 @@ import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Game.CardDeck;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.EndFixingRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.DrawCardRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.SeeOtherEnginepowersRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.SeeOtherFirepowersRequest;
 import it.polimi.galaxytrucker.Network.Requests.Utils.TileWrapper;
-import it.polimi.galaxytrucker.Network.Responses.MidGameResponses.DrawCardResponse;
-import it.polimi.galaxytrucker.Network.Responses.MidGameResponses.GetBoardResponse;
-import it.polimi.galaxytrucker.Network.Responses.MidGameResponses.SeeOtherEnginePowersResponse;
-import it.polimi.galaxytrucker.Network.Responses.MidGameResponses.SeeOtherFirepowersResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.DrawCardResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.SeeOtherEnginePowersResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.SeeOtherFirepowersResponse;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.util.ArrayList;
 
+/**
+ * Controls the mid-game phase of the game, handling operations such as retrieving the board state,
+ * drawing cards, and fetching firepower or engine power of other players.
+ * This class follows a singleton design pattern to ensure only one instance exists during the execution.
+ * Extends the abstract {@code Controller} class for server-related functionalities.
+ */
 public class MidGameController extends Controller {
     private static MidGameController instance;
     private Model model;
