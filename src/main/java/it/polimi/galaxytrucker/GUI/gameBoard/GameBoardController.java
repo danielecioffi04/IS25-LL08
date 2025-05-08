@@ -132,6 +132,10 @@ public class GameBoardController extends GUIController implements Initializable 
             String imageName = response.getCentralCabinImage();
 
             Image image = new Image(getClass().getResourceAsStream(imageName+".jpg"));
+            ImageView centralTile = new ImageView(image);
+            centralTile.setFitWidth(95);
+            centralTile.setFitHeight(95);
+            myGridPane1.add(centralTile, 3,2);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -141,7 +145,7 @@ public class GameBoardController extends GUIController implements Initializable 
         gridPane.getChildren().addListener((ListChangeListener<? super Node>) (c) -> {
             while (c.next()) {
                 for (Node node : c.getAddedSubList()) {
-                    if (node instanceof ImageView) {
+                    if (node instanceof ImageView  && !(GridPane.getColumnIndex(node) == 3 && GridPane.getRowIndex(node) == 2)) {
                         node.setUserData(gridPane);
                         node.setOnMousePressed(this::handleGridTilePressed);
                         node.setOnMouseClicked(this::handleGridTileClicked);
