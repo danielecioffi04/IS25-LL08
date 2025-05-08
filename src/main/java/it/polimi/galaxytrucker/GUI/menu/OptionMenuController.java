@@ -2,11 +2,13 @@ package it.polimi.galaxytrucker.GUI.menu;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MessageListener;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.Response;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -136,6 +138,15 @@ public class OptionMenuController extends GUIController {
 
     @Override
     public void onMessageReceived(Message message) {
-        System.out.println(message);
+        if(message instanceof DisconnectedMessage){
+            Platform.runLater(()->{
+                try {
+                    handleDisconnection(root, (Stage) myButtonNext.getScene().getWindow(), scene);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
+        }
     }
 }

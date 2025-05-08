@@ -32,11 +32,11 @@ public class MainController{
         while(!connectionController.isMatchReady()){
             Thread.sleep(500);
         }
-        server.broadcastMessage(new LobbyReadyMessage());
-        shipBuildingController = ShipBuildingController.getInstance(server);
     }
 
     public void waitForShipPhase() throws InterruptedException, IOException {
+        shipBuildingController = ShipBuildingController.getInstance(server);
+        server.broadcastMessage(new LobbyReadyMessage());
         shipBuildingController.startShipPhase();
         while(!shipBuildingController.isShipPhaseEnded()){
             Thread.sleep(500);

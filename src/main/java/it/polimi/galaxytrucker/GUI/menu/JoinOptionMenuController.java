@@ -1,7 +1,9 @@
 package it.polimi.galaxytrucker.GUI.menu;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.GUI.gameBoard.GameBoardController;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
@@ -74,6 +76,7 @@ public class JoinOptionMenuController extends GUIController {
         root = loader.load();
         GUIController controller = loader.getController();
         controller.setClient(getClient());
+        ((GameBoardController) controller).postInitialize();
 
         try {
             stage = (Stage) myButtonNext.getScene().getWindow();
@@ -126,6 +129,15 @@ public class JoinOptionMenuController extends GUIController {
             Platform.runLater(()->{
                 try {
                     switchToGame();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof DisconnectedMessage){
+            Platform.runLater(()->{
+                try {
+                    handleDisconnection(root, (Stage) myButtonNext.getScene().getWindow(), scene);
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

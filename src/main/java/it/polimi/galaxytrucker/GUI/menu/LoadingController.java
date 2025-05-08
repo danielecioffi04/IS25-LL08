@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.GUI.menu;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import javafx.animation.*;
@@ -108,6 +109,16 @@ public class LoadingController extends GUIController implements Initializable {
                     throw new RuntimeException(e);
                 }
             });
+        }
+        if(message instanceof DisconnectedMessage){
+            Platform.runLater(()->{
+                try {
+                    handleDisconnection(root, (Stage) myImageViewAstr3_1.getScene().getWindow(), scene);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
         }
     }
 }

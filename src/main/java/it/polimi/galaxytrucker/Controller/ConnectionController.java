@@ -109,6 +109,7 @@ public class ConnectionController extends Controller{
             boolean canSkipLoading = false;
 
             if(currentPlayers == maxPlayers){
+                ShipBuildingController.getInstance(getServer());
                 matchReady = true;
                 canSkipLoading = true;
             }

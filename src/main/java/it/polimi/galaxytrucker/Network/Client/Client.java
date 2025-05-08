@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Network.Client;
 
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MessageAcknowledgement;
 import it.polimi.galaxytrucker.Network.Messages.MessageListener;
@@ -49,8 +50,10 @@ public class Client implements NetworkIO {
                         System.err.println("Unknown message received: " + obj);
                     }
                 }
-            } catch (IOException | ClassNotFoundException e) {
+            } catch (ClassNotFoundException e) {
                 e.printStackTrace();
+            } catch (IOException e){
+                sendDisconnectionMessage();
             }
         });
 
@@ -115,6 +118,22 @@ public class Client implements NetworkIO {
         sendMessageAck(this.socketWrapper, new MessageAcknowledgement());
         for (MessageListener listener : listeners) {
             listener.onMessageReceived(message);
+        }
+    }
+
+    /**
+     * Notifies all registered message listeners about the client's disconnection.
+     *
+     * This method iterates over the list of registered {@link MessageListener} instances
+     * and invokes their {@code onMessageReceived} method with a new {@link DisconnectedMessage}
+     * indicating that the client has disconnected.
+     *
+     * The {@link DisconnectedMessage} includes a cause message describing the disconnection
+     * ("Client Disconnected").
+     */
+    private void sendDisconnectionMessage(){
+        for(MessageListener listener : listeners){
+            listener.onMessageReceived(new DisconnectedMessage("Client Disconnected"));
         }
     }
 }
