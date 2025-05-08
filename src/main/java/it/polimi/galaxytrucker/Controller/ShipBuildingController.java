@@ -1,7 +1,6 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
-import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Enums.StartingPoint;
 import it.polimi.galaxytrucker.Model.Game.*;
 import it.polimi.galaxytrucker.Model.Game.Board;
@@ -35,17 +34,13 @@ public class ShipBuildingController extends Controller{
     private Hourglass hourglass;
     private boolean shipPhaseEnded = false;
 
-    private ShipBuildingController(Server server) throws IOException {
+    private ShipBuildingController(Server server) {
         super(server);
-        model = Model.instance(MatchType.LEVEL_TWO, Server.getPlayerInfos());
+        model = Model.instance(ConnectionController.getInstance().getMatchType(), Server.getPlayerInfos());
         hourglass = Hourglass.getInstance(server);
-
-        // DA LEVARE
-        startShipPhase();
-
     }
 
-    public static ShipBuildingController getInstance(Server server) throws IOException {
+    public static ShipBuildingController getInstance(Server server) {
         if(instance == null) instance = new ShipBuildingController(server);
         return instance;
     }
@@ -110,6 +105,8 @@ public class ShipBuildingController extends Controller{
             return new PlaceTileResponse(request.getRequestID(), false);
         }
 
+        if(tile == board.getReservingComponent1()){board.setReservingComponent1(null);}
+        if(tile == board.getReservingComponent2()){board.setReservingComponent2(null);}
         return new PlaceTileResponse(request.getRequestID(), true);
     }
 
@@ -205,8 +202,6 @@ public class ShipBuildingController extends Controller{
             default: return null;
         }
     }
-
-
 
 
 }

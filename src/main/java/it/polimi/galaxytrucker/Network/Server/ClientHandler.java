@@ -73,7 +73,6 @@ public class ClientHandler implements NetworkIO {
         if(currentFuture != null && !currentFuture.isDone()) return false;
 
         sendMessage(this.socketWrapper, message);
-        System.out.println("message sent to "+getUsername());
         currentFuture = new CompletableFuture<>();
 
         // Imposta il timeout

@@ -17,14 +17,18 @@ public class MainController{
     ShipBuildingController shipBuildingController;
     FixErrorsController fixErrorsController;
 
-    public MainController(Server server) throws IOException {
+    public MainController(Server server){
         this.server = server;
         connectionController = ConnectionController.getInstance(server);
-        shipBuildingController = ShipBuildingController.getInstance(server);
+    }
+
+    public void setShipBuildingController(ShipBuildingController shipBuildingController) {
+        this.shipBuildingController = shipBuildingController;
     }
 
     public void start() throws InterruptedException, IOException {
         waitForPlayers();
+        System.out.println("Lobby created - Currently in shipPhase");
         waitForShipPhase();
         waitForCheckErrorsPhase();
     }

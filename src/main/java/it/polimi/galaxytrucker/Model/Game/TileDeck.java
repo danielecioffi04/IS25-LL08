@@ -1,7 +1,10 @@
 package it.polimi.galaxytrucker.Model.Game;
 
+import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.TileDeckAlreadyCreatedException;
+import it.polimi.galaxytrucker.Model.Tiles.CentralCabin;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
+import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import it.polimi.galaxytrucker.Model.Utils.TileParsers.*;
 
@@ -29,6 +32,39 @@ public class TileDeck {
         hiddenTiles.addAll(LifeSupportJSONParser.parse());
         hiddenTiles.addAll(ShieldJSONParser.parse());
         hiddenTiles.addAll(StructuralModuleJSONParser.parse());
+
+        hiddenTiles.add(new CentralCabin(
+                new Connector(3, null),
+                new Connector(3, null),
+                new Connector(3, null),
+                new Connector(3, null),
+                Color.GREEN,
+                "/Images/Tiles/GT-new_tiles_16_for web34"
+        ));
+        hiddenTiles.add(new CentralCabin(
+                new Connector(3, null),
+                new Connector(3, null),
+                new Connector(3, null),
+                new Connector(3, null),
+                Color.BLUE,
+                "/Images/Tiles/GT-new_tiles_16_for web33"
+        ));
+        hiddenTiles.add(new CentralCabin(
+                new Connector(3, null),
+                new Connector(3, null),
+                new Connector(3, null),
+                new Connector(3, null),
+                Color.RED,
+                "/Images/Tiles/GT-new_tiles_16_for web52"
+        ));
+        hiddenTiles.add(new CentralCabin(
+                new Connector(3, null),
+                new Connector(3, null),
+                new Connector(3, null),
+                new Connector(3, null),
+                Color.YELLOW,
+                "/Images/Tiles/GT-new_tiles_16_for web61"
+        ));
     }
 
     public static TileDeck createInstance(){
