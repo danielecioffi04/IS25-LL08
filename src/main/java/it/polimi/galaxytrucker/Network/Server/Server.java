@@ -53,7 +53,6 @@ public class Server implements NetworkIO {
      */
     public void broadcastMessage(Message message) throws IOException {
         for(ClientHandler c : clientHandlers){
-            System.out.println(c.getUsername());
             boolean response = c.sendMessage(message);
             if(!response){
                 while(!response) {

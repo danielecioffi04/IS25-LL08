@@ -14,10 +14,10 @@ public class Player {
 
     public Player(String username, Color color) {
         this.username = username;
-        this.board = null;
         this.color = color;
         this.credits = 0;
         this.position = null;
+        this.board = null;
     }
 
     public String getUsername() {

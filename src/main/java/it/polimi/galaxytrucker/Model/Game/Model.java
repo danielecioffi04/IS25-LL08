@@ -3,6 +3,7 @@ package it.polimi.galaxytrucker.Model.Game;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidUsernameException;
+import it.polimi.galaxytrucker.Utils.CentralCabinImageParser;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -25,12 +26,17 @@ public class Model {
         for(int i=0 ; i<playerColors.size() ; i++){
             String username = (String) playerColors.keySet().toArray()[i];
             Color color = playerColors.get(username);
-            players.add(new Player(username, color));
+            Player player = new Player(username, color);
+            players.add(player);
         }
 
         this.cardboard = Cardboard.createInstance(this.players, matchType);
         this.cardDeck = CardDeck.createInstance(matchType);
         this.tileDeck = TileDeck.createInstance();
+
+        for(Player p : players){
+            p.setBoard(new Board(p.getColor(), matchType));
+        }
     }
 
     /**

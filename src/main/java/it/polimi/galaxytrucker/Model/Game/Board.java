@@ -9,7 +9,7 @@ import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFul
 import it.polimi.galaxytrucker.Model.Tiles.*;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidCannonToActivate;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.NoBatteryToRemoveException;
-import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
+import it.polimi.galaxytrucker.Utils.CentralCabinImageParser;
 import javafx.util.Pair;
 
 import java.util.ArrayList;
@@ -37,16 +37,7 @@ public class Board {
         this.reservingComponent2 = null;
         this.lostComponents = new ArrayList<>();
 
-        String centralCabinImage;
-
-        switch (color){
-            case Color.GREEN -> centralCabinImage = "/Images/Tiles/GT-new_tiles_16_for web34";
-            case Color.BLUE -> centralCabinImage = "/Images/Tiles/GT-new_tiles_16_for web33";
-            case Color.RED -> centralCabinImage = "/Images/Tiles/GT-new_tiles_16_for web52";
-            case Color.YELLOW -> centralCabinImage = "/Images/Tiles/GT-new_tiles_16_for web61";
-            default -> centralCabinImage = null;
-        }
-
+        String centralCabinImage = CentralCabinImageParser.parseColor(color);
         addComponent(TileDeck.getInstance().getTile(centralCabinImage), 7, 7, 0);
     }
 

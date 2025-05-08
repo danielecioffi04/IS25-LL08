@@ -124,6 +124,19 @@ public class GameBoardController extends GUIController implements Initializable 
 
     }
 
+    public void postInitialize() throws IOException {
+        Client client = getClient();
+
+        try {
+            GetCentralTileResponse response = (GetCentralTileResponse) getClient().sendRequest(new GetCentralTileRequest());
+            String imageName = response.getCentralCabinImage();
+
+            Image image = new Image(getClass().getResourceAsStream(imageName+".jpg"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void setupGridTileDragAndDrop(GridPane gridPane) {
         gridPane.getChildren().addListener((ListChangeListener<? super Node>) (c) -> {
             while (c.next()) {
@@ -503,10 +516,6 @@ public class GameBoardController extends GUIController implements Initializable 
 
 
 
-
-
-
-
     //          -   VIEW MISSION CARDS  -
     public void viewMissionCards(ActionEvent event) throws IOException {
         myAnchorPaneMissionCards.setVisible(true);
@@ -580,6 +589,12 @@ public class GameBoardController extends GUIController implements Initializable 
 
 
     }
+
+
+
+
+
+
 
 
 
