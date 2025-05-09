@@ -27,21 +27,14 @@ public class Smugglers extends Card{
 
     @Override
     public void effect(EffectContext ctx) {
-        Player winner = null;
-        ArrayList<Player> losers = new ArrayList<>();
-
-        for(Player target : ctx.getCardboard().getOrderedPlayers()){
-            if(target.getBoard().countEffectiveFirePower() > firepowerRequirement){
-                winner = target;
-                break;
-            }
-            else if (target.getBoard().countEffectiveFirePower() < firepowerRequirement){
-                losers.add(target);
-            }
+        Player target = ctx.getTarget();
+        if(target.getBoard().countEffectiveFirePower() > firepowerRequirement){
+            ctx.setWinner(1);
         }
-
-        applyPenalty(ctx, losers);
-        applyReward(ctx, winner);
+        else if (target.getBoard().countEffectiveFirePower() == firepowerRequirement){
+            ctx.setWinner(0);
+        }
+        else{ctx.setWinner(-1);}
     }
 
     private void applyPenalty(EffectContext ctx, ArrayList<Player> losers){
