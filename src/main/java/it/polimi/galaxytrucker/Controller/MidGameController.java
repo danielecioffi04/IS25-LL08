@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Controller;
 
+import it.polimi.galaxytrucker.Controller.CardControllers.CardControllerRegistry;
 import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
@@ -35,10 +36,12 @@ public class MidGameController extends Controller {
     private static MidGameController instance;
     private Model model;
     private boolean midGameEnded = false;
+    private final CardControllerRegistry cardControllerRegistry;
 
     private MidGameController(Server server) {
         super(server);
         model = Model.instance(ConnectionController.getInstance().getMatchType(), Server.getPlayerInfos());
+        cardControllerRegistry = CardControllerRegistry.getInstance(server);
     }
 
     public static MidGameController getInstance(Server server) {
@@ -129,7 +132,7 @@ public class MidGameController extends Controller {
     public Response isLeader(ClientHandler clientHandler, LeaderRequest request){
         Cardboard cardboard = model.getCardboard();
 
-        if(cardboard.getLeader().getUsername() == clientHandler.getUsername()){
+        if(cardboard.getLeader().getUsername().equals(clientHandler.getUsername())){
             return new LeaderResponse(request.getRequestID(), true);
         }
         return new LeaderResponse(request.getRequestID(), false);
