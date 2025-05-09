@@ -7,7 +7,7 @@ import it.polimi.galaxytrucker.Network.Server.Server;
  * It provides common functionality for specific controller implementations that manage different game phases
  * or tasks.
  */
-public abstract class Controller {
+public abstract class Controller{
     private final Server server;
 
     public Controller(Server server){
@@ -17,4 +17,6 @@ public abstract class Controller {
     public Server getServer() {
         return server;
     }
+
+
 }

@@ -28,6 +28,10 @@ public class EffectContext {
         this.winner = 0;
     }
 
+    public EffectContext(){
+
+    }
+
     public int getWinner() {
         return winner;
     }

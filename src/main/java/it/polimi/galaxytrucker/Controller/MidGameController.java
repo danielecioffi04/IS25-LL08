@@ -1,7 +1,10 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Controller.CardControllers.CardControllerRegistry;
+import it.polimi.galaxytrucker.Controller.CardControllers.StardustController;
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Cards.Epidemic;
+import it.polimi.galaxytrucker.Model.Cards.Stardust;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
@@ -143,11 +146,18 @@ public class MidGameController extends Controller {
         Card card = cardDeck.getCardFromImage(request.getImage());
         CardType type = card.getType();
 
+        Thread t;
+
         switch(type){
             case CardType.STARDUST:
+                cardControllerRegistry.setCurrentCardController(new StardustController(getServer(), (Stardust) card));
+                cardControllerRegistry.getCurrentCardController();
+                t = new Thread((StardustController) cardControllerRegistry.getCurrentCardController());
+                t.start();
                 break;
 
             case CardType.EPIDEMIC:
+                
                 break;
 
             case CardType.ABANDONED_SHIP:
