@@ -145,10 +145,37 @@ public class MidGameController extends Controller {
 
         switch(type){
             case CardType.STARDUST:
-
+                break;
 
             case CardType.EPIDEMIC:
+                break;
 
+            case CardType.ABANDONED_SHIP:
+                break;
+
+            case CardType.ABANDONED_STATION:
+                break;
+
+            case CardType.COMBAT_ZONE:
+                break;
+
+            case CardType.METEOR_SWARM:
+                break;
+
+            case CardType.OPEN_SPACE:
+                break;
+
+            case CardType.PIRATES:
+                break;
+
+            case CardType.PLANET:
+                break;
+
+            case CardType.SLAVERS:
+                break;
+
+            case CardType.SMUGGLERS:
+                break;
         }
 
         return new ApplyEffectResponse(request.getRequestID(), true);
