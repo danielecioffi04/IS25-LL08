@@ -4,6 +4,7 @@ import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
+import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
 
 import java.util.ArrayList;
@@ -35,7 +36,7 @@ public class Pirates extends Card{
         else{ctx.setWinner(-1);}
     }
 
-    private void applyPenalty(ArrayList<Player> losers){
+    public void applyPenalty(ArrayList<Player> losers){
         Random rand  = new Random();
         int dice;
 
@@ -48,15 +49,9 @@ public class Pirates extends Card{
         }
     }
 
-    private void applyReward(EffectContext ctx, Player winner){
-        if(winner == null) return;
-
-        //WIP --- IL WINNER PUO' DECIDERE SE ACCETTARE IL PREMIO O NO
-        boolean winnerAccepted = true; //WIP
-        if(winnerAccepted){
-            winner.setCredits(winner.getCredits() + reward);
-            ctx.getCardboard().decrementPosition(winner, positionPenalty);
-        }
+    public void applyReward(Cardboard cardboard, Player winner){
+        winner.setCredits(winner.getCredits() + reward);
+        cardboard.decrementPosition(winner, positionPenalty);
     }
 
     public int getFirepowerRequirement() {

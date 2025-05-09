@@ -1,7 +1,9 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Controller.CardControllers.CardControllerRegistry;
+import it.polimi.galaxytrucker.Controller.CardControllers.PiratesController;
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Cards.Pirates;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
@@ -166,6 +168,7 @@ public class MidGameController extends Controller {
                 break;
 
             case CardType.PIRATES:
+                cardControllerRegistry.setCurrentCardController(new PiratesController(getServer(), (Pirates)card));
                 break;
 
             case CardType.PLANET:
@@ -188,5 +191,36 @@ public class MidGameController extends Controller {
             positions.put(player.getColor(), player.getPosition());
         }
         getServer().broadcastMessage(new UpdatePositionsMessage(positions));
+    }
+
+    public Response activateCannon(ClientHandler clientHandler, ActivateDoubleCannonRequest request) {
+        Board board = model.getBoard(clientHandler.getUsername());
+
+        try{
+            board.activateCannon(request.getRow(), request.getCol());
+        }
+        catch(Exception e){
+            return new ActivateDoubleCannonResponse(request.getRequestID(), false, e.getMessage());
+        }
+
+        return new ActivateDoubleCannonResponse(request.getRequestID(), true, "Attivato");
+    }
+
+    public Response endSelectionPhase(ClientHandler clientHandler, EndSelectionPhaseRequest request) {
+        Player target = model.findPlayer(clientHandler.getUsername());
+
+        cardControllerRegistry.getCurrentCardController().endSelection(target);
+
+        return new EndSelectionPhaseResponse(request.getRequestID(), true);
+    }
+
+    public Response acceptReward(ClientHandler clientHandler, AcceptRewardRequest request) {
+        if(request.isAccepted()) {
+            cardControllerRegistry.getCurrentCardController().setRewardAccepted(1);
+        }
+        else{
+            cardControllerRegistry.getCurrentCardController().setRewardAccepted(-1);
+        }
+        return new AcceptRewardResponse(request.getRequestID(), true);
     }
 }
