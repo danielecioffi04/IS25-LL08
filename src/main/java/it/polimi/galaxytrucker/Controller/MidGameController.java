@@ -2,24 +2,21 @@ package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
+import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Game.CardDeck;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.DrawCardRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.SeeOtherEnginepowersRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.SeeOtherFirepowersRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
+import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Requests.Utils.TileWrapper;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.DrawCardResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.SeeOtherEnginePowersResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.SeeOtherFirepowersResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * Controls the mid-game phase of the game, handling operations such as retrieving the board state,
@@ -97,6 +94,16 @@ public class MidGameController extends Controller {
         }
 
         return new SeeOtherFirepowersResponse(request.getRequestID(), firepowers);
+    }
+
+    public Response getPositions(GetPositionsRequest request){
+        HashMap<Color, Integer> positions = new HashMap<>();
+        ArrayList<Player> players = model.getCardboard().getOrderedPlayers();
+        for(Player p : players){
+            positions.put(p.getColor(), p.getPosition());
+        }
+
+        return new GetPositionsResponse(request.getRequestID(), positions);
     }
 
     public Response seeOtherEnginePowers(ClientHandler clientHandler, SeeOtherEnginepowersRequest request){

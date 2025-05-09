@@ -1,10 +1,15 @@
 package it.polimi.galaxytrucker.Controller;
 
+import it.polimi.galaxytrucker.GUI.gameBoard.GameBoardController;
+import it.polimi.galaxytrucker.Model.Game.Cardboard;
+import it.polimi.galaxytrucker.Model.Game.Model;
+import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseEndedMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 /**
  * MainController serves as the central control unit for handling the game's core phases and
@@ -13,9 +18,10 @@ import java.io.IOException;
  */
 public class MainController{
     private Server server;
-    ConnectionController connectionController;
-    ShipBuildingController shipBuildingController;
-    FixErrorsController fixErrorsController;
+    private ConnectionController connectionController;
+    private ShipBuildingController shipBuildingController;
+    private FixErrorsController fixErrorsController;
+    private Model model;
 
     public MainController(Server server) throws IOException {
         this.server = server;
@@ -25,16 +31,17 @@ public class MainController{
     public void start() throws InterruptedException, IOException {
         waitForPlayers();
         waitForShipPhase();
+        assignPlayerStartingPoints();
         waitForCheckErrorsPhase();
     }
 
-    public void waitForPlayers() throws InterruptedException, IOException {
+    private void waitForPlayers() throws InterruptedException, IOException {
         while(!connectionController.isMatchReady()){
             Thread.sleep(500);
         }
     }
 
-    public void waitForShipPhase() throws InterruptedException, IOException {
+    private void waitForShipPhase() throws InterruptedException, IOException {
         shipBuildingController = ShipBuildingController.getInstance(server);
         server.broadcastMessage(new LobbyReadyMessage());
         shipBuildingController.startShipPhase();
@@ -43,7 +50,16 @@ public class MainController{
         }
     }
 
-    public void waitForCheckErrorsPhase() throws InterruptedException, IOException {
+    private void assignPlayerStartingPoints(){
+        model = ShipBuildingController.getInstance().getModel();
+        Cardboard cardboard = model.getCardboard();
+        for(Player p : model.getPlayers()){
+            if(p.getPosition() == null) cardboard.insertInRandomPoisition(p);
+        }
+    }
+
+    private void waitForCheckErrorsPhase() throws InterruptedException, IOException {
+        this.fixErrorsController = FixErrorsController.getInstance(server);
         while(!fixErrorsController.isCheckErrorsEnded()){
             Thread.sleep(500);
         }
