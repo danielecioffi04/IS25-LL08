@@ -17,6 +17,16 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+/**
+ * The Client class represents a network client that communicates with a server.
+ * This class implements the NetworkIO interface, providing the functionality for sending and receiving
+ * messages and requests over the network. It supports handling both synchronous responses and
+ * asynchronous messages from the server.
+ *
+ * The Client class maintains a list of message listeners to notify when new messages
+ * are received asynchronously. It also utilizes a map to manage pending requests and
+ * their corresponding responses.
+ */
 public class Client implements NetworkIO {
     private final Map<String, CompletableFuture<Response>> pendingRequests;
     private final List<MessageListener> listeners = new CopyOnWriteArrayList<>();

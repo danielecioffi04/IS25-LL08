@@ -96,7 +96,7 @@ these conditions:
     licensed as a whole at no charge to all third parties under the terms of
     this License.
 
-    card) If the modified program normally reads commands interactively when run,
+    c) If the modified program normally reads commands interactively when run,
     you must cause it, when started running for such interactive use in the
     most ordinary way, to print or display an announcement including an
     appropriate copyright notice and a notice that there is no warranty (or
@@ -139,7 +139,7 @@ Section 2) in object code or executable form under the terms of Sections 1 and
     corresponding source code, to be distributed under the terms of Sections 1
     and 2 above on a medium customarily used for software interchange; or,
 
-    card) Accompany it with the information you received as to the offer to
+    c) Accompany it with the information you received as to the offer to
     distribute corresponding source code.  (This alternative is allowed only
     for noncommercial distribution and only if you received the program in
     object code or executable form with such an offer, in accord with
@@ -298,11 +298,11 @@ starts in an interactive mode:
     Gnomovision version 69, Copyright (C) year name of author Gnomovision comes
     with ABSOLUTELY NO WARRANTY; for details type 'show w'.  This is free
     software, and you are welcome to redistribute it under certain conditions;
-    type 'show card' for details.
+    type 'show c' for details.
 
-The hypothetical commands 'show w' and 'show card' should show the appropriate
+The hypothetical commands 'show w' and 'show c' should show the appropriate
 parts of the General Public License.  Of course, the commands you use may be
-called something other than 'show w' and 'show card'; they could even be
+called something other than 'show w' and 'show c'; they could even be
 mouse-clicks or menu items--whatever suits your program.
 
 You should also get your employer (if you work as a programmer) or your school,

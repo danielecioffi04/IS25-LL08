@@ -985,7 +985,6 @@ public class Board {
     /**
      * adds a box of goods to the board
      * @param color color of the box to add
-     * @return true if the board is full, false if not
      */
     public void placeGoods(Color color){
         for(int row = 5; row < 10; row++){
