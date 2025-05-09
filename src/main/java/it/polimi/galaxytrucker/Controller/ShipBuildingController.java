@@ -193,6 +193,11 @@ public class ShipBuildingController extends Controller{
         return new ChooseDiscardedTileResponse(request.getRequestID(), true);
     }
 
+    public GetMatchTypeResponse getMatchType(GetMatchTypeRequest request){
+        return new GetMatchTypeResponse(request.getRequestID(), model.getMatchType());
+    }
+
+
     private StartingPoint parseStartingPoint(int position){
         switch (position){
             case 1: return StartingPoint.FIRST;

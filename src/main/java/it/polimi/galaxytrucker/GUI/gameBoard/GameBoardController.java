@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.GUI.gameBoard;
 
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
@@ -678,6 +679,15 @@ public class GameBoardController extends GUIController implements Initializable 
 
                 if(Integer.parseInt(myLabelTime.getText()) == 0){
                     myButtonHourglass.setDisable(false);
+                }
+            });
+        }
+        if(message instanceof DisconnectedMessage){
+            Platform.runLater(()->{
+                try {
+                    handleDisconnection(root, (Stage) myButtonMissionCard1.getScene().getWindow(), scene);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
                 }
             });
         }
