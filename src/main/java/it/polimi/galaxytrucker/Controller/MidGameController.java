@@ -1,25 +1,22 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
-import it.polimi.galaxytrucker.Model.Game.Board;
-import it.polimi.galaxytrucker.Model.Game.CardDeck;
-import it.polimi.galaxytrucker.Model.Game.Model;
-import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.DrawCardRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.SeeOtherEnginepowersRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.SeeOtherFirepowersRequest;
+import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Game.*;
+import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.UpdatePositionsMessage;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
 import it.polimi.galaxytrucker.Network.Requests.Utils.TileWrapper;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.DrawCardResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.SeeOtherEnginePowersResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.SeeOtherFirepowersResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * Controls the mid-game phase of the game, handling operations such as retrieving the board state,
@@ -110,5 +107,49 @@ public class MidGameController extends Controller {
         }
 
         return new SeeOtherEnginePowersResponse(request.getRequestID(), enginePowers);
+    }
+
+    public Response isLeader(ClientHandler clientHandler, LeaderRequest request){
+        Cardboard cardboard = model.getCardboard();
+
+        if(cardboard.getLeader().getUsername() == clientHandler.getUsername()){
+            return new LeaderResponse(request.getRequestID(), true);
+        }
+        return new LeaderResponse(request.getRequestID(), false);
+    }
+
+    public Response applyEffect(ClientHandler clientHandler, ApplyEffectRequest request){
+        CardDeck cardDeck = model.getCardDeck();
+        Card card = cardDeck.getCardFromImage(request.getImage());
+        CardType type = card.getType();
+        /*
+        EffectContext ctx;
+
+        switch(type){
+            case CardType.STARDUST:
+                ctx = new EffectContext(null, model.getCardboard(), null, null, 0);
+                card.effect(ctx);
+                break;
+
+            case CardType.EPIDEMIC:
+                ctx = new EffectContext(null, model.getCardboard(), null, null, 0);
+                card.effect(ctx);
+                break;
+        }
+
+        return new ApplyEffectResponse(request.getRequestID(), true);
+
+         */
+
+        return null;
+    }
+
+    public void updatePositions() throws IOException {
+        HashMap<Color, Integer> positions = new HashMap<>();
+
+        for(Player player : model.getPlayers()){
+            positions.put(player.getColor(), player.getPosition());
+        }
+        getServer().broadcastMessage(new UpdatePositionsMessage(positions));
     }
 }
