@@ -329,21 +329,39 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
-    public void handleKeepButton(ActionEvent event) {
+
+
+
+
+
+    //      -   HANDLE KEEP TILE    -
+    public void handleKeepButton(ActionEvent event) throws IOException {
         if (myImageCurrentTile.getImage() != null) {
             ImageView newTile = new ImageView(myImageCurrentTile.getImage());
             newTile.setFitWidth(95);
             newTile.setFitHeight(95);
 
             if(isCellEmpty(myGridPane2,0,0)){
-                myGridPane2.add(newTile, 0, 0);
-                myImageCurrentTile.setImage(null);
+                addTileToGridPane2(0,0,newTile);
+
             }else if(isCellEmpty(myGridPane2,1,0)){
-                myGridPane2.add(newTile, 1, 0);
-                myImageCurrentTile.setImage(null);
+                addTileToGridPane2(1,0,newTile);
             }
         }
     }
+
+    public void addTileToGridPane2(int col, int row, ImageView newTile) throws IOException {
+        Client client = getClient();
+        ReserveComponentResponse response = (ReserveComponentResponse) client.sendRequest(new ReserveComponentRequest(newTile.getImage().getUrl()));
+        if(response.isOk()){
+            myGridPane2.add(newTile, col, row);
+            myImageCurrentTile.setImage(null);
+        }
+    }
+
+
+
+
 
     public boolean isCellEmpty(GridPane gridPane, int column, int row) {
         for (Node node : gridPane.getChildren()) {
