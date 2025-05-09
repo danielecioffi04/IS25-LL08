@@ -23,6 +23,9 @@ public class PiratesController extends Controller implements Runnable{
         }
     }
 
+    public void endSelection(){}
+
+
     @Override
     public void run() {
         for(Player p : model.getCardboard().getOrderedPlayers()){
