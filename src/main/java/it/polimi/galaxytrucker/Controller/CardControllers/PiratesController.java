@@ -4,8 +4,10 @@ import it.polimi.galaxytrucker.Controller.ConnectionController;
 import it.polimi.galaxytrucker.Controller.Controller;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.ChooseCannonsMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
+import java.io.IOException;
 import java.util.HashMap;
 
 public class PiratesController extends Controller implements Runnable{
@@ -25,6 +27,12 @@ public class PiratesController extends Controller implements Runnable{
     public void run() {
         for(Player p : model.getCardboard().getOrderedPlayers()){
             //invia message a p di scegliere cannoni
+            try {
+                Server.sendMessageToUser(p.getUsername(), new ChooseCannonsMessage());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+
             while(selectionPhases.get(p) == false){} //Aspetta che p abbia finito di scegliere
             //crea ctx
             //applyEffect
