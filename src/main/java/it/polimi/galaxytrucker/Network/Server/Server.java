@@ -89,6 +89,18 @@ public class Server implements NetworkIO {
         return false;
     }
 
+    public static void sendMessageToUser(String username, Message message) throws IOException {
+        for(ClientHandler c : clientHandlers){
+            if(c.getUsername().equals(username)){
+                boolean response = c.sendMessage(message);
+                while(!response) {
+                    System.err.println("Client "+ c.getID() +" didn't receive the message, sending again...");
+                    response = c.sendMessage(message);
+                }
+            }
+        }
+    }
+
     public static HashMap<String, Color> getPlayerInfos(){
         HashMap<String, Color> result = new HashMap<>();
 

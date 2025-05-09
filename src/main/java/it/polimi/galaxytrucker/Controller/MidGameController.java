@@ -139,26 +139,16 @@ public class MidGameController extends Controller {
         CardDeck cardDeck = model.getCardDeck();
         Card card = cardDeck.getCardFromImage(request.getImage());
         CardType type = card.getType();
-        /*
-        EffectContext ctx;
 
         switch(type){
             case CardType.STARDUST:
-                ctx = new EffectContext(null, model.getCardboard(), null, null, 0);
-                card.effect(ctx);
-                break;
+
 
             case CardType.EPIDEMIC:
-                ctx = new EffectContext(null, model.getCardboard(), null, null, 0);
-                card.effect(ctx);
-                break;
+
         }
 
         return new ApplyEffectResponse(request.getRequestID(), true);
-
-         */
-
-        return null;
     }
 
     public void updatePositions() throws IOException {
