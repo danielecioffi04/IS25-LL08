@@ -8,6 +8,13 @@ import it.polimi.galaxytrucker.Model.Game.*;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.UpdatePositionsMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
+import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Game.Board;
+import it.polimi.galaxytrucker.Model.Game.CardDeck;
+import it.polimi.galaxytrucker.Model.Game.Model;
+import it.polimi.galaxytrucker.Model.Game.Player;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
+import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Requests.Utils.TileWrapper;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
@@ -94,6 +101,16 @@ public class MidGameController extends Controller {
         }
 
         return new SeeOtherFirepowersResponse(request.getRequestID(), firepowers);
+    }
+
+    public Response getPositions(GetPositionsRequest request){
+        HashMap<Color, Integer> positions = new HashMap<>();
+        ArrayList<Player> players = model.getCardboard().getOrderedPlayers();
+        for(Player p : players){
+            positions.put(p.getColor(), p.getPosition());
+        }
+
+        return new GetPositionsResponse(request.getRequestID(), positions);
     }
 
     public Response seeOtherEnginePowers(ClientHandler clientHandler, SeeOtherEnginepowersRequest request){
