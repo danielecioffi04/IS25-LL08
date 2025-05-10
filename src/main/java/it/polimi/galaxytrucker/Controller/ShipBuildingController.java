@@ -11,6 +11,7 @@ import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFul
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
+import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.DiscardedTilesUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
@@ -69,7 +70,6 @@ public class ShipBuildingController extends Controller{
 
         DrawTileResponse response = new DrawTileResponse(request.getRequestID(), tile.getImage());
 
-        System.out.println(tile.isPickable());
         return response;
     }
 
@@ -103,8 +103,8 @@ public class ShipBuildingController extends Controller{
         Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
         Board board = model.getBoard(clientHandler.getUsername());
         try {
-            int row = request.getRow() + 4;
-            int col = request.getCol() + 5;
+            int row = request.getRow() + 5;
+            int col = request.getCol() + 4;
             int rotation = DegreeConverter.convert(request.getRotation());
             System.out.println(tile.getImage()+" "+row + " " + col + " " + rotation);
             board.addComponent(tile, row, col, rotation);
@@ -179,7 +179,6 @@ public class ShipBuildingController extends Controller{
 
         for(Tile t : tiles){
             images.add(t.getImage());
-            System.out.println(t.getImage() + " " + t.isPickable());
         }
 
         return new ViewDiscardedTilesResponse(request.getRequestID(), images);
@@ -198,8 +197,24 @@ public class ShipBuildingController extends Controller{
             images.add(t.getImage());
         }
 
-        getServer().broadcastMessage(new DiscardedTilesUpdatedMessage(images));
+        broadcastMessageLater(new DiscardedTilesUpdatedMessage(images));
         return new ChooseDiscardedTileResponse(request.getRequestID(), true);
+    }
+
+    public void broadcastMessageLater(Message message){
+        Thread t = new Thread(()->{
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            try {
+                getServer().broadcastMessage(message);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        t.start();
     }
 
     public GetMatchTypeResponse getMatchType(GetMatchTypeRequest request){

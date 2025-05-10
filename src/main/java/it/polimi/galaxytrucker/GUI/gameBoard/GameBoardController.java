@@ -304,7 +304,7 @@ public class GameBoardController extends GUIController implements Initializable 
                 if (lastPlacedTile != null && lastPlacedTile.getParent() == myGridPane1) {
                     Pair<Integer, Integer> rowCol = getRowCol(lastPlacedTile);
                     Client client = getClient();
-                    response = (PlaceTileResponse) client.sendRequest(new PlaceTileRequest(lastPlacedTile.getImage().getUrl(), (int) lastPlacedTile.getRotate(), rowCol.getKey(), rowCol.getValue()));
+                    response = (PlaceTileResponse) client.sendRequest(new PlaceTileRequest(lastPlacedTile.getImage().getUrl(), (int) lastPlacedTile.getRotate(), rowCol.getValue(), rowCol.getKey()));
                     System.out.println("Place tile response: "+response.isOk());
                     if(response.isOk()){
                         lockedTiles.add(lastPlacedTile);
@@ -483,7 +483,10 @@ public class GameBoardController extends GUIController implements Initializable 
     public void handleNewTileButton(ActionEvent event) throws IOException {
         Pair<Integer, Integer> rowCol = getRowCol(lastPlacedTile);
         if(lastPlacedTile != null){
-            PlaceTileResponse placeTileResponse = (PlaceTileResponse) getClient().sendRequest(new PlaceTileRequest(lastPlacedTile.getImage().getUrl(), (int) lastPlacedTile.getRotate(), rowCol.getKey(), rowCol.getValue()));
+            System.out.println(rowCol.getKey());
+            System.out.println(rowCol.getValue());
+            PlaceTileResponse placeTileResponse = (PlaceTileResponse) getClient().sendRequest(new PlaceTileRequest(lastPlacedTile.getImage().getUrl(), (int) lastPlacedTile.getRotate(), rowCol.getValue(), rowCol.getKey()));
+            System.out.println("Place tile response: "+placeTileResponse.isOk());
             if(!placeTileResponse.isOk()){
                 myButtonDraw.setDisable(true);
                 return;
