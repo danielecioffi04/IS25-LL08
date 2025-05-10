@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.GUI.gameBoard;
 
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
+import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.DiscardedTilesUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
@@ -546,7 +547,6 @@ public class GameBoardController extends GUIController implements Initializable 
         Client client = getClient();
         ViewDiscardedTilesResponse response = (ViewDiscardedTilesResponse) client.sendRequest(new ViewDiscardedTilesRequest());
         ArrayList<String> discardedCards = response.getImages();
-        System.out.println(response.getImages());
 
         // clear HBox in case new tiles were discarded
         myHBoxDiscardedTiles.getChildren().clear();
@@ -798,6 +798,29 @@ public class GameBoardController extends GUIController implements Initializable 
                     handleDisconnection(root, (Stage) myButtonMissionCard1.getScene().getWindow(), scene);
                 } catch (IOException e) {
                     throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof DiscardedTilesUpdatedMessage){
+            Platform.runLater(()->{
+                DiscardedTilesUpdatedMessage discardMessage = (DiscardedTilesUpdatedMessage) message;
+                ArrayList<String> discardedCards = discardMessage.getImages();
+
+                // clear HBox in case new tiles were discarded
+                myHBoxDiscardedTiles.getChildren().clear();
+
+                //add every image in the list returned by the model
+                for (String imageName : discardedCards) {
+                    URL imageUrl = getClass().getResource(imageName + ".jpg");
+                    Image image = new Image(imageUrl.toExternalForm());
+                    ImageView imageView = new ImageView(image);
+                    imageView.setFitWidth(160);
+                    imageView.setFitHeight(160);
+                    imageView.setPreserveRatio(true);
+                    imageView.setUserData(imageName);       //memorize the image's name of the tile in the userData
+                    imageView.setOnMouseClicked(this::handleDiscardedTileClick);    //initialize event's handler on the tile
+
+                    myHBoxDiscardedTiles.getChildren().add(imageView);
                 }
             });
         }
