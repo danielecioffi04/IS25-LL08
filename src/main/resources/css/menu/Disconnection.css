@@ -1,0 +1,6 @@
+.root {
+    -fx-background-image: url('../../Images/GUIMenu/disconnection_background.png');
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-border-color: BLACK;
+}
