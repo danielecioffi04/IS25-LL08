@@ -533,34 +533,27 @@ public class GameBoardController extends GUIController implements Initializable 
 
 
     //              -   VIEW DISCARDED TILES    -
-    public void handleViewDiscardedTilesButton(ActionEvent event){
+    public void handleViewDiscardedTilesButton(ActionEvent event) throws IOException {
         myBorderPaneDiscardedTiles.setVisible(true);
         updateDiscardedTilesImages();
     }
 
-    // METODO TEMPORANEOOOO : ottengo lista di nomi di tessere scartate
-    public List<String> getDiscardedCardsFromModel() {
-        List<String> discardedCardsName = List.of(
-                "GT-new_tiles_16_for web.jpg",
-                "GT-new_tiles_16_for web2.jpg",
-                "GT-new_tiles_16_for web3.jpg",
-                "GT-new_tiles_16_for web.jpg",
-                "GT-new_tiles_16_for web2.jpg",
-                "GT-new_tiles_16_for web3.jpg"
-        );
-        return discardedCardsName;
-    }
 
-    private void updateDiscardedTilesImages() {
 
-        List<String> discardedCards = getDiscardedCardsFromModel(); // Metodo da implementare da model
+    private void updateDiscardedTilesImages() throws IOException {
 
-        //clear HBox in case new tiles were discarded
+        // get the list of discarded tiles
+        Client client = getClient();
+        ViewDiscardedTilesResponse response = (ViewDiscardedTilesResponse) client.sendRequest(new ViewDiscardedTilesRequest());
+        ArrayList<String> discardedCards = response.getImages();
+        System.out.println(response.getImages());
+
+        // clear HBox in case new tiles were discarded
         myHBoxDiscardedTiles.getChildren().clear();
 
         //add every image in the list returned by the model
         for (String imageName : discardedCards) {
-            URL imageUrl = getClass().getResource("/Images/GUIGameBoard/"+imageName);
+            URL imageUrl = getClass().getResource(imageName + ".jpg");
             Image image = new Image(imageUrl.toExternalForm());
             ImageView imageView = new ImageView(image);
             imageView.setFitWidth(160);
@@ -594,14 +587,18 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
-    public void backButton(ActionEvent event){
+    public void backButton(ActionEvent event) throws IOException {
         if (selectedDiscardedTile != null) {
             String selectedImageName = (String) selectedDiscardedTile.getUserData();
 
-            myImageCurrentTile.setImage(selectedDiscardedTile.getImage());
-            myImageCurrentTile.setRotate(0);
+            Client client = getClient();
+            ChooseDiscardedTileResponse response = (ChooseDiscardedTileResponse) client.sendRequest(new ChooseDiscardedTileRequest(selectedImageName));
+            System.out.println("Selected image: " + selectedImageName);
 
-            System.out.println("Serveeeer update the list of discarded tile. there is no more" +selectedImageName );
+            if(response.isOk()) {
+                myImageCurrentTile.setImage(selectedDiscardedTile.getImage());
+                myImageCurrentTile.setRotate(0);
+            }
 
             selectedDiscardedTile.setOpacity(1.0);
             selectedDiscardedTile = null;
