@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.GUI.menu;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.GUI.gameBoard.GameBoardController;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
@@ -67,10 +68,16 @@ public class LoadingController extends GUIController implements Initializable {
         root = loader.load();
         GUIController controller = loader.getController();
         controller.setClient(getClient());
-        stage = (Stage) (myImageViewAstr1_1.getScene().getWindow());
-        scene = new Scene(root);
-        stage.setScene(scene);
-        stage.show();
+        ((GameBoardController) controller).postInitialize();
+
+        try {
+            stage = (Stage) myImageViewAstr1_2.getScene().getWindow();
+            scene = new Scene(root);
+            stage.setScene(scene);
+            stage.show();
+        } catch (NullPointerException e) {
+
+        }
     }
 
     void animationMoves (Node image, int delay, int Xdirection, int Ydirection){

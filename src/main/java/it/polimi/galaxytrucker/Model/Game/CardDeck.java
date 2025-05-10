@@ -184,5 +184,12 @@ public class CardDeck {
         return piles;
     }
 
+    public Card getCardFromImage(String image){
+        for(Card card : allCards){
+            if(card.getImage().equals(image)) return card;
+        }
+
+        return null;
+    }
 
 }

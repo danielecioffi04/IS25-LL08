@@ -1,15 +1,16 @@
-package it.polimi.galaxytrucker.Network.Requests.GameRequests;
+package it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests;
 
+import it.polimi.galaxytrucker.Controller.MidGameController;
 import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
-public class ChooseDoubleCannonRequest extends Request {
+public class ActivateDoubleCannonRequest extends Request {
     private int row;
     private int col;
     private String image;
 
-    public ChooseDoubleCannonRequest(int row, int col, String image) {
+    public ActivateDoubleCannonRequest(int row, int col, String image) {
         super();
         this.row = row;
         this.col = col;
@@ -30,6 +31,7 @@ public class ChooseDoubleCannonRequest extends Request {
 
     @Override
     public Response handle(ClientHandler clientHandler) {
-        return null;
+        MidGameController midGameController = MidGameController.getInstance();
+        return midGameController.activateCannon(clientHandler, this);
     }
 }

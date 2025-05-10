@@ -217,7 +217,7 @@ public class ShipBuildingController extends Controller{
         t.start();
     }
 
-    public GetMatchTypeResponse getMatchType(GetMatchTypeRequest request){
+    public Response getMatchType(GetMatchTypeRequest request){
         return new GetMatchTypeResponse(request.getRequestID(), model.getMatchType());
     }
 

@@ -43,7 +43,6 @@ public class Model {
      * Creates instance of Model if it doesn't exist yet. If it exists this method returns the instance
      * @param matchType Learning or Level two
      * @return instance to be returner
-     * @throws Exception exception thrown from the constuctor
      */
     public static Model instance(MatchType matchType, HashMap<String, Color> playerColors) {
         if(instance == null) instance = new Model(matchType, playerColors);

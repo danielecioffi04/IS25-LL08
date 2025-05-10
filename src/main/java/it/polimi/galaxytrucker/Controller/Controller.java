@@ -1,6 +1,8 @@
 package it.polimi.galaxytrucker.Controller;
 
+import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Network.Server.Server;
+
 
 /**
  * Abstract base class that acts as a general controller for handling server-related operations.
@@ -17,4 +19,8 @@ public abstract class Controller {
     public Server getServer() {
         return server;
     }
+
+    public void endSelection(Player player){return;}
+
+    public void setRewardAccepted(int rewardAccepted){return;}
 }
