@@ -82,7 +82,7 @@ public class ClientHandler implements NetworkIO {
             currentFuture.join();
             return true;
         } catch (CompletionException e) {
-            System.err.println("Timeout");
+            //System.err.println("Timeout");
             return false;
         }
     }

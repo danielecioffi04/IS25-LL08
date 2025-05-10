@@ -68,6 +68,8 @@ public class ShipBuildingController extends Controller{
         Tile tile = tileDeck.getRandomTile();
 
         DrawTileResponse response = new DrawTileResponse(request.getRequestID(), tile.getImage());
+
+        System.out.println(tile.isPickable());
         return response;
     }
 
@@ -106,6 +108,7 @@ public class ShipBuildingController extends Controller{
             int rotation = DegreeConverter.convert(request.getRotation());
             System.out.println(tile.getImage()+" "+row + " " + col + " " + rotation);
             board.addComponent(tile, row, col, rotation);
+            tile.setPickable(false);
         } catch (CellNotAvailableException e) {
             return new PlaceTileResponse(request.getRequestID(), false);
         }
@@ -176,6 +179,7 @@ public class ShipBuildingController extends Controller{
 
         for(Tile t : tiles){
             images.add(t.getImage());
+            System.out.println(t.getImage() + " " + t.isPickable());
         }
 
         return new ViewDiscardedTilesResponse(request.getRequestID(), images);
