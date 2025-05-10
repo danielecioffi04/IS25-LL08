@@ -17,6 +17,7 @@ import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingRespo
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
+import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import it.polimi.galaxytrucker.Utils.FileNameExtractor;
 
 import java.io.IOException;
@@ -100,7 +101,11 @@ public class ShipBuildingController extends Controller{
         Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
         Board board = model.getBoard(clientHandler.getUsername());
         try {
-            board.addComponent(tile, request.getRow(), request.getCol(), request.getRotation());
+            int row = request.getRow() + 4;
+            int col = request.getCol() + 5;
+            int rotation = DegreeConverter.convert(request.getRotation());
+            System.out.println(tile.getImage()+" "+row + " " + col + " " + rotation);
+            board.addComponent(tile, row, col, rotation);
         } catch (CellNotAvailableException e) {
             return new PlaceTileResponse(request.getRequestID(), false);
         }

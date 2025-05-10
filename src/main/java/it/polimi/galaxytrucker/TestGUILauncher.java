@@ -29,7 +29,7 @@ public class TestGUILauncher extends Application {
         CreateGameResponse response = (CreateGameResponse) client.sendRequest(new CreateGameRequest(new LobbyInfo(2, "level_two", "Chiara", "red")));
         JoinGameResponse response2 = (JoinGameResponse) client2.sendRequest(new JoinGameRequest("Daniele", Color.YELLOW));
 
-        Thread.sleep(5000); //For test purposes
+        Thread.sleep(2000); //For test purposes
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/GameBoard.fxml"));
         Parent root = loader.load();
