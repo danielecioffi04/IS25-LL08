@@ -460,6 +460,7 @@ public class GameBoardController extends GUIController implements Initializable 
             if(response.isOk()){
                 myImageCurrentTile.setImage(null);
                 myImageCurrentTile.setRotate(0);
+                myButtonDraw.setDisable(false);
             }
             else {
                 System.out.println("Problem: Client is not able to discard this tile");
