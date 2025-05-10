@@ -15,7 +15,7 @@ public abstract class Tile {
     private int rotation;
     private final String image;
     private boolean visible = false;
-    private boolean pickable = true;
+    private boolean pickable = false;
 
     /**
      * Tile constructor

@@ -56,7 +56,7 @@ public class Server implements NetworkIO {
             boolean response = c.sendMessage(message);
             if(!response){
                 while(!response) {
-                    System.err.println("Client "+ c.getID() +" didn't receive the message, sending again...");
+                    //System.err.println("Client "+ c.getID() +" didn't receive the message, sending again...");
                     response = c.sendMessage(message);
                 }
             }
