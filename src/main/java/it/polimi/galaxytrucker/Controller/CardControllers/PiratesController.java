@@ -17,6 +17,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * The PiratesController class extends the Controller class and implements the Runnable interface.
+ * It is responsible for overseeing the game logic related to the 'Pirates' card,
+ * particularly managing the selection phases, applying effects, rewards, and penalties to players,
+ * and updating the game state based on the card's effect.
+ */
 public class PiratesController extends Controller implements Runnable{
     private Model model;
     private HashMap<Player, Boolean> selectionPhases;

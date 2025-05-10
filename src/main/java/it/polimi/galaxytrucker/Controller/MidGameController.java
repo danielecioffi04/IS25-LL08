@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Controller.CardControllers.CardControllerRegistry;
+import it.polimi.galaxytrucker.Controller.CardControllers.EpidemicController;
 import it.polimi.galaxytrucker.Controller.CardControllers.PiratesController;
 import it.polimi.galaxytrucker.Controller.CardControllers.StardustController;
 import it.polimi.galaxytrucker.Model.Cards.Card;
@@ -153,13 +154,14 @@ public class MidGameController extends Controller {
         switch(type){
             case CardType.STARDUST:
                 cardControllerRegistry.setCurrentCardController(new StardustController(getServer(), (Stardust) card));
-                cardControllerRegistry.getCurrentCardController();
                 t = new Thread((StardustController) cardControllerRegistry.getCurrentCardController());
                 t.start();
                 break;
 
             case CardType.EPIDEMIC:
-
+                cardControllerRegistry.setCurrentCardController(new EpidemicController(getServer(), (Epidemic) card));
+                t = new Thread((PiratesController) cardControllerRegistry.getCurrentCardController());
+                t.start();
                 break;
 
             case CardType.ABANDONED_SHIP:
@@ -179,6 +181,8 @@ public class MidGameController extends Controller {
 
             case CardType.PIRATES:
                 cardControllerRegistry.setCurrentCardController(new PiratesController(getServer(), (Pirates)card));
+                t = new Thread((PiratesController) cardControllerRegistry.getCurrentCardController());
+                t.start();
                 break;
 
             case CardType.PLANET:
