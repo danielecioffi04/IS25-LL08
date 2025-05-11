@@ -147,44 +147,33 @@ public class MidGameController extends Controller {
         switch(type){
             case CardType.STARDUST:
                 cardControllerRegistry.setCurrentCardController(new StardustController(getServer(), (Stardust) card));
-                t = new Thread((StardustController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
 
             case CardType.EPIDEMIC:
                 cardControllerRegistry.setCurrentCardController(new EpidemicController(getServer(), (Epidemic) card));
-                t = new Thread((EpidemicController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
 
             case CardType.ABANDONED_SHIP:
                 cardControllerRegistry.setCurrentCardController(new AbandonedShipController(getServer(), (AbandonedShip) card));
-                t = new Thread((AbandonedShipController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
 
             case CardType.ABANDONED_STATION:
                 cardControllerRegistry.setCurrentCardController(new AbandonedStationController(getServer(), (AbandonedStation) card));
-                t = new Thread((AbandonedStationController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
 
             case CardType.COMBAT_ZONE:
                 break;
 
             case CardType.METEOR_SWARM:
+                cardControllerRegistry.setCurrentCardController(new MeteorSwarmController(getServer(), (MeteorSwarm) card));
                 break;
 
             case CardType.OPEN_SPACE:
                 cardControllerRegistry.setCurrentCardController(new OpenSpaceController(getServer(), (OpenSpace) card));
-                t = new Thread((OpenSpaceController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
 
             case CardType.PIRATES:
                 cardControllerRegistry.setCurrentCardController(new PiratesController(getServer(), (Pirates)card));
-                t = new Thread((PiratesController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
 
             case CardType.PLANET:
@@ -192,16 +181,14 @@ public class MidGameController extends Controller {
 
             case CardType.SLAVERS:
                 cardControllerRegistry.setCurrentCardController(new SlaversController(getServer(), (Slavers)card));
-                t = new Thread((SlaversController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
 
             case CardType.SMUGGLERS:
                 cardControllerRegistry.setCurrentCardController(new SmugglersController(getServer(), (Smugglers) card));
-                t = new Thread((SmugglersController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
         }
+        t = new Thread(cardControllerRegistry.getCurrentCardController());
+        t.start();
 
         return new ApplyEffectResponse(request.getRequestID(), true);
     }
@@ -215,6 +202,17 @@ public class MidGameController extends Controller {
         cardControllerRegistry.getCurrentCardController().setShieldChoice(target, choice);
 
         return new UseShieldResponse(request.getRequestID(), true);
+    }
+
+    public Response useDoubleCannon(ClientHandler clientHandler, UseDoubleCannonRequest request){
+        Player target = model.findPlayer(clientHandler.getUsername());
+        int choice;
+        if(request.isUse()) choice = 1;
+        else choice = -1;
+
+        cardControllerRegistry.getCurrentCardController().setCannonChoice(target, choice);
+
+        return new UseDoubleCannonResponse(request.getRequestID(), true);
     }
 
     public Response shootAsteroid(ShootAsteroidRequest request) {
@@ -232,7 +230,15 @@ public class MidGameController extends Controller {
             return new ShootAsteroidResponse(request.getRequestID(), true);
         }
         else if(cardControllerRegistry.getCurrentCardController() instanceof MeteorSwarmController){
-
+            t = new Thread(()->{
+                try {
+                    ((MeteorSwarmController) cardControllerRegistry.getCurrentCardController()).shootAsteroids();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            t.start();
+            return new ShootAsteroidResponse(request.getRequestID(), true);
         }
         return new ShootAsteroidResponse(request.requestID, false);
     }

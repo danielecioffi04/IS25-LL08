@@ -1,6 +1,5 @@
 package it.polimi.galaxytrucker.Controller.CardControllers;
 
-import it.polimi.galaxytrucker.Controller.Controller;
 import it.polimi.galaxytrucker.Model.Cards.MeteorSwarm;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 import it.polimi.galaxytrucker.Model.Enums.ProtectionType;
@@ -8,7 +7,6 @@ import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.*;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.UseDoubleCannonRequest;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
