@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Enums.StartingPoint;
 import it.polimi.galaxytrucker.Model.Game.*;
 import it.polimi.galaxytrucker.Model.Game.Board;
@@ -60,8 +61,10 @@ public class ShipBuildingController extends Controller{
     }
 
     public void startShipPhase() throws IOException {
-        Thread t = new Thread(hourglass);
-        t.start();
+        if(model.getMatchType() == MatchType.LEVEL_TWO){
+            Thread t = new Thread(hourglass);
+            t.start();
+        }
     }
 
     public Response drawTile(DrawTileRequest request){
