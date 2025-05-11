@@ -20,7 +20,9 @@ public abstract class Controller {
         return server;
     }
 
-    public void endSelection(Player player){return;}
+    public void endSelection(Player player){}
 
-    public void setRewardAccepted(int rewardAccepted){return;}
+    public void setRewardAccepted(int rewardAccepted){}
+
+    public void setShieldChoice(Player p, int choice){}
 }

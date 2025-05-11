@@ -5,17 +5,19 @@ import it.polimi.galaxytrucker.Controller.Controller;
 import it.polimi.galaxytrucker.Controller.MidGameController;
 import it.polimi.galaxytrucker.Model.Cards.Pirates;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
+import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
+import it.polimi.galaxytrucker.Model.Enums.ProtectionType;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.ChooseCannonsMessage;
-import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.RewardMessage;
-import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.UpdatePositionsMessage;
+import it.polimi.galaxytrucker.Model.Tiles.Tile;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.*;
 import it.polimi.galaxytrucker.Network.Server.Server;
 import javafx.scene.effect.Effect;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Random;
 
 /**
  * The PiratesController class extends the Controller class and implements the Runnable interface.
@@ -26,16 +28,22 @@ import java.util.HashMap;
 public class PiratesController extends Controller implements Runnable{
     private Model model;
     private HashMap<Player, Boolean> selectionPhases;
+    private HashMap<Player, Integer> shieldChoices;
     private int rewardAccepted;
     private Pirates card;
+    private ArrayList<Player> losers;
+    private int nAsteroidShots = 0;
+    private boolean asteroidPhaseEnded = false;
 
     public PiratesController(Server server, Pirates card) {
         super(server);
         model = Model.instance();
         this.card = card;
+        losers = new ArrayList<>();
         selectionPhases = new HashMap<>();
         for(Player p : model.getCardboard().getOrderedPlayers()){
             selectionPhases.put(p, false);
+            shieldChoices.put(p, 0);
         }
         rewardAccepted = 0;
     }
@@ -50,6 +58,12 @@ public class PiratesController extends Controller implements Runnable{
         this.rewardAccepted = rewardAccepted;
     }
 
+    @Override
+    public void setShieldChoice(Player p, int choice){
+        shieldChoices.put(p, choice);
+    }
+
+
     public Pirates getCard() {
         return card;
     }
@@ -57,7 +71,6 @@ public class PiratesController extends Controller implements Runnable{
     @Override
     public void run() {
         Player winner = null;
-        ArrayList<Player> losers = new ArrayList<>();
 
         for(Player p : model.getCardboard().getOrderedPlayers()){
             //invia message a p di scegliere cannoni
@@ -103,7 +116,21 @@ public class PiratesController extends Controller implements Runnable{
             }
         }
         //ApplyPenalty losers
-        card.applyPenalty(losers);
+        if(losers.isEmpty()) asteroidPhaseEnded = true;
+        else {
+            try {
+                Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseStartedMessage());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        while(!asteroidPhaseEnded){}
+
+        try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseEndedMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
         //Broadcast modifiche
         MidGameController midGameController = MidGameController.getInstance();
@@ -114,6 +141,36 @@ public class PiratesController extends Controller implements Runnable{
         }
 
         deactivateCannons();
+    }
+
+    public void shootAsteroids() throws IOException {
+        //Genera trajectory
+        Random rand = new Random();
+        int dice = rand.nextInt(11)+2;
+
+        //comunica trajectory
+        for(Player p : losers) Server.sendMessageToUser(p.getUsername(), new DiceResultMessage(dice));
+
+        Meteor meteor = card.getMeteors().get(nAsteroidShots);
+
+        //controlla dove colpisce
+        for(Player p : losers){
+            Tile target = p.getBoard().findFirstHitTile(dice, meteor.getDirection());
+            if(target == null) continue;
+
+            ProtectionType protectionType = p.getBoard().isTileProtected(dice, meteor, target);
+            if(protectionType == ProtectionType.NOT_PROTECTED || !p.getBoard().hasBatteries()) p.getBoard().meteorHit(dice, meteor, false);
+            else{
+                Server.sendMessageToUser(p.getUsername(), new UseShieldMessage());
+                while(shieldChoices.get(p) == 0){}
+                if(shieldChoices.get(p) == 1) p.getBoard().meteorHit(dice, meteor, true);
+                else p.getBoard().meteorHit(dice, meteor, false);
+            }
+            shieldChoices.put(p, 0);
+        }
+        nAsteroidShots++;
+
+        if(nAsteroidShots == card.getMeteors().size()) asteroidPhaseEnded = true;
     }
 
     private void deactivateCannons(){

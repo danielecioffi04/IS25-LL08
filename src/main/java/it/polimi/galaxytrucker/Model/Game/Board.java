@@ -951,7 +951,7 @@ public class Board {
      * @param trajectory trajectory of the meteor
      * @param meteor meteor
      */
-    public void meteorHit(int trajectory, Meteor meteor){
+    public void meteorHit(int trajectory, Meteor meteor, boolean ok){
         Tile target = findFirstHitTile(trajectory, meteor.getDirection());
         Pair<Integer, Integer> rowCol = findRowCol(target);
         int row = rowCol.getKey();

@@ -87,7 +87,7 @@ public class Client implements NetworkIO {
     }
 
     /**
-     * Adds a listener object (a GUI Controller) that listens to asyn messages
+     * Adds a listener object (a GUI Controller) that listens to async messages
      * @param listener
      */
     public void addMessageListener(MessageListener listener) {

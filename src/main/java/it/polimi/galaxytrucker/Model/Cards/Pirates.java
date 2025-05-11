@@ -36,7 +36,7 @@ public class Pirates extends Card{
         else{ctx.setWinner(-1);}
     }
 
-    public void applyPenalty(ArrayList<Player> losers){
+    public void applyPenalty(ArrayList<Player> losers, Meteor meteor){
         Random rand  = new Random();
         int dice;
 
@@ -44,7 +44,7 @@ public class Pirates extends Card{
             dice = rand.nextInt(11)+2;
 
             for(Player target : losers){
-                target.getBoard().meteorHit(dice, meteor);
+                //target.getBoard().meteorHit(dice, meteor);
             }
         }
     }

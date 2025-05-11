@@ -2,20 +2,16 @@ package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Controller.CardControllers.*;
 import it.polimi.galaxytrucker.Model.Cards.*;
-import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.*;
-import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.UpdatePositionsMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
-import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Game.CardDeck;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
-import it.polimi.galaxytrucker.Network.Requests.Request;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.UseShieldRequest;
 import it.polimi.galaxytrucker.Network.Requests.Utils.TileWrapper;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
@@ -26,8 +22,6 @@ import javafx.util.Pair;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 /**
  * Controls the mid-game phase of the game, handling operations such as retrieving the board state,
@@ -204,6 +198,37 @@ public class MidGameController extends Controller {
         }
 
         return new ApplyEffectResponse(request.getRequestID(), true);
+    }
+
+    public Response useShield(ClientHandler clientHandler, UseShieldRequest request) {
+        Player target = model.findPlayer(clientHandler.getUsername());
+        int choice;
+        if(request.isUse()) choice = 1;
+        else choice = -1;
+
+        cardControllerRegistry.getCurrentCardController().setShieldChoice(target, choice);
+
+        return new UseShieldResponse(request.getRequestID(), true);
+    }
+
+    public Response shootAsteroid(ShootAsteroidRequest request) {
+        Thread t;
+
+        if(cardControllerRegistry.getCurrentCardController() instanceof PiratesController){
+            t = new Thread(()->{
+                try {
+                    ((PiratesController) cardControllerRegistry.getCurrentCardController()).shootAsteroids();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            t.start();
+            return new ShootAsteroidResponse(request.getRequestID(), true);
+        }
+        else if(cardControllerRegistry.getCurrentCardController() instanceof MeteorSwarmController){
+
+        }
+        return new ShootAsteroidResponse(request.requestID, false);
     }
 
     public void updatePositions() throws IOException {
