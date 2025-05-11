@@ -15,6 +15,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Handles the Slavers phase of the game during which players can make strategic choices involving cannons
+ * and receive rewards or penalties based on the outcomes. This controller orchestrates the interactions
+ * between players and the Slavers card.
+ *
+ * Extends the {@code Controller} class and implements the {@code Runnable} interface to manage the
+ * execution of the phase in a separate thread.
+ */
 public class SlaversController extends Controller implements Runnable {
     private Model model;
     private HashMap<Player, Boolean> selectionPhases;

@@ -7,24 +7,27 @@ module it.polimi.galaxytrucker {
     requires java.smartcardio;
     requires java.sql;
 
+    // FXML needs reflection access
     opens it.polimi.galaxytrucker to javafx.fxml;
+    opens it.polimi.galaxytrucker.Model.Tiles to javafx.fxml;
+    opens it.polimi.galaxytrucker.Model.Tiles.Utils to javafx.fxml;
+    opens it.polimi.galaxytrucker.Model.Game to javafx.fxml;
+    opens it.polimi.galaxytrucker.GUI.menu to javafx.fxml;
+    opens it.polimi.galaxytrucker.GUI.gameBoard to javafx.fxml;
+    opens it.polimi.galaxytrucker.GUI.midGame to javafx.fxml;
+
+    // Public API exports
+    exports it.polimi.galaxytrucker;
     exports it.polimi.galaxytrucker.Model.Tiles;
     exports it.polimi.galaxytrucker.Model.Tiles.Exceptions;
+    exports it.polimi.galaxytrucker.Model.Tiles.Utils;
     exports it.polimi.galaxytrucker.Model.Cards;
     exports it.polimi.galaxytrucker.Model.Cards.Utils;
     exports it.polimi.galaxytrucker.Model.Enums;
-    opens it.polimi.galaxytrucker.Model.Tiles to javafx.fxml;
-    exports it.polimi.galaxytrucker.Model.Tiles.Utils;
-    opens it.polimi.galaxytrucker.Model.Tiles.Utils to javafx.fxml;
     exports it.polimi.galaxytrucker.Model.Game;
     exports it.polimi.galaxytrucker.Model.Game.Exceptions;
-    opens it.polimi.galaxytrucker.Model.Game to javafx.fxml;
-    exports it.polimi.galaxytrucker;
     exports it.polimi.galaxytrucker.GUI.menu;
-    opens it.polimi.galaxytrucker.GUI.menu to javafx.fxml;
     exports it.polimi.galaxytrucker.GUI.gameBoard;
-    opens it.polimi.galaxytrucker.GUI.gameBoard to javafx.fxml;
-    opens it.polimi.galaxytrucker.GUI.midGame to javafx.fxml;
     exports it.polimi.galaxytrucker.Network.Client;
     exports it.polimi.galaxytrucker.Network.Server;
     exports it.polimi.galaxytrucker.Network.Utils;

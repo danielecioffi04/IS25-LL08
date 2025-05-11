@@ -15,6 +15,12 @@ import javafx.scene.effect.Effect;
 import java.io.IOException;
 import java.util.HashMap;
 
+/**
+ * The OpenSpaceController class extends the Controller base class and implements the Runnable interface.
+ * It is responsible for managing the phase of the game where the OpenSpace card effect is applied.
+ * This controller ensures that all players perform necessary interactions and coordinates the effects
+ * of the OpenSpace card on the game state.
+ */
 public class OpenSpaceController extends Controller implements Runnable{
     private Model model;
     private HashMap<Player, Boolean> selectionPhases;

@@ -15,6 +15,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * The SmugglersController class is responsible for managing the "Smugglers" game phase,
+ * where players interact with the Smugglers card. This class handles player actions,
+ * enforces the game rules for this phase, and applies the appropriate rewards and penalties
+ * based on the outcome of the interactions. The class also ensures synchronization with the
+ * server and updates the game state as necessary.
+ */
 public class SmugglersController extends Controller implements Runnable {
     private Model model;
     private HashMap<Player, Boolean> selectionPhases;
