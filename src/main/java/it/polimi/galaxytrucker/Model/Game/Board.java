@@ -2,10 +2,7 @@ package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 import it.polimi.galaxytrucker.Model.Enums.*;
-import it.polimi.galaxytrucker.Model.Game.Exceptions.CellNotAvailableException;
-import it.polimi.galaxytrucker.Model.Game.Exceptions.EmptyCellException;
-import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidTileInsertionException;
-import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFull;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.*;
 import it.polimi.galaxytrucker.Model.Tiles.*;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidCannonToActivate;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.NoBatteryToRemoveException;
@@ -444,16 +441,28 @@ public class Board {
 
     /**
      * Activates specified cannon with specified battery
-     * @param cannon
+     * @param row
+     * @param col
      */
 
-    public void activateCannon(Cannon cannon){
+    public void activateCannon(int row, int col){
         if(!this.hasBatteries()) throw new NoBatteryToRemoveException();
-        if(cannon.getType() != CannonEngineType.DOUBLE) throw new InvalidCannonToActivate();
-
+        if(!(this.cells[row][col] instanceof Cannon)) throw new InvalidTileToActivate();
+        if(this.cells[row][col] instanceof Cannon && ((Cannon)this.cells[row][col]).getType() != CannonEngineType.DOUBLE) throw new InvalidCannonToActivate();
+        if(((Cannon)this.cells[row][col]).isActive()) throw new CannonAlreadyActive();
         this.useBatteries();
 
-        cannon.setActive(true);
+        ((Cannon)this.cells[row][col]).setActive(true);
+    }
+
+    public void deactivateCannons(){
+        for(int row = 5; row < 10; row++){
+            for(int col = 4; col < 11; col++){
+                if(this.cells[row][col] instanceof Cannon && ((Cannon)this.cells[row][col]).getType() == CannonEngineType.DOUBLE){
+                    ((Cannon)this.cells[row][col]).setActive(false);
+                }
+            }
+        }
     }
 
     /**
@@ -985,7 +994,6 @@ public class Board {
     /**
      * adds a box of goods to the board
      * @param color color of the box to add
-     * @return true if the board is full, false if not
      */
     public void placeGoods(Color color){
         for(int row = 5; row < 10; row++){

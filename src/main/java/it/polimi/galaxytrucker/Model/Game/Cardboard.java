@@ -89,6 +89,14 @@ public class Cardboard {
         setLeader();
     }
 
+
+    public void insertInRandomPoisition(Player p){
+        if(checkPosition(convertStartingPointToInteger(StartingPoint.FIRST)) == null) insertPlayer(p, StartingPoint.FIRST);
+        else if(checkPosition(convertStartingPointToInteger(StartingPoint.SECOND)) == null) insertPlayer(p, StartingPoint.SECOND);
+        else if(checkPosition(convertStartingPointToInteger(StartingPoint.THIRD)) == null) insertPlayer(p, StartingPoint.THIRD);
+        else if(checkPosition(convertStartingPointToInteger(StartingPoint.FOURTH)) == null) insertPlayer(p, StartingPoint.FOURTH);
+    }
+
     /**
      * Method that gets invoked by insertPlayer. It updates the Leader before the actual game starts
      */
