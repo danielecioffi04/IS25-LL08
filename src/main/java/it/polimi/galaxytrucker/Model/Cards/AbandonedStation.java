@@ -49,18 +49,19 @@ public class AbandonedStation extends Card{
     public void effect(EffectContext ctx) {
         Player target = ctx.getTarget();
 
-        for (HashMap.Entry<Color, Integer> entry : reward.entrySet()) {
-
-            Color color = entry.getKey();
-            int count = entry.getValue();
-
-            while(count > 0){
-                target.getBoard().placeGoods(color);
-                count--;
-            }
-        }
+        applyForColor(Color.RED, reward.get(Color.RED), target);
+        applyForColor(Color.YELLOW, reward.get(Color.YELLOW), target);
+        applyForColor(Color.GREEN, reward.get(Color.GREEN), target);
+        applyForColor(Color.BLUE, reward.get(Color.BLUE), target);
 
         ctx.getCardboard().decrementPosition(target, positionPenalty);
+    }
+
+    public void applyForColor(Color color, int count, Player target){
+        while(count > 0){
+            target.getBoard().placeGoods(color);
+            count--;
+        }
     }
 
     @Override
