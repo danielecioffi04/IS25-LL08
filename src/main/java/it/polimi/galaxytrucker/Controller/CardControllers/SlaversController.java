@@ -23,7 +23,7 @@ import java.util.HashMap;
  * Extends the {@code Controller} class and implements the {@code Runnable} interface to manage the
  * execution of the phase in a separate thread.
  */
-public class SlaversController extends Controller implements Runnable {
+public class SlaversController extends CardController{
     private Model model;
     private HashMap<Player, Boolean> selectionPhases;
     private int rewardAccepted;

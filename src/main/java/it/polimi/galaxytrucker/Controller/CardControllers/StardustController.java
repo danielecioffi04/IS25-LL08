@@ -16,7 +16,7 @@ import java.io.IOException;
  * This controller communicates with the central game model and updates the state of the game
  * based on the effect applied by the Stardust card.
  */
-public class StardustController extends Controller implements Runnable {
+public class StardustController extends CardController{
     private final Model model;
     private final Stardust card;
 

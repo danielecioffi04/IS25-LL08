@@ -21,7 +21,7 @@ import java.util.HashMap;
  * This controller ensures that all players perform necessary interactions and coordinates the effects
  * of the OpenSpace card on the game state.
  */
-public class OpenSpaceController extends Controller implements Runnable{
+public class OpenSpaceController extends CardController{
     private Model model;
     private HashMap<Player, Boolean> selectionPhases;
     private OpenSpace card;

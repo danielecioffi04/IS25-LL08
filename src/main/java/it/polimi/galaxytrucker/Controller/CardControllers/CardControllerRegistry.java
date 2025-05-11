@@ -9,7 +9,7 @@ import it.polimi.galaxytrucker.Network.Server.Server;
  */
 public class CardControllerRegistry extends Controller {
     private static CardControllerRegistry instance;
-    private Controller currentCardController;
+    private CardController currentCardController;
 
     private CardControllerRegistry(Server server) {
         super(server);
@@ -24,11 +24,11 @@ public class CardControllerRegistry extends Controller {
         return instance;
     }
 
-    public Controller getCurrentCardController() {
+    public CardController getCurrentCardController() {
         return currentCardController;
     }
 
-    public void setCurrentCardController(Controller currentCardController) {
+    public void setCurrentCardController(CardController currentCardController) {
         this.currentCardController = currentCardController;
     }
 }

@@ -25,7 +25,7 @@ import java.util.Random;
  * particularly managing the selection phases, applying effects, rewards, and penalties to players,
  * and updating the game state based on the card's effect.
  */
-public class PiratesController extends Controller implements Runnable{
+public class PiratesController extends CardController{
     private Model model;
     private HashMap<Player, Boolean> selectionPhases;
     private HashMap<Player, Integer> shieldChoices;
@@ -40,6 +40,7 @@ public class PiratesController extends Controller implements Runnable{
         model = Model.instance();
         this.card = card;
         losers = new ArrayList<>();
+        shieldChoices = new HashMap<>();
         selectionPhases = new HashMap<>();
         for(Player p : model.getCardboard().getOrderedPlayers()){
             selectionPhases.put(p, false);

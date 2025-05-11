@@ -19,7 +19,7 @@ import it.polimi.galaxytrucker.Network.Server.Server;
  * - Encapsulates the interaction between the server, the Epidemic card, and the game's data model.
  * - Runs the Epidemic card logic to influence the current state of the game via its effect mechanism.
  */
-public class EpidemicController extends Controller implements Runnable{
+public class EpidemicController extends CardController{
     private final Epidemic card;
     private final Model model;
 

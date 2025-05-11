@@ -22,7 +22,7 @@ import java.util.HashMap;
  * based on the outcome of the interactions. The class also ensures synchronization with the
  * server and updates the game state as necessary.
  */
-public class SmugglersController extends Controller implements Runnable {
+public class SmugglersController extends CardController {
     private Model model;
     private HashMap<Player, Boolean> selectionPhases;
     private int rewardAccepted;
