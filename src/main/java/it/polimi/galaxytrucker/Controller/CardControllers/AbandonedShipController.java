@@ -12,7 +12,7 @@ import javafx.scene.effect.Effect;
 
 import java.io.IOException;
 
-public class AbandonedShipController extends Controller implements Runnable {
+public class AbandonedShipController extends CardController{
     private Model model;
     private AbandonedShip card;
     private int rewardAccepted;
