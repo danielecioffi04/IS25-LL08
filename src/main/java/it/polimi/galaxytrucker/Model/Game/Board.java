@@ -964,7 +964,7 @@ public class Board {
             return;
         }
 
-        if(protectionType == ProtectionType.SHIELD || protectionType == ProtectionType.DOUBLE_CANNON){g
+        if(protectionType == ProtectionType.SHIELD || protectionType == ProtectionType.DOUBLE_CANNON){
             if(!ok) destroyComponent(row, col);
             else{
                 BatteryComponent batteryComponent = null; //WIP - comunicazione con server per scegliere batteria
