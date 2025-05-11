@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Enums.StartingPoint;
 import it.polimi.galaxytrucker.Model.Game.*;
 import it.polimi.galaxytrucker.Model.Game.Board;
@@ -11,12 +12,14 @@ import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFul
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.TileDeck;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
+import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.DiscardedTilesUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
+import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import it.polimi.galaxytrucker.Utils.FileNameExtractor;
 
 import java.io.IOException;
@@ -58,8 +61,10 @@ public class ShipBuildingController extends Controller{
     }
 
     public void startShipPhase() throws IOException {
-        Thread t = new Thread(hourglass);
-        t.start();
+        if(model.getMatchType() == MatchType.LEVEL_TWO){
+            Thread t = new Thread(hourglass);
+            t.start();
+        }
     }
 
     public Response drawTile(DrawTileRequest request){
@@ -67,6 +72,7 @@ public class ShipBuildingController extends Controller{
         Tile tile = tileDeck.getRandomTile();
 
         DrawTileResponse response = new DrawTileResponse(request.getRequestID(), tile.getImage());
+
         return response;
     }
 
@@ -100,7 +106,12 @@ public class ShipBuildingController extends Controller{
         Tile tile = tileDeck.getTile("/Images/Tiles/"+tileName);
         Board board = model.getBoard(clientHandler.getUsername());
         try {
-            board.addComponent(tile, request.getRow(), request.getCol(), request.getRotation());
+            int row = request.getRow() + 5;
+            int col = request.getCol() + 4;
+            int rotation = DegreeConverter.convert(request.getRotation());
+            System.out.println(tile.getImage()+" "+row + " " + col + " " + rotation);
+            board.addComponent(tile, row, col, rotation);
+            tile.setPickable(false);
         } catch (CellNotAvailableException e) {
             return new PlaceTileResponse(request.getRequestID(), false);
         }
@@ -189,8 +200,24 @@ public class ShipBuildingController extends Controller{
             images.add(t.getImage());
         }
 
-        getServer().broadcastMessage(new DiscardedTilesUpdatedMessage(images));
+        broadcastMessageLater(new DiscardedTilesUpdatedMessage(images));
         return new ChooseDiscardedTileResponse(request.getRequestID(), true);
+    }
+
+    public void broadcastMessageLater(Message message){
+        Thread t = new Thread(()->{
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            try {
+                getServer().broadcastMessage(message);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        t.start();
     }
 
     public Response getMatchType(GetMatchTypeRequest request){

@@ -1,12 +1,11 @@
 package it.polimi.galaxytrucker.GUI.gameBoard;
 
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
-import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
+import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.DiscardedTilesUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
-import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
-import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.*;
 import javafx.animation.RotateTransition;
 import it.polimi.galaxytrucker.GUI.GUIController;
@@ -32,12 +31,13 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.transform.Rotate;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import javafx.util.Pair;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.URL;
 import java.util.*;
 
@@ -84,6 +84,10 @@ public class GameBoardController extends GUIController implements Initializable 
     private ToggleGroup positionGroup;
     @FXML
     private Label myLabelTime;
+    @FXML
+    private Button myButtonDraw;
+    @FXML
+    private ImageView myImageDashBoard;
 
     private ImageView draggedTile = null;
     private double dragOffsetX, dragOffsetY;
@@ -97,6 +101,8 @@ public class GameBoardController extends GUIController implements Initializable 
     private boolean missionCardsVisible = false;
     private int position = 0;
     private int pileIndex;
+    private Parent sourceLastPlaced;
+    private Parent sourceDraggedTile;
 
     private Stage stage;
     private Scene scene;
@@ -114,14 +120,21 @@ public class GameBoardController extends GUIController implements Initializable 
         myAnchorPaneChoosePosition.setVisible(false);
         myButtonHourglass.setDisable(true);
 
-
     }
+
+
+
 
     public void setupTileDragAndDrop() {
         myImageCurrentTile.setOnMousePressed(this::handleTilePressed);
         myImageCurrentTile.setOnMouseDragged(this::handleTileDragged);
-        myImageCurrentTile.setOnMouseReleased(this::handleTileReleased);
-
+        myImageCurrentTile.setOnMouseReleased(event -> {
+            try {
+                handleTileReleased(event);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
 
     }
 
@@ -137,6 +150,24 @@ public class GameBoardController extends GUIController implements Initializable 
             centralTile.setFitWidth(95);
             centralTile.setFitHeight(95);
             myGridPane1.add(centralTile, 3,2);
+
+
+
+            GetMatchTypeResponse response2 = (GetMatchTypeResponse) getClient().sendRequest(new GetMatchTypeRequest());
+
+            if(response2.getMatchType() == MatchType.LEARNING){
+                // infinite time
+                myLabelTime.setText("Infinite");
+                // carboard
+                Image backgroundLearning = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1.jpg"));
+                myImageDashBoard.setImage(backgroundLearning);
+
+            }else{
+                Image backgroundLevel2 = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1b.jpg"));
+                myImageDashBoard.setImage(backgroundLevel2);
+            }
+
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -201,7 +232,7 @@ public class GameBoardController extends GUIController implements Initializable 
             if (node instanceof ImageView) {
                 ImageView tile = (ImageView) node;
                 if (tile != exception) {
-                    lockedTiles.add(tile);
+                    //lockedTiles.add(tile);
                     tile.setOnMousePressed(null);
                     tile.setOnMouseDragged(null);
                     tile.setOpacity(1.0);
@@ -211,6 +242,7 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
     public void startDrag(ImageView source, MouseEvent event) {
+        sourceDraggedTile = source.getParent();
         draggedTile = new ImageView(source.getImage());
         draggedTile.setFitWidth(source.getFitWidth());
         draggedTile.setFitHeight(source.getFitHeight());
@@ -237,7 +269,7 @@ public class GameBoardController extends GUIController implements Initializable 
         handleTileDragged(event);
     }
 
-    public void handleTileReleased(MouseEvent event) {
+    public void handleTileReleased(MouseEvent event) throws IOException {
         if (draggedTile != null) {
             myAnchorPane.getChildren().remove(draggedTile);
 
@@ -254,10 +286,15 @@ public class GameBoardController extends GUIController implements Initializable 
                 isValidPosition = (column >= 0 && column < myGridPane1.getColumnCount() &&
                         row >= 0 && row < myGridPane1.getRowCount()
                         && (row != 0 || (column != 5 && column != 6)));
+
+
                 targetGrid = myGridPane1;
             }
 
             if (isValidPosition && targetGrid != null) {
+                if(isValidPosition && myImageCurrentTile.getImage() == null) myButtonDraw.setDisable(false);
+                else myButtonDraw.setDisable(true);
+
                 if (sourceTile != null && sourceTile.getUserData() != null) {
                     ((GridPane)sourceTile.getUserData()).getChildren().remove(sourceTile);
                 }
@@ -272,30 +309,83 @@ public class GameBoardController extends GUIController implements Initializable 
                 newTile.setOnMousePressed(this::handleGridTilePressed);
                 newTile.setOnMouseClicked(this::handleGridTileClicked);
                 newTile.setOnMouseDragged(this::handleGridTileDragged);
-                newTile.setOnMouseReleased(this::handleGridTileReleased);
+                newTile.setOnMouseReleased(event1 -> {
+                    try {
+                        handleGridTileReleased(event1);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                });
 
+                //sourceDraggedTile = draggedTile.getParent();
                 targetGrid.add(newTile, column, row);
                 selectedGridTile = newTile;
 
+                PlaceTileResponse response = null;
+
                 // add the tile to the blocked tiles' list
                 if (lastPlacedTile != null && lastPlacedTile.getParent() == myGridPane1) {
-                    lockedTiles.add(lastPlacedTile);
-                    lastPlacedTile.setOnMousePressed(null);
-                    lastPlacedTile.setOnMouseDragged(null);
-                }
-                lastPlacedTile = newTile;
+                    Pair<Integer, Integer> rowCol = getRowCol(lastPlacedTile);
+                    Client client = getClient();
+                    response = (PlaceTileResponse) client.sendRequest(new PlaceTileRequest(lastPlacedTile.getImage().getUrl(), (int) lastPlacedTile.getRotate(), rowCol.getValue(), rowCol.getKey()));
+                    System.out.println("Place tile response: "+response.isOk());
+                    if(response.isOk()){
+                        lockedTiles.add(lastPlacedTile);
+                        lastPlacedTile.setOnMousePressed(null);
+                        lastPlacedTile.setOnMouseDragged(null);
+                    }else{
+                        if(sourceDraggedTile != myGridPane2){
+                            if(isCellEmpty(myGridPane2,0,0)) myGridPane2.add(lastPlacedTile, 0, 0);
+                            else myGridPane2.add(lastPlacedTile, 1, 0);
+                            myImageCurrentTile.setImage(newTile.getImage());
+                        }
+                        else{
+                            myImageCurrentTile.setImage(lastPlacedTile.getImage());
+                            if(isCellEmpty(myGridPane2,0,0)) myGridPane2.add(newTile, 0, 0);
+                            else myGridPane2.add(newTile, 1, 0);
+                        }
+                        myGridPane1.getChildren().remove(newTile);
+                        myGridPane1.getChildren().remove(lastPlacedTile);
 
-                if (sourceTile == null) {
+                    }
+                }
+                if(response == null) lastPlacedTile = newTile;
+                if(response != null && response.isOk()) lastPlacedTile = newTile;
+
+                if(sourceTile == null && response == null){
                     myImageCurrentTile.setImage(null);
                     myImageCurrentTile.setRotate(0);
                 }
+
+                if (sourceTile == null && response != null && response.isOk()) {
+                    myImageCurrentTile.setImage(null);
+                    myImageCurrentTile.setRotate(0);
+                }
+
+                if(myImageCurrentTile.getImage() == null) myButtonDraw.setDisable(false);
             }
             cleanupAfterDrag();
         }
     }
 
+    public Pair<Integer, Integer> getRowCol(ImageView imageView){
+        for(Node node : myGridPane1.getChildren()){
+            if(node == imageView){
+                Integer column = GridPane.getColumnIndex(node);
+                Integer row = GridPane.getRowIndex(node);
+                return new Pair<>(row, column);
+            }
+        }
+        return null;
+    }
+
+
     public void handleGridTileReleased(MouseEvent event) {
-        handleTileReleased(event);
+        try {
+            handleTileReleased(event);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void cleanupAfterDrag() {
@@ -329,21 +419,39 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
-    public void handleKeepButton(ActionEvent event) {
+
+
+
+
+
+    //      -   HANDLE KEEP TILE    -
+    public void handleKeepButton(ActionEvent event) throws IOException {
         if (myImageCurrentTile.getImage() != null) {
             ImageView newTile = new ImageView(myImageCurrentTile.getImage());
             newTile.setFitWidth(95);
             newTile.setFitHeight(95);
 
             if(isCellEmpty(myGridPane2,0,0)){
-                myGridPane2.add(newTile, 0, 0);
-                myImageCurrentTile.setImage(null);
+                addTileToGridPane2(0,0,newTile);
             }else if(isCellEmpty(myGridPane2,1,0)){
-                myGridPane2.add(newTile, 1, 0);
-                myImageCurrentTile.setImage(null);
+                addTileToGridPane2(1,0,newTile);
             }
         }
     }
+
+    public void addTileToGridPane2(int col, int row, ImageView newTile) throws IOException {
+        Client client = getClient();
+        ReserveComponentResponse response = (ReserveComponentResponse) client.sendRequest(new ReserveComponentRequest(newTile.getImage().getUrl()));
+        if(response.isOk()){
+            myGridPane2.add(newTile, col, row);
+            myImageCurrentTile.setImage(null);
+            myButtonDraw.setDisable(false);
+        }
+    }
+
+
+
+
 
     public boolean isCellEmpty(GridPane gridPane, int column, int row) {
         for (Node node : gridPane.getChildren()) {
@@ -375,6 +483,7 @@ public class GameBoardController extends GUIController implements Initializable 
             if(response.isOk()){
                 myImageCurrentTile.setImage(null);
                 myImageCurrentTile.setRotate(0);
+                myButtonDraw.setDisable(false);
             }
             else {
                 System.out.println("Problem: Client is not able to discard this tile");
@@ -396,6 +505,21 @@ public class GameBoardController extends GUIController implements Initializable 
     //              -       DRAW TILE         -
 
     public void handleNewTileButton(ActionEvent event) throws IOException {
+        Pair<Integer, Integer> rowCol = getRowCol(lastPlacedTile);
+        if(lastPlacedTile != null){
+            System.out.println(rowCol.getKey());
+            System.out.println(rowCol.getValue());
+            PlaceTileResponse placeTileResponse = (PlaceTileResponse) getClient().sendRequest(new PlaceTileRequest(lastPlacedTile.getImage().getUrl(), (int) lastPlacedTile.getRotate(), rowCol.getValue(), rowCol.getKey()));
+            System.out.println("Place tile response: "+placeTileResponse.isOk());
+            if(!placeTileResponse.isOk()){
+                myButtonDraw.setDisable(true);
+                return;
+            }
+            else{
+                lastPlacedTile = null;
+            }
+        }
+
         // block all the tiles in gridPane1
         for (Node node : myGridPane1.getChildren()) {
             if (node instanceof ImageView) {
@@ -424,6 +548,7 @@ public class GameBoardController extends GUIController implements Initializable 
                 myImageCurrentTile.setRotate(0);
             }
         }
+        myButtonDraw.setDisable(true);
     }
 
 
@@ -436,34 +561,26 @@ public class GameBoardController extends GUIController implements Initializable 
 
 
     //              -   VIEW DISCARDED TILES    -
-    public void handleViewDiscardedTilesButton(ActionEvent event){
+    public void handleViewDiscardedTilesButton(ActionEvent event) throws IOException {
         myBorderPaneDiscardedTiles.setVisible(true);
         updateDiscardedTilesImages();
     }
 
-    // METODO TEMPORANEOOOO : ottengo lista di nomi di tessere scartate
-    public List<String> getDiscardedCardsFromModel() {
-        List<String> discardedCardsName = List.of(
-                "GT-new_tiles_16_for web.jpg",
-                "GT-new_tiles_16_for web2.jpg",
-                "GT-new_tiles_16_for web3.jpg",
-                "GT-new_tiles_16_for web.jpg",
-                "GT-new_tiles_16_for web2.jpg",
-                "GT-new_tiles_16_for web3.jpg"
-        );
-        return discardedCardsName;
-    }
 
-    private void updateDiscardedTilesImages() {
 
-        List<String> discardedCards = getDiscardedCardsFromModel(); // Metodo da implementare da model
+    private void updateDiscardedTilesImages() throws IOException {
 
-        //clear HBox in case new tiles were discarded
+        // get the list of discarded tiles
+        Client client = getClient();
+        ViewDiscardedTilesResponse response = (ViewDiscardedTilesResponse) client.sendRequest(new ViewDiscardedTilesRequest());
+        ArrayList<String> discardedCards = response.getImages();
+
+        // clear HBox in case new tiles were discarded
         myHBoxDiscardedTiles.getChildren().clear();
 
         //add every image in the list returned by the model
         for (String imageName : discardedCards) {
-            URL imageUrl = getClass().getResource("/Images/GUIGameBoard/"+imageName);
+            URL imageUrl = getClass().getResource(imageName + ".jpg");
             Image image = new Image(imageUrl.toExternalForm());
             ImageView imageView = new ImageView(image);
             imageView.setFitWidth(160);
@@ -497,14 +614,18 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
-    public void backButton(ActionEvent event){
+    public void backButton(ActionEvent event) throws IOException {
         if (selectedDiscardedTile != null) {
             String selectedImageName = (String) selectedDiscardedTile.getUserData();
 
-            myImageCurrentTile.setImage(selectedDiscardedTile.getImage());
-            myImageCurrentTile.setRotate(0);
+            Client client = getClient();
+            ChooseDiscardedTileResponse response = (ChooseDiscardedTileResponse) client.sendRequest(new ChooseDiscardedTileRequest(selectedImageName));
+            System.out.println("Selected image: " + selectedImageName);
 
-            System.out.println("Serveeeer update the list of discarded tile. there is no more" +selectedImageName );
+            if(response.isOk()) {
+                myImageCurrentTile.setImage(selectedDiscardedTile.getImage());
+                myImageCurrentTile.setRotate(0);
+            }
 
             selectedDiscardedTile.setOpacity(1.0);
             selectedDiscardedTile = null;
@@ -704,6 +825,29 @@ public class GameBoardController extends GUIController implements Initializable 
                     handleDisconnection(root, (Stage) myButtonMissionCard1.getScene().getWindow(), scene);
                 } catch (IOException e) {
                     throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof DiscardedTilesUpdatedMessage){
+            Platform.runLater(()->{
+                DiscardedTilesUpdatedMessage discardMessage = (DiscardedTilesUpdatedMessage) message;
+                ArrayList<String> discardedCards = discardMessage.getImages();
+
+                // clear HBox in case new tiles were discarded
+                myHBoxDiscardedTiles.getChildren().clear();
+
+                //add every image in the list returned by the model
+                for (String imageName : discardedCards) {
+                    URL imageUrl = getClass().getResource(imageName + ".jpg");
+                    Image image = new Image(imageUrl.toExternalForm());
+                    ImageView imageView = new ImageView(image);
+                    imageView.setFitWidth(160);
+                    imageView.setFitHeight(160);
+                    imageView.setPreserveRatio(true);
+                    imageView.setUserData(imageName);       //memorize the image's name of the tile in the userData
+                    imageView.setOnMouseClicked(this::handleDiscardedTileClick);    //initialize event's handler on the tile
+
+                    myHBoxDiscardedTiles.getChildren().add(imageView);
                 }
             });
         }

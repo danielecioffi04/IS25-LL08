@@ -143,7 +143,7 @@ public class TileDeck {
             if(t.isPickable()) result.add(t);
         }
 
-        return visibleTiles;
+        return result;
     }
 
     /**
