@@ -89,6 +89,9 @@ public class MeteorSwarmController extends CardController{
                 if(cannonChoices.get(p) == 1) p.getBoard().meteorHit(dice, meteor, true);
                 else p.getBoard().meteorHit(dice, meteor, false);
             }
+            else{
+                p.getBoard().meteorHit(dice, meteor, true);
+            }
             shieldChoices.put(p, 0);
             cannonChoices.put(p, 0);
         }
