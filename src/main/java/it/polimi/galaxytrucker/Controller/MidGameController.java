@@ -1,13 +1,7 @@
 package it.polimi.galaxytrucker.Controller;
 
-import it.polimi.galaxytrucker.Controller.CardControllers.CardControllerRegistry;
-import it.polimi.galaxytrucker.Controller.CardControllers.EpidemicController;
-import it.polimi.galaxytrucker.Controller.CardControllers.PiratesController;
-import it.polimi.galaxytrucker.Controller.CardControllers.StardustController;
-import it.polimi.galaxytrucker.Model.Cards.Card;
-import it.polimi.galaxytrucker.Model.Cards.Pirates;
-import it.polimi.galaxytrucker.Model.Cards.Epidemic;
-import it.polimi.galaxytrucker.Model.Cards.Stardust;
+import it.polimi.galaxytrucker.Controller.CardControllers.*;
+import it.polimi.galaxytrucker.Model.Cards.*;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
@@ -27,10 +21,13 @@ import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
+import javafx.util.Pair;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Controls the mid-game phase of the game, handling operations such as retrieving the board state,
@@ -101,15 +98,16 @@ public class MidGameController extends Controller {
 
     public Response seeOtherFirepowers(ClientHandler clientHandler, SeeOtherFirepowersRequest request){
         ArrayList<Player> players = model.getPlayers();
-        double[] firepowers = new double[players.size() - 1];
+        ArrayList<Pair<String, Double>> firePowers = new ArrayList<>();
         int i = 0;
 
         for(Player player : players){
-            firepowers[i] = player.getBoard().countEffectiveFirePower();
+            if(player == model.findPlayer(clientHandler.getUsername())){continue;}
+            firePowers.add(new Pair<>(player.getUsername(), player.getBoard().countEffectiveFirePower()));
             i++;
         }
 
-        return new SeeOtherFirepowersResponse(request.getRequestID(), firepowers);
+        return new SeeOtherFirepowersResponse(request.getRequestID(), firePowers);
     }
 
     public Response getPositions(GetPositionsRequest request){
@@ -124,11 +122,12 @@ public class MidGameController extends Controller {
 
     public Response seeOtherEnginePowers(ClientHandler clientHandler, SeeOtherEnginepowersRequest request){
         ArrayList<Player> players = model.getPlayers();
-        int[] enginePowers = new int[players.size() - 1];
+        ArrayList<Pair<String, Integer>> enginePowers = new ArrayList<>();
         int i = 0;
 
         for(Player player : players){
-            enginePowers[i] = player.getBoard().countEffectiveEnginePower();
+            if(player == model.findPlayer(clientHandler.getUsername())){continue;}
+            enginePowers.add(new Pair<>(player.getUsername(), player.getBoard().countEffectiveEnginePower()));
             i++;
         }
 
@@ -160,7 +159,7 @@ public class MidGameController extends Controller {
 
             case CardType.EPIDEMIC:
                 cardControllerRegistry.setCurrentCardController(new EpidemicController(getServer(), (Epidemic) card));
-                t = new Thread((PiratesController) cardControllerRegistry.getCurrentCardController());
+                t = new Thread((EpidemicController) cardControllerRegistry.getCurrentCardController());
                 t.start();
                 break;
 
@@ -177,6 +176,9 @@ public class MidGameController extends Controller {
                 break;
 
             case CardType.OPEN_SPACE:
+                cardControllerRegistry.setCurrentCardController(new OpenSpaceController(getServer(), (OpenSpace) card));
+                t = new Thread((OpenSpaceController) cardControllerRegistry.getCurrentCardController());
+                t.start();
                 break;
 
             case CardType.PIRATES:
@@ -189,9 +191,15 @@ public class MidGameController extends Controller {
                 break;
 
             case CardType.SLAVERS:
+                cardControllerRegistry.setCurrentCardController(new SlaversController(getServer(), (Slavers)card));
+                t = new Thread((SlaversController) cardControllerRegistry.getCurrentCardController());
+                t.start();
                 break;
 
             case CardType.SMUGGLERS:
+                cardControllerRegistry.setCurrentCardController(new SmugglersController(getServer(), (Smugglers) card));
+                t = new Thread((SmugglersController) cardControllerRegistry.getCurrentCardController());
+                t.start();
                 break;
         }
 
@@ -217,7 +225,20 @@ public class MidGameController extends Controller {
             return new ActivateDoubleCannonResponse(request.getRequestID(), false, e.getMessage());
         }
 
-        return new ActivateDoubleCannonResponse(request.getRequestID(), true, "Attivato");
+        return new ActivateDoubleCannonResponse(request.getRequestID(), true, "Activated");
+    }
+
+    public Response activateEngine(ClientHandler clientHandler, ActivateDoubleEngineRequest request) {
+        Board board = model.getBoard(clientHandler.getUsername());
+
+        try{
+            board.activateEngine(request.getRow(), request.getCol());
+        }
+        catch(Exception e){
+            return new ActivateDoubleEngineResponse(request.getRequestID(), false, e.getMessage());
+        }
+
+        return new ActivateDoubleEngineResponse(request.getRequestID(), true, "Activated");
     }
 
     public Response endSelectionPhase(ClientHandler clientHandler, EndSelectionPhaseRequest request) {
