@@ -71,20 +71,14 @@
                         </Button>
                     </children>
                 </VBox>
-                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#511ba1a3" height="287.0" layoutX="1028.0" layoutY="398.0" smooth="false" stroke="TRANSPARENT" strokeType="INSIDE" width="228.0" />
-                <Label alignment="CENTER" layoutX="1028.0" layoutY="412.0" prefHeight="18.0" prefWidth="228.0" text="Statistics:" textAlignment="CENTER" textFill="WHITE">
-                    <font>
-                        <Font name="Impact" size="15.0" />
-                    </font>
-                </Label>
-                <Button fx:id="myButtonMissionCard1" layoutX="1154.0" layoutY="31.0" mnemonicParsing="false" onAction="#viewMissionCards" prefHeight="95.0" prefWidth="150.0" styleClass="button-mission-cards" stylesheets="@../../css/gameBoard/GameBoard.css" />
+                <Button fx:id="myButtonMissionCard1" layoutX="1148.0" layoutY="268.0" mnemonicParsing="false" onAction="#viewMissionCards" prefHeight="95.0" prefWidth="150.0" styleClass="button-mission-cards" stylesheets="@../../css/gameBoard/GameBoard.css" />
                 <ImageView fx:id="myImageCurrentTile" fitHeight="150.0" fitWidth="150.0" layoutX="565.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
                 <Button fx:id="myButtonDiscard" layoutX="504.0" layoutY="25.0" maxHeight="54.0" maxWidth="54.0" minHeight="54.0" minWidth="54.0" mnemonicParsing="false" onAction="#handleDiscardButton" prefHeight="54.0" prefWidth="54.0" styleClass="button-discard" />
                 <Button fx:id="myButtonLeftArrow" layoutX="504.0" layoutY="102.0" maxHeight="54.0" maxWidth="54.0" minHeight="54.0" minWidth="54.0" mnemonicParsing="false" onAction="#rotateTile" prefHeight="54.0" prefWidth="54.0" styleClass="button-leftArrow" />
                 <Button fx:id="myButtonRightArrow" layoutX="727.0" layoutY="102.0" maxHeight="54.0" maxWidth="54.0" minHeight="54.0" minWidth="54.0" mnemonicParsing="false" onAction="#rotateTile" prefHeight="54.0" prefWidth="54.0" styleClass="button-rightArrow" />
                 <Button fx:id="myButtonKeep" layoutX="721.0" layoutY="25.0" maxHeight="54.0" maxWidth="70.0" minHeight="47.0" minWidth="54.0" mnemonicParsing="false" onAction="#handleKeepButton" prefHeight="54.0" prefWidth="70.0" styleClass="button-keep" />
-            <Button fx:id="myButtonMissionCard2" layoutX="1154.0" layoutY="142.0" mnemonicParsing="false" onAction="#viewMissionCards" prefHeight="95.0" prefWidth="150.0" styleClass="button-mission-cards" stylesheets="@../../css/gameBoard/GameBoard.css" />
-            <Button fx:id="myButtonMissionCard3" layoutX="1154.0" layoutY="255.0" mnemonicParsing="false" onAction="#viewMissionCards" prefHeight="95.0" prefWidth="150.0" styleClass="button-mission-cards" stylesheets="@../../css/gameBoard/GameBoard.css" />
+            <Button fx:id="myButtonMissionCard2" layoutX="1148.0" layoutY="379.0" mnemonicParsing="false" onAction="#viewMissionCards" prefHeight="95.0" prefWidth="150.0" styleClass="button-mission-cards" stylesheets="@../../css/gameBoard/GameBoard.css" />
+            <Button fx:id="myButtonMissionCard3" layoutX="1148.0" layoutY="492.0" mnemonicParsing="false" onAction="#viewMissionCards" prefHeight="95.0" prefWidth="150.0" styleClass="button-mission-cards" stylesheets="@../../css/gameBoard/GameBoard.css" />
             <Rectangle fx:id="myRectangleHourglass" arcHeight="5.0" arcWidth="5.0" fill="#511ba1a4" height="95.0" layoutX="22.0" layoutY="14.0" smooth="false" stroke="TRANSPARENT" strokeType="INSIDE" width="190.0" />
             <Label fx:id="myLabelTime" alignment="CENTER" layoutX="117.0" layoutY="14.0" prefHeight="95.0" prefWidth="82.0" textAlignment="CENTER" textFill="WHITE">
                <font>

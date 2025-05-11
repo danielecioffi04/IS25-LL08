@@ -161,6 +161,13 @@ public class GameBoardController extends GUIController implements Initializable 
                 // carboard
                 Image backgroundLearning = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1.jpg"));
                 myImageDashBoard.setImage(backgroundLearning);
+                // mission cards disabled
+                myButtonMissionCard1.setDisable(true);
+                myButtonMissionCard1.setVisible(false);
+                myButtonMissionCard2.setDisable(true);
+                myButtonMissionCard2.setVisible(false);
+                myButtonMissionCard3.setDisable(true);
+                myButtonMissionCard3.setVisible(false);
 
             }else{
                 Image backgroundLevel2 = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1b.jpg"));
