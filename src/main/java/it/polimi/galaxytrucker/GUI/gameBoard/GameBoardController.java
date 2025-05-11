@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.GUI.gameBoard;
 
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.DiscardedTilesUpdatedMessage;
@@ -30,6 +31,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.transform.Rotate;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -84,6 +86,8 @@ public class GameBoardController extends GUIController implements Initializable 
     private Label myLabelTime;
     @FXML
     private Button myButtonDraw;
+    @FXML
+    private ImageView myImageDashBoard;
 
     private ImageView draggedTile = null;
     private double dragOffsetX, dragOffsetY;
@@ -116,8 +120,10 @@ public class GameBoardController extends GUIController implements Initializable 
         myAnchorPaneChoosePosition.setVisible(false);
         myButtonHourglass.setDisable(true);
 
-
     }
+
+
+
 
     public void setupTileDragAndDrop() {
         myImageCurrentTile.setOnMousePressed(this::handleTilePressed);
@@ -129,7 +135,6 @@ public class GameBoardController extends GUIController implements Initializable 
                 throw new RuntimeException(e);
             }
         });
-
 
     }
 
@@ -145,6 +150,24 @@ public class GameBoardController extends GUIController implements Initializable 
             centralTile.setFitWidth(95);
             centralTile.setFitHeight(95);
             myGridPane1.add(centralTile, 3,2);
+
+
+
+            GetMatchTypeResponse response2 = (GetMatchTypeResponse) getClient().sendRequest(new GetMatchTypeRequest());
+
+            if(response2.getMatchType() == MatchType.LEARNING){
+                // infinite time
+                myLabelTime.setText("Infinite");
+                // carboard
+                Image backgroundLearning = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1.jpg"));
+                myImageDashBoard.setImage(backgroundLearning);
+
+            }else{
+                Image backgroundLevel2 = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1b.jpg"));
+                myImageDashBoard.setImage(backgroundLevel2);
+            }
+
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
