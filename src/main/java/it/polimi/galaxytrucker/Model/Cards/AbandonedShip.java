@@ -51,6 +51,7 @@ public class AbandonedShip extends Card{
             else{break;}
         }
 
+        target.setCredits(target.getCredits() + reward);
         cardboard.decrementPosition(target, getPositionPenalty());
     }
 

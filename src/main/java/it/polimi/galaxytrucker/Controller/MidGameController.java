@@ -158,9 +158,15 @@ public class MidGameController extends Controller {
                 break;
 
             case CardType.ABANDONED_SHIP:
+                cardControllerRegistry.setCurrentCardController(new AbandonedShipController(getServer(), (AbandonedShip) card));
+                t = new Thread((AbandonedShipController) cardControllerRegistry.getCurrentCardController());
+                t.start();
                 break;
 
             case CardType.ABANDONED_STATION:
+                cardControllerRegistry.setCurrentCardController(new AbandonedStationController(getServer(), (AbandonedStation) card));
+                t = new Thread((AbandonedStationController) cardControllerRegistry.getCurrentCardController());
+                t.start();
                 break;
 
             case CardType.COMBAT_ZONE:
