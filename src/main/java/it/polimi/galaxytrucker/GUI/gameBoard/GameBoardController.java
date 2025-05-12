@@ -88,6 +88,13 @@ public class GameBoardController extends GUIController implements Initializable 
     private Button myButtonDraw;
     @FXML
     private ImageView myImageDashBoard;
+    @FXML
+    private Label myLabelMessageTitle;
+    @FXML
+    private Label myLabelErrorMessage;
+    @FXML
+    private  Rectangle myRectangleError;
+
 
     private ImageView draggedTile = null;
     private double dragOffsetX, dragOffsetY;
@@ -119,6 +126,9 @@ public class GameBoardController extends GUIController implements Initializable 
         myAnchorPaneMissionCards.setVisible(false);
         myAnchorPaneChoosePosition.setVisible(false);
         myButtonHourglass.setDisable(true);
+        myLabelMessageTitle.setVisible(false);
+        myLabelErrorMessage.setVisible(false);
+        myRectangleError.setVisible(false);
 
     }
 
