@@ -7,6 +7,7 @@ import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.EndShipRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
 import javafx.application.Application;
@@ -28,6 +29,7 @@ public class TestGUILauncher extends Application {
 
         CreateGameResponse response = (CreateGameResponse) client.sendRequest(new CreateGameRequest(new LobbyInfo(2, "level 2", "Chiara", "red")));
         JoinGameResponse response2 = (JoinGameResponse) client2.sendRequest(new JoinGameRequest("Daniele", Color.YELLOW));
+        client2.sendRequest(new EndShipRequest(2));
 
         Thread.sleep(2000); //For test purposes
 
