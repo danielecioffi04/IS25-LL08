@@ -18,6 +18,11 @@ module it.polimi.galaxytrucker {
 
     // Public API exports
     exports it.polimi.galaxytrucker;
+    exports it.polimi.galaxytrucker.Controller;
+    exports it.polimi.galaxytrucker.Controller.CardControllers;
+    exports it.polimi.galaxytrucker.GUI.menu;
+    exports it.polimi.galaxytrucker.GUI.gameBoard;
+    exports it.polimi.galaxytrucker.GUI.midGame;
     exports it.polimi.galaxytrucker.Model.Tiles;
     exports it.polimi.galaxytrucker.Model.Tiles.Exceptions;
     exports it.polimi.galaxytrucker.Model.Tiles.Utils;
@@ -26,9 +31,25 @@ module it.polimi.galaxytrucker {
     exports it.polimi.galaxytrucker.Model.Enums;
     exports it.polimi.galaxytrucker.Model.Game;
     exports it.polimi.galaxytrucker.Model.Game.Exceptions;
-    exports it.polimi.galaxytrucker.GUI.menu;
-    exports it.polimi.galaxytrucker.GUI.gameBoard;
+    exports it.polimi.galaxytrucker.Model.Utils.CardParsers;
+    exports it.polimi.galaxytrucker.Model.Utils.Exceptions;
+    exports it.polimi.galaxytrucker.Model.Utils.TileParsers;
     exports it.polimi.galaxytrucker.Network.Client;
+    exports it.polimi.galaxytrucker.Network.Messages;
+    exports it.polimi.galaxytrucker.Network.Messages.ConnectionMessages;
+    exports it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages;
+    exports it.polimi.galaxytrucker.Network.Messages.MidGameMessages;
+    exports it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages;
+    exports it.polimi.galaxytrucker.Network.Requests;
+    exports it.polimi.galaxytrucker.Network.Requests.ConnectionRequests;
+    exports it.polimi.galaxytrucker.Network.Requests.GameRequests;
+    exports it.polimi.galaxytrucker.Network.Requests.Utils;
+    exports it.polimi.galaxytrucker.Network.Responses;
+    exports it.polimi.galaxytrucker.Network.Responses.ConnectionResponses;
+    exports it.polimi.galaxytrucker.Network.Responses.GameResponses.FixErrorsResponses;
+    exports it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses;
+    exports it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses;
+    exports it.polimi.galaxytrucker.Network.Responses.Utils;
     exports it.polimi.galaxytrucker.Network.Server;
     exports it.polimi.galaxytrucker.Network.Utils;
 }

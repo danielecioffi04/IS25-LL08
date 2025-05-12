@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Network.Client;
 
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
+import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseStartedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MessageAcknowledgement;
 import it.polimi.galaxytrucker.Network.Messages.MessageListener;
