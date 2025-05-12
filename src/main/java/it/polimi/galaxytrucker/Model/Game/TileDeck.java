@@ -71,7 +71,6 @@ public class TileDeck {
 
     public static TileDeck createInstance(){
         if(instance == null) instance = new TileDeck();
-        else throw new TileDeckAlreadyCreatedException();
         return instance;
     }
 

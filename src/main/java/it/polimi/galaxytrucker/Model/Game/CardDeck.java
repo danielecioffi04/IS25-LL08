@@ -55,9 +55,8 @@ public class CardDeck {
         shuffle();
     }
 
-    public static CardDeck createInstance(MatchType matchType) throws CardDeckAlreadyCreatedException {
+    public static CardDeck createInstance(MatchType matchType) {
         if(instance == null) instance = new CardDeck(matchType);
-        else throw new CardDeckAlreadyCreatedException();
         return instance;
     }
 

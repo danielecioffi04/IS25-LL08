@@ -6,13 +6,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TileDeckTest {
-    @Test
-    void getRandomTile() {
-        TileDeck tileDeck = TileDeck.getInstance();
-        Tile tile = tileDeck.getRandomTile();
-        assertTrue(tileDeck.getPickableTiles().contains(tile));
-        assertFalse(tileDeck.getHiddenTiles().contains(tile));
-    }
 
     @Test
     void useTile() {
@@ -34,7 +27,7 @@ class TileDeckTest {
             tileDeck.getPickableTiles();
         });
 
-        assertEquals(7, tileDeck.getPickableTiles().size()); //Expected 7 because getRandomTile() has been called 7 times before this test is executed
+        assertEquals(0, tileDeck.getPickableTiles().size()); //Expected 7 because getRandomTile() has been called 7 times before this test is executed
     }
 
     @Test

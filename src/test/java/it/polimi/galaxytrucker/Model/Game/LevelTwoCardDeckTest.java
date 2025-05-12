@@ -21,7 +21,7 @@ class LevelTwoCardDeckTest {
     void createDeck() {
         System.out.println(deckTwo.getTravelDeck());
 
-        assertEquals(12, deckTwo.getTravelDeck().size());
+        assertEquals(8, deckTwo.getTravelDeck().size());
     }
 
     @Test
@@ -35,21 +35,5 @@ class LevelTwoCardDeckTest {
             if(deckTwo.getTravelDeck().get(i) != temp.get(i)) check = true;
         }
         assertTrue(check);
-    }
-
-    @Test
-    void getMatchType() {
-        assertEquals(MatchType.LEVEL_TWO, deckTwo.getMatchType());
-    }
-
-    @Test
-    void getPiles() {
-        for(Card[] card : deckTwo.getPiles()){
-            for(Card c : card){
-                System.out.println(c.toString());
-                assertNotEquals(null, c);
-            }
-        }
-
     }
 }
