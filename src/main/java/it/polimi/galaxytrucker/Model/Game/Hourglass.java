@@ -42,7 +42,7 @@ public class Hourglass implements Runnable{
     @Override
     public void run() {
         while(!flipped){
-            if(remainingTime <= 0) remainingTime = 0;
+            if(remainingTime <= 0 && !ended) remainingTime = 0;
             else{
                 remainingTime -= 1;
                 try {
@@ -59,7 +59,7 @@ public class Hourglass implements Runnable{
             }
             //System.out.println("Remaining time: "+ remainingTime);
         }
-        while(remainingTime != 0){
+        while(remainingTime != 0 && !ended){
             remainingTime -= 1;
             try {
                 server.broadcastMessage(new HourglassUpdatedMessage(remainingTime));
@@ -83,6 +83,10 @@ public class Hourglass implements Runnable{
      */
     public boolean isEnded() {
         return ended;
+    }
+
+    public void setEnded(boolean ended) {
+        this.ended = ended;
     }
 
     public boolean isFlipped() {
