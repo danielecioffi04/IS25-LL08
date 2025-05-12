@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Model.Game;
 
+import it.polimi.galaxytrucker.Controller.ShipBuildingController;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
@@ -73,11 +74,7 @@ public class Hourglass implements Runnable{
             //System.out.println("Remaining time: "+ remainingTime);
         }
         ended = true;
-        try {
-            server.broadcastMessage(new HourglassEndedMessage());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        ShipBuildingController.getInstance().setShipPhaseEnded(true);
     }
 
     /**
