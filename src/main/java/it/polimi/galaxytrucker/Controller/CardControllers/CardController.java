@@ -16,4 +16,6 @@ public abstract class CardController extends Controller implements Runnable{
     public void setShieldChoice(Player p, int choice){}
 
     public void setCannonChoice(Player p, int choice){}
+
+    public void setPlanetChoice(Player p, int choice){}
 }

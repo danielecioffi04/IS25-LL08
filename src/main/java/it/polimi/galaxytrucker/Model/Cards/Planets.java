@@ -15,11 +15,16 @@ import java.util.HashMap;
 public class Planets extends Card{
     private final ArrayList<HashMap<Color, Integer>> boxes;
     private final int positionPenalty;
+    private ArrayList<Integer> availablePlanets;
 
     public Planets(CardLevel lvl, Boolean learning, CardType type, String image, ArrayList<HashMap<Color, Integer>> boxes, int positionPenalty) {
         super(learning, type, image, lvl);
         this.boxes = boxes;
         this.positionPenalty = positionPenalty;
+        this.availablePlanets = new ArrayList<>();
+        for(int i = 0; i < boxes.size(); i++) {
+            this.availablePlanets.add(i);
+        }
     }
 
     /**
@@ -34,18 +39,20 @@ public class Planets extends Card{
 
         HashMap<Color, Integer> goods = boxes.get(planet);
 
-        for (HashMap.Entry<Color, Integer> entry : goods.entrySet()) {
+        applyForColor(Color.RED, goods.get(Color.RED), target);
+        applyForColor(Color.YELLOW, goods.get(Color.YELLOW), target);
+        applyForColor(Color.GREEN, goods.get(Color.GREEN), target);
+        applyForColor(Color.BLUE, goods.get(Color.BLUE), target);
 
-            Color color = entry.getKey();
-            int count = entry.getValue();
-
-            while(count > 0){
-                target.getBoard().placeGoods(color);
-                count--;
-            }
-        }
-
+        availablePlanets.remove((Integer) planet);
         ctx.getCardboard().decrementPosition(target, positionPenalty);
+    }
+
+    public void applyForColor(Color color, int count, Player target){
+        while(count > 0){
+            target.getBoard().placeGoods(color);
+            count--;
+        }
     }
 
     public ArrayList<HashMap<Color, Integer>> getBoxes() {
@@ -56,6 +63,10 @@ public class Planets extends Card{
         return positionPenalty;
     }
 
+    public ArrayList<Integer> getAvailablePlanets() {
+        return availablePlanets;
+    }
+
     @Override
     public String toString() {
         return "Planets: " +
@@ -63,4 +74,5 @@ public class Planets extends Card{
                 ", positionPenalty=" + positionPenalty +
                 super.toString();
     }
+
 }
