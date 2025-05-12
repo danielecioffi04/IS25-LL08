@@ -26,7 +26,7 @@ public class MeteorSwarm extends Card{
             dice = rand.nextInt(11)+2;
 
             for(Player target : ctx.getCardboard().getOrderedPlayers()){
-                target.getBoard().meteorHit(dice, meteor);
+                //target.getBoard().meteorHit(dice, meteor);
             }
         }
     }

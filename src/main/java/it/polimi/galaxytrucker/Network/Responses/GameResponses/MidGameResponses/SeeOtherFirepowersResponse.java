@@ -1,16 +1,19 @@
 package it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses;
 
 import it.polimi.galaxytrucker.Network.Responses.Response;
+import javafx.util.Pair;
+
+import java.util.ArrayList;
 
 public class SeeOtherFirepowersResponse extends Response {
-    double[] firepowers;
+    ArrayList<Pair<String, Double>> firePowers;
 
-    public SeeOtherFirepowersResponse(String requestID, double[] firepowers) {
+    public SeeOtherFirepowersResponse(String requestID, ArrayList<Pair<String, Double>> firePowers) {
         super(requestID);
-        this.firepowers = firepowers;
+        this.firePowers = firePowers;
     }
 
-    public double[] getFirepowers() {
-        return firepowers;
+    public ArrayList<Pair<String, Double>> getFirePowers() {
+        return firePowers;
     }
 }

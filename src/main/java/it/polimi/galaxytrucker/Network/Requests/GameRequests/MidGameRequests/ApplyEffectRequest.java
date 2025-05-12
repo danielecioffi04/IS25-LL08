@@ -21,9 +21,7 @@ public class ApplyEffectRequest extends Request {
     @Override
     public Response handle(ClientHandler clientHandler) throws IOException {
         MidGameController midGameController = MidGameController.getInstance();
-        ApplyEffectResponse response = (ApplyEffectResponse) midGameController.applyEffect(clientHandler, this);
-        midGameController.updatePositions();
-        return response;
+        return midGameController.applyEffect(clientHandler, this);
     }
 
     public String getImage() {

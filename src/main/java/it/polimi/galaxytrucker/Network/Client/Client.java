@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Network.Client;
 
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
+import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseStartedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MessageAcknowledgement;
 import it.polimi.galaxytrucker.Network.Messages.MessageListener;
@@ -87,7 +88,7 @@ public class Client implements NetworkIO {
     }
 
     /**
-     * Adds a listener object (a GUI Controller) that listens to asyn messages
+     * Adds a listener object (a GUI Controller) that listens to async messages
      * @param listener
      */
     public void addMessageListener(MessageListener listener) {

@@ -1,6 +1,7 @@
 module:it.polimi.galaxytrucker
 it.polimi.galaxytrucker
 it.polimi.galaxytrucker.Controller
+it.polimi.galaxytrucker.Controller.CardControllers
 it.polimi.galaxytrucker.GUI
 it.polimi.galaxytrucker.GUI.gameBoard
 it.polimi.galaxytrucker.GUI.menu
@@ -20,6 +21,7 @@ it.polimi.galaxytrucker.Network.Client
 it.polimi.galaxytrucker.Network.Messages
 it.polimi.galaxytrucker.Network.Messages.ConnectionMessages
 it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages
+it.polimi.galaxytrucker.Network.Messages.MidGameMessages
 it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages
 it.polimi.galaxytrucker.Network.Requests
 it.polimi.galaxytrucker.Network.Requests.ConnectionRequests

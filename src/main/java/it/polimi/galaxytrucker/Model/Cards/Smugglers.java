@@ -4,6 +4,7 @@ import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Model.Tiles.CargoHold;
 import javafx.util.Pair;
@@ -37,7 +38,7 @@ public class Smugglers extends Card{
         else{ctx.setWinner(-1);}
     }
 
-    private void applyPenalty(EffectContext ctx, ArrayList<Player> losers){
+    public void applyPenalty(ArrayList<Player> losers){
         for(Player target : losers){
             int count = this.boxPenalty;
 
@@ -61,22 +62,20 @@ public class Smugglers extends Card{
         }
     }
 
-    private void applyReward(EffectContext ctx, Player winner){
-        boolean winnerAccepted = true; //WIP
-        if(!winnerAccepted){return;}
+    public void applyReward(Cardboard cardboard, Player winner){
+        applyForColor(Color.RED, reward.get(Color.RED), winner);
+        applyForColor(Color.YELLOW, reward.get(Color.YELLOW), winner);
+        applyForColor(Color.GREEN, reward.get(Color.GREEN), winner);
+        applyForColor(Color.BLUE, reward.get(Color.BLUE), winner);
 
-        for (HashMap.Entry<Color, Integer> entry : reward.entrySet()) {
+        cardboard.decrementPosition(winner, positionPenalty);
+    }
 
-            Color color = entry.getKey();
-            int count = entry.getValue();
-
-            while(count > 0){
-                winner.getBoard().placeGoods(color);
-                count--;
-            }
+    public void applyForColor(Color color, int count, Player winner){
+        while(count > 0){
+            winner.getBoard().placeGoods(color);
+            count--;
         }
-
-        ctx.getCardboard().decrementPosition(winner, positionPenalty);
     }
 
     public HashMap<Color, Integer> getReward() {

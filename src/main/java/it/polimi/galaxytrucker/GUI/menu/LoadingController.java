@@ -4,6 +4,7 @@ import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.GUI.gameBoard.GameBoardController;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
+import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseStartedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import javafx.animation.*;
 import javafx.application.Platform;
@@ -80,6 +81,19 @@ public class LoadingController extends GUIController implements Initializable {
         }
     }
 
+    public void switchToFixErrors() throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/ErrorCheckingGameBoard.fxml"));
+
+        root = loader.load();
+        GUIController controller = loader.getController();
+        controller.setClient(getClient());
+        stage = (Stage) (myImageViewAstr3_1.getScene().getWindow());
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+
     void animationMoves (Node image, int delay, int Xdirection, int Ydirection){
         TranslateTransition translate = new TranslateTransition();
         translate.setNode(image);
@@ -125,7 +139,15 @@ public class LoadingController extends GUIController implements Initializable {
                     throw new RuntimeException(e);
                 }
             });
-
+        }
+        if(message instanceof ErrorPhaseStartedMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToFixErrors();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
         }
     }
 }

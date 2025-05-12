@@ -6,6 +6,7 @@ import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseEndedMessage;
+import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseStartedMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
@@ -59,6 +60,8 @@ public class MainController{
     }
 
     private void waitForCheckErrorsPhase() throws InterruptedException, IOException {
+        System.out.println("Sending message to switch scene");
+        shipBuildingController.broadcastMessageLater(new ErrorPhaseStartedMessage());
         this.fixErrorsController = FixErrorsController.getInstance(server);
         while(!fixErrorsController.isCheckErrorsEnded()){
             Thread.sleep(500);

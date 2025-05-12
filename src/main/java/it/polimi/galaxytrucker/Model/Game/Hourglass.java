@@ -1,5 +1,7 @@
 package it.polimi.galaxytrucker.Model.Game;
 
+import it.polimi.galaxytrucker.Controller.ShipBuildingController;
+import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
@@ -40,38 +42,39 @@ public class Hourglass implements Runnable{
     @Override
     public void run() {
         while(!flipped){
-            if(remainingTime <= 0) remainingTime = 0;
+            if(remainingTime <= 0 && !ended) remainingTime = 0;
             else{
                 remainingTime -= 1;
                 try {
                     server.broadcastMessage(new HourglassUpdatedMessage(remainingTime));
                 } catch (IOException e) {
-                    throw new RuntimeException(e);
+                    System.out.println("hourglass stopped");
                 }
             }
 
             try {
                 Thread.sleep(sleepTime);
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                System.out.println("hourglass stopped");
             }
             //System.out.println("Remaining time: "+ remainingTime);
         }
-        while(remainingTime != 0){
+        while(remainingTime != 0 && !ended){
             remainingTime -= 1;
             try {
                 server.broadcastMessage(new HourglassUpdatedMessage(remainingTime));
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                System.out.println("hourglass stopped");
             }
             try {
                 Thread.sleep(sleepTime);
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                System.out.println("hourglass stopped");
             }
             //System.out.println("Remaining time: "+ remainingTime);
         }
         ended = true;
+        ShipBuildingController.getInstance().setShipPhaseEnded(true);
     }
 
     /**
@@ -80,6 +83,10 @@ public class Hourglass implements Runnable{
      */
     public boolean isEnded() {
         return ended;
+    }
+
+    public void setEnded(boolean ended) {
+        this.ended = ended;
     }
 
     public boolean isFlipped() {

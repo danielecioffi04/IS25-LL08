@@ -3,6 +3,7 @@ package it.polimi.galaxytrucker.GUI.gameBoard;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
+import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseStartedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.DiscardedTilesUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.*;
@@ -823,6 +824,19 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+    public void switchToFixErrors() throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/ErrorCheckingGameBoard.fxml"));
+
+        root = loader.load();
+        GUIController controller = loader.getController();
+        controller.setClient(getClient());
+        stage = (Stage) (myGridPane1.getScene().getWindow());
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+
 
     @Override
     public void onMessageReceived(Message message) {
@@ -868,7 +882,15 @@ public class GameBoardController extends GUIController implements Initializable 
                 }
             });
         }
-
+        if(message instanceof ErrorPhaseStartedMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToFixErrors();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
     }
 
 
