@@ -295,4 +295,12 @@ public class MidGameController extends Controller {
         }
         return new AcceptRewardResponse(request.getRequestID(), true);
     }
+
+    public Response choosePlanet(ClientHandler clientHandler, ChoosePlanetRequest request) {
+        Player target = model.findPlayer(clientHandler.getUsername());
+
+        cardControllerRegistry.getCurrentCardController().setPlanetChoice(target, request.getChoice());
+
+        return new ChoosePlanetResponse(request.getRequestID(), true);
+    }
 }

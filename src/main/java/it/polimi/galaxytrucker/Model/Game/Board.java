@@ -747,10 +747,10 @@ public class Board {
                     return false;
                 }
 
-//                ArrayList<Tile> notConnected = new ArrayList<>();
-//                if(!checkLostComponent(this.cells[row][col], notConnected)){
-//                    return false;
-//                }
+                ArrayList<Tile> notConnected = new ArrayList<>();
+                if(!checkLostComponent(this.cells[row][col], notConnected)){
+                    return false;
+                }
 
                 if(!isValidEngine(row, col)){
                     return false;
