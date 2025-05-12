@@ -84,7 +84,7 @@ public class CombatZone extends Card{
             case PenaltyEffect.METEORS:
                 for(Meteor meteor : penalty.getMeteors()){
                     Random rand = new Random();
-                    target.getBoard().meteorHit(rand.nextInt(11)+2, meteor);
+                    //target.getBoard().meteorHit(rand.nextInt(11)+2, meteor);
                 }
                 break;
         }

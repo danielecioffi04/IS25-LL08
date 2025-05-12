@@ -1,32 +1,23 @@
 package it.polimi.galaxytrucker.Controller;
 
-import it.polimi.galaxytrucker.Controller.CardControllers.CardControllerRegistry;
-import it.polimi.galaxytrucker.Controller.CardControllers.EpidemicController;
-import it.polimi.galaxytrucker.Controller.CardControllers.PiratesController;
-import it.polimi.galaxytrucker.Controller.CardControllers.StardustController;
-import it.polimi.galaxytrucker.Model.Cards.Card;
-import it.polimi.galaxytrucker.Model.Cards.Pirates;
-import it.polimi.galaxytrucker.Model.Cards.Epidemic;
-import it.polimi.galaxytrucker.Model.Cards.Stardust;
-import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
+import it.polimi.galaxytrucker.Controller.CardControllers.*;
+import it.polimi.galaxytrucker.Model.Cards.*;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.*;
-import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.UpdatePositionsMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
-import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Game.CardDeck;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
-import it.polimi.galaxytrucker.Network.Requests.Request;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.UseShieldRequest;
 import it.polimi.galaxytrucker.Network.Requests.Utils.TileWrapper;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
+import javafx.util.Pair;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -101,15 +92,16 @@ public class MidGameController extends Controller {
 
     public Response seeOtherFirepowers(ClientHandler clientHandler, SeeOtherFirepowersRequest request){
         ArrayList<Player> players = model.getPlayers();
-        double[] firepowers = new double[players.size() - 1];
+        ArrayList<Pair<String, Double>> firePowers = new ArrayList<>();
         int i = 0;
 
         for(Player player : players){
-            firepowers[i] = player.getBoard().countEffectiveFirePower();
+            if(player == model.findPlayer(clientHandler.getUsername())){continue;}
+            firePowers.add(new Pair<>(player.getUsername(), player.getBoard().countEffectiveFirePower()));
             i++;
         }
 
-        return new SeeOtherFirepowersResponse(request.getRequestID(), firepowers);
+        return new SeeOtherFirepowersResponse(request.getRequestID(), firePowers);
     }
 
     public Response getPositions(GetPositionsRequest request){
@@ -124,11 +116,12 @@ public class MidGameController extends Controller {
 
     public Response seeOtherEnginePowers(ClientHandler clientHandler, SeeOtherEnginepowersRequest request){
         ArrayList<Player> players = model.getPlayers();
-        int[] enginePowers = new int[players.size() - 1];
+        ArrayList<Pair<String, Integer>> enginePowers = new ArrayList<>();
         int i = 0;
 
         for(Player player : players){
-            enginePowers[i] = player.getBoard().countEffectiveEnginePower();
+            if(player == model.findPlayer(clientHandler.getUsername())){continue;}
+            enginePowers.add(new Pair<>(player.getUsername(), player.getBoard().countEffectiveEnginePower()));
             i++;
         }
 
@@ -154,48 +147,100 @@ public class MidGameController extends Controller {
         switch(type){
             case CardType.STARDUST:
                 cardControllerRegistry.setCurrentCardController(new StardustController(getServer(), (Stardust) card));
-                t = new Thread((StardustController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
 
             case CardType.EPIDEMIC:
                 cardControllerRegistry.setCurrentCardController(new EpidemicController(getServer(), (Epidemic) card));
-                t = new Thread((PiratesController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
 
             case CardType.ABANDONED_SHIP:
+                cardControllerRegistry.setCurrentCardController(new AbandonedShipController(getServer(), (AbandonedShip) card));
                 break;
 
             case CardType.ABANDONED_STATION:
+                cardControllerRegistry.setCurrentCardController(new AbandonedStationController(getServer(), (AbandonedStation) card));
                 break;
 
             case CardType.COMBAT_ZONE:
                 break;
 
             case CardType.METEOR_SWARM:
+                cardControllerRegistry.setCurrentCardController(new MeteorSwarmController(getServer(), (MeteorSwarm) card));
                 break;
 
             case CardType.OPEN_SPACE:
+                cardControllerRegistry.setCurrentCardController(new OpenSpaceController(getServer(), (OpenSpace) card));
                 break;
 
             case CardType.PIRATES:
                 cardControllerRegistry.setCurrentCardController(new PiratesController(getServer(), (Pirates)card));
-                t = new Thread((PiratesController) cardControllerRegistry.getCurrentCardController());
-                t.start();
                 break;
 
             case CardType.PLANET:
                 break;
 
             case CardType.SLAVERS:
+                cardControllerRegistry.setCurrentCardController(new SlaversController(getServer(), (Slavers)card));
                 break;
 
             case CardType.SMUGGLERS:
+                cardControllerRegistry.setCurrentCardController(new SmugglersController(getServer(), (Smugglers) card));
                 break;
         }
+        t = new Thread(cardControllerRegistry.getCurrentCardController());
+        t.start();
 
         return new ApplyEffectResponse(request.getRequestID(), true);
+    }
+
+    public Response useShield(ClientHandler clientHandler, UseShieldRequest request) {
+        Player target = model.findPlayer(clientHandler.getUsername());
+        int choice;
+        if(request.isUse()) choice = 1;
+        else choice = -1;
+
+        cardControllerRegistry.getCurrentCardController().setShieldChoice(target, choice);
+
+        return new UseShieldResponse(request.getRequestID(), true);
+    }
+
+    public Response useDoubleCannon(ClientHandler clientHandler, UseDoubleCannonRequest request){
+        Player target = model.findPlayer(clientHandler.getUsername());
+        int choice;
+        if(request.isUse()) choice = 1;
+        else choice = -1;
+
+        cardControllerRegistry.getCurrentCardController().setCannonChoice(target, choice);
+
+        return new UseDoubleCannonResponse(request.getRequestID(), true);
+    }
+
+    public Response shootAsteroid(ShootAsteroidRequest request) {
+        Thread t;
+
+        if(cardControllerRegistry.getCurrentCardController() instanceof PiratesController){
+            t = new Thread(()->{
+                try {
+                    ((PiratesController) cardControllerRegistry.getCurrentCardController()).shootAsteroids();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            t.start();
+            return new ShootAsteroidResponse(request.getRequestID(), true);
+        }
+        else if(cardControllerRegistry.getCurrentCardController() instanceof MeteorSwarmController){
+            t = new Thread(()->{
+                try {
+                    ((MeteorSwarmController) cardControllerRegistry.getCurrentCardController()).shootAsteroids();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            t.start();
+            return new ShootAsteroidResponse(request.getRequestID(), true);
+        }
+        return new ShootAsteroidResponse(request.requestID, false);
     }
 
     public void updatePositions() throws IOException {
@@ -217,7 +262,20 @@ public class MidGameController extends Controller {
             return new ActivateDoubleCannonResponse(request.getRequestID(), false, e.getMessage());
         }
 
-        return new ActivateDoubleCannonResponse(request.getRequestID(), true, "Attivato");
+        return new ActivateDoubleCannonResponse(request.getRequestID(), true, "Activated");
+    }
+
+    public Response activateEngine(ClientHandler clientHandler, ActivateDoubleEngineRequest request) {
+        Board board = model.getBoard(clientHandler.getUsername());
+
+        try{
+            board.activateEngine(request.getRow(), request.getCol());
+        }
+        catch(Exception e){
+            return new ActivateDoubleEngineResponse(request.getRequestID(), false, e.getMessage());
+        }
+
+        return new ActivateDoubleEngineResponse(request.getRequestID(), true, "Activated");
     }
 
     public Response endSelectionPhase(ClientHandler clientHandler, EndSelectionPhaseRequest request) {

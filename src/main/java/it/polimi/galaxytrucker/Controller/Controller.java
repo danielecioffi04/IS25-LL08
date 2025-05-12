@@ -19,8 +19,4 @@ public abstract class Controller {
     public Server getServer() {
         return server;
     }
-
-    public void endSelection(Player player){return;}
-
-    public void setRewardAccepted(int rewardAccepted){return;}
 }

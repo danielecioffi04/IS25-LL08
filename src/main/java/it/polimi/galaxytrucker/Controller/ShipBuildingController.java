@@ -35,7 +35,9 @@ public class ShipBuildingController extends Controller{
     private static ShipBuildingController instance;
     private Model model;
     private Hourglass hourglass;
+    private int nShipsCompleted = 0;
     private boolean shipPhaseEnded = false;
+    private Thread t = null; //Hourglass thread
 
     private ShipBuildingController(Server server) {
         super(server);
@@ -62,7 +64,7 @@ public class ShipBuildingController extends Controller{
 
     public void startShipPhase() throws IOException {
         if(model.getMatchType() == MatchType.LEVEL_TWO){
-            Thread t = new Thread(hourglass);
+            t = new Thread(hourglass);
             t.start();
         }
     }
@@ -170,6 +172,14 @@ public class ShipBuildingController extends Controller{
             cardboard.insertPlayer(target, startingPoint);
         } catch (InvalidStartingPoint e) {
             return new EndShipResponse(request.getRequestID(), false);
+        }
+
+        nShipsCompleted++;
+        boolean isLast = false;
+        if(nShipsCompleted == ConnectionController.getInstance().getMaxPlayers()){
+            t.interrupt();
+            System.out.println("ShipBuildingPhase ended");
+            shipPhaseEnded = true;
         }
 
         return new EndShipResponse(request.getRequestID(), true);

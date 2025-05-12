@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Scanner;
 
 public class GUILauncher extends Application {
     private static String hostname;
@@ -17,7 +18,24 @@ public class GUILauncher extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        Client client = new Client(hostname, port);
+        Scanner scanner = new Scanner(System.in);
+        Client client = null;
+        boolean connected = false;
+        while(!connected){
+            System.out.println("Insert server IP: ");
+            String serverAddress = scanner.nextLine();
+            System.out.println("Insert server port: ");
+            int serverPort = scanner.nextInt();
+            scanner.nextLine(); //consumes \n
+
+            try {
+                client = new Client(serverAddress, serverPort);
+                connected = true;
+                System.out.println("Succesfully connected!");
+            } catch (Exception e) {
+                System.err.println("An error occurred while trying to connect to the specified Server, check again and retry");
+            }
+        }
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/StartGame.fxml"));
         Parent root = loader.load();
@@ -35,8 +53,6 @@ public class GUILauncher extends Application {
     }
 
     public static void main(String[] args) {
-        hostname = args[0];
-        port = Integer.parseInt(args[1]);
         launch();
     }
 }

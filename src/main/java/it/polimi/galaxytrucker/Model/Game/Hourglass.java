@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Model.Game;
 
+import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
@@ -46,14 +47,14 @@ public class Hourglass implements Runnable{
                 try {
                     server.broadcastMessage(new HourglassUpdatedMessage(remainingTime));
                 } catch (IOException e) {
-                    throw new RuntimeException(e);
+                    System.out.println("hourglass stopped");
                 }
             }
 
             try {
                 Thread.sleep(sleepTime);
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                System.out.println("hourglass stopped");
             }
             //System.out.println("Remaining time: "+ remainingTime);
         }
@@ -62,16 +63,21 @@ public class Hourglass implements Runnable{
             try {
                 server.broadcastMessage(new HourglassUpdatedMessage(remainingTime));
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                System.out.println("hourglass stopped");
             }
             try {
                 Thread.sleep(sleepTime);
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                System.out.println("hourglass stopped");
             }
             //System.out.println("Remaining time: "+ remainingTime);
         }
         ended = true;
+        try {
+            server.broadcastMessage(new HourglassEndedMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**

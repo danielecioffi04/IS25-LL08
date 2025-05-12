@@ -361,15 +361,25 @@ public class Board {
     /**
      * Activates an engine
      */
-    public void activateEngine(){
+    public void activateEngine(int row, int col){
         if(!this.hasBatteries()) throw new NoBatteryToRemoveException();
-
+        if(!(this.cells[row][col] instanceof Engine)) throw new InvalidTileToActivate();
+        if(this.cells[row][col] instanceof Engine && ((Engine)this.cells[row][col]).getType() != CannonEngineType.DOUBLE) throw new InvalidEngineToActivate();
+        if(((Cannon)this.cells[row][col]).isActive()) throw new EngineAlreadyActive();
         this.useBatteries();
 
-        for(int i = 0; i < 12; i++){
-            for(int j = 0; j < 12; j++){
-                if(this.cells[i][j] instanceof Engine && ((Engine) this.cells[i][j]).getType() == CannonEngineType.DOUBLE && !((Engine) this.cells[i][j]).isActive()){
-                    ((Engine) this.cells[i][j]).setActive(true);
+        ((Engine)this.cells[row][col]).setActive(true);
+    }
+
+    /**
+     * Deactivates an engine
+     */
+
+    public void deactivateEngines(){
+        for(int row = 5; row < 10; row++){
+            for(int col = 4; col < 11; col++){
+                if(this.cells[row][col] instanceof Engine && ((Engine)this.cells[row][col]).getType() == CannonEngineType.DOUBLE){
+                    ((Engine)this.cells[row][col]).setActive(false);
                 }
             }
         }
@@ -454,6 +464,10 @@ public class Board {
 
         ((Cannon)this.cells[row][col]).setActive(true);
     }
+
+    /**
+     * Deactivates all the double cannons that were active
+     */
 
     public void deactivateCannons(){
         for(int row = 5; row < 10; row++){
@@ -937,7 +951,7 @@ public class Board {
      * @param trajectory trajectory of the meteor
      * @param meteor meteor
      */
-    public void meteorHit(int trajectory, Meteor meteor){
+    public void meteorHit(int trajectory, Meteor meteor, boolean ok){
         Tile target = findFirstHitTile(trajectory, meteor.getDirection());
         Pair<Integer, Integer> rowCol = findRowCol(target);
         int row = rowCol.getKey();
@@ -951,9 +965,7 @@ public class Board {
         }
 
         if(protectionType == ProtectionType.SHIELD || protectionType == ProtectionType.DOUBLE_CANNON){
-            boolean decision = false; //WIP - comunicazione con server per capire la decisione
-
-            if(!decision) destroyComponent(row, col);
+            if(!ok) destroyComponent(row, col);
             else{
                 BatteryComponent batteryComponent = null; //WIP - comunicazione con server per scegliere batteria
                 batteryComponent.decrementBatteries();

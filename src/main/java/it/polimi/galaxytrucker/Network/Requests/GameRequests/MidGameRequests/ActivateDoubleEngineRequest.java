@@ -1,16 +1,16 @@
-package it.polimi.galaxytrucker.Network.Requests.GameRequests;
+package it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests;
 
-import it.polimi.galaxytrucker.Controller.CardControllers.CardControllerRegistry;
+import it.polimi.galaxytrucker.Controller.MidGameController;
 import it.polimi.galaxytrucker.Network.Requests.Request;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
-public class ChooseDoubleEngineRequest extends Request {
+public class ActivateDoubleEngineRequest extends Request {
     private int row;
     private int col;
     private String image;
 
-    public ChooseDoubleEngineRequest(int row, int col, String image) {
+    public ActivateDoubleEngineRequest(int row, int col, String image) {
         super();
         this.row = row;
         this.col = col;
@@ -31,6 +31,7 @@ public class ChooseDoubleEngineRequest extends Request {
 
     @Override
     public Response handle(ClientHandler clientHandler) {
-        return null;
+        MidGameController midGameController = MidGameController.getInstance();
+        return midGameController.activateEngine(clientHandler, this);
     }
 }

@@ -6,7 +6,20 @@ import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
-public class EpidemicController extends Controller implements Runnable{
+/**
+ * The EpidemicController class is responsible for orchestrating the execution of the Epidemic card's effect
+ * within the context of the game model. This class extends the abstract Controller class and implements the
+ * Runnable interface to provide concurrent execution behavior.
+ *
+ * Responsibilities:
+ * - Manages the execution of the Epidemic card effect.
+ * - Integrates with the game's server and associated model.
+ *
+ * Key Concepts:
+ * - Encapsulates the interaction between the server, the Epidemic card, and the game's data model.
+ * - Runs the Epidemic card logic to influence the current state of the game via its effect mechanism.
+ */
+public class EpidemicController extends CardController{
     private final Epidemic card;
     private final Model model;
 
