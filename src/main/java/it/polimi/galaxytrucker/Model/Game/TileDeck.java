@@ -18,11 +18,13 @@ public class TileDeck {
     private static TileDeck instance;
     private ArrayList<Tile> visibleTiles;
     private ArrayList<Tile> hiddenTiles;
+    private ArrayList<Tile> centralCabins;
     private Random randomGenerator = new Random();
 
     private TileDeck() throws JSONParsingException {
         visibleTiles = new ArrayList<>();
         hiddenTiles = new ArrayList<>();
+        centralCabins = new ArrayList<>();
 
         hiddenTiles.addAll(BatteryJSONParser.parse());
         hiddenTiles.addAll(CabinJSONParser.parse());
@@ -33,7 +35,7 @@ public class TileDeck {
         hiddenTiles.addAll(ShieldJSONParser.parse());
         hiddenTiles.addAll(StructuralModuleJSONParser.parse());
 
-        hiddenTiles.add(new CentralCabin(
+        centralCabins.add(new CentralCabin(
                 new Connector(3, null),
                 new Connector(3, null),
                 new Connector(3, null),
@@ -41,7 +43,7 @@ public class TileDeck {
                 Color.GREEN,
                 "/Images/Tiles/GT-new_tiles_16_for web34"
         ));
-        hiddenTiles.add(new CentralCabin(
+        centralCabins.add(new CentralCabin(
                 new Connector(3, null),
                 new Connector(3, null),
                 new Connector(3, null),
@@ -49,7 +51,7 @@ public class TileDeck {
                 Color.BLUE,
                 "/Images/Tiles/GT-new_tiles_16_for web33"
         ));
-        hiddenTiles.add(new CentralCabin(
+        centralCabins.add(new CentralCabin(
                 new Connector(3, null),
                 new Connector(3, null),
                 new Connector(3, null),
@@ -57,7 +59,7 @@ public class TileDeck {
                 Color.RED,
                 "/Images/Tiles/GT-new_tiles_16_for web52"
         ));
-        hiddenTiles.add(new CentralCabin(
+        centralCabins.add(new CentralCabin(
                 new Connector(3, null),
                 new Connector(3, null),
                 new Connector(3, null),
@@ -106,6 +108,11 @@ public class TileDeck {
         }
         if(res == null){
             for(Tile t : visibleTiles){
+                if(t.getImage().equals(tileImage)) res = t;
+            }
+        }
+        if(res == null){
+            for(Tile t : centralCabins){
                 if(t.getImage().equals(tileImage)) res = t;
             }
         }

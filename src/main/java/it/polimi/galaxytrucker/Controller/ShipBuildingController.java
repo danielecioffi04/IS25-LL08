@@ -62,6 +62,10 @@ public class ShipBuildingController extends Controller{
         return shipPhaseEnded;
     }
 
+    public void setShipPhaseEnded(boolean shipPhaseEnded) {
+        this.shipPhaseEnded = shipPhaseEnded;
+    }
+
     public void startShipPhase() throws IOException {
         if(model.getMatchType() == MatchType.LEVEL_TWO){
             t = new Thread(hourglass);
