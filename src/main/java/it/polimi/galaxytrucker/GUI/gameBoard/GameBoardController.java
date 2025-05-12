@@ -828,6 +828,8 @@ public class GameBoardController extends GUIController implements Initializable 
         root = loader.load();
         GUIController controller = loader.getController();
         controller.setClient(getClient());
+        ((ErrorCheckingGameBoardController) controller).postinItialize();
+
         stage = (Stage) (myGridPane1.getScene().getWindow());
         scene = new Scene(root);
         stage.setScene(scene);

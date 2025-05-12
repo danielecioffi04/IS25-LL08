@@ -7,6 +7,7 @@ import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.Get
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DrawTileResponse;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -21,22 +22,25 @@ public class ErrorCheckingGameBoardController extends GUIController {
     @FXML
     private GridPane myGridPane1;
 
-    public void postinitialize() throws IOException {
+    public void postinItialize() throws IOException {
         populateGridPaneWithTiles();
     }
 
     public void populateGridPaneWithTiles() throws IOException {
         Client client = getClient();
         GetBoardResponse response = (GetBoardResponse) client.sendRequest(new GetBoardRequest());
+        System.out.println(response.getTiles());
 
         for (int row = 5; row < 10;  row++){
             for (int col = 4; col < 11;  col++){
-                Image image = new Image(getClass().getResourceAsStream(response.getTiles()[row][col].getImage() + ".jpg"));
-                ImageView imageView = new ImageView(image);
-                imageView.setFitWidth(100);
-                imageView.setFitHeight(100);
-                imageView.setRotate(response.getTiles()[row][col].getRotation());
-                myGridPane1.add(imageView,(col-4),(row-5));
+                if(response.getTiles()[row][col] != null){
+                    Image image = new Image(getClass().getResourceAsStream(response.getTiles()[row][col].getImage() + ".jpg"));
+                    ImageView imageView = new ImageView(image);
+                    imageView.setFitWidth(100);
+                    imageView.setFitHeight(100);
+                    imageView.setRotate(response.getTiles()[row][col].getRotation());
+                    myGridPane1.add(imageView,(col-4),(row-5));
+                }
             }
         }
     }
