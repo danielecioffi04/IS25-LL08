@@ -162,6 +162,7 @@ public class MidGameController extends Controller {
                 break;
 
             case CardType.COMBAT_ZONE:
+                cardControllerRegistry.setCurrentCardController(new CombatZoneController(getServer(), (CombatZone) card));
                 break;
 
             case CardType.METEOR_SWARM:
@@ -177,6 +178,7 @@ public class MidGameController extends Controller {
                 break;
 
             case CardType.PLANET:
+                cardControllerRegistry.setCurrentCardController(new PlanetsController(getServer(), (Planets) card));
                 break;
 
             case CardType.SLAVERS:
@@ -233,6 +235,17 @@ public class MidGameController extends Controller {
             t = new Thread(()->{
                 try {
                     ((MeteorSwarmController) cardControllerRegistry.getCurrentCardController()).shootAsteroids();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            t.start();
+            return new ShootAsteroidResponse(request.getRequestID(), true);
+        }
+        else if(cardControllerRegistry.getCurrentCardController() instanceof CombatZoneController){
+            t = new Thread(()->{
+                try {
+                    ((CombatZoneController) cardControllerRegistry.getCurrentCardController()).shootAsteroids();
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

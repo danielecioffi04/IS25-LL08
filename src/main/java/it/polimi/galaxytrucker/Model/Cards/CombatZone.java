@@ -57,6 +57,8 @@ public class CombatZone extends Card{
                     if(hasAstronauts){hasAstronauts = target.getBoard().removeCrew();}
                     else{break;}
                 }
+
+                if(target.getBoard().countShipCrew() == 0) ctx.getCardboard().setLoser(target);
                 break;
 
             case PenaltyEffect.BOXES:
@@ -82,10 +84,8 @@ public class CombatZone extends Card{
                 break;
 
             case PenaltyEffect.METEORS:
-                for(Meteor meteor : penalty.getMeteors()){
-                    Random rand = new Random();
-                    //target.getBoard().meteorHit(rand.nextInt(11)+2, meteor);
-                }
+                ctx.setTarget(target);
+                ctx.setMeteors(penalty.getMeteors());
                 break;
         }
     }
