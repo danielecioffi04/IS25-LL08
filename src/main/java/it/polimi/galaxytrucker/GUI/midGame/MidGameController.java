@@ -6,6 +6,8 @@ import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.image.Image;
@@ -13,6 +15,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.util.Optional;
 
@@ -113,6 +118,27 @@ public class MidGameController extends GUIController {
             myGridPane1.add(imageView, col, 0);
         }
     }
+
+
+
+//    public void showCustomPopup() {
+//        Stage popupStage = new Stage();
+//        popupStage.initModality(Modality.APPLICATION_MODAL); // Blocca la finestra principale
+//        popupStage.setTitle("Popup personalizzato");
+//
+//        Label label = new Label("Questo è un popup personalizzato!");
+//        Button closeButton = new Button("Chiudi");
+//        closeButton.setOnAction(e -> popupStage.close());
+//
+//        VBox layout = new VBox(10);
+//        layout.getChildren().addAll(label, closeButton);
+//        layout.setStyle("-fx-padding: 20; -fx-alignment: center;");
+//
+//        Scene scene = new Scene(layout, 250, 150);
+//        popupStage.setScene(scene);
+//        popupStage.showAndWait();
+//    }
+
 
     @Override
     public void onMessageReceived(Message message) {
