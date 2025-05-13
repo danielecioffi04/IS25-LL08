@@ -12,7 +12,7 @@ import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
 
-public class AbandonedStationController extends CardController implements Runnable {
+public class AbandonedStationController extends CardController{
     private Model model;
     private AbandonedStation card;
     private int rewardAccepted;
