@@ -36,6 +36,10 @@ public class MidGameController extends GUIController {
         setupOutsideClickHandler();     // HANDLER FOR REMOVING INFOBOX WHEN CLICKED OUTSIDE THE GRIDPANE
     }
 
+    public void postInitialize(){
+
+    }
+
     private void setupImageClickHandlers() {
         // Aggiunge un handler di click a tutte le ImageView nella GridPane
         for (Node node : myGridPane1.getChildren()) {
