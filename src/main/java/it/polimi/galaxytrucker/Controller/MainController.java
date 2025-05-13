@@ -22,6 +22,7 @@ public class MainController{
     private ConnectionController connectionController;
     private ShipBuildingController shipBuildingController;
     private FixErrorsController fixErrorsController;
+    private MidGameController midGameController;
     private Model model;
 
     public MainController(Server server) throws IOException {
@@ -61,6 +62,7 @@ public class MainController{
 
     private void waitForCheckErrorsPhase() throws InterruptedException, IOException {
         System.out.println("Sending message to switch scene");
+        midGameController = MidGameController.getInstance(server);
         shipBuildingController.broadcastMessageLater(new ErrorPhaseStartedMessage());
         this.fixErrorsController = FixErrorsController.getInstance(server);
         while(!fixErrorsController.isCheckErrorsEnded()){

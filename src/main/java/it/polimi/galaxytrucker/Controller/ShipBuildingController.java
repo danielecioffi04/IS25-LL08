@@ -179,9 +179,8 @@ public class ShipBuildingController extends Controller{
         }
 
         nShipsCompleted++;
-        boolean isLast = false;
         if(nShipsCompleted == ConnectionController.getInstance().getMaxPlayers()){
-            t.interrupt();
+            if(ConnectionController.getInstance().getMatchType() == MatchType.LEVEL_TWO) hourglass.setEnded(true);
             System.out.println("ShipBuildingPhase ended");
             shipPhaseEnded = true;
         }

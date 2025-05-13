@@ -27,8 +27,8 @@ public class MidGameController extends GUIController {
     public void initialize() {
         myAnchorPaneInfobox.setVisible(false);
         populateGridPaneWithImages();   // DA LEVARE
-        setupImageClickHandlers();      // HANDLER PER MANIPOLARE IL CLICK SU UNA CELLA DI GRIDPANE
-        setupOutsideClickHandler();     // HANDLER PER RIMUOVERE L'INFOBOX QUANDO PREMO FUORI DA GRIDPANE
+        setupImageClickHandlers();      // HANDLER FOR MANIPULATING THE CLICK ON GRIDPANE1'S CELL
+        setupOutsideClickHandler();     // HANDLER FOR REMOVING INFOBOX WHEN CLICKED OUTSIDE THE GRIDPANE
     }
 
     private void setupImageClickHandlers() {
@@ -76,7 +76,6 @@ public class MidGameController extends GUIController {
         }
         return false;
     }
-
 
 
     private void setupOutsideClickHandler() {

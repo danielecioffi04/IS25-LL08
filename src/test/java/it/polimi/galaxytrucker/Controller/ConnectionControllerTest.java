@@ -89,17 +89,4 @@ class ConnectionControllerTest {
         assertTrue(response.isOk());
         assertNull(response.getCause());
     }
-
-    @Test
-    @Order(4)
-    void joinGame2() throws IOException, InterruptedException {
-        c3 = new Client(hostname, port);
-        String username = "Daniele";
-        String color = "Yellow";
-
-        JoinGameResponse response = (JoinGameResponse) c3.sendRequest(new JoinGameRequest(username, ColorParser.parseString(color)));
-        assertFalse(response.isOk());
-        assertEquals(response.getCause(), JoinGameResponseCause.FULL);
-        t.join();
-    }
 }

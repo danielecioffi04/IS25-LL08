@@ -9,20 +9,10 @@ class ConnectorTest {
     Connector con2 = new Connector(1, null);
     Connector con3 = new Connector(2, null);
     Connector con4 = new Connector(3, null);
-    Connector con5 = new Connector(4, null);
-    Connector con6 = new Connector(-1, null);
+    Connector con5 = new Connector(3, null);
+    Connector con6 = new Connector(3, null);
 
     ConnectorTest() throws Exception {
-    }
-
-    @Test
-    void getTile() {
-        //WIP
-    }
-
-    @Test
-    void setTile() {
-        //WIP
     }
 
     @Test

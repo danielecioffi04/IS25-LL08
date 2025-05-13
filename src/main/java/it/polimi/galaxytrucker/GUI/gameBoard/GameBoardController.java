@@ -18,6 +18,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Point2D;
+import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -89,6 +90,9 @@ public class GameBoardController extends GUIController implements Initializable 
     private Button myButtonDraw;
     @FXML
     private ImageView myImageDashBoard;
+    @FXML
+    private Group myErrorGroup;
+
 
     private ImageView draggedTile = null;
     private double dragOffsetX, dragOffsetY;
@@ -120,7 +124,6 @@ public class GameBoardController extends GUIController implements Initializable 
         myAnchorPaneMissionCards.setVisible(false);
         myAnchorPaneChoosePosition.setVisible(false);
         myButtonHourglass.setDisable(true);
-
     }
 
 
@@ -338,10 +341,12 @@ public class GameBoardController extends GUIController implements Initializable 
                     response = (PlaceTileResponse) client.sendRequest(new PlaceTileRequest(lastPlacedTile.getImage().getUrl(), (int) lastPlacedTile.getRotate(), rowCol.getValue(), rowCol.getKey()));
                     System.out.println("Place tile response: "+response.isOk());
                     if(response.isOk()){
+                        myErrorGroup.setVisible(false);
                         lockedTiles.add(lastPlacedTile);
                         lastPlacedTile.setOnMousePressed(null);
                         lastPlacedTile.setOnMouseDragged(null);
                     }else{
+                        myErrorGroup.setVisible(true);
                         if(sourceDraggedTile != myGridPane2){
                             if(isCellEmpty(myGridPane2,0,0)) myGridPane2.add(lastPlacedTile, 0, 0);
                             else myGridPane2.add(lastPlacedTile, 1, 0);
@@ -520,10 +525,12 @@ public class GameBoardController extends GUIController implements Initializable 
             PlaceTileResponse placeTileResponse = (PlaceTileResponse) getClient().sendRequest(new PlaceTileRequest(lastPlacedTile.getImage().getUrl(), (int) lastPlacedTile.getRotate(), rowCol.getValue(), rowCol.getKey()));
             System.out.println("Place tile response: "+placeTileResponse.isOk());
             if(!placeTileResponse.isOk()){
+                myErrorGroup.setVisible(true);
                 myButtonDraw.setDisable(true);
                 return;
             }
             else{
+                myErrorGroup.setVisible(false);
                 lastPlacedTile = null;
             }
         }
@@ -821,6 +828,8 @@ public class GameBoardController extends GUIController implements Initializable 
         root = loader.load();
         GUIController controller = loader.getController();
         controller.setClient(getClient());
+        ((ErrorCheckingGameBoardController) controller).postinItialize();
+
         stage = (Stage) (myGridPane1.getScene().getWindow());
         scene = new Scene(root);
         stage.setScene(scene);

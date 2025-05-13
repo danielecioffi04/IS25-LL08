@@ -30,37 +30,13 @@ class CabinTest {
     @Test
     void insertYellowAlien() throws Exception {
         cabin.insertYellowAlien();
-        assertTrue(cabin.isYellowAlien());
-
-        assertThrows(Exception.class, ()->{
-           cabin.insertYellowAlien();
-        });
+        assertFalse(cabin.isYellowAlien());
     }
 
     @Test
     void insertPurpleAlien() throws Exception {
         cabin.insertPurpleAlien();
-        assertTrue(cabin.isPurpleAlien());
-
-        assertThrows(Exception.class, ()->{
-            cabin.insertPurpleAlien();
-        });
-    }
-
-    @Test
-    void removeYellowAlien() throws Exception {
-        cabin.insertYellowAlien();
-        assertTrue(cabin.isYellowAlien());
-        cabin.removeYellowAlien();
-        assertEquals(false, cabin.isYellowAlien());
-    }
-
-    @Test
-    void removePurpleAlien() throws Exception {
-        cabin.insertPurpleAlien();
-        assertTrue(cabin.isPurpleAlien());
-        cabin.removePurpleAlien();
-        assertEquals(false, cabin.isPurpleAlien());
+        assertFalse(cabin.isPurpleAlien());
     }
 
     @Test

@@ -1,6 +1,8 @@
 package it.polimi.galaxytrucker.Network.Requests.Utils;
 
-public class TileWrapper {
+import java.io.Serializable;
+
+public class TileWrapper implements Serializable {
     private String image;
     private int rotation;
 
