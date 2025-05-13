@@ -3,21 +3,30 @@ package it.polimi.galaxytrucker.GUI.gameBoard;
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.EndFixingRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.RemoveTileRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.FixErrorsResponses.EndFixingResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.FixErrorsResponses.RemoveTileResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DrawTileResponse;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Group;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
 import javafx.util.Pair;
 
 import java.io.IOException;
@@ -28,6 +37,14 @@ public class ErrorCheckingGameBoardController extends GUIController {
 
     @FXML
     private GridPane myGridPane1;
+    @FXML
+    private Button myButtonNext;
+    @FXML
+    private Group myErrorGroup;
+
+    private Stage stage;
+    private Scene scene;
+    private Parent root;
 
     public void initialize (){
         setupDestroy();     // SETUP TO INITIALIZE ALL THE TILES, SO THEY CAN BE DESTROYED
@@ -103,6 +120,29 @@ public class ErrorCheckingGameBoardController extends GUIController {
         }
         return null;
     }
+
+    public void NextButton(ActionEvent event) throws IOException {
+        Client client = getClient();
+        EndFixingResponse response = (EndFixingResponse) client.sendRequest(new EndFixingRequest());
+
+        if(response.isOk()){
+            getClient().removeMessageListener(this);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/LoadingGameBoard.fxml"));
+
+            root = loader.load();
+            GUIController controller = loader.getController();
+            controller.setClient(getClient());
+
+            stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
+            scene = new Scene(root);
+            stage.setScene(scene);
+            stage.show();
+        }else {
+            myErrorGroup.setVisible(true);
+        }
+    }
+
+
 
 
     @Override
