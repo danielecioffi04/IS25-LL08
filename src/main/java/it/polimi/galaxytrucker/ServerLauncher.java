@@ -5,10 +5,28 @@ import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMes
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
+import java.util.Scanner;
 
 public class ServerLauncher {
     public static void main(String[] args) throws IOException, ClassNotFoundException, InterruptedException {
-        Server server = new Server(Integer.parseInt(args[0]));
+        Scanner scan = new Scanner(System.in);
+        boolean ok = false;
+        Server server = null;
+        int port = 0;
+
+        while(!ok){
+            try {
+                System.out.println("On what port do you want the server to run?");
+                port = scan.nextInt();
+                scan.nextLine();
+                server = new Server(port);
+                ok = true;
+            } catch (IOException | NumberFormatException e) {
+                System.err.println("Unable to run server, please specify another port");
+            }
+        }
+
+        System.out.println("Server running on port "+ port);
         MainController mainController = new MainController(server);
         mainController.start();
     }
