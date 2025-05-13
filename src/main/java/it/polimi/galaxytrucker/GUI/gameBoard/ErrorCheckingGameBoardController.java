@@ -7,6 +7,7 @@ import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.Get
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DrawTileResponse;
+import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
@@ -38,7 +39,7 @@ public class ErrorCheckingGameBoardController extends GUIController {
                     ImageView imageView = new ImageView(image);
                     imageView.setFitWidth(100);
                     imageView.setFitHeight(100);
-                    imageView.setRotate(response.getTiles()[row][col].getRotation());
+                    imageView.setRotate(DegreeConverter.invert(response.getTiles()[row][col].getRotation()));
                     myGridPane1.add(imageView,(col-4),(row-5));
                 }
             }
