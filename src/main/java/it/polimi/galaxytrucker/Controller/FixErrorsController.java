@@ -1,10 +1,13 @@
 package it.polimi.galaxytrucker.Controller;
 
+import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.Board;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.EmptyCellException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFull;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
+import it.polimi.galaxytrucker.Model.Tiles.CentralCabin;
+import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.EndFixingRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.RemoveTileRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.PlaceTileRequest;
@@ -51,6 +54,12 @@ public class FixErrorsController extends Controller {
     public Response removeTile(ClientHandler clientHandler, RemoveTileRequest request){
         Board board = model.getBoard(clientHandler.getUsername());
         Player target = model.findPlayer(clientHandler.getUsername());
+        Tile targetTile = target.getBoard().getCells()[request.getRow()][request.getCol()];
+
+        /**
+         * if targetTile is a centralcabin return false
+         */
+        if(targetTile instanceof CentralCabin && target.getColor() != Color.WHITE) return new RemoveTileResponse(request.getRequestID(), false);
 
         try{
             board.removeTile(request.getRow(), request.getCol());
