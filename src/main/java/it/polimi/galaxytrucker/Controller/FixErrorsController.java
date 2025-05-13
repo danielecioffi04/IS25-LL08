@@ -57,7 +57,7 @@ public class FixErrorsController extends Controller {
         Tile targetTile = target.getBoard().getCells()[request.getRow()][request.getCol()];
 
         /**
-         * if targetTile is a centralcabin return false
+         * if targetTile is a CentralCabin return false
          */
         if(targetTile instanceof CentralCabin && target.getColor() != Color.WHITE) return new RemoveTileResponse(request.getRequestID(), false);
 
@@ -78,6 +78,7 @@ public class FixErrorsController extends Controller {
 
         if(success) readyPlayers++;
         if(readyPlayers == ConnectionController.getInstance().getMaxPlayers()) checkErrorsEnded = true;
+
         return new EndFixingResponse(request.getRequestID(), success);
     }
 }

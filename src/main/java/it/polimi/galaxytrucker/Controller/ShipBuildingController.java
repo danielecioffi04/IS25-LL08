@@ -217,22 +217,6 @@ public class ShipBuildingController extends Controller{
         return new ChooseDiscardedTileResponse(request.getRequestID(), true);
     }
 
-    public void broadcastMessageLater(Message message){
-        Thread t = new Thread(()->{
-            try {
-                Thread.sleep(500);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-            try {
-                getServer().broadcastMessage(message);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        });
-        t.start();
-    }
-
     public Response getMatchType(GetMatchTypeRequest request){
         return new GetMatchTypeResponse(request.getRequestID(), model.getMatchType());
     }

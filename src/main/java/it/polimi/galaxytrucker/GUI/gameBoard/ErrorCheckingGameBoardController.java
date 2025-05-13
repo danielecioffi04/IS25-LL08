@@ -1,7 +1,9 @@
 package it.polimi.galaxytrucker.GUI.gameBoard;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.GUI.midGame.MidGameController;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.EndFixingRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.RemoveTileRequest;
@@ -53,6 +55,21 @@ public class ErrorCheckingGameBoardController extends GUIController {
 
     public void postinItialize() throws IOException {
         populateGridPaneWithTiles();
+    }
+
+    public void switchToNextScene() throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/midGame/MidGame.fxml"));
+
+        root = loader.load();
+        GUIController controller = loader.getController();
+        controller.setClient(getClient());
+        ((MidGameController) controller).postInitialize();
+
+        stage = (Stage) (myErrorGroup.getScene().getWindow());
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
     }
 
     public void populateGridPaneWithTiles() throws IOException {
@@ -147,6 +164,14 @@ public class ErrorCheckingGameBoardController extends GUIController {
 
     @Override
     public void onMessageReceived(Message message) {
-
+        if(message instanceof ErrorPhaseEndedMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToNextScene();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
     }
 }

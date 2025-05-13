@@ -7,6 +7,7 @@ import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.EndFixingRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.EndShipRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
@@ -32,6 +33,7 @@ public class TestGUILauncher extends Application {
         client2.sendRequest(new EndShipRequest(2));
 
         Thread.sleep(2000); //For test purposes
+        client2.sendRequest(new EndFixingRequest());
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/GameBoard.fxml"));
         Parent root = loader.load();

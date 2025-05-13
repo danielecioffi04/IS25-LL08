@@ -35,6 +35,7 @@ public class MainController{
         waitForShipPhase();
         assignPlayerStartingPoints();
         waitForCheckErrorsPhase();
+        waitForMidGame();
     }
 
     private void waitForPlayers() throws InterruptedException, IOException {
@@ -45,6 +46,8 @@ public class MainController{
 
     private void waitForShipPhase() throws InterruptedException, IOException {
         shipBuildingController = ShipBuildingController.getInstance(server);
+        fixErrorsController = FixErrorsController.getInstance(server);
+        System.out.println("Created FIXERRORSCONTROLLER");
         server.broadcastMessage(new LobbyReadyMessage());
         shipBuildingController.startShipPhase();
         while(!shipBuildingController.isShipPhaseEnded()){
@@ -61,13 +64,17 @@ public class MainController{
     }
 
     private void waitForCheckErrorsPhase() throws InterruptedException, IOException {
-        System.out.println("Sending message to switch scene");
         midGameController = MidGameController.getInstance(server);
         shipBuildingController.broadcastMessageLater(new ErrorPhaseStartedMessage());
-        this.fixErrorsController = FixErrorsController.getInstance(server);
         while(!fixErrorsController.isCheckErrorsEnded()){
             Thread.sleep(500);
         }
-        server.broadcastMessage(new ErrorPhaseEndedMessage());
+        fixErrorsController.broadcastMessageLater(new ErrorPhaseEndedMessage());
+    }
+
+    private void waitForMidGame() throws InterruptedException {
+        while(!midGameController.isMidGameEnded()){
+            Thread.sleep(500);
+        }
     }
 }
