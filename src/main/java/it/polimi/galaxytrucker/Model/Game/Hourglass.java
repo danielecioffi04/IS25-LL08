@@ -49,6 +49,7 @@ public class Hourglass implements Runnable{
                     server.broadcastMessage(new HourglassUpdatedMessage(remainingTime));
                 } catch (IOException e) {
                     System.out.println("hourglass stopped");
+                    return;
                 }
             }
 
@@ -56,6 +57,7 @@ public class Hourglass implements Runnable{
                 Thread.sleep(sleepTime);
             } catch (InterruptedException e) {
                 System.out.println("hourglass stopped");
+                return;
             }
             //System.out.println("Remaining time: "+ remainingTime);
         }
@@ -65,11 +67,13 @@ public class Hourglass implements Runnable{
                 server.broadcastMessage(new HourglassUpdatedMessage(remainingTime));
             } catch (IOException e) {
                 System.out.println("hourglass stopped");
+                return;
             }
             try {
                 Thread.sleep(sleepTime);
             } catch (InterruptedException e) {
                 System.out.println("hourglass stopped");
+                return;
             }
             //System.out.println("Remaining time: "+ remainingTime);
         }

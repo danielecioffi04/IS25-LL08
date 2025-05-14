@@ -1,7 +1,11 @@
 package it.polimi.galaxytrucker.GUI.midGame;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
+import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
 import javafx.geometry.Point2D;
@@ -19,6 +23,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Optional;
 
 public class MidGameController extends GUIController {
@@ -31,13 +36,12 @@ public class MidGameController extends GUIController {
 
     public void initialize() {
         myAnchorPaneInfobox.setVisible(false);
-        populateGridPaneWithImages();   // DA LEVARE
-        setupImageClickHandlers();      // HANDLER FOR MANIPULATING THE CLICK ON GRIDPANE1'S CELL
-        setupOutsideClickHandler();     // HANDLER FOR REMOVING INFOBOX WHEN CLICKED OUTSIDE THE GRIDPANE
     }
 
-    public void postInitialize(){
-
+    public void postInitialize() throws IOException {
+        populateGridPane();
+        setupImageClickHandlers();      // HANDLER FOR MANIPULATING THE CLICK ON GRIDPANE1'S CELL
+        setupOutsideClickHandler();     // HANDLER FOR REMOVING INFOBOX WHEN CLICKED OUTSIDE THE GRIDPANE
     }
 
     private void setupImageClickHandlers() {
@@ -57,15 +61,15 @@ public class MidGameController extends GUIController {
         final double OFFSET_X = 70;
         final double OFFSET_Y = 50;
 
-        Point2D imageSceneCoords = clickedImage.localToScene(0, 0);
-        Point2D imageLocalCoords = myGridPane1.sceneToLocal(imageSceneCoords);
+        // Coordinate reali tenendo conto di rotazioni
+        Bounds boundsInScene = clickedImage.localToScene(clickedImage.getBoundsInLocal());
+        Point2D parentCoords = myAnchorPaneInfobox.getParent().sceneToLocal(
+                boundsInScene.getMinX(), boundsInScene.getMinY());
 
-        myAnchorPaneInfobox.setLayoutX(imageLocalCoords.getX() + myGridPane1.getLayoutX() + OFFSET_X);
-        myAnchorPaneInfobox.setLayoutY(imageLocalCoords.getY() + myGridPane1.getLayoutY() + OFFSET_Y);
+        myAnchorPaneInfobox.setLayoutX(parentCoords.getX() + OFFSET_X);
+        myAnchorPaneInfobox.setLayoutY(parentCoords.getY() + OFFSET_Y);
 
-        // Rende visibile l'infobox
         myAnchorPaneInfobox.setVisible(true);
-
         updateInfoboxContent(row, col);
     }
 
@@ -104,25 +108,24 @@ public class MidGameController extends GUIController {
 
 
     // DA LEVARE
-    public void populateGridPaneWithImages() {
-        String[] imagePaths = {
-                "GT-new_tiles_16_for web.jpg",
-                "GT-new_tiles_16_for web2.jpg",
-                "GT-new_tiles_16_for web3.jpg"
-        };
+    public void populateGridPane() throws IOException {
+        Client client = getClient();
+        GetBoardResponse response = (GetBoardResponse) client.sendRequest(new GetBoardRequest());
+        System.out.println(response.getTiles());
 
-        for (int col = 0; col < 3; col++) {
-            Image image = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/" + imagePaths[col]));
-            ImageView imageView = new ImageView(image);
-
-            imageView.setFitWidth(95);
-            imageView.setFitHeight(95);
-            imageView.setPreserveRatio(true);
-
-            myGridPane1.add(imageView, col, 0);
+        for (int row = 5; row < 10;  row++){
+            for (int col = 4; col < 11;  col++){
+                if(response.getTiles()[row][col] != null){
+                    Image image = new Image(getClass().getResourceAsStream(response.getTiles()[row][col].getImage() + ".jpg"));
+                    ImageView imageView = new ImageView(image);
+                    imageView.setFitWidth(100);
+                    imageView.setFitHeight(100);
+                    imageView.setRotate(DegreeConverter.invert(response.getTiles()[row][col].getRotation()));
+                    myGridPane1.add(imageView,(col-4),(row-5));
+                }
+            }
         }
     }
-
 
 
 //    public void showCustomPopup() {
