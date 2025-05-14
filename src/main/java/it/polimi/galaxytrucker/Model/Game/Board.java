@@ -1059,5 +1059,36 @@ public class Board {
        }
 
     }
+
+    public void fillShip(){
+        boolean yellowAlien = false;
+        boolean purpleAlien = false;
+
+        for(Tile[] a : cells){
+            for(Tile t : a){
+                if(t instanceof Cabin){
+                    LifeSupportSystem nearLifeSupport = null;
+                    if(t.getRight_side().getTile() instanceof LifeSupportSystem) nearLifeSupport = (LifeSupportSystem) t.getRight_side().getTile();
+                    else if(t.getLeft_side().getTile() instanceof LifeSupportSystem) nearLifeSupport = (LifeSupportSystem) t.getLeft_side().getTile();
+                    else if(t.getTop_side().getTile() instanceof LifeSupportSystem) nearLifeSupport = (LifeSupportSystem) t.getTop_side().getTile();
+                    else if(t.getBottom_side().getTile() instanceof LifeSupportSystem) nearLifeSupport = (LifeSupportSystem) t.getBottom_side().getTile();
+
+                    if(nearLifeSupport == null && yellowAlien && purpleAlien) ((Cabin) t).setN_humans(2);
+                    else if(nearLifeSupport.getColor() == Color.PURPLE){
+                        purpleAlien = true;
+                        ((Cabin) t).insertPurpleAlien();
+                    }
+                    else if(nearLifeSupport.getColor() == Color.YELLOW){
+                        yellowAlien = true;
+                        ((Cabin) t).insertYellowAlien();
+                    }
+                }
+                if(t instanceof CentralCabin){
+                    ((CentralCabin) t).setN_humans(2);
+                }
+            }
+        }
+    }
+
 }
 

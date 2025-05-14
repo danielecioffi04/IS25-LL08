@@ -34,6 +34,7 @@ public class MainController{
         waitForPlayers();
         waitForShipPhase();
         assignPlayerStartingPoints();
+        fillBoards();
         waitForCheckErrorsPhase();
         waitForMidGame();
     }
@@ -60,6 +61,12 @@ public class MainController{
         Cardboard cardboard = model.getCardboard();
         for(Player p : model.getPlayers()){
             if(p.getPosition() == null) cardboard.insertInRandomPoisition(p);
+        }
+    }
+
+    private void fillBoards(){
+        for(Player p : model.getPlayers()){
+            p.getBoard().fillShip();
         }
     }
 
