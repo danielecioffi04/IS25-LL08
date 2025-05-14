@@ -50,7 +50,7 @@ public class MidGameController extends GUIController {
 
     private void handleImageClick(MouseEvent event) {
         ImageView clickedImage = (ImageView) event.getSource();
-        int col = GridPane.getColumnIndex(clickedImage);git
+        int col = GridPane.getColumnIndex(clickedImage);
         int row = GridPane.getRowIndex(clickedImage);
 
         final double OFFSET_X = 70;
