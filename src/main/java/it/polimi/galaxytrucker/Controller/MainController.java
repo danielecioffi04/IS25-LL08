@@ -48,7 +48,6 @@ public class MainController{
     private void waitForShipPhase() throws InterruptedException, IOException {
         shipBuildingController = ShipBuildingController.getInstance(server);
         fixErrorsController = FixErrorsController.getInstance(server);
-        System.out.println("Created FIXERRORSCONTROLLER");
         server.broadcastMessage(new LobbyReadyMessage());
         shipBuildingController.startShipPhase();
         while(!shipBuildingController.isShipPhaseEnded()){
