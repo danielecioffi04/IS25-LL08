@@ -18,6 +18,7 @@ import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
+import it.polimi.galaxytrucker.Utils.FileNameExtractor;
 import javafx.util.Pair;
 
 import java.io.IOException;
@@ -129,8 +130,8 @@ public class MidGameController extends Controller {
         return new SeeOtherEnginePowersResponse(request.getRequestID(), enginePowers);
     }
 
-    public Response getTileInfos(GetTileInfosRequest request){
-        Tile t = TileDeck.getInstance().getTile(request.getImage());
+    public Response getTileInfos(ClientHandler clientHandler, GetTileInfosRequest request){
+        Tile t = model.getBoard(clientHandler.getUsername()).getCells()[request.getRow()][request.getCol()];
         String title = null;
         String body = null;
 

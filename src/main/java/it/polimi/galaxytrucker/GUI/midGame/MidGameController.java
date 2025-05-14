@@ -4,27 +4,22 @@ import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetTileInfosRequest;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetTileInfosResponse;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextInputDialog;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.Optional;
 
 public class MidGameController extends GUIController {
     @FXML
@@ -55,13 +50,12 @@ public class MidGameController extends GUIController {
 
     private void handleImageClick(MouseEvent event) {
         ImageView clickedImage = (ImageView) event.getSource();
-        int col = GridPane.getColumnIndex(clickedImage);
+        int col = GridPane.getColumnIndex(clickedImage);git
         int row = GridPane.getRowIndex(clickedImage);
 
         final double OFFSET_X = 70;
         final double OFFSET_Y = 50;
 
-        // Coordinate reali tenendo conto di rotazioni
         Bounds boundsInScene = clickedImage.localToScene(clickedImage.getBoundsInLocal());
         Point2D parentCoords = myAnchorPaneInfobox.getParent().sceneToLocal(
                 boundsInScene.getMinX(), boundsInScene.getMinY());
@@ -70,15 +64,22 @@ public class MidGameController extends GUIController {
         myAnchorPaneInfobox.setLayoutY(parentCoords.getY() + OFFSET_Y);
 
         myAnchorPaneInfobox.setVisible(true);
-        updateInfoboxContent(row, col);
+        try {
+            updateInfoboxContent(row, col);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    // DA LEVARE
-    private void updateInfoboxContent(int row, int col) {
-        myLabelinfo.setText("Cella " + row + "," + col);
+
+    private void updateInfoboxContent(int row,int col) throws IOException {
+        GetTileInfosResponse getTileInfosResponse = (GetTileInfosResponse) getClient().sendRequest(new GetTileInfosRequest(row+5, col+4));
+        System.out.println(getTileInfosResponse.getTitle());
+        System.out.println(getTileInfosResponse.getBody());
+
+        if(getTileInfosResponse.getTitle() == null) myLabelinfo.setText("No infos on this tile");
+        else myLabelinfo.setText(getTileInfosResponse.getTitle()+"\n"+getTileInfosResponse.getBody());
     }
-
-
 
 
     private boolean isDescendant(Node parent, Node target) {

@@ -744,19 +744,27 @@ public class Board {
                 }
 
                 if(!checkConnectors(row, col)){
+                    System.out.println("Cause: "+ row + "-" + col);
+                    System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
 
                 ArrayList<Tile> notConnected = new ArrayList<>();
                 if(!checkLostComponent(this.cells[row][col], notConnected)){
+                    System.out.println("Cause: "+ row + "-" + col);
+                    System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
 
                 if(!isValidEngine(row, col)){
+                    System.out.println("Cause: "+ row + "-" + col);
+                    System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
 
                 if(!isValidCannon(row, col)){
+                    System.out.println("Cause: "+ row + "-" + col);
+                    System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
             }
@@ -1074,11 +1082,11 @@ public class Board {
                     else if(t.getBottom_side().getTile() instanceof LifeSupportSystem) nearLifeSupport = (LifeSupportSystem) t.getBottom_side().getTile();
 
                     if(nearLifeSupport == null && yellowAlien && purpleAlien) ((Cabin) t).setN_humans(2);
-                    else if(nearLifeSupport.getColor() == Color.PURPLE){
+                    else if(nearLifeSupport != null && nearLifeSupport.getColor() == Color.PURPLE){
                         purpleAlien = true;
                         ((Cabin) t).insertPurpleAlien();
                     }
-                    else if(nearLifeSupport.getColor() == Color.YELLOW){
+                    else if(nearLifeSupport != null && nearLifeSupport.getColor() == Color.YELLOW){
                         yellowAlien = true;
                         ((Cabin) t).insertYellowAlien();
                     }
