@@ -155,6 +155,10 @@ public class MidGameController extends GUIController {
         }
 
         setCurrentCard(drawCardResponse.getImage());
+
+
+        // AGGIUNGI TRANSIZIONE VERSO L'ALTO
+
     }
 
     public void applyEffectOnClick(ActionEvent event) throws IOException {
@@ -206,6 +210,7 @@ public class MidGameController extends GUIController {
     @Override
     public void onMessageReceived(Message message) {
         if(message instanceof NewCardDrawnMessage){
+            // LeaderResponse : PER CONTROLLARE SE SONO IL LEADER; SE SONO IL LEADER NON FARE NIENTE, ALTRIMENTI PRENDI L'IMMAGINE
             Platform.runLater(()-> setCurrentCard(((NewCardDrawnMessage) message).getImage()));
         }
         if(message instanceof LeaderUpdatedMessage){

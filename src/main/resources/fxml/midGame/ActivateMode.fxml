@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -11,7 +12,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<StackPane fx:id="rootStackPane" maxHeight="800.0" maxWidth="1280.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="713.0" prefWidth="1280.0" styleClass="root" stylesheets="@../../css/midGame/ActivateMode.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.GUI.midGame.ActivateModeController">
+<StackPane fx:id="rootStackPane" maxHeight="800.0" maxWidth="1280.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="714.0" prefWidth="1280.0" styleClass="root" stylesheets="@../../css/midGame/ActivateMode.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.GUI.midGame.ActivateModeController">
     <children>
 
         <!-- principal panel-->
@@ -79,6 +80,11 @@
                   </Label>
                </children>
             </Group>
+            <Button fx:id="myButtonEnd" alignment="CENTER" layoutX="620.0" layoutY="650.0" mnemonicParsing="false" onAction="#handleNextButton" styleClass="button-controls" stylesheets="@../../css/midGame/ActivateMode.css" text="End">
+               <font>
+                  <Font name="Impact" size="18.0" />
+               </font>
+            </Button>
             </children>
         </AnchorPane>
 
