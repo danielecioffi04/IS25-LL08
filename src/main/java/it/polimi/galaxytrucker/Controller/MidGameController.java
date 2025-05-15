@@ -6,6 +6,8 @@ import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.*;
 import it.polimi.galaxytrucker.Model.Tiles.*;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.LeaderUpdatedMessage;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.NewCardDrawnMessage;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.UpdatePositionsMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
 import it.polimi.galaxytrucker.Model.Game.Board;
@@ -89,6 +91,8 @@ public class MidGameController extends Controller {
             midGameEnded = true;
         }
 
+        broadcastMessageLater(new NewCardDrawnMessage(image));
+
         return new DrawCardResponse(request.getRequestID(), image, type);
     }
 
@@ -170,7 +174,9 @@ public class MidGameController extends Controller {
 
     public Response applyEffect(ClientHandler clientHandler, ApplyEffectRequest request){
         CardDeck cardDeck = model.getCardDeck();
-        Card card = cardDeck.getCardFromImage(request.getImage());
+        String cardName = FileNameExtractor.parseFileName(request.getImage());
+        System.out.println(cardName);
+        Card card = cardDeck.getCardFromImage(cardName);
         CardType type = card.getType();
 
         Thread t;
@@ -294,6 +300,7 @@ public class MidGameController extends Controller {
             positions.put(player.getColor(), player.getPosition());
         }
         getServer().broadcastMessage(new UpdatePositionsMessage(positions));
+        getServer().broadcastMessage(new LeaderUpdatedMessage());
     }
 
     public Response activateCannon(ClientHandler clientHandler, ActivateDoubleCannonRequest request) {

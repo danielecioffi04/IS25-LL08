@@ -46,7 +46,7 @@ public class OpenSpaceController extends CardController{
                 throw new RuntimeException(e);
             }
 
-            while (selectionPhases.get(p) == false) {}
+            while (!selectionPhases.get(p)) {}
         }
 
         EffectContext ctx = new EffectContext();

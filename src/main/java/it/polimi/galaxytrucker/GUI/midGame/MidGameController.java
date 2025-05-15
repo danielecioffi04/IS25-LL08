@@ -3,11 +3,13 @@ package it.polimi.galaxytrucker.GUI.midGame;
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetTileInfosRequest;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetTileInfosResponse;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.*;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
+import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
+import javafx.event.ActionEvent;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,8 +28,10 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.scene.layout.VBox;
 
 import java.io.IOException;
+import java.net.URL;
 import java.util.Optional;
 
 public class MidGameController extends GUIController {
@@ -37,6 +41,14 @@ public class MidGameController extends GUIController {
     private AnchorPane myAnchorPaneInfobox;
     @FXML
     private Label myLabelinfo;
+    @FXML
+    private ImageView myImageDrawnCard;
+    @FXML
+    private VBox myLeaderButtonsVBox;
+
+    private Stage stage;
+    private Scene scene;
+    private Parent root;
 
     public void initialize() {
         myAnchorPaneInfobox.setVisible(false);
@@ -46,6 +58,12 @@ public class MidGameController extends GUIController {
         populateGridPane();
         setupImageClickHandlers();      // HANDLER FOR MANIPULATING THE CLICK ON GRIDPANE1'S CELL
         setupOutsideClickHandler();     // HANDLER FOR REMOVING INFOBOX WHEN CLICKED OUTSIDE THE GRIDPANE
+        disableUnavailableButtons();    // Checks if player is leader and disables buttons
+    }
+
+    private void disableUnavailableButtons() throws IOException {
+        LeaderResponse leaderResponse = (LeaderResponse) getClient().sendRequest(new LeaderRequest());
+        if(!leaderResponse.isLeader()) myLeaderButtonsVBox.setVisible(false);
     }
 
     private void setupImageClickHandlers() {
@@ -65,7 +83,6 @@ public class MidGameController extends GUIController {
         final double OFFSET_X = 70;
         final double OFFSET_Y = 50;
 
-        // Coordinate reali tenendo conto di rotazioni
         Bounds boundsInScene = clickedImage.localToScene(clickedImage.getBoundsInLocal());
         Point2D parentCoords = myAnchorPaneInfobox.getParent().sceneToLocal(
                 boundsInScene.getMinX(), boundsInScene.getMinY());
@@ -113,14 +130,51 @@ public class MidGameController extends GUIController {
         });
     }
 
+    public void switchToActivateMode(String mode) throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/midGame/ActivateMode.fxml"));
+
+        root = loader.load();
+        GUIController controller = loader.getController();
+        controller.setClient(getClient());
+        ((ActivateModeController) controller).setMode(mode);
+        ((ActivateModeController) controller).postInitialize();
+
+        stage = (Stage) (myImageDrawnCard.getScene().getWindow());
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public void drawCardOnClick(ActionEvent event) {
+        DrawCardResponse drawCardResponse = null;
+        try {
+            drawCardResponse = (DrawCardResponse) getClient().sendRequest(new DrawCardRequest());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        setCurrentCard(drawCardResponse.getImage());
+    }
+
+    public void applyEffectOnClick(ActionEvent event) throws IOException {
+        ApplyEffectResponse applyEffectRequest = (ApplyEffectResponse) getClient().sendRequest(new ApplyEffectRequest(myImageDrawnCard.getImage().getUrl()));
+        System.out.println(applyEffectRequest.isOk());
+    }
 
 
+    public void setCurrentCard(String imageName){
+        if(imageName != null){
+            URL imageUrl = getClass().getResource("/Images/Cards/"+imageName+ ".jpg");
+            Image image = new Image(imageUrl.toExternalForm());
+            myImageDrawnCard.setImage(image);
+        }
+    }
 
 
     public void populateGridPane() throws IOException {
         Client client = getClient();
         GetBoardResponse response = (GetBoardResponse) client.sendRequest(new GetBoardRequest());
-        System.out.println(response.getTiles());
 
         for (int row = 5; row < 10;  row++){
             for (int col = 4; col < 11;  col++){
@@ -136,9 +190,7 @@ public class MidGameController extends GUIController {
         }
     }
 
-
-
-    public void openPopup(MouseEvent event) {
+    public void openPopup(ActionEvent event) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLevel2.fxml"));
             Parent popupRoot = fxmlLoader.load();
@@ -153,6 +205,44 @@ public class MidGameController extends GUIController {
 
     @Override
     public void onMessageReceived(Message message) {
-        // Implementazione esistente
+        if(message instanceof NewCardDrawnMessage){
+            Platform.runLater(()-> setCurrentCard(((NewCardDrawnMessage) message).getImage()));
+        }
+        if(message instanceof LeaderUpdatedMessage){
+            Platform.runLater(()-> {
+                try {
+                    disableUnavailableButtons();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof ChooseCannonsMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToActivateMode("Cannons");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof ChooseEngineMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToActivateMode("Engines");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof ChooseCannonsAndEnginesMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToActivateMode("CannonsEngines");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
     }
 }
