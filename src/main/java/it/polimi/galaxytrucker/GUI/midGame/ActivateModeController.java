@@ -6,9 +6,12 @@ import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
@@ -25,6 +28,36 @@ public class ActivateModeController extends GUIController {
 
     public void postInitialize() throws IOException {
         populateGridPane();
+        setImageViewHandlers();
+    }
+
+    public void setImageViewHandlers(){
+        // Aggiunge un handler di click a tutte le ImageView nella GridPane in base alla mode settata
+        for (Node node : myGridPane1.getChildren()) {
+            if (node instanceof ImageView) {
+                if(mode.equals("Cannons")){
+                    node.setOnMouseClicked(this::activateCannon);
+                }
+                else if(mode.equals("Engines")){
+                    node.setOnMouseClicked(this::activateEngine);
+                }
+                else{
+                    node.setOnMouseClicked(this::activateCannonOrEngine);
+                }
+            }
+        }
+    }
+
+    public void activateCannon(MouseEvent event){
+
+    }
+
+    public void activateEngine(MouseEvent event){
+
+    }
+
+    public void activateCannonOrEngine(MouseEvent event){
+
     }
 
     public void populateGridPane() throws IOException {
@@ -47,6 +80,6 @@ public class ActivateModeController extends GUIController {
 
     @Override
     public void onMessageReceived(Message message) {
-        
+
     }
 }

@@ -61,9 +61,23 @@ public class MidGameController extends GUIController {
         disableUnavailableButtons();    // Checks if player is leader and disables buttons
     }
 
-    private void disableUnavailableButtons() throws IOException {
-        LeaderResponse leaderResponse = (LeaderResponse) getClient().sendRequest(new LeaderRequest());
-        if(!leaderResponse.isLeader()) myLeaderButtonsVBox.setVisible(false);
+    //------SHIP DRAWING--------//
+    public void populateGridPane() throws IOException {
+        Client client = getClient();
+        GetBoardResponse response = (GetBoardResponse) client.sendRequest(new GetBoardRequest());
+
+        for (int row = 5; row < 10;  row++){
+            for (int col = 4; col < 11;  col++){
+                if(response.getTiles()[row][col] != null){
+                    Image image = new Image(getClass().getResourceAsStream(response.getTiles()[row][col].getImage() + ".jpg"));
+                    ImageView imageView = new ImageView(image);
+                    imageView.setFitWidth(100);
+                    imageView.setFitHeight(100);
+                    imageView.setRotate(DegreeConverter.invert(response.getTiles()[row][col].getRotation()));
+                    myGridPane1.add(imageView,(col-4),(row-5));
+                }
+            }
+        }
     }
 
     private void setupImageClickHandlers() {
@@ -98,7 +112,6 @@ public class MidGameController extends GUIController {
         }
     }
 
-
     private void updateInfoboxContent(int row,int col) throws IOException {
         GetTileInfosResponse getTileInfosResponse = (GetTileInfosResponse) getClient().sendRequest(new GetTileInfosRequest(row+5, col+4));
         System.out.println(getTileInfosResponse.getTitle());
@@ -107,17 +120,6 @@ public class MidGameController extends GUIController {
         if(getTileInfosResponse.getTitle() == null) myLabelinfo.setText("No infos on this tile");
         else myLabelinfo.setText(getTileInfosResponse.getTitle()+"\n"+getTileInfosResponse.getBody());
     }
-
-
-    private boolean isDescendant(Node parent, Node target) {
-        Node current = target;
-        while (current != null) {
-            if (current == parent) return true;
-            current = current.getParent();
-        }
-        return false;
-    }
-
 
     private void setupOutsideClickHandler() {
         javafx.application.Platform.runLater(() -> {
@@ -130,6 +132,24 @@ public class MidGameController extends GUIController {
         });
     }
 
+    private boolean isDescendant(Node parent, Node target) {
+        Node current = target;
+        while (current != null) {
+            if (current == parent) return true;
+            current = current.getParent();
+        }
+        return false;
+    }
+
+
+    //--------DISABLE LEADER BUTTONS----------//
+    private void disableUnavailableButtons() throws IOException {
+        LeaderResponse leaderResponse = (LeaderResponse) getClient().sendRequest(new LeaderRequest());
+        if(!leaderResponse.isLeader()) myLeaderButtonsVBox.setVisible(false);
+    }
+
+
+    //--------SCENE SWITCHING--------------//
     public void switchToActivateMode(String mode) throws IOException {
         getClient().removeMessageListener(this);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/midGame/ActivateMode.fxml"));
@@ -146,6 +166,7 @@ public class MidGameController extends GUIController {
         stage.show();
     }
 
+    //-------DRAW CARD--------//
     public void drawCardOnClick(ActionEvent event) {
         DrawCardResponse drawCardResponse = null;
         try {
@@ -157,12 +178,6 @@ public class MidGameController extends GUIController {
         setCurrentCard(drawCardResponse.getImage());
     }
 
-    public void applyEffectOnClick(ActionEvent event) throws IOException {
-        ApplyEffectResponse applyEffectRequest = (ApplyEffectResponse) getClient().sendRequest(new ApplyEffectRequest(myImageDrawnCard.getImage().getUrl()));
-        System.out.println(applyEffectRequest.isOk());
-    }
-
-
     public void setCurrentCard(String imageName){
         if(imageName != null){
             URL imageUrl = getClass().getResource("/Images/Cards/"+imageName+ ".jpg");
@@ -171,23 +186,10 @@ public class MidGameController extends GUIController {
         }
     }
 
-
-    public void populateGridPane() throws IOException {
-        Client client = getClient();
-        GetBoardResponse response = (GetBoardResponse) client.sendRequest(new GetBoardRequest());
-
-        for (int row = 5; row < 10;  row++){
-            for (int col = 4; col < 11;  col++){
-                if(response.getTiles()[row][col] != null){
-                    Image image = new Image(getClass().getResourceAsStream(response.getTiles()[row][col].getImage() + ".jpg"));
-                    ImageView imageView = new ImageView(image);
-                    imageView.setFitWidth(100);
-                    imageView.setFitHeight(100);
-                    imageView.setRotate(DegreeConverter.invert(response.getTiles()[row][col].getRotation()));
-                    myGridPane1.add(imageView,(col-4),(row-5));
-                }
-            }
-        }
+    //-------APPLY EFFECT--------//
+    public void applyEffectOnClick(ActionEvent event) throws IOException {
+        ApplyEffectResponse applyEffectRequest = (ApplyEffectResponse) getClient().sendRequest(new ApplyEffectRequest(myImageDrawnCard.getImage().getUrl()));
+        System.out.println(applyEffectRequest.isOk());
     }
 
     public void openPopup(ActionEvent event) {
