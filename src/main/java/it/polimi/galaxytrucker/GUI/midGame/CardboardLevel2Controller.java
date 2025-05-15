@@ -6,7 +6,6 @@ import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
 public class CardboardLevel2Controller {
-    @FXML
-    private Button myButtonBack;
+
 
 }

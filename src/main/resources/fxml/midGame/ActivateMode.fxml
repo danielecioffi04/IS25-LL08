@@ -72,6 +72,11 @@
                         <Image url="@../../Images/GUImidGame/astronaut_help.png" />
                      </image>
                   </ImageView>
+                  <Label alignment="TOP_LEFT" layoutX="249.0" layoutY="-1.0" prefHeight="119.0" prefWidth="194.0">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
                </children>
             </Group>
             </children>
