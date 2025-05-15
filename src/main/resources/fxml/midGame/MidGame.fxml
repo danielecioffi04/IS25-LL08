@@ -61,7 +61,7 @@
                     </children>
                 </AnchorPane>
             <ImageView fx:id="myImageDrawnCard" fitHeight="275.0" fitWidth="200.0" layoutX="45.0" layoutY="138.0" pickOnBounds="true" preserveRatio="true" />
-            <Button layoutX="1085.0" layoutY="237.0" mnemonicParsing="false" prefHeight="209.0" prefWidth="269.0" styleClass="button-map" stylesheets="@../../css/midGame/MidGame.css" />
+            <Button layoutX="1085.0" layoutY="237.0" mnemonicParsing="false" onMouseClicked="#openPopup" prefHeight="209.0" prefWidth="269.0" styleClass="button-map" stylesheets="@../../css/midGame/MidGame.css" />
             <VBox alignment="CENTER" layoutX="45.0" layoutY="413.0" prefHeight="242.0" prefWidth="200.0" spacing="35.0">
                <children>
                   <Button fx:id="myButtonDrawCard" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="60.0" prefWidth="165.0" styleClass="button-controls" stylesheets="@../../css/midGame/MidGame.css" text="Draw card" textFill="WHITE">

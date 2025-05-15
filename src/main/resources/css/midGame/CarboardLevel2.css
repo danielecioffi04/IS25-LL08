@@ -1,3 +1,17 @@
 .root{
     -fx-background-image: url('../../Images/GUIMenu/space-reverse.gif');
 }
+
+.button-controls{
+    -fx-background-radius: 10; /* Questo arrotonda gli angoli */
+    /*-fx-border-radius: 50;     /* Arrotonda anche i bordi se presenti */
+    -fx-background-color: linear-gradient(to top right, #F0C932, #DA8930); /* colore di sfondo più sfocatura */
+    -fx-effect: dropshadow(three-pass-box, rgb(74, 35, 35), 5, 0, 0, 5); /* ombra marrone */
+    -fx-text-fill: white;      /* Colore del testo */
+    -fx-cursor: hand;
+}
+
+.button-controls:hover{
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}

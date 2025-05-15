@@ -6,10 +6,13 @@ import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Bounds;
 import javafx.geometry.Point2D;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -131,9 +134,7 @@ public class MidGameController extends GUIController {
 //    public void showCustomPopup() {
 //        Stage popupStage = new Stage();
 //        popupStage.initModality(Modality.APPLICATION_MODAL); // Blocca la finestra principale
-//        popupStage.setTitle("Popup personalizzato");
 //
-//        Label label = new Label("Questo è un popup personalizzato!");
 //        Button closeButton = new Button("Chiudi");
 //        closeButton.setOnAction(e -> popupStage.close());
 //
@@ -146,6 +147,19 @@ public class MidGameController extends GUIController {
 //        popupStage.showAndWait();
 //    }
 
+
+    public void openPopup(MouseEvent event) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLevel2.fxml"));
+            Parent popupRoot = fxmlLoader.load();
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL); // Blocca la finestra principale
+            popupStage.setScene(new Scene(popupRoot));
+            popupStage.showAndWait(); // Mostra la finestra e aspetta che venga chiusa
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     @Override
     public void onMessageReceived(Message message) {
