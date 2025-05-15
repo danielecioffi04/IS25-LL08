@@ -171,9 +171,7 @@ public class MidGameController extends GUIController {
         }
     }
 
-
-
-    public void openPopup(MouseEvent event) {
+    public void openPopup(ActionEvent event) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLevel2.fxml"));
             Parent popupRoot = fxmlLoader.load();
