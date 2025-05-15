@@ -3,16 +3,9 @@ package it.polimi.galaxytrucker.GUI.midGame;
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
-import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.LeaderUpdatedMessage;
-import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.NewCardDrawnMessage;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.DrawCardRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetTileInfosRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.LeaderRequest;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.DrawCardResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetTileInfosResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.LeaderResponse;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.*;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.event.ActionEvent;
@@ -52,6 +45,10 @@ public class MidGameController extends GUIController {
     private ImageView myImageDrawnCard;
     @FXML
     private VBox myLeaderButtonsVBox;
+
+    private Stage stage;
+    private Scene scene;
+    private Parent root;
 
     public void initialize() {
         myAnchorPaneInfobox.setVisible(false);
@@ -133,6 +130,22 @@ public class MidGameController extends GUIController {
         });
     }
 
+    public void switchToActivateMode(String mode) throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/midGame/ActivateMode.fxml"));
+
+        root = loader.load();
+        GUIController controller = loader.getController();
+        controller.setClient(getClient());
+        ((ActivateModeController) controller).setMode(mode);
+        ((ActivateModeController) controller).postInitialize();
+
+        stage = (Stage) (myImageDrawnCard.getScene().getWindow());
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+
     public void drawCardOnClick(ActionEvent event) {
         DrawCardResponse drawCardResponse = null;
         try {
@@ -143,6 +156,12 @@ public class MidGameController extends GUIController {
 
         setCurrentCard(drawCardResponse.getImage());
     }
+
+    public void applyEffectOnClick(ActionEvent event) throws IOException {
+        ApplyEffectResponse applyEffectRequest = (ApplyEffectResponse) getClient().sendRequest(new ApplyEffectRequest(myImageDrawnCard.getImage().getUrl()));
+        System.out.println(applyEffectRequest.isOk());
+    }
+
 
     public void setCurrentCard(String imageName){
         if(imageName != null){
@@ -193,6 +212,33 @@ public class MidGameController extends GUIController {
             Platform.runLater(()-> {
                 try {
                     disableUnavailableButtons();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof ChooseCannonsMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToActivateMode("Cannons");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof ChooseEngineMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToActivateMode("Engines");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof ChooseCannonsAndEnginesMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToActivateMode("CannonsEngines");
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

@@ -174,7 +174,9 @@ public class MidGameController extends Controller {
 
     public Response applyEffect(ClientHandler clientHandler, ApplyEffectRequest request){
         CardDeck cardDeck = model.getCardDeck();
-        Card card = cardDeck.getCardFromImage(request.getImage());
+        String cardName = FileNameExtractor.parseFileName(request.getImage());
+        System.out.println(cardName);
+        Card card = cardDeck.getCardFromImage(cardName);
         CardType type = card.getType();
 
         Thread t;

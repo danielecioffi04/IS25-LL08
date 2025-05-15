@@ -69,7 +69,7 @@
                         <Font name="Impact" size="16.0" />
                      </font>
                   </Button>
-                  <Button fx:id="myButtonApplyEffect" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="60.0" prefWidth="165.0" styleClass="button-controls" stylesheets="@../../css/midGame/MidGame.css" text="Apply effect">
+                  <Button fx:id="myButtonApplyEffect" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#applyEffectOnClick" prefHeight="60.0" prefWidth="165.0" styleClass="button-controls" stylesheets="@../../css/midGame/MidGame.css" text="Apply effect">
                      <font>
                         <Font name="Impact" size="16.0" />
                      </font>
