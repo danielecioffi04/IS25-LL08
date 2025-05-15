@@ -4,7 +4,9 @@ import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetTileInfosRequest;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetTileInfosResponse;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -16,7 +18,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextInputDialog;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -73,15 +74,22 @@ public class MidGameController extends GUIController {
         myAnchorPaneInfobox.setLayoutY(parentCoords.getY() + OFFSET_Y);
 
         myAnchorPaneInfobox.setVisible(true);
-        updateInfoboxContent(row, col);
+        try {
+            updateInfoboxContent(row, col);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    // DA LEVARE
-    private void updateInfoboxContent(int row, int col) {
-        myLabelinfo.setText("Cella " + row + "," + col);
+
+    private void updateInfoboxContent(int row,int col) throws IOException {
+        GetTileInfosResponse getTileInfosResponse = (GetTileInfosResponse) getClient().sendRequest(new GetTileInfosRequest(row+5, col+4));
+        System.out.println(getTileInfosResponse.getTitle());
+        System.out.println(getTileInfosResponse.getBody());
+
+        if(getTileInfosResponse.getTitle() == null) myLabelinfo.setText("No infos on this tile");
+        else myLabelinfo.setText(getTileInfosResponse.getTitle()+"\n"+getTileInfosResponse.getBody());
     }
-
-
 
 
     private boolean isDescendant(Node parent, Node target) {
@@ -134,7 +142,9 @@ public class MidGameController extends GUIController {
 //    public void showCustomPopup() {
 //        Stage popupStage = new Stage();
 //        popupStage.initModality(Modality.APPLICATION_MODAL); // Blocca la finestra principale
+//        popupStage.setTitle("Popup personalizzato");
 //
+//        Label label = new Label("Questo è un popup personalizzato!");
 //        Button closeButton = new Button("Chiudi");
 //        closeButton.setOnAction(e -> popupStage.close());
 //

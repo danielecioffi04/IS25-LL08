@@ -6,6 +6,7 @@ import it.polimi.galaxytrucker.Model.Game.Exceptions.EmptyCellException;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.ReserveComponentsAlreadyFull;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
+import it.polimi.galaxytrucker.Model.Tiles.Cabin;
 import it.polimi.galaxytrucker.Model.Tiles.CentralCabin;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.EndFixingRequest;
@@ -59,7 +60,7 @@ public class FixErrorsController extends Controller {
         /**
          * if targetTile is a CentralCabin return false
          */
-        if(targetTile instanceof CentralCabin && target.getColor() != Color.WHITE) return new RemoveTileResponse(request.getRequestID(), false);
+        if(targetTile instanceof CentralCabin && !(targetTile instanceof Cabin) && target.getColor() != Color.WHITE) return new RemoveTileResponse(request.getRequestID(), false);
 
         try{
             board.removeTile(request.getRow(), request.getCol());

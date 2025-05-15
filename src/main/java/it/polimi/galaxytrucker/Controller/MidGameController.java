@@ -5,6 +5,7 @@ import it.polimi.galaxytrucker.Model.Cards.*;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.*;
+import it.polimi.galaxytrucker.Model.Tiles.*;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.UpdatePositionsMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
 import it.polimi.galaxytrucker.Model.Game.Board;
@@ -17,6 +18,7 @@ import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
+import it.polimi.galaxytrucker.Utils.FileNameExtractor;
 import javafx.util.Pair;
 
 import java.io.IOException;
@@ -126,6 +128,35 @@ public class MidGameController extends Controller {
         }
 
         return new SeeOtherEnginePowersResponse(request.getRequestID(), enginePowers);
+    }
+
+    public Response getTileInfos(ClientHandler clientHandler, GetTileInfosRequest request){
+        Tile t = model.getBoard(clientHandler.getUsername()).getCells()[request.getRow()][request.getCol()];
+        String title = null;
+        String body = null;
+
+        if(t instanceof CentralCabin){
+            title = "Central Cabin";
+            body = "Astronauts: "+((CentralCabin) t).getN_humans();
+        }
+        if(t instanceof Cabin){
+            title = "Cabin";
+            body = "Astronauts: "+((Cabin) t).getN_humans()+"\nYellowAlien: "+((Cabin) t).isYellowAlien()+"\nPurpleAlien: "+((Cabin) t).isPurpleAlien();
+        }
+        if(t instanceof BatteryComponent){
+            title = "Battery Component";
+            body = "Batteries: "+((BatteryComponent) t).getN_batteries();
+        }
+        if(t instanceof CargoHold){
+            title = "Cargo Hold";
+            body = "Green boxes: "+((CargoHold) t).getGoods().get(Color.GREEN) + "\nYellow boxes: "+((CargoHold) t).getGoods().get(Color.YELLOW)+"\nBlue boxes: "+((CargoHold) t).getGoods().get(Color.BLUE);
+        }
+        if(t instanceof SpecialCargoHold){
+            title = "Special Cargo Hold";
+            body = "Red boxes: " + ((SpecialCargoHold) t).getGoods().get(Color.RED) + "\nGreen boxes: "+((SpecialCargoHold) t).getGoods().get(Color.GREEN);
+        }
+
+        return new GetTileInfosResponse(request.getRequestID(), title, body);
     }
 
     public Response isLeader(ClientHandler clientHandler, LeaderRequest request){
