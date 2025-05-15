@@ -4,9 +4,13 @@ import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.ActivateDoubleCannonRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.ActivateDoubleEngineRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.EndSelectionPhaseRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.ActivateDoubleCannonResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.ActivateDoubleEngineResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.EndSelectionPhaseResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
@@ -59,16 +63,60 @@ public class ActivateModeController extends GUIController {
         }
     }
 
-    public void activateCannon(MouseEvent event){
+    public void activateCannon(MouseEvent event) {
+        ImageView target = (ImageView) event.getSource();
+        int row = GridPane.getRowIndex(target);
+        int col = GridPane.getColumnIndex(target);
+        ActivateDoubleCannonResponse activateDoubleCannonResponse = null;
+        try {
+            activateDoubleCannonResponse = (ActivateDoubleCannonResponse) getClient().sendRequest(new ActivateDoubleCannonRequest(row+5, col+4));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        if(activateDoubleCannonResponse.isOk()) target.setDisable(true);
+    }
+
+    public void activateEngine(MouseEvent event) {
+        ImageView target = (ImageView) event.getSource();
+        int row = GridPane.getRowIndex(target);
+        int col = GridPane.getColumnIndex(target);
+        ActivateDoubleEngineResponse activateDoubleEngineResponse = null;
+        try {
+            activateDoubleEngineResponse = (ActivateDoubleEngineResponse) getClient().sendRequest(new ActivateDoubleEngineRequest(row+5, col+4));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        if(activateDoubleEngineResponse.isOk()){
+            target.setDisable(true);
+            target.setOpacity(0.5);
+        }
 
     }
 
-    public void activateEngine(MouseEvent event){
+    public void activateCannonOrEngine(MouseEvent event) {
+        ImageView target = (ImageView) event.getSource();
+        int row = GridPane.getRowIndex(target);
+        int col = GridPane.getColumnIndex(target);
+        ActivateDoubleEngineResponse activateDoubleEngineResponse = null;
+        try {
+            activateDoubleEngineResponse = (ActivateDoubleEngineResponse) getClient().sendRequest(new ActivateDoubleEngineRequest(row+5, col+4));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
-    }
+        if(activateDoubleEngineResponse.isOk()) target.setDisable(true);
+        else{
+            ActivateDoubleCannonResponse activateDoubleCannonResponse = null;
+            try {
+                activateDoubleCannonResponse = (ActivateDoubleCannonResponse) getClient().sendRequest(new ActivateDoubleCannonRequest(row+5, col+4));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
 
-    public void activateCannonOrEngine(MouseEvent event){
-
+            if(activateDoubleCannonResponse.isOk()) target.setDisable(true);
+        }
     }
 
     public void populateGridPane() throws IOException {
@@ -99,6 +147,7 @@ public class ActivateModeController extends GUIController {
             root = loader.load();
             GUIController controller = loader.getController();
             controller.setClient(getClient());
+            ((MidGameController) controller).postInitialize();
 
             stage = (Stage) (myGridPane1.getScene().getWindow());
             scene = new Scene(root);

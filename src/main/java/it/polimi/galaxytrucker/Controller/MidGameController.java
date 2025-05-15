@@ -323,6 +323,7 @@ public class MidGameController extends Controller {
             board.activateEngine(request.getRow(), request.getCol());
         }
         catch(Exception e){
+            System.err.println(e);
             return new ActivateDoubleEngineResponse(request.getRequestID(), false, e.getMessage());
         }
 
@@ -353,5 +354,13 @@ public class MidGameController extends Controller {
         cardControllerRegistry.getCurrentCardController().setPlanetChoice(target, request.getChoice());
 
         return new ChoosePlanetResponse(request.getRequestID(), true);
+    }
+
+    public Response getCurrentCard(GetCurrentCardRequest request) {
+        CardDeck cardDeck = model.getCardDeck();
+        Card card = cardDeck.getCurrentCard();
+
+        if(card != null) return new GetCurrentCardResponse(request.getRequestID(), card.getImage());
+        else return new GetCurrentCardResponse(request.getRequestID(), null);
     }
 }

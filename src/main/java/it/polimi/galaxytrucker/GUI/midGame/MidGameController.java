@@ -59,6 +59,7 @@ public class MidGameController extends GUIController {
         setupImageClickHandlers();      // HANDLER FOR MANIPULATING THE CLICK ON GRIDPANE1'S CELL
         setupOutsideClickHandler();     // HANDLER FOR REMOVING INFOBOX WHEN CLICKED OUTSIDE THE GRIDPANE
         disableUnavailableButtons();    // Checks if player is leader and disables buttons
+        retrieveCurrentCard();
     }
 
     //------SHIP DRAWING--------//
@@ -188,6 +189,13 @@ public class MidGameController extends GUIController {
             Image image = new Image(imageUrl.toExternalForm());
             myImageDrawnCard.setImage(image);
         }
+    }
+
+    //-----RETRIEVE CURRENT CARD-----//
+    public void retrieveCurrentCard() throws IOException {
+        GetCurrentCardResponse getCurrentCardResponse = (GetCurrentCardResponse) getClient().sendRequest(new GetCurrentCardRequest());
+
+        if(getCurrentCardResponse.getImage() != null) setCurrentCard(getCurrentCardResponse.getImage());
     }
 
     //-------APPLY EFFECT--------//

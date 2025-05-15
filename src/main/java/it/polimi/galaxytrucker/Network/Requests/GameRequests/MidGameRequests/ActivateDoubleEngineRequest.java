@@ -10,11 +10,10 @@ public class ActivateDoubleEngineRequest extends Request {
     private int col;
     private String image;
 
-    public ActivateDoubleEngineRequest(int row, int col, String image) {
+    public ActivateDoubleEngineRequest(int row, int col) {
         super();
         this.row = row;
         this.col = col;
-        this.image = image;
     }
 
     public int getRow() {
