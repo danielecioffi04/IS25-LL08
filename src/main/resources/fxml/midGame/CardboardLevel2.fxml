@@ -16,6 +16,32 @@
             </Lighting>
          </effect>
       </ImageView>
-      <AnchorPane prefHeight="552.0" prefWidth="752.0" />
+      <AnchorPane prefHeight="552.0" prefWidth="752.0">
+         <children>
+            <ImageView fx:id="myImage_1" fitHeight="74.0" fitWidth="73.0" layoutX="459.0" layoutY="109.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_2" fitHeight="74.0" fitWidth="73.0" layoutX="516.0" layoutY="127.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_3" fitHeight="74.0" fitWidth="73.0" layoutX="560.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_4" fitHeight="74.0" fitWidth="73.0" layoutX="589.0" layoutY="213.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_5" fitHeight="74.0" fitWidth="73.0" layoutX="589.0" layoutY="276.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_6" fitHeight="74.0" fitWidth="73.0" layoutX="553.0" layoutY="321.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_7" fitHeight="74.0" fitWidth="73.0" layoutX="503.0" layoutY="345.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_8" fitHeight="74.0" fitWidth="73.0" layoutX="458.0" layoutY="363.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_9" fitHeight="74.0" fitWidth="73.0" layoutX="411.0" layoutY="377.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_21" fitHeight="74.0" fitWidth="73.0" layoutX="258.0" layoutY="101.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_20" fitHeight="74.0" fitWidth="73.0" layoutX="212.0" layoutY="109.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_19" fitHeight="74.0" fitWidth="73.0" layoutX="176.0" layoutY="138.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_18" fitHeight="74.0" fitWidth="73.0" layoutX="123.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_17" fitHeight="74.0" fitWidth="73.0" layoutX="86.0" layoutY="201.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_16" fitHeight="74.0" fitWidth="73.0" layoutX="86.0" layoutY="262.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_14" fitHeight="74.0" fitWidth="73.0" layoutX="159.0" layoutY="345.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_12" fitHeight="74.0" fitWidth="73.0" layoutX="258.0" layoutY="377.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_13" fitHeight="74.0" fitWidth="73.0" layoutX="212.0" layoutY="363.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_10" fitHeight="74.0" fitWidth="73.0" layoutX="359.0" layoutY="383.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_11" fitHeight="74.0" fitWidth="73.0" layoutX="309.0" layoutY="382.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_15" fitHeight="74.0" fitWidth="73.0" layoutX="105.0" layoutY="313.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_22" fitHeight="74.0" fitWidth="73.0" layoutX="309.0" layoutY="101.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_23" fitHeight="74.0" fitWidth="73.0" layoutX="366.0" layoutY="101.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImage_24" fitHeight="74.0" fitWidth="73.0" layoutX="411.0" layoutY="101.0" pickOnBounds="true" preserveRatio="true" />
+         </children></AnchorPane>
    </children>
 </AnchorPane>
