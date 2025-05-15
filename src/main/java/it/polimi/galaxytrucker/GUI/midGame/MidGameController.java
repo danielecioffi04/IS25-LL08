@@ -117,8 +117,6 @@ public class MidGameController extends GUIController {
 
 
 
-
-    // DA LEVARE
     public void populateGridPane() throws IOException {
         Client client = getClient();
         GetBoardResponse response = (GetBoardResponse) client.sendRequest(new GetBoardRequest());
@@ -138,24 +136,6 @@ public class MidGameController extends GUIController {
         }
     }
 
-
-//    public void showCustomPopup() {
-//        Stage popupStage = new Stage();
-//        popupStage.initModality(Modality.APPLICATION_MODAL); // Blocca la finestra principale
-//        popupStage.setTitle("Popup personalizzato");
-//
-//        Label label = new Label("Questo è un popup personalizzato!");
-//        Button closeButton = new Button("Chiudi");
-//        closeButton.setOnAction(e -> popupStage.close());
-//
-//        VBox layout = new VBox(10);
-//        layout.getChildren().addAll(label, closeButton);
-//        layout.setStyle("-fx-padding: 20; -fx-alignment: center;");
-//
-//        Scene scene = new Scene(layout, 250, 150);
-//        popupStage.setScene(scene);
-//        popupStage.showAndWait();
-//    }
 
 
     public void openPopup(MouseEvent event) {

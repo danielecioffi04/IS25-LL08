@@ -9,8 +9,4 @@ public class CardboardLevel2Controller {
     @FXML
     private Button myButtonBack;
 
-    public void closePopup(ActionEvent event) {
-        Stage stage = (Stage) myButtonBack.getScene().getWindow();
-        stage.close();
-    }
 }
