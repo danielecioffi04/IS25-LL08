@@ -3,11 +3,20 @@ package it.polimi.galaxytrucker.GUI.midGame;
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.LeaderUpdatedMessage;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.NewCardDrawnMessage;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.DrawCardRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetTileInfosRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.LeaderRequest;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.DrawCardResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetTileInfosResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.LeaderResponse;
+import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Bounds;
 import javafx.geometry.Point2D;
@@ -18,8 +27,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 
 import java.io.IOException;
+import java.net.URL;
 
 public class MidGameController extends GUIController {
     @FXML
@@ -28,6 +39,10 @@ public class MidGameController extends GUIController {
     private AnchorPane myAnchorPaneInfobox;
     @FXML
     private Label myLabelinfo;
+    @FXML
+    private ImageView myImageDrawnCard;
+    @FXML
+    private VBox myLeaderButtonsVBox;
 
     public void initialize() {
         myAnchorPaneInfobox.setVisible(false);
@@ -37,6 +52,12 @@ public class MidGameController extends GUIController {
         populateGridPane();
         setupImageClickHandlers();      // HANDLER FOR MANIPULATING THE CLICK ON GRIDPANE1'S CELL
         setupOutsideClickHandler();     // HANDLER FOR REMOVING INFOBOX WHEN CLICKED OUTSIDE THE GRIDPANE
+        disableUnavailableButtons();    // Checks if player is leader and disables buttons
+    }
+
+    private void disableUnavailableButtons() throws IOException {
+        LeaderResponse leaderResponse = (LeaderResponse) getClient().sendRequest(new LeaderRequest());
+        if(!leaderResponse.isLeader()) myLeaderButtonsVBox.setVisible(false);
     }
 
     private void setupImageClickHandlers() {
@@ -103,16 +124,29 @@ public class MidGameController extends GUIController {
         });
     }
 
+    public void drawCardOnClick(ActionEvent event) {
+        DrawCardResponse drawCardResponse = null;
+        try {
+            drawCardResponse = (DrawCardResponse) getClient().sendRequest(new DrawCardRequest());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        setCurrentCard(drawCardResponse.getImage());
+    }
+
+    public void setCurrentCard(String imageName){
+        if(imageName != null){
+            URL imageUrl = getClass().getResource("/Images/Cards/"+imageName+ ".jpg");
+            Image image = new Image(imageUrl.toExternalForm());
+            myImageDrawnCard.setImage(image);
+        }
+    }
 
 
-
-
-
-    // DA LEVARE
     public void populateGridPane() throws IOException {
         Client client = getClient();
         GetBoardResponse response = (GetBoardResponse) client.sendRequest(new GetBoardRequest());
-        System.out.println(response.getTiles());
 
         for (int row = 5; row < 10;  row++){
             for (int col = 4; col < 11;  col++){
@@ -150,6 +184,17 @@ public class MidGameController extends GUIController {
 
     @Override
     public void onMessageReceived(Message message) {
-        // Implementazione esistente
+        if(message instanceof NewCardDrawnMessage){
+            Platform.runLater(()-> setCurrentCard(((NewCardDrawnMessage) message).getImage()));
+        }
+        if(message instanceof LeaderUpdatedMessage){
+            Platform.runLater(()-> {
+                try {
+                    disableUnavailableButtons();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
     }
 }

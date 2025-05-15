@@ -7,7 +7,7 @@ import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
 public class DrawCardRequest extends Request {
-    public DrawCardRequest(Card card) {
+    public DrawCardRequest() {
         super();
     }
 
