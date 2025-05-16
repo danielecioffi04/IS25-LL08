@@ -49,11 +49,12 @@ GalaxyTrucker/
 
 ## Features
 
-| Feature            | Status |
-|--------------------|--------|
-| __Complete rules__ | ✅      |
-| __CLI__            | 🕟      |
-| __GUI__            | 🕟      |
+| Feature                | Status |
+|------------------------|--------|
+| __Complete rules__     | ✅      |
+| __Test Flight rules__  | ✅      |
+| __CLI__                | 🕟      |
+| __GUI__                | 🕟      |
 
 ## Usage
 
