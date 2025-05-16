@@ -76,6 +76,7 @@ public class Client implements NetworkIO {
      * Sends request to Server and waits for the response
      * @param request request to be sent
      * @return response
+     *
      */
     public Response sendRequest(Request request) throws IOException {
         CompletableFuture<Response> future = new CompletableFuture<>();
