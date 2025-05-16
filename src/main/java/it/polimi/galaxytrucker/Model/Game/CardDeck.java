@@ -167,6 +167,7 @@ public class CardDeck {
         Card result = travelDeck.get(randomIndex);
 
         travelDeck.remove(result);
+        allCards.add(result);
 
         currentCard = result;
         return result;
