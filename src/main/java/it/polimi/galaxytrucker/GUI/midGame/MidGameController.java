@@ -264,6 +264,7 @@ public class MidGameController extends GUIController {
 
             // get popup controller in order to get acces to the buttons
             PopupAcceptRewardController controller = fxmlLoader.getController();
+            controller.setClient(getClient());
             controller.setStage(popupStage); // Pass the stage to controller
 
             popupStage.showAndWait();

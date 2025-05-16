@@ -5,12 +5,19 @@ import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.AcceptRewardRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetCurrentCardRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.AcceptRewardResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetCurrentCardResponse;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URI;
+import java.nio.file.Paths;
 
 public class PopupAcceptRewardController extends GUIController{
     @FXML
@@ -24,17 +31,20 @@ public class PopupAcceptRewardController extends GUIController{
         this.stage = stage;
     }
 
-    public void getResponse(ActionEvent event){
+    public void getResponse(ActionEvent event) throws IOException {
         Client client = getClient();
+        GetCurrentCardResponse response_currentCard = (GetCurrentCardResponse) client.sendRequest(new GetCurrentCardRequest());
+        String imageName = response_currentCard.getImage();
 
-        if(myButtonYes.isPressed()){
-            AcceptRewardResponse response = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest());
-
-
-        }else{
-
+        if (myButtonYes.isPressed()) {
+            AcceptRewardResponse responseYes = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest((imageName+".jpg"), true));
+            stage.close();
+        } else if (myButtonNo.isPressed()) {
+            AcceptRewardResponse responseNo = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest((imageName+".jpg"), false));
+            stage.close();
         }
     }
+
 
     @Override
     public void onMessageReceived(Message message) {
