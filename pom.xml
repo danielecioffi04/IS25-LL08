@@ -13,6 +13,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 <junit.version>5.10.2</junit.version>  </properties>
 
+
   <dependencies>
     <dependency>
       <groupId>org.openjfx</groupId>
@@ -65,6 +66,8 @@
         <version>0.0.8</version>
         <executions>
           <execution>
+            <!-- mvn clean compile - mvn javafx:run -->
+            <!-- mvn exec:java -Dexec.mainClass="it.polimi.galaxytrucker.CLILauncher" -->
             <!-- Default configuration for running with: mvn clean javafx:run -->
             <id>default-cli</id>
             <configuration>

@@ -6,6 +6,7 @@ module it.polimi.galaxytrucker {
     requires org.json;
     requires java.smartcardio;
     requires java.sql;
+    requires com.sun.jna;
 
     // FXML needs reflection access
     opens it.polimi.galaxytrucker to javafx.fxml;
