@@ -53,6 +53,7 @@ GalaxyTrucker/
 |------------------------|--------|
 | __Complete rules__     | ✅      |
 | __Test Flight rules__  | ✅      |
+| __Network__            | ✅      |
 | __CLI__                | 🕟      |
 | __GUI__                | 🕟      |
 
@@ -62,6 +63,7 @@ To independently create an application jar, execute the following command in the
 
 ```
 mvn clean package
+mvn javafx:run
 ```
 
 
