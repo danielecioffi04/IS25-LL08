@@ -182,11 +182,11 @@ public class MidGameController extends Controller {
         Thread t;
 
         switch(type){
-            case CardType.STARDUST:
+            case CardType.STARDUST: //DONE
                 cardControllerRegistry.setCurrentCardController(new StardustController(getServer(), (Stardust) card));
                 break;
 
-            case CardType.EPIDEMIC:
+            case CardType.EPIDEMIC: //DONE
                 cardControllerRegistry.setCurrentCardController(new EpidemicController(getServer(), (Epidemic) card));
                 break;
 
@@ -206,7 +206,7 @@ public class MidGameController extends Controller {
                 cardControllerRegistry.setCurrentCardController(new MeteorSwarmController(getServer(), (MeteorSwarm) card));
                 break;
 
-            case CardType.OPEN_SPACE:
+            case CardType.OPEN_SPACE: //DONE
                 cardControllerRegistry.setCurrentCardController(new OpenSpaceController(getServer(), (OpenSpace) card));
                 break;
 

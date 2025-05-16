@@ -1,11 +1,14 @@
 package it.polimi.galaxytrucker.GUI.midGame;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.*;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.GetMatchTypeRequest;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.GetMatchTypeResponse;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.event.ActionEvent;
@@ -23,9 +26,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
@@ -45,6 +46,12 @@ public class MidGameController extends GUIController {
     private ImageView myImageDrawnCard;
     @FXML
     private VBox myLeaderButtonsVBox;
+    @FXML
+    private ImageView myImageDashBoard;
+    @FXML
+    private ImageView myImageCardboard;
+
+    private MatchType matchType;
 
     private Stage stage;
     private Scene scene;
@@ -55,11 +62,31 @@ public class MidGameController extends GUIController {
     }
 
     public void postInitialize() throws IOException {
+        setBoardImageAndCardboardView();
         populateGridPane();
         setupImageClickHandlers();      // HANDLER FOR MANIPULATING THE CLICK ON GRIDPANE1'S CELL
         setupOutsideClickHandler();     // HANDLER FOR REMOVING INFOBOX WHEN CLICKED OUTSIDE THE GRIDPANE
         disableUnavailableButtons();    // Checks if player is leader and disables buttons
         retrieveCurrentCard();
+    }
+
+    public void setBoardImageAndCardboardView() {
+        GetMatchTypeResponse getMatchTypeResponse = null;
+        try {
+            getMatchTypeResponse = (GetMatchTypeResponse) getClient().sendRequest(new GetMatchTypeRequest());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        if(getMatchTypeResponse.getMatchType() == MatchType.LEARNING){
+            matchType = MatchType.LEARNING;
+            Image image = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1.jpg"));
+            myImageDashBoard.setImage(image);
+
+            Image image2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/cardboard-3.png"));
+            myImageCardboard.setImage(image2);
+        }
+        else matchType = MatchType.LEVEL_TWO;
     }
 
     //------SHIP DRAWING--------//
@@ -204,9 +231,12 @@ public class MidGameController extends GUIController {
         System.out.println(applyEffectRequest.isOk());
     }
 
-    public void openPopup(ActionEvent event) {
+    public void openPopup(MouseEvent event) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLevel2.fxml"));
+            FXMLLoader fxmlLoader = null;
+
+            if(matchType == MatchType.LEARNING) fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLearning.fxml"));
+            else fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLearning.fxml"));
             Parent popupRoot = fxmlLoader.load();
             Stage popupStage = new Stage();
             popupStage.initModality(Modality.APPLICATION_MODAL); // Blocca la finestra principale
