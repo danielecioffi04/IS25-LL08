@@ -10,12 +10,15 @@ import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameReque
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
+import it.polimi.galaxytrucker.CLI.ASCII_ART.*;
 
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.util.InputMismatchException;
 
 public class MainMenuController extends CLIController{
+    AsciiArtCentering asciiArtCentering = new AsciiArtCentering();
+    ASCIIStrings asciiStrings = new ASCIIStrings();
 
     public MainMenuController(Client client) {
         super(client);
@@ -25,6 +28,7 @@ public class MainMenuController extends CLIController{
     public void drawInterface() throws InterruptedException, IOException {
         //Pulisci terminale
         clearConsole();
+        asciiArtCentering.drawAscii(asciiStrings.getJoiningGame());
         boolean ok = false;
         while(!ok) {
             System.out.println("Select an option");
@@ -78,7 +82,11 @@ public class MainMenuController extends CLIController{
         System.out.print(">> ");
         String username = getScanner().nextLine();
 
+        clearConsole();
+
         String color = selectColor();
+
+        clearConsole();
 
         LobbyInfo lobbyInfo = new LobbyInfo(players, flightType, username, color);
 
