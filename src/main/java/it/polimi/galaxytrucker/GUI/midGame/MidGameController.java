@@ -5,12 +5,15 @@ import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.*;
+import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.GetMatchTypeRequest;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.GetMatchTypeResponse;
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
+import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -30,6 +33,7 @@ import javafx.scene.layout.*;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.net.URL;
@@ -203,11 +207,23 @@ public class MidGameController extends GUIController {
             throw new RuntimeException(e);
         }
 
+        myImageDrawnCard.setTranslateX(0);
+        myImageDrawnCard.setTranslateY(0);
+
+        animationMoves(myImageDrawnCard);
         setCurrentCard(drawCardResponse.getImage());
 
+    }
 
-        // AGGIUNGI TRANSIZIONE VERSO L'ALTO
-
+    void animationMoves (Node image) {
+        TranslateTransition translate = new TranslateTransition();
+        translate.setNode(image);
+        translate.setDuration(Duration.millis(1500 ));
+        translate.setCycleCount(1);
+        translate.setByX(280);
+        translate.setByY(0);
+        translate.setAutoReverse(false);
+        translate.play();
     }
 
     public void setCurrentCard(String imageName){
@@ -277,8 +293,23 @@ public class MidGameController extends GUIController {
     @Override
     public void onMessageReceived(Message message) {
         if(message instanceof NewCardDrawnMessage){
-            // LeaderResponse : PER CONTROLLARE SE SONO IL LEADER; SE SONO IL LEADER NON FARE NIENTE, ALTRIMENTI PRENDI L'IMMAGINE
-            Platform.runLater(()-> setCurrentCard(((NewCardDrawnMessage) message).getImage()));
+            // control on the leader: if you are the leader you don't need to update the mission card image, otherwise update the image
+            Client client = getClient();
+            try {
+                LeaderResponse response_leader = (LeaderResponse) client.sendRequest(new LeaderRequest());
+                if(!(response_leader.isLeader())){
+                    Platform.runLater(()-> {
+                        myImageDrawnCard.setTranslateX(0);
+                        myImageDrawnCard.setTranslateY(0);
+
+                        animationMoves(myImageDrawnCard);
+                        setCurrentCard(((NewCardDrawnMessage) message).getImage());
+                    });
+
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
         if(message instanceof LeaderUpdatedMessage){
             Platform.runLater(()-> {
