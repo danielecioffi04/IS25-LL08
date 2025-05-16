@@ -1,7 +1,10 @@
 package it.polimi.galaxytrucker.Controller;
 
 import it.polimi.galaxytrucker.Model.Game.Player;
+import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Server.Server;
+
+import java.io.IOException;
 
 
 /**
@@ -18,5 +21,21 @@ public abstract class Controller {
 
     public Server getServer() {
         return server;
+    }
+
+    public void broadcastMessageLater(Message message){
+        Thread t = new Thread(()->{
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            try {
+                getServer().broadcastMessage(message);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        t.start();
     }
 }

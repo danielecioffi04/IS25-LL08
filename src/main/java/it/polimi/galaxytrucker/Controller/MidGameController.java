@@ -5,6 +5,9 @@ import it.polimi.galaxytrucker.Model.Cards.*;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Game.*;
+import it.polimi.galaxytrucker.Model.Tiles.*;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.LeaderUpdatedMessage;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.NewCardDrawnMessage;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.UpdatePositionsMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
 import it.polimi.galaxytrucker.Model.Game.Board;
@@ -17,6 +20,7 @@ import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.
 import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
+import it.polimi.galaxytrucker.Utils.FileNameExtractor;
 import javafx.util.Pair;
 
 import java.io.IOException;
@@ -87,6 +91,8 @@ public class MidGameController extends Controller {
             midGameEnded = true;
         }
 
+        broadcastMessageLater(new NewCardDrawnMessage(image));
+
         return new DrawCardResponse(request.getRequestID(), image, type);
     }
 
@@ -128,6 +134,35 @@ public class MidGameController extends Controller {
         return new SeeOtherEnginePowersResponse(request.getRequestID(), enginePowers);
     }
 
+    public Response getTileInfos(ClientHandler clientHandler, GetTileInfosRequest request){
+        Tile t = model.getBoard(clientHandler.getUsername()).getCells()[request.getRow()][request.getCol()];
+        String title = null;
+        String body = null;
+
+        if(t instanceof CentralCabin){
+            title = "Central Cabin";
+            body = "Astronauts: "+((CentralCabin) t).getN_humans();
+        }
+        if(t instanceof Cabin){
+            title = "Cabin";
+            body = "Astronauts: "+((Cabin) t).getN_humans()+"\nYellowAlien: "+((Cabin) t).isYellowAlien()+"\nPurpleAlien: "+((Cabin) t).isPurpleAlien();
+        }
+        if(t instanceof BatteryComponent){
+            title = "Battery Component";
+            body = "Batteries: "+((BatteryComponent) t).getN_batteries();
+        }
+        if(t instanceof CargoHold){
+            title = "Cargo Hold";
+            body = "Green boxes: "+((CargoHold) t).getGoods().get(Color.GREEN) + "\nYellow boxes: "+((CargoHold) t).getGoods().get(Color.YELLOW)+"\nBlue boxes: "+((CargoHold) t).getGoods().get(Color.BLUE);
+        }
+        if(t instanceof SpecialCargoHold){
+            title = "Special Cargo Hold";
+            body = "Red boxes: " + ((SpecialCargoHold) t).getGoods().get(Color.RED) + "\nGreen boxes: "+((SpecialCargoHold) t).getGoods().get(Color.GREEN);
+        }
+
+        return new GetTileInfosResponse(request.getRequestID(), title, body);
+    }
+
     public Response isLeader(ClientHandler clientHandler, LeaderRequest request){
         Cardboard cardboard = model.getCardboard();
 
@@ -139,17 +174,19 @@ public class MidGameController extends Controller {
 
     public Response applyEffect(ClientHandler clientHandler, ApplyEffectRequest request){
         CardDeck cardDeck = model.getCardDeck();
-        Card card = cardDeck.getCardFromImage(request.getImage());
+        String cardName = FileNameExtractor.parseFileName(request.getImage());
+        System.out.println(cardName);
+        Card card = cardDeck.getCardFromImage(cardName);
         CardType type = card.getType();
 
         Thread t;
 
         switch(type){
-            case CardType.STARDUST:
+            case CardType.STARDUST: //DONE
                 cardControllerRegistry.setCurrentCardController(new StardustController(getServer(), (Stardust) card));
                 break;
 
-            case CardType.EPIDEMIC:
+            case CardType.EPIDEMIC: //DONE
                 cardControllerRegistry.setCurrentCardController(new EpidemicController(getServer(), (Epidemic) card));
                 break;
 
@@ -162,13 +199,14 @@ public class MidGameController extends Controller {
                 break;
 
             case CardType.COMBAT_ZONE:
+                cardControllerRegistry.setCurrentCardController(new CombatZoneController(getServer(), (CombatZone) card));
                 break;
 
             case CardType.METEOR_SWARM:
                 cardControllerRegistry.setCurrentCardController(new MeteorSwarmController(getServer(), (MeteorSwarm) card));
                 break;
 
-            case CardType.OPEN_SPACE:
+            case CardType.OPEN_SPACE: //DONE
                 cardControllerRegistry.setCurrentCardController(new OpenSpaceController(getServer(), (OpenSpace) card));
                 break;
 
@@ -177,6 +215,7 @@ public class MidGameController extends Controller {
                 break;
 
             case CardType.PLANET:
+                cardControllerRegistry.setCurrentCardController(new PlanetsController(getServer(), (Planets) card));
                 break;
 
             case CardType.SLAVERS:
@@ -240,6 +279,17 @@ public class MidGameController extends Controller {
             t.start();
             return new ShootAsteroidResponse(request.getRequestID(), true);
         }
+        else if(cardControllerRegistry.getCurrentCardController() instanceof CombatZoneController){
+            t = new Thread(()->{
+                try {
+                    ((CombatZoneController) cardControllerRegistry.getCurrentCardController()).shootAsteroids();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            t.start();
+            return new ShootAsteroidResponse(request.getRequestID(), true);
+        }
         return new ShootAsteroidResponse(request.requestID, false);
     }
 
@@ -250,6 +300,7 @@ public class MidGameController extends Controller {
             positions.put(player.getColor(), player.getPosition());
         }
         getServer().broadcastMessage(new UpdatePositionsMessage(positions));
+        getServer().broadcastMessage(new LeaderUpdatedMessage());
     }
 
     public Response activateCannon(ClientHandler clientHandler, ActivateDoubleCannonRequest request) {
@@ -272,6 +323,7 @@ public class MidGameController extends Controller {
             board.activateEngine(request.getRow(), request.getCol());
         }
         catch(Exception e){
+            System.err.println(e);
             return new ActivateDoubleEngineResponse(request.getRequestID(), false, e.getMessage());
         }
 
@@ -302,5 +354,13 @@ public class MidGameController extends Controller {
         cardControllerRegistry.getCurrentCardController().setPlanetChoice(target, request.getChoice());
 
         return new ChoosePlanetResponse(request.getRequestID(), true);
+    }
+
+    public Response getCurrentCard(GetCurrentCardRequest request) {
+        CardDeck cardDeck = model.getCardDeck();
+        Card card = cardDeck.getCurrentCard();
+
+        if(card != null) return new GetCurrentCardResponse(request.getRequestID(), card.getImage());
+        else return new GetCurrentCardResponse(request.getRequestID(), null);
     }
 }

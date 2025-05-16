@@ -10,7 +10,7 @@ import java.util.HashMap;
 
 public abstract class CargoHold extends Tile{
     private final int n_slots;
-    private HashMap<Color, Integer> goods = new HashMap<Color, Integer>();
+    private HashMap<Color, Integer> goods = new HashMap<>();
     /**
      * CargoHold's constructor
      *
@@ -24,6 +24,10 @@ public abstract class CargoHold extends Tile{
                      int n_slots, String image) {
         super(right_side, left_side, top_side, bottom_side, image);
         this.n_slots = n_slots;
+
+        for(Color c : Color.values()){
+            goods.put(c, 0);
+        }
     }
 
     public int getN_slots() {

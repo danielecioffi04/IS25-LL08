@@ -1,0 +1,8 @@
+.root{
+    /*-fx-background-image: url('../../Images/GUIMenu/space-reverse.gif');*/
+    -fx-background-color: #203689;
+}
+
+.image-shadow {
+    -fx-effect: dropshadow(three-pass-box, rgb(23, 39, 99), 5, 0, 5, 15);
+}

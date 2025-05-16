@@ -37,6 +37,11 @@ public class OpenSpaceController extends CardController{
     }
 
     @Override
+    public void endSelection(Player player){
+        selectionPhases.put(player, true);
+    }
+
+    @Override
     public void run() {
         for(Player p : model.getCardboard().getOrderedPlayers()) {
             //invia message a p di scegliere motori
@@ -46,7 +51,7 @@ public class OpenSpaceController extends CardController{
                 throw new RuntimeException(e);
             }
 
-            while (selectionPhases.get(p) == false) {}
+            while (!selectionPhases.get(p)) {}
         }
 
         EffectContext ctx = new EffectContext();

@@ -3,8 +3,10 @@ package it.polimi.galaxytrucker.GUI.menu;
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.GUI.gameBoard.ErrorCheckingGameBoardController;
 import it.polimi.galaxytrucker.GUI.gameBoard.GameBoardController;
+import it.polimi.galaxytrucker.GUI.midGame.MidGameController;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
+import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseStartedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import javafx.animation.*;
@@ -97,6 +99,21 @@ public class LoadingController extends GUIController implements Initializable {
         stage.show();
     }
 
+    public void switchToMidGame() throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/midGame/MidGame.fxml"));
+
+        root = loader.load();
+        GUIController controller = loader.getController();
+        controller.setClient(getClient());
+        ((MidGameController) controller).postInitialize();
+
+        stage = (Stage) (myImageViewAstr3_1.getScene().getWindow());
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+
     void animationMoves (Node image, int delay, int Xdirection, int Ydirection){
         TranslateTransition translate = new TranslateTransition();
         translate.setNode(image);
@@ -147,6 +164,15 @@ public class LoadingController extends GUIController implements Initializable {
             Platform.runLater(()->{
                 try {
                     switchToFixErrors();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof ErrorPhaseEndedMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToMidGame();
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

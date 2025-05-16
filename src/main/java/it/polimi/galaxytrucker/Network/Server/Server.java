@@ -56,6 +56,11 @@ public class Server implements NetworkIO {
             boolean response = c.sendMessage(message);
             if(!response){
                 while(!response) {
+                    try {
+                        Thread.sleep(1000);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
                     System.err.println("Client "+ c.getID() +" didn't receive the message, sending again...");
                     response = c.sendMessage(message);
                 }
@@ -90,6 +95,11 @@ public class Server implements NetworkIO {
     }
 
     public static void sendMessageToUser(String username, Message message) throws IOException {
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         for(ClientHandler c : clientHandlers){
             if(c.getUsername().equals(username)){
                 boolean response = c.sendMessage(message);

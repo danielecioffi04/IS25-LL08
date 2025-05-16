@@ -19,3 +19,14 @@
 .anchor-pane-infobox{
     -fx-background-color: #511ba1;
 }
+
+.button-map {
+    -fx-background-color: transparent;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+
+.button-map:hover{
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
