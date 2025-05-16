@@ -21,7 +21,8 @@ GalaxyTrucker/
 │   ├── main/
 │   │   ├── java/it/polimi/galaxytrucker/
 │   │   │   ├── Controller/   # Gestione delle fasi (Controller)
-│   │   │   ├── GUI/          # Interfaccia grafica (View)
+│   │   │   ├── GUI/          # Interfaccia grafica JavaFX (View)
+│   │   │   ├── CLI/          # Interfaccia grafica a linea di comando (View)
 │   │   │   ├── Model/        # Logica di funzionamento del gioco (Model)
 │   │   │   ├── Network/      # Comunicazione Client-Server
 │   │   │   ├── Utils/        # Utilities varie
