@@ -66,7 +66,12 @@ mvn clean package
 
 ## CLI and GUI interfaces
 
-WIP
+![alt text](Derivelables/GUI/MainMenu.png)
+
+![alt text](Derivelables/GUI/ShipBuilding.png)
+
+![alt text](Derivelables/GUI/FixErrors.png)
+
 
 ## Group members
 
