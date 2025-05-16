@@ -28,7 +28,7 @@ public class MainMenuController extends CLIController{
     public void drawInterface() throws InterruptedException, IOException {
         //Pulisci terminale
         clearConsole();
-        asciiArtCentering.drawAscii(asciiStrings.getJoiningGame());
+        asciiArtCentering.drawAscii(asciiStrings.getJoiningGame(), AnsiColors.GREEN);
         boolean ok = false;
         while(!ok) {
             System.out.println("Select an option");

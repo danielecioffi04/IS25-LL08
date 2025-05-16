@@ -1,4 +1,5 @@
 package it.polimi.galaxytrucker.CLI.ASCII_ART;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -6,13 +7,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AsciiArtCentering {
+
+    // Overload del metodo per disegnare l'arte ASCII senza colore (usa il reset)
     public void drawAscii(String ASCII_ART) {
+        drawAscii(ASCII_ART, AnsiColors.RESET);
+    }
+
+    // Nuovo metodo per disegnare l'arte ASCII con un colore specificato
+    public void drawAscii(String ASCII_ART, String colorCode) {
         int[] terminalSize = getTerminalSize(); // [righe, colonne]
         int terminalRows = terminalSize[0];
         int terminalCols = terminalSize[1];
 
         if (terminalRows == -1 || terminalCols == -1) {
-            System.err.println("Impossibile ottenere le dimensioni del terminale. Stampo l'arte senza centratura.");
+            System.err.println("Impossibile ottenere le dimensioni del terminale. Stampo l'arte senza centratura e colore.");
             System.out.println(ASCII_ART);
             return;
         }
@@ -32,49 +40,35 @@ public class AsciiArtCentering {
         // --- Stampa l'arte centrata ---
 
         // Opzionale: Pulisci il terminale (non sempre desiderato, ma comune per l'arte)
-        // System.out.print("\033[H\033[2J");
-        // System.out.flush();
-        try {
-            new ProcessBuilder("clear").inheritIO().start().waitFor();
-        } catch (IOException | InterruptedException e) {
-            // Ignora l'errore, la pulizia è opzionale
-        }
+        // La pulizia con ProcessBuilder è specifica per Unix/Linux.
+        // Per un approccio più universale (ma che dipende dal supporto ANSI del terminale):
+        System.out.print(AnsiColors.ANSI_ESC + "H" + AnsiColors.ANSI_ESC + "2J"); // Move cursor home, clear screen
+        System.out.flush();
 
 
         // Stampa il padding verticale superiore
         for (int i = 0; i < verticalPadding; i++) {
-            System.out.println();
+            System.out.println(); // Le righe di padding sono vuote e non hanno bisogno di colore
         }
 
         // Stampa l'arte riga per riga con il padding orizzontale
-        String horizontalPaddingString = " ".repeat(horizontalPadding); // Usa repeat() da Java 11
-        // Alternativa per versioni precedenti:
-        // StringBuilder sb = new StringBuilder();
-        // for(int i=0; i<horizontalPadding; i++) sb.append(" ");
-        // String horizontalPaddingString = sb.toString();
-
+        String horizontalPaddingString = " ".repeat(horizontalPadding);
 
         for (String line : artLines) {
+            System.out.print(colorCode); // Applica il colore all'inizio della riga
             System.out.print(horizontalPaddingString);
-            System.out.println(line);
+            System.out.print(line);
+            System.out.println(AnsiColors.RESET); // Resetta il colore alla fine di ogni riga
+            // Questo è importante per evitare che il colore si propaghi
+            // al prompt o al testo successivo.
         }
 
         // Stampa il padding verticale inferiore
         for (int i = 0; i < remainingVerticalPadding; i++) {
-            System.out.println();
+            System.out.println(); // Le righe di padding sono vuote e non hanno bisogno di colore
         }
-
-        // Opzionale: Posiziona il cursore alla fine dell'output
-        // Questo evita che il prompt si sovrapponga all'arte se l'arte riempie quasi tutto lo schermo
-        // System.out.print("\033[" + (terminalRows) + ";0H");
-        // System.out.flush();
     }
 
-    /**
-     * Ottiene le dimensioni del terminale eseguendo il comando 'stty size'.
-     * Funziona su sistemi Unix-like.
-     * Restituisce un array {righe, colonne} o {-1, -1} in caso di errore.
-     */
     private static int[] getTerminalSize() {
         try {
             // Esegui il comando stty size
@@ -105,26 +99,18 @@ public class AsciiArtCentering {
         return new int[]{-1, -1};
     }
 
-    /**
-     * Divide la stringa dell'arte in righe.
-     */
     private static List<String> getArtLines(String art) {
         List<String> lines = new ArrayList<>();
         if (art != null && !art.isEmpty()) {
             // Usa split con un pattern che gestisce sia \r\n che \n
             String[] splitLines = art.split("\\r?\\n");
             for (String line : splitLines) {
-                // Aggiunge le righe, potrebbe essere necessario rimuovere spazi finali se non voluti
-                // lines.add(line.stripTrailing()); // stripTrailing() da Java 11
                 lines.add(line);
             }
         }
         return lines;
     }
 
-    /**
-     * Calcola la larghezza massima dell'arte (lunghezza della riga più lunga).
-     */
     private static int getMaxArtWidth(List<String> artLines) {
         int maxWidth = 0;
         for (String line : artLines) {
