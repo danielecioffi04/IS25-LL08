@@ -1,6 +1,6 @@
 # Software Engineering Project - 2024-2025
 
-![alt text](src/main/resources/it/polimi/galaxytrucker/Images/banner.jpg)
+![alt text](Derivelables/banner.jpg)
 
 Digitalization of the game [Galaxy Trucker](https://www.craniocreations.it/prodotto/galaxy-trucker).
 
@@ -14,20 +14,23 @@ WIP
 ### File Structure
 ```
 GalaxyTrucker/
-│── .idea/                    
+│── .idea/   
 │── .mvn/                     
+│── JavaDOC/                    
 │── src/
 │   ├── main/
 │   │   ├── java/it/polimi/galaxytrucker/
-│   │   │   ├── model/        # Logica del gioco (Model)
-│   │   │   ├── controller/   # Gestione delle fasi (Controller)
+│   │   │   ├── Controller/   # Gestione delle fasi (Controller)
 │   │   │   ├── GUI/          # Interfaccia grafica (View)
+│   │   │   ├── Model/        # Logica di funzionamento del gioco
 │   │   │   ├── Network/      # Comunicazione Client-Server
-│   │   │   ├── utils/        # Utility varie
+│   │   │   ├── Utils/        # Utility varie
 │   │   │   ├── module-info.java
-│   │   ├── resources/it/polimi/galaxytrucker/
-│   │   │   ├── Images/       # Immagini e risorse grafiche
-│   │   │   ├── FXML/         # Risorse FXML    
+│── resources/
+│   ├── css/
+│   ├── fxml/
+│   ├── Images/
+│   ├── JSON/
 │── .gitignore                
 │── mvnw                      
 │── mvnw.cmd                  
@@ -35,9 +38,6 @@ GalaxyTrucker/
 │── README.md                 
 
 ```
-
-### Test Coverage
-WIP
 
 ### Tools
 
@@ -57,7 +57,12 @@ WIP
 
 ## Usage
 
-WIP
+To independently create an application jar, execute the following command in the project root:
+
+```
+mvn clean package
+```
+
 
 ## CLI and GUI interfaces
 
