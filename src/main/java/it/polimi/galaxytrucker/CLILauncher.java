@@ -6,7 +6,7 @@ import it.polimi.galaxytrucker.Network.Client.Client;
 import java.util.Scanner;
 
 public class CLILauncher {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException, InterruptedException {
         Scanner scanner = new Scanner(System.in);
         Client client = null;
         boolean connected = false;

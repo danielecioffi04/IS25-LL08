@@ -16,6 +16,7 @@ public class ServerLauncher {
         while(!ok){
             try {
                 System.out.println("On what port do you want the server to run?");
+                System.out.print(">> ");
                 port = scan.nextInt();
                 scan.nextLine();
                 server = new Server(port);
