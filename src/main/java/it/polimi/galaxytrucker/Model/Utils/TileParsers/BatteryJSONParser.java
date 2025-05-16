@@ -1,8 +1,6 @@
 package it.polimi.galaxytrucker.Model.Utils.TileParsers;
 
-import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidConnectorTypeException;
 import it.polimi.galaxytrucker.Model.Tiles.BatteryComponent;
-import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidBatterySlotsException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import org.json.JSONArray;

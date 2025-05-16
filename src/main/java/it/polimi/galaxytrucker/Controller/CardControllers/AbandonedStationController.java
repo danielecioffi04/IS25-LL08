@@ -1,8 +1,6 @@
 package it.polimi.galaxytrucker.Controller.CardControllers;
 
-import it.polimi.galaxytrucker.Controller.Controller;
 import it.polimi.galaxytrucker.Controller.MidGameController;
-import it.polimi.galaxytrucker.Model.Cards.AbandonedShip;
 import it.polimi.galaxytrucker.Model.Cards.AbandonedStation;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Game.Model;

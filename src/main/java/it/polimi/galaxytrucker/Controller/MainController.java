@@ -1,6 +1,5 @@
 package it.polimi.galaxytrucker.Controller;
 
-import it.polimi.galaxytrucker.GUI.gameBoard.GameBoardController;
 import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
@@ -10,7 +9,6 @@ import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseStar
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
-import java.util.ArrayList;
 
 /**
  * MainController serves as the central control unit for handling the game's core phases and

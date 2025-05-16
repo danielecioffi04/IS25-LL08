@@ -2,7 +2,6 @@ package it.polimi.galaxytrucker.Network.Server;
 
 import it.polimi.galaxytrucker.Controller.ConnectionController;
 import it.polimi.galaxytrucker.Model.Enums.Color;
-import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
 

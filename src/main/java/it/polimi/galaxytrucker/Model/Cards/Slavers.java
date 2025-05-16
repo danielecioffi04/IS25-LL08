@@ -5,10 +5,6 @@ import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Model.Tiles.Cabin;
-import it.polimi.galaxytrucker.Model.Tiles.CentralCabin;
-import it.polimi.galaxytrucker.Model.Tiles.Exceptions.NoHumanToRemoveException;
-import javafx.util.Pair;
 
 import java.util.ArrayList;
 

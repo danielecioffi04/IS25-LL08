@@ -1,8 +1,6 @@
 package it.polimi.galaxytrucker.Controller.CardControllers;
 
-import it.polimi.galaxytrucker.Controller.Controller;
 import it.polimi.galaxytrucker.Controller.MidGameController;
-import it.polimi.galaxytrucker.Model.Cards.Pirates;
 import it.polimi.galaxytrucker.Model.Cards.Slavers;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Game.Model;

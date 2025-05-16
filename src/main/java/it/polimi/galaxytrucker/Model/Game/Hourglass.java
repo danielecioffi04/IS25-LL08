@@ -1,7 +1,6 @@
 package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Controller.ShipBuildingController;
-import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 

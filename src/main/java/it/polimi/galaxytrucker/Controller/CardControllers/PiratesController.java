@@ -1,7 +1,5 @@
 package it.polimi.galaxytrucker.Controller.CardControllers;
 
-import it.polimi.galaxytrucker.Controller.ConnectionController;
-import it.polimi.galaxytrucker.Controller.Controller;
 import it.polimi.galaxytrucker.Controller.MidGameController;
 import it.polimi.galaxytrucker.Model.Cards.Pirates;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
@@ -12,7 +10,6 @@ import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.*;
 import it.polimi.galaxytrucker.Network.Server.Server;
-import javafx.scene.effect.Effect;
 
 import java.io.IOException;
 import java.util.ArrayList;

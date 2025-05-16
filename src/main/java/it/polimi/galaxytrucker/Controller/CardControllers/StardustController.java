@@ -1,11 +1,9 @@
 package it.polimi.galaxytrucker.Controller.CardControllers;
 
-import it.polimi.galaxytrucker.Controller.Controller;
 import it.polimi.galaxytrucker.Controller.MidGameController;
 import it.polimi.galaxytrucker.Model.Cards.Stardust;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Game.Model;
-import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.UpdatePositionsMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;

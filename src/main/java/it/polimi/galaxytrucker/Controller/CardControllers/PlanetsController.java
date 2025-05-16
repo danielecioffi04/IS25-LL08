@@ -1,15 +1,12 @@
 package it.polimi.galaxytrucker.Controller.CardControllers;
 
 import it.polimi.galaxytrucker.Controller.MidGameController;
-import it.polimi.galaxytrucker.Model.Cards.AbandonedShip;
 import it.polimi.galaxytrucker.Model.Cards.Planets;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.ChooseCannonsMessage;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.ChoosePlanetMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
-import javafx.scene.effect.Effect;
 
 import java.io.IOException;
 import java.util.HashMap;

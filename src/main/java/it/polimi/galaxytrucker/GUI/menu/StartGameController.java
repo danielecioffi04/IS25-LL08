@@ -1,10 +1,12 @@
 package it.polimi.galaxytrucker.GUI.menu;
+
 import it.polimi.galaxytrucker.GUI.GUIController;
-import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
-import it.polimi.galaxytrucker.Network.Messages.MessageListener;
-import javafx.animation.*;
+import javafx.animation.FadeTransition;
+import javafx.animation.Interpolator;
+import javafx.animation.RotateTransition;
+import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

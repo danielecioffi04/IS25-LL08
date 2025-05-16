@@ -1,6 +1,5 @@
 package it.polimi.galaxytrucker.Controller.CardControllers;
 
-import it.polimi.galaxytrucker.Controller.Controller;
 import it.polimi.galaxytrucker.Model.Cards.Epidemic;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Game.Model;

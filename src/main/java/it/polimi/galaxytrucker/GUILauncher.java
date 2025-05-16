@@ -1,7 +1,6 @@
 package it.polimi.galaxytrucker;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
-import it.polimi.galaxytrucker.GUI.menu.StartGameController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
