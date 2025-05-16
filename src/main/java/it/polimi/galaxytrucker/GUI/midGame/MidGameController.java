@@ -236,7 +236,7 @@ public class MidGameController extends GUIController {
             FXMLLoader fxmlLoader = null;
 
             if(matchType == MatchType.LEARNING) fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLearning.fxml"));
-            else fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLearning.fxml"));
+            else fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLevel2.fxml"));
             Parent popupRoot = fxmlLoader.load();
             Stage popupStage = new Stage();
             popupStage.initModality(Modality.APPLICATION_MODAL); // Blocca la finestra principale
