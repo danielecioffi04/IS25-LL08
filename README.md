@@ -53,6 +53,7 @@ GalaxyTrucker/
 | Feature                | Status |
 |------------------------|--------|
 | __UML__                | 🕠      |
+| __JavaDOC__            | 🕠      |
 | __Complete rules__     | ✅      |
 | __Test Flight rules__  | ✅      |
 | __Network__            | ✅      |
