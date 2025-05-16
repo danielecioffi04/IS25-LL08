@@ -1,0 +1,16 @@
+.root{
+    -fx-background-color: #533087;
+}
+
+.button-controls{
+    -fx-background-radius: 10;
+    -fx-background-color: linear-gradient(to top right, #F0C932, #DA8930);
+    -fx-effect: dropshadow(three-pass-box, rgb(74, 35, 35), 5, 0, 0, 5);
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.button-controls:hover{
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
