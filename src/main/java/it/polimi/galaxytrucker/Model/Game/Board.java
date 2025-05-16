@@ -365,7 +365,7 @@ public class Board {
         if(!this.hasBatteries()) throw new NoBatteryToRemoveException();
         if(!(this.cells[row][col] instanceof Engine)) throw new InvalidTileToActivate();
         if(this.cells[row][col] instanceof Engine && ((Engine)this.cells[row][col]).getType() != CannonEngineType.DOUBLE) throw new InvalidEngineToActivate();
-        if(((Cannon)this.cells[row][col]).isActive()) throw new EngineAlreadyActive();
+        if(((Engine)this.cells[row][col]).isActive()) throw new EngineAlreadyActive();
         this.useBatteries();
 
         ((Engine)this.cells[row][col]).setActive(true);

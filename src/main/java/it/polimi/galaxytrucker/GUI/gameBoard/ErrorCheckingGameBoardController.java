@@ -2,6 +2,7 @@ package it.polimi.galaxytrucker.GUI.gameBoard;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.GUI.midGame.MidGameController;
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
@@ -9,10 +10,12 @@ import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.E
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.RemoveTileRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.DrawTileRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.GetMatchTypeRequest;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.FixErrorsResponses.EndFixingResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.FixErrorsResponses.RemoveTileResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.DrawTileResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.GetMatchTypeResponse;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
@@ -43,6 +46,8 @@ public class ErrorCheckingGameBoardController extends GUIController {
     private Button myButtonNext;
     @FXML
     private Group myErrorGroup;
+    @FXML
+    private ImageView myImageDashBoard;
 
     private Stage stage;
     private Scene scene;
@@ -54,6 +59,7 @@ public class ErrorCheckingGameBoardController extends GUIController {
 
 
     public void postinItialize() throws IOException {
+        setBoardImageView();
         populateGridPaneWithTiles();
     }
 
@@ -102,6 +108,20 @@ public class ErrorCheckingGameBoardController extends GUIController {
                 }
             }
         });
+    }
+
+    public void setBoardImageView() {
+        GetMatchTypeResponse getMatchTypeResponse = null;
+        try {
+            getMatchTypeResponse = (GetMatchTypeResponse) getClient().sendRequest(new GetMatchTypeRequest());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        if(getMatchTypeResponse.getMatchType() == MatchType.LEARNING){
+            Image image = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1.jpg"));
+            myImageDashBoard.setImage(image);
+        }
     }
 
 

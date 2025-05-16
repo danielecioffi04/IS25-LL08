@@ -182,11 +182,11 @@ public class MidGameController extends Controller {
         Thread t;
 
         switch(type){
-            case CardType.STARDUST:
+            case CardType.STARDUST: //DONE
                 cardControllerRegistry.setCurrentCardController(new StardustController(getServer(), (Stardust) card));
                 break;
 
-            case CardType.EPIDEMIC:
+            case CardType.EPIDEMIC: //DONE
                 cardControllerRegistry.setCurrentCardController(new EpidemicController(getServer(), (Epidemic) card));
                 break;
 
@@ -206,7 +206,7 @@ public class MidGameController extends Controller {
                 cardControllerRegistry.setCurrentCardController(new MeteorSwarmController(getServer(), (MeteorSwarm) card));
                 break;
 
-            case CardType.OPEN_SPACE:
+            case CardType.OPEN_SPACE: //DONE
                 cardControllerRegistry.setCurrentCardController(new OpenSpaceController(getServer(), (OpenSpace) card));
                 break;
 
@@ -323,6 +323,7 @@ public class MidGameController extends Controller {
             board.activateEngine(request.getRow(), request.getCol());
         }
         catch(Exception e){
+            System.err.println(e);
             return new ActivateDoubleEngineResponse(request.getRequestID(), false, e.getMessage());
         }
 
@@ -353,5 +354,13 @@ public class MidGameController extends Controller {
         cardControllerRegistry.getCurrentCardController().setPlanetChoice(target, request.getChoice());
 
         return new ChoosePlanetResponse(request.getRequestID(), true);
+    }
+
+    public Response getCurrentCard(GetCurrentCardRequest request) {
+        CardDeck cardDeck = model.getCardDeck();
+        Card card = cardDeck.getCurrentCard();
+
+        if(card != null) return new GetCurrentCardResponse(request.getRequestID(), card.getImage());
+        else return new GetCurrentCardResponse(request.getRequestID(), null);
     }
 }

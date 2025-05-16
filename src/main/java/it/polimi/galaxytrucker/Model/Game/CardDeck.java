@@ -27,6 +27,7 @@ public class CardDeck {
     private ArrayList<Card> learningCards;
     private Card piles[][];
     private static Random randomGenerator = new Random();
+    private Card currentCard = null;
 
     /**
      * Initializes all the arrays and creates decks
@@ -74,6 +75,10 @@ public class CardDeck {
 
             if(card.isLearning()) learningCards.add(card);
         }
+    }
+
+    public Card getCurrentCard() {
+        return currentCard;
     }
 
     /**
@@ -149,6 +154,7 @@ public class CardDeck {
                 travelDeck.add(c);
             }
         }
+        travelDeck.addAll(NoAttributesCard.getCards());
     }
 
     /**
@@ -161,6 +167,8 @@ public class CardDeck {
         Card result = travelDeck.get(randomIndex);
 
         travelDeck.remove(result);
+
+        currentCard = result;
         return result;
     }
 
@@ -185,6 +193,12 @@ public class CardDeck {
 
     public Card getCardFromImage(String image){
         for(Card card : allCards){
+            if(card.getImage().equals(image)) return card;
+        }
+        for(Card card : travelDeck){
+            if(card.getImage().equals(image)) return card;
+        }
+        for(Card card : learningCards){
             if(card.getImage().equals(image)) return card;
         }
 

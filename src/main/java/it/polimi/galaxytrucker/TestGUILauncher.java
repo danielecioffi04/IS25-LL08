@@ -28,7 +28,7 @@ public class TestGUILauncher extends Application {
         Client client = new Client(hostname, port);
         Client client2 = new Client(hostname, port);
 
-        CreateGameResponse response = (CreateGameResponse) client.sendRequest(new CreateGameRequest(new LobbyInfo(2, "level 2", "Chiara", "red")));
+        CreateGameResponse response = (CreateGameResponse) client.sendRequest(new CreateGameRequest(new LobbyInfo(2, "learning", "Chiara", "red")));
         JoinGameResponse response2 = (JoinGameResponse) client2.sendRequest(new JoinGameRequest("Daniele", Color.YELLOW));
         client2.sendRequest(new EndShipRequest(2));
 
