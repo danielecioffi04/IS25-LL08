@@ -294,22 +294,23 @@ public class MidGameController extends GUIController {
     public void onMessageReceived(Message message) {
         if(message instanceof NewCardDrawnMessage){
             // control on the leader: if you are the leader you don't need to update the mission card image, otherwise update the image
-            Client client = getClient();
-            try {
-                LeaderResponse response_leader = (LeaderResponse) client.sendRequest(new LeaderRequest());
-                if(!(response_leader.isLeader())){
-                    Platform.runLater(()-> {
-                        myImageDrawnCard.setTranslateX(0);
-                        myImageDrawnCard.setTranslateY(0);
-
-                        animationMoves(myImageDrawnCard);
-                        setCurrentCard(((NewCardDrawnMessage) message).getImage());
-                    });
-
+            Platform.runLater(()-> {
+                Client client = getClient();
+                LeaderResponse response_leader = null;
+                try {
+                    response_leader = (LeaderResponse) client.sendRequest(new LeaderRequest());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
                 }
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+
+                if(!response_leader.isLeader()){
+                    myImageDrawnCard.setTranslateX(0);
+                    myImageDrawnCard.setTranslateY(0);
+
+                    animationMoves(myImageDrawnCard);
+                    setCurrentCard(((NewCardDrawnMessage) message).getImage());
+                }
+            });
         }
         if(message instanceof LeaderUpdatedMessage){
             Platform.runLater(()-> {
