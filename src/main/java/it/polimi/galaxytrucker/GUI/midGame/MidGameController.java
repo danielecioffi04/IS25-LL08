@@ -207,6 +207,32 @@ public class MidGameController extends GUIController {
         }
     }
 
+    public void acceptRewardPopup() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/PopupAcceptReward.fxml"));
+            Parent popupRoot = fxmlLoader.load();
+
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setResizable(false);
+            popupStage.setScene(new Scene(popupRoot));
+
+            // Disable close window with the "X"
+            popupStage.setOnCloseRequest(event -> {
+                event.consume(); // don't close until I click on Yes or No Button
+            });
+
+            // get popup controller in order to get acces to the buttons
+            PopupAcceptRewardController controller = fxmlLoader.getController();
+            controller.setStage(popupStage); // Pass the stage to controller
+
+            popupStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
     @Override
     public void onMessageReceived(Message message) {
         if(message instanceof NewCardDrawnMessage){
@@ -249,5 +275,11 @@ public class MidGameController extends GUIController {
                 }
             });
         }
+        if(message instanceof RewardMessage){
+            Platform.runLater(()->{
+                acceptRewardPopup();
+            });
+        }
+
     }
 }
