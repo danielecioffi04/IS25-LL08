@@ -74,7 +74,11 @@ public class ActivateModeController extends GUIController {
             throw new RuntimeException(e);
         }
 
-        if(activateDoubleCannonResponse.isOk()) target.setDisable(true);
+        if(activateDoubleCannonResponse.isOk()){
+            target.setDisable(true);
+            target.setOpacity(0.5);
+        }
+
     }
 
     public void activateEngine(MouseEvent event) {

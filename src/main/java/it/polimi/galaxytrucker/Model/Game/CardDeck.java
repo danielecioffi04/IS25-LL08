@@ -195,6 +195,12 @@ public class CardDeck {
         for(Card card : allCards){
             if(card.getImage().equals(image)) return card;
         }
+        for(Card card : travelDeck){
+            if(card.getImage().equals(image)) return card;
+        }
+        for(Card card : learningCards){
+            if(card.getImage().equals(image)) return card;
+        }
 
         return null;
     }
