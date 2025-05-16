@@ -90,6 +90,7 @@
                   <Font name="Impact" size="36.0" />
                </font>
             </Label>
+            <Button fx:id="bottoneDiProva" layoutX="659.0" layoutY="663.0" mnemonicParsing="false" onAction="#acceptRewardPopup" text="Button" />
             </children>
         </AnchorPane>
 

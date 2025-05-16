@@ -233,7 +233,7 @@ public class MidGameController extends GUIController {
             FXMLLoader fxmlLoader = null;
 
             if(matchType == MatchType.LEARNING) fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLearning.fxml"));
-            else fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLearning.fxml"));
+            else fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLevel2.fxml"));
             Parent popupRoot = fxmlLoader.load();
             Stage popupStage = new Stage();
             popupStage.initModality(Modality.APPLICATION_MODAL); // Blocca la finestra principale
@@ -243,6 +243,33 @@ public class MidGameController extends GUIController {
             e.printStackTrace();
         }
     }
+
+    public void acceptRewardPopup() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/PopupAcceptReward.fxml"));
+            Parent popupRoot = fxmlLoader.load();
+
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setResizable(false);
+            popupStage.setScene(new Scene(popupRoot));
+
+            // Disable close window with the "X"
+            popupStage.setOnCloseRequest(event -> {
+                event.consume(); // don't close until I click on Yes or No Button
+            });
+
+            // get popup controller in order to get acces to the buttons
+            PopupAcceptRewardController controller = fxmlLoader.getController();
+            controller.setClient(getClient());
+            controller.setStage(popupStage); // Pass the stage to controller
+
+            popupStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 
     @Override
     public void onMessageReceived(Message message) {
@@ -286,5 +313,11 @@ public class MidGameController extends GUIController {
                 }
             });
         }
+        if(message instanceof RewardMessage){
+            Platform.runLater(()->{
+                acceptRewardPopup();
+            });
+        }
+
     }
 }
