@@ -52,8 +52,8 @@ GalaxyTrucker/
 | Feature            | Status |
 |--------------------|--------|
 | __Complete rules__ | ✅      |
-| __CLI__            | ❌      |
-| __GUI__            | ❌      |
+| __CLI__            | 🕟      |
+| __GUI__            | 🕟      |
 
 ## Usage
 
