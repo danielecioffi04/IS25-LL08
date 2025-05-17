@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Model.Game;
 
+import it.polimi.galaxytrucker.Model.Cards.AbandonedShip;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Cards.Card;
@@ -162,15 +163,17 @@ public class CardDeck {
      * @return
      */
     public Card drawCard(){
-        if(travelDeck.size() == 0) return null;
-        int randomIndex = randomGenerator.nextInt(travelDeck.size());
-        Card result = travelDeck.get(randomIndex);
-
-        travelDeck.remove(result);
-        allCards.add(result);
-
-        currentCard = result;
-        return result;
+        System.out.println(((AbandonedShip) allCards.getFirst()).getPositionPenalty());
+        return allCards.getFirst();
+//        if(travelDeck.size() == 0) return null;
+//        int randomIndex = randomGenerator.nextInt(travelDeck.size());
+//        Card result = travelDeck.get(randomIndex);
+//
+//        travelDeck.remove(result);
+//        allCards.add(result);
+//
+//        currentCard = result;
+//        return result;
     }
 
     /**

@@ -25,7 +25,7 @@ public class AbandonedShipController extends CardController{
     }
 
     @Override
-    public void setRewardAccepted(int rewardAccepted){
+    public void setRewardAccepted(int rewardAccepted){g
         this.rewardAccepted = rewardAccepted;
     }
 
@@ -39,8 +39,15 @@ public class AbandonedShipController extends CardController{
                     throw new RuntimeException(e);
                 }
 
-                while(rewardAccepted == 0){}
+                while(rewardAccepted == 0){
+                    try {
+                        Thread.sleep(500);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
 
+                System.out.println(rewardAccepted);
                 if(rewardAccepted == 1){
                     EffectContext ctx = new EffectContext();
                     ctx.setCardboard(model.getCardboard());

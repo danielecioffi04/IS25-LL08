@@ -254,6 +254,14 @@ public class MidGameController extends GUIController {
             if(matchType == MatchType.LEARNING) fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLearning.fxml"));
             else fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLevel2.fxml"));
             Parent popupRoot = fxmlLoader.load();
+
+            CardboardLevel2Controller cardboardLevel2Controller;
+            if(matchType == MatchType.LEVEL_TWO){
+                cardboardLevel2Controller = fxmlLoader.getController();
+                cardboardLevel2Controller.setClient(getClient());
+                cardboardLevel2Controller.postInitialize();
+            }
+
             Stage popupStage = new Stage();
             popupStage.initModality(Modality.APPLICATION_MODAL); // Blocca la finestra principale
             popupStage.setScene(new Scene(popupRoot));

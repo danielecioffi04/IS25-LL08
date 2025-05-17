@@ -43,7 +43,13 @@ public class PlanetsController extends CardController{
                 throw new RuntimeException(e);
             }
 
-            while(planetsChoices.get(p) == -1){}
+            while(planetsChoices.get(p) == -1){
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
 
             if(planetsChoices.get(p) == -2){
                 continue;

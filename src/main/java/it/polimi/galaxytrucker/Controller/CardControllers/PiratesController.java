@@ -81,7 +81,13 @@ public class PiratesController extends CardController{
                 throw new RuntimeException(e);
             }
 
-            while(selectionPhases.get(p) == false){} //Aspetta che p abbia finito di scegliere
+            while(selectionPhases.get(p) == false){
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            } //Aspetta che p abbia finito di scegliere
 
             //crea ctx
             EffectContext ctx = new EffectContext();

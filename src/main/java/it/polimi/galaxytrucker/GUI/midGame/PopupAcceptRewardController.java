@@ -37,11 +37,11 @@ public class PopupAcceptRewardController extends GUIController{
         String imageName = response_currentCard.getImage();
 
         if (event.getSource() == myButtonYes) {
-            AcceptRewardResponse responseYes = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest((imageName+".jpg"), true));
+            AcceptRewardResponse responseYes = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest(true));
             System.out.println("testPopup: "+responseYes.isOk());
             stage.close();
         } else if (event.getSource() == myButtonNo) {
-            AcceptRewardResponse responseNo = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest((imageName+".jpg"), false));
+            AcceptRewardResponse responseNo = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest(false));
             System.out.println("testPopup: "+responseNo.isOk());
             stage.close();
         }

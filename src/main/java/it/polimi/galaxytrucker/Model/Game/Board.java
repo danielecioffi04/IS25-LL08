@@ -485,7 +485,7 @@ public class Board {
     private void useBatteries(){
         for(int row = 5; row < 10; row++){
             for(int col = 4; col < 11; col++){
-                if(this.cells[row][col] instanceof BatteryComponent && ((BatteryComponent) this.cells[row][col]).getN_batteries() < ((BatteryComponent) this.cells[row][col]).getSlots()){
+                if(this.cells[row][col] instanceof BatteryComponent && ((BatteryComponent) this.cells[row][col]).getN_batteries() > 0){
                     ((BatteryComponent) this.cells[row][col]).decrementBatteries();
                 }
             }
@@ -1081,12 +1081,12 @@ public class Board {
                     else if(t.getTop_side().getTile() instanceof LifeSupportSystem) nearLifeSupport = (LifeSupportSystem) t.getTop_side().getTile();
                     else if(t.getBottom_side().getTile() instanceof LifeSupportSystem) nearLifeSupport = (LifeSupportSystem) t.getBottom_side().getTile();
 
-                    if(nearLifeSupport == null && yellowAlien && purpleAlien) ((Cabin) t).setN_humans(2);
-                    else if(nearLifeSupport != null && nearLifeSupport.getColor() == Color.PURPLE){
+                    if(nearLifeSupport == null && purpleAlien && yellowAlien) ((Cabin) t).setN_humans(2);
+                    else if(nearLifeSupport != null && nearLifeSupport.getColor() == Color.PURPLE && !purpleAlien){
                         purpleAlien = true;
                         ((Cabin) t).insertPurpleAlien();
                     }
-                    else if(nearLifeSupport != null && nearLifeSupport.getColor() == Color.YELLOW){
+                    else if(nearLifeSupport != null && nearLifeSupport.getColor() == Color.YELLOW && !yellowAlien){
                         yellowAlien = true;
                         ((Cabin) t).insertYellowAlien();
                     }
