@@ -33,8 +33,6 @@ public class PopupAcceptRewardController extends GUIController{
 
     public void getResponse(ActionEvent event) throws IOException {
         Client client = getClient();
-        GetCurrentCardResponse response_currentCard = (GetCurrentCardResponse) client.sendRequest(new GetCurrentCardRequest());
-        String imageName = response_currentCard.getImage();
 
         if (event.getSource() == myButtonYes) {
             AcceptRewardResponse responseYes = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest(true));
