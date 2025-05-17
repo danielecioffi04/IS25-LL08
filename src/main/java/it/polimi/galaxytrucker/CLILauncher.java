@@ -28,6 +28,6 @@ public class CLILauncher {
         }
 
         MainMenuController mainMenuController = new MainMenuController(client);
-        mainMenuController.drawInterface();g
+        mainMenuController.drawInterface();
     }
 }
