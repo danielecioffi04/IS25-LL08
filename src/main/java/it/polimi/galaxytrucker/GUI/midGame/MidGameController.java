@@ -37,6 +37,7 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.Optional;
 
 public class MidGameController extends GUIController {
@@ -297,6 +298,32 @@ public class MidGameController extends GUIController {
         }
     }
 
+    public void choosePlanetPopup(ArrayList<Integer> list) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/PopupChoosePlanet.fxml"));
+            Parent popupRoot = fxmlLoader.load();
+
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setResizable(false);
+            popupStage.setScene(new Scene(popupRoot));
+
+            // Disable close window with the "X"
+            popupStage.setOnCloseRequest(event -> {
+                event.consume();
+            });
+
+            PopupChoosePlanetController controller = fxmlLoader.getController();
+            controller.setClient(getClient());
+            ((PopupChoosePlanetController) controller).setListNumberOfPlanets(list);
+            controller.setStage(popupStage);
+
+            popupStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 
     @Override
     public void onMessageReceived(Message message) {
@@ -359,6 +386,11 @@ public class MidGameController extends GUIController {
         if(message instanceof RewardMessage){
             Platform.runLater(()->{
                 acceptRewardPopup();
+            });
+        }
+        if(message instanceof ChoosePlanetMessage){
+            Platform.runLater(()->{
+                choosePlanetPopup(((ChoosePlanetMessage) message).getAvailablePlanets());
             });
         }
 
