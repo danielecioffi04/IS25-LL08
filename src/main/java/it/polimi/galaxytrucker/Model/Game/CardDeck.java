@@ -163,17 +163,15 @@ public class CardDeck {
      * @return
      */
     public Card drawCard(){
-        System.out.println(((AbandonedShip) allCards.getFirst()).getPositionPenalty());
-        return allCards.getFirst();
-//        if(travelDeck.size() == 0) return null;
-//        int randomIndex = randomGenerator.nextInt(travelDeck.size());
-//        Card result = travelDeck.get(randomIndex);
-//
-//        travelDeck.remove(result);
-//        allCards.add(result);
-//
-//        currentCard = result;
-//        return result;
+        if(travelDeck.size() == 0) return null;
+        int randomIndex = randomGenerator.nextInt(travelDeck.size());
+        Card result = travelDeck.get(randomIndex);
+
+        travelDeck.remove(result);
+        allCards.add(result);
+
+        currentCard = result;
+        return result;
     }
 
     /**

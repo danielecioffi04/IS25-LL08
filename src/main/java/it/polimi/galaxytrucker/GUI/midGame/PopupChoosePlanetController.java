@@ -45,8 +45,26 @@ public class PopupChoosePlanetController extends GUIController {
     // set clickable number (default = 4; if array's size <4, set not visible botton 4 )
     public void setPlanetVisibility(){
         int size = listNumberOfPlanets.size();
-        if(size <4){
-            myButton_4.setVisible(false);
+        myButton_1.setVisible(false);
+        myButton_2.setVisible(false);
+        myButton_3.setVisible(false);
+        myButton_4.setVisible(false);
+        for(Integer x : listNumberOfPlanets){
+            switch(x){
+                case 0:
+                    myButton_1.setVisible(true);
+                    break;
+                case 1:
+                    myButton_2.setVisible(true);
+                    break;
+                case 2:
+                    myButton_3.setVisible(true);
+                    break;
+                case 3:
+                    myButton_4.setVisible(true);
+                    break;
+
+            }
         }
 
     }
@@ -55,7 +73,7 @@ public class PopupChoosePlanetController extends GUIController {
     public void getResponse(ActionEvent event) throws IOException {
         Client client = getClient();
         if (event.getSource() == myButton_1) {
-            ChoosePlanetResponse response_free = (ChoosePlanetResponse) client.sendRequest(new ChoosePlanetRequest(1));
+            ChoosePlanetResponse response_free = (ChoosePlanetResponse) client.sendRequest(new ChoosePlanetRequest(0));
             if(response_free.isOk()) {
                 myLabelAlreadyChoosen.setVisible(false);
                 stage.close();
@@ -63,7 +81,7 @@ public class PopupChoosePlanetController extends GUIController {
                 myLabelAlreadyChoosen.setVisible(true);
             }
         } else if (event.getSource() == myButton_2) {
-            ChoosePlanetResponse response_free = (ChoosePlanetResponse) client.sendRequest(new ChoosePlanetRequest(2));
+            ChoosePlanetResponse response_free = (ChoosePlanetResponse) client.sendRequest(new ChoosePlanetRequest(1));
             if(response_free.isOk()) {
                 myLabelAlreadyChoosen.setVisible(false);
                 stage.close();
@@ -71,7 +89,7 @@ public class PopupChoosePlanetController extends GUIController {
                 myLabelAlreadyChoosen.setVisible(true);
             }
         }else if (event.getSource() == myButton_3) {
-            ChoosePlanetResponse response_free = (ChoosePlanetResponse) client.sendRequest(new ChoosePlanetRequest(3));
+            ChoosePlanetResponse response_free = (ChoosePlanetResponse) client.sendRequest(new ChoosePlanetRequest(2));
             if(response_free.isOk()) {
                 myLabelAlreadyChoosen.setVisible(false);
                 stage.close();
@@ -79,7 +97,7 @@ public class PopupChoosePlanetController extends GUIController {
                 myLabelAlreadyChoosen.setVisible(true);
             }
         }else if (event.getSource() == myButton_4) {
-            ChoosePlanetResponse response_free = (ChoosePlanetResponse) client.sendRequest(new ChoosePlanetRequest(4));
+            ChoosePlanetResponse response_free = (ChoosePlanetResponse) client.sendRequest(new ChoosePlanetRequest(3));
             if(response_free.isOk()) {
                 myLabelAlreadyChoosen.setVisible(false);
                 stage.close();

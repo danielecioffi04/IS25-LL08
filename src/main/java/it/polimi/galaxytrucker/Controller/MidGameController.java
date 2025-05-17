@@ -190,7 +190,7 @@ public class MidGameController extends Controller {
                 cardControllerRegistry.setCurrentCardController(new EpidemicController(getServer(), (Epidemic) card));
                 break;
 
-            case CardType.ABANDONED_SHIP:
+            case CardType.ABANDONED_SHIP: //DONE
                 cardControllerRegistry.setCurrentCardController(new AbandonedShipController(getServer(), (AbandonedShip) card));
                 break;
 
