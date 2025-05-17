@@ -23,6 +23,7 @@ public class PlanetsController extends CardController{
         super(server);
         model = Model.instance();
         this.card = card;
+        planetsChoices = new HashMap<>();
         for(Player p : model.getCardboard().getOrderedPlayers()){
             planetsChoices.put(p, -1);
         }
