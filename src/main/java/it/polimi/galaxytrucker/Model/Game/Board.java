@@ -539,12 +539,13 @@ public class Board {
     private boolean removeAstronauts(){
         for(int row = 5; row < 10; row++){
             for(int col = 4; col < 11; col++){
-                if(this.cells[row][col] instanceof CentralCabin && ((CentralCabin) this.cells[row][col]).getN_humans() > 0){
-                    ((CentralCabin) this.cells[row][col]).decrementHumans();
+                if(this.cells[row][col] instanceof Cabin && ((Cabin) this.cells[row][col]).getN_humans() > 0){
+                    ((Cabin) this.cells[row][col]).decrementHumans();
                     return true;
                 }
             }
         }
+        if(((CentralCabin) this.cells[7][7]).getN_humans() > 0) ((CentralCabin) this.cells[7][7]).decrementHumans();
         return false;
     }
 
