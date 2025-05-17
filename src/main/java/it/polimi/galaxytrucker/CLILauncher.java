@@ -3,10 +3,11 @@ package it.polimi.galaxytrucker;
 import it.polimi.galaxytrucker.CLI.MainMenu.MainMenuController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class CLILauncher {
-    public static void main(String[] args) throws IOException, InterruptedException {
+    public static void main(String[] args) throws InterruptedException, IOException {
         Scanner scanner = new Scanner(System.in);
         Client client = null;
         boolean connected = false;
@@ -27,6 +28,6 @@ public class CLILauncher {
         }
 
         MainMenuController mainMenuController = new MainMenuController(client);
-        mainMenuController.drawInterface();
+        mainMenuController.drawInterface();g
     }
 }
