@@ -17,8 +17,8 @@ import java.io.InterruptedIOException;
 import java.util.InputMismatchException;
 
 public class MainMenuController extends CLIController{
-    AsciiArtCentering asciiArtCentering = new AsciiArtCentering();
-    ASCIIStrings asciiStrings = new ASCIIStrings();
+    private AsciiArtCentering asciiArtCentering = new AsciiArtCentering();
+    private ASCIIStrings asciiStrings = new ASCIIStrings();
 
     public MainMenuController(Client client) {
         super(client);
@@ -28,9 +28,9 @@ public class MainMenuController extends CLIController{
     public void drawInterface() throws InterruptedException, IOException {
         //Pulisci terminale
         clearConsole();
-        asciiArtCentering.drawAscii(asciiStrings.getJoiningGame(), AnsiColors.GREEN);
-        boolean ok = false;
-        while(!ok) {
+        asciiArtCentering.drawAscii(asciiStrings.getMenu(), AnsiColors.GREEN);
+        String ok = "";
+        while(!ok.equals("ok")) {
             System.out.println("Select an option");
             System.out.println("1. Create new game");
             System.out.println("2. Join game");
@@ -48,13 +48,23 @@ public class MainMenuController extends CLIController{
 
             switch (choice) {
                 case 1:
-                    createNewGame();
-                    ok = true;
+                    ok = createNewGame();
+                    if(!ok.equals("ok")){
+                        clearConsole();
+                        asciiArtCentering.drawAscii(asciiStrings.getMenu(), AnsiColors.RED);
+                        System.out.println(ok);
+                        System.out.println();
+                    }
                     break;
 
                 case 2:
-                    joinGame();
-                    ok = true;
+                    ok = joinGame();
+                    if(!ok.equals("ok")){
+                        clearConsole();
+                        asciiArtCentering.drawAscii(asciiStrings.getMenu(), AnsiColors.RED);
+                        System.out.println(ok);
+                        System.out.println();
+                    }
                     break;
 
                 default:
@@ -65,35 +75,43 @@ public class MainMenuController extends CLIController{
 
     }
 
-    public void createNewGame() throws InterruptedException, IOException {
+    public String createNewGame() throws InterruptedException, IOException {
         clearConsole();
+        asciiArtCentering.drawAscii(asciiStrings.getCreatingGame(), AnsiColors.GREEN);
         System.out.println("Creating new game...");
         System.out.println();
 
         int players = selectNumberOfPlayers();
 
         clearConsole();
+        asciiArtCentering.drawAscii(asciiStrings.getCreatingGame(), AnsiColors.GREEN);
 
         String flightType = selectFlightType();
 
         clearConsole();
+        asciiArtCentering.drawAscii(asciiStrings.getCreatingGame(), AnsiColors.GREEN);
 
         System.out.println("Insert username");
         System.out.print(">> ");
         String username = getScanner().nextLine();
 
         clearConsole();
+        asciiArtCentering.drawAscii(asciiStrings.getCreatingGame(), AnsiColors.GREEN);
 
         String color = selectColor();
 
         clearConsole();
+        asciiArtCentering.drawAscii(asciiStrings.getCreatingGame(), AnsiColors.GREEN);
 
         LobbyInfo lobbyInfo = new LobbyInfo(players, flightType, username, color);
 
         CreateGameResponse createGameResponse = (CreateGameResponse) getClient().sendRequest(new CreateGameRequest(lobbyInfo));
-        if(!createGameResponse.isOk()) System.out.println("ERROR - a game already exists");
+        if(!createGameResponse.isOk()) {
+            return "ERROR - A game already exists, try to select \"Join game\"";
+        }
         else{
             System.out.println("Successfully created a new game");
+            return "ok";
         }
     }
 
@@ -158,12 +176,16 @@ public class MainMenuController extends CLIController{
         return flightType;
     }
 
-    public void joinGame() throws InterruptedException, IOException {
+    public String joinGame() throws InterruptedException, IOException {
         clearConsole();
+        asciiArtCentering.drawAscii(asciiStrings.getJoiningGame(), AnsiColors.GREEN);
         System.out.println("Joining game...");
         System.out.println("Insert username");
         System.out.print(">> ");
         String username = getScanner().nextLine();
+
+        clearConsole();
+        asciiArtCentering.drawAscii(asciiStrings.getJoiningGame(), AnsiColors.GREEN);
 
         Color color = null;
 
@@ -199,35 +221,33 @@ public class MainMenuController extends CLIController{
                     color = Color.BLUE;
                     break;
                 default:
+                    System.out.println();
                     System.out.println("Invalid choice");
+                    System.out.println();
             }
         }
 
         JoinGameResponse joinGameResponse = (JoinGameResponse) getClient().sendRequest(new JoinGameRequest(username, color));
         if(joinGameResponse.isOk()){
             System.out.println("joined");
+            return "ok";
         }
         else{
             switch(joinGameResponse.getCause()){
                 case JoinGameResponseCause.FULL:
-                    System.out.println("lobby is full");
-                    break;
+                    return "ERROR - lobby is full";
                 case JoinGameResponseCause.COLOR_TAKEN:
-                    System.out.println("color already taken");
-                    break;
+                    return "ERROR - color already taken";
                 case JoinGameResponseCause.NO_LOBBY:
-                    System.out.println("no lobby available");
-                    break;
+                    return "ERROR - no lobby available, try to create a new game";
                 case JoinGameResponseCause.USERNAME_AND_COLOR_TAKEN:
-                    System.out.println("username and color already taken");
-                    break;
+                    return "ERROR - username and color already taken";
                 case JoinGameResponseCause.USERNAME_TAKEN:
-                    System.out.println("username already taken");
-                    break;
+                    return "ERROR - username already taken";
             }
-
-            //drawInterface();
         }
+
+        return "ok";
     }
 
     private String selectColor(){

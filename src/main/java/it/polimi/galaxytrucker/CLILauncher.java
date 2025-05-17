@@ -1,5 +1,8 @@
 package it.polimi.galaxytrucker;
 
+import it.polimi.galaxytrucker.CLI.ASCII_ART.ASCIIStrings;
+import it.polimi.galaxytrucker.CLI.ASCII_ART.AnsiColors;
+import it.polimi.galaxytrucker.CLI.ASCII_ART.AsciiArtCentering;
 import it.polimi.galaxytrucker.CLI.MainMenu.MainMenuController;
 import it.polimi.galaxytrucker.Controller.MainController;
 import it.polimi.galaxytrucker.Network.Client.Client;
@@ -9,10 +12,15 @@ import java.io.IOException;
 import java.util.Scanner;
 
 public class CLILauncher {
+    private static AsciiArtCentering asciiArtCentering = new AsciiArtCentering();
+    private static ASCIIStrings asciiStrings = new ASCIIStrings();
+
     public static void main(String[] args) throws IOException, InterruptedException {
         Scanner scanner = new Scanner(System.in);
         Client client = null;
         boolean connected = false;
+        asciiArtCentering.drawAscii(asciiStrings.getLogin(), AnsiColors.GREEN);
+
         while(!connected){
             System.out.println("Insert server IP: ");
             String serverAddress = scanner.nextLine();
