@@ -3,32 +3,42 @@ package it.polimi.galaxytrucker.GUI.midGame;
 import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.ActivateDoubleCannonRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.ActivateDoubleEngineRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.EndSelectionPhaseRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.ActivateDoubleCannonResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.ActivateDoubleEngineResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.EndSelectionPhaseResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
+import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
+import javafx.scene.Group;
 import javafx.scene.Node;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.io.IOException;
 
 public class ActivateModeController extends GUIController {
     @FXML
     private GridPane myGridPane1;
+    @FXML
+    private Group myGroupBobby;
+    @FXML
+    private Label myLabelModeDescription;
 
     private String mode;
     private Stage stage;
@@ -37,6 +47,12 @@ public class ActivateModeController extends GUIController {
 
     public void setMode(String mode) {
         this.mode = mode;
+    }
+
+    public void initialize() {
+        myGroupBobby.setTranslateX(0);
+        myGroupBobby.setTranslateY(0);
+        animationMoves(myGroupBobby);
     }
 
     public void postInitialize() throws IOException {
@@ -50,12 +66,18 @@ public class ActivateModeController extends GUIController {
             if (node instanceof ImageView) {
                 if(mode.equals("Cannons")){
                     node.setOnMouseClicked(this::activateCannon);
+                    myLabelModeDescription.setText("Hey trucker, it's time. \nActivate the ship's cannons. Let the others see what your firepower can do.");
+                    myLabelModeDescription.setWrapText(true);
                 }
                 else if(mode.equals("Engines")){
                     node.setOnMouseClicked(this::activateEngine);
+                    myLabelModeDescription.setText("Hey trucker, it's time. \nActivate the ship's engines and be prepared for liftoff.");
+                    myLabelModeDescription.setWrapText(true);
                 }
                 else{
                     node.setOnMouseClicked(this::activateCannonOrEngine);
+                    myLabelModeDescription.setText("Hey trucker, it's time. \nActivate the ship's cannons and engines. Let the others see what your ship can do.");
+                    myLabelModeDescription.setWrapText(true);
                 }
             }
         }
@@ -158,6 +180,17 @@ public class ActivateModeController extends GUIController {
         }else {
             System.out.println("Can't go back to midGame");
         }
+    }
+
+    void animationMoves (Node group) {
+        TranslateTransition translate = new TranslateTransition();
+        translate.setNode(group);
+        translate.setDuration(Duration.millis(1500 ));
+        translate.setCycleCount(1);
+        translate.setByX(0);
+        translate.setByY(-333);
+        translate.setAutoReverse(false);
+        translate.play();
     }
 
     @Override

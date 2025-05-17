@@ -60,7 +60,6 @@
                         <Label fx:id="myLabelinfo" alignment="CENTER" layoutY="27.0" prefHeight="95.0" prefWidth="174.0" text="Label" textFill="WHITE" wrapText="true" />
                     </children>
                 </AnchorPane>
-            <ImageView fx:id="myImageDrawnCard" fitHeight="275.0" fitWidth="200.0" layoutX="45.0" layoutY="138.0" pickOnBounds="true" preserveRatio="true" />
             <ImageView fx:id="myImageCardboard" fitHeight="204.0" fitWidth="348.0" layoutX="1074.0" layoutY="256.0" onMouseClicked="#openPopup" pickOnBounds="true" preserveRatio="true" styleClass="button-map">
                <image>
                   <Image url="@../../Images/GUImidGame/cardboard-5.png" />
@@ -90,7 +89,8 @@
                   <Font name="Impact" size="36.0" />
                </font>
             </Label>
-            <Button fx:id="bottoneDiProva" layoutX="659.0" layoutY="663.0" mnemonicParsing="false" onAction="#acceptRewardPopup" text="Button" />
+            <ImageView fx:id="myImageDrawnCard" fitHeight="275.0" fitWidth="200.0" layoutX="-227.0" layoutY="106.0" pickOnBounds="true" preserveRatio="true" />
+            <Button layoutX="626.0" layoutY="661.0" mnemonicParsing="false" onAction="#useShieldPopup" text="Button" />
             </children>
         </AnchorPane>
 

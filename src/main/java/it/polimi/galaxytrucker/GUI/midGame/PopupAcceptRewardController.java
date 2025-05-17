@@ -33,14 +33,14 @@ public class PopupAcceptRewardController extends GUIController{
 
     public void getResponse(ActionEvent event) throws IOException {
         Client client = getClient();
-        GetCurrentCardResponse response_currentCard = (GetCurrentCardResponse) client.sendRequest(new GetCurrentCardRequest());
-        String imageName = response_currentCard.getImage();
 
-        if (myButtonYes.isPressed()) {
-            AcceptRewardResponse responseYes = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest((imageName+".jpg"), true));
+        if (event.getSource() == myButtonYes) {
+            AcceptRewardResponse responseYes = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest(true));
+            System.out.println("testPopup: "+responseYes.isOk());
             stage.close();
-        } else if (myButtonNo.isPressed()) {
-            AcceptRewardResponse responseNo = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest((imageName+".jpg"), false));
+        } else if (event.getSource() == myButtonNo) {
+            AcceptRewardResponse responseNo = (AcceptRewardResponse) client.sendRequest(new AcceptRewardRequest(false));
+            System.out.println("testPopup: "+responseNo.isOk());
             stage.close();
         }
     }

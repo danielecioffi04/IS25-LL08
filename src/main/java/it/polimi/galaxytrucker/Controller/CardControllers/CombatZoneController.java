@@ -60,6 +60,11 @@ public class CombatZoneController extends CardController{
             }
 
             while (selectionPhases.get(p) == false) {
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
             }
         }
 
@@ -71,7 +76,13 @@ public class CombatZoneController extends CardController{
             throw new RuntimeException(e);
         }
 
-        while(!asteroidPhaseEnded){}
+        while(!asteroidPhaseEnded){
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
 
         try {
             Server.sendMessageToUser(ctx.getTarget().getUsername(), new MeteorShootingPhaseEndedMessage());

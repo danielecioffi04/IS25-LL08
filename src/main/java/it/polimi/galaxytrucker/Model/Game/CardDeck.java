@@ -1,10 +1,15 @@
 package it.polimi.galaxytrucker.Model.Game;
 
-import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Cards.AbandonedShip;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
+import it.polimi.galaxytrucker.Model.Cards.Card;
+import it.polimi.galaxytrucker.Model.Game.Exceptions.CardDeckAlreadyCreatedException;
 import it.polimi.galaxytrucker.Model.Utils.CardParsers.*;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONCardLvlException;
+import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONDirectionException;
 import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
+import org.json.JSONException;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -163,6 +168,7 @@ public class CardDeck {
         Card result = travelDeck.get(randomIndex);
 
         travelDeck.remove(result);
+        allCards.add(result);
 
         currentCard = result;
         return result;

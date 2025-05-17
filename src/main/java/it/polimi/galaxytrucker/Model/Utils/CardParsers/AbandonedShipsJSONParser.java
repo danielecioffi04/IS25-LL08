@@ -36,8 +36,8 @@ public class AbandonedShipsJSONParser {
                     (String) cardAttributes.get("image"),
                     CardType.ABANDONED_SHIP,
                     astronautRequirement,
-                    daysPenalty,
-                    reward
+                    reward,
+                    daysPenalty
             );
 
             ships.add(currentShip);

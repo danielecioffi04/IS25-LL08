@@ -45,7 +45,8 @@ public class Player {
     }
 
     public void decrementPosition(int steps, int module){
-        this.position = (this.position - steps) % module;
+        if(this.position - steps < 0) this.position = (module + (this.position - steps)) % module;
+        else this.position = (this.position - steps) % module;
     }
 
     public int getCredits() {

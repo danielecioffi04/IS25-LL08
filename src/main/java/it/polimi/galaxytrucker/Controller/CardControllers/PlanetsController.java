@@ -20,6 +20,7 @@ public class PlanetsController extends CardController{
         super(server);
         model = Model.instance();
         this.card = card;
+        planetsChoices = new HashMap<>();
         for(Player p : model.getCardboard().getOrderedPlayers()){
             planetsChoices.put(p, -1);
         }
@@ -40,7 +41,13 @@ public class PlanetsController extends CardController{
                 throw new RuntimeException(e);
             }
 
-            while(planetsChoices.get(p) == -1){}
+            while(planetsChoices.get(p) == -1){
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
 
             if(planetsChoices.get(p) == -2){
                 continue;

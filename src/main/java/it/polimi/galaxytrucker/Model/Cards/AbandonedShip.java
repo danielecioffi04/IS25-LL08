@@ -40,7 +40,9 @@ public class AbandonedShip extends Card{
 
         boolean hasAstronauts = true;
         for (int i = 0; i < astronautRequirement; i++){
-            if(hasAstronauts){hasAstronauts = target.getBoard().removeCrew();}
+            if(hasAstronauts){
+                System.out.println("removing crew members");
+                hasAstronauts = target.getBoard().removeCrew();}
             else{break;}
         }
 

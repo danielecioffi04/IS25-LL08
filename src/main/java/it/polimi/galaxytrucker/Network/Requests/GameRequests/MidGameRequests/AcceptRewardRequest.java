@@ -8,7 +8,7 @@ import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 public class AcceptRewardRequest extends Request {
     private boolean accepted;
 
-    public AcceptRewardRequest(String image, boolean accepted) {
+    public AcceptRewardRequest(boolean accepted) {
         this.accepted = accepted;
     }
 

@@ -5,11 +5,16 @@ import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.*;
+import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.GetMatchTypeRequest;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.GetMatchTypeResponse;
+import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
+import javafx.animation.TranslateTransition;
+import javafx.event.ActionEvent;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,18 +24,21 @@ import javafx.geometry.Point2D;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.Optional;
 
 public class MidGameController extends GUIController {
     @FXML
@@ -200,11 +208,23 @@ public class MidGameController extends GUIController {
             throw new RuntimeException(e);
         }
 
+        myImageDrawnCard.setTranslateX(0);
+        myImageDrawnCard.setTranslateY(0);
+
+        animationMoves(myImageDrawnCard);
         setCurrentCard(drawCardResponse.getImage());
 
+    }
 
-        // AGGIUNGI TRANSIZIONE VERSO L'ALTO
-
+    void animationMoves (Node image) {
+        TranslateTransition translate = new TranslateTransition();
+        translate.setNode(image);
+        translate.setDuration(Duration.millis(1500 ));
+        translate.setCycleCount(1);
+        translate.setByX(280);
+        translate.setByY(0);
+        translate.setAutoReverse(false);
+        translate.play();
     }
 
     public void setCurrentCard(String imageName){
@@ -235,6 +255,14 @@ public class MidGameController extends GUIController {
             if(matchType == MatchType.LEARNING) fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLearning.fxml"));
             else fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/CardboardLevel2.fxml"));
             Parent popupRoot = fxmlLoader.load();
+
+            CardboardLevel2Controller cardboardLevel2Controller;
+            if(matchType == MatchType.LEVEL_TWO){
+                cardboardLevel2Controller = fxmlLoader.getController();
+                cardboardLevel2Controller.setClient(getClient());
+                cardboardLevel2Controller.postInitialize();
+            }
+
             Stage popupStage = new Stage();
             popupStage.initModality(Modality.APPLICATION_MODAL); // Blocca la finestra principale
             popupStage.setScene(new Scene(popupRoot));
@@ -270,12 +298,81 @@ public class MidGameController extends GUIController {
         }
     }
 
+    public void choosePlanetPopup(ArrayList<Integer> list) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/PopupChoosePlanet.fxml"));
+            Parent popupRoot = fxmlLoader.load();
+
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setResizable(false);
+            popupStage.setScene(new Scene(popupRoot));
+
+            // Disable close window with the "X"
+            popupStage.setOnCloseRequest(event -> {
+                event.consume();
+            });
+
+            PopupChoosePlanetController controller = fxmlLoader.getController();
+            controller.setClient(getClient());
+            ((PopupChoosePlanetController) controller).setListNumberOfPlanets(list);
+            controller.setStage(popupStage);
+
+            popupStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    public void useShieldPopup() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/PopupUseShield.fxml"));
+            Parent popupRoot = fxmlLoader.load();
+
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setResizable(false);
+            popupStage.setScene(new Scene(popupRoot));
+
+            popupStage.setOnCloseRequest(event -> {
+                event.consume(); // don't close until I click on Yes or No Button
+            });
+
+            // get popup controller in order to get acces to the buttons
+            PopupUseShieldController controller = fxmlLoader.getController();
+            controller.setClient(getClient());
+            controller.setStage(popupStage); // Pass the stage to controller
+
+            popupStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
 
     @Override
     public void onMessageReceived(Message message) {
         if(message instanceof NewCardDrawnMessage){
-            // LeaderResponse : PER CONTROLLARE SE SONO IL LEADER; SE SONO IL LEADER NON FARE NIENTE, ALTRIMENTI PRENDI L'IMMAGINE
-            Platform.runLater(()-> setCurrentCard(((NewCardDrawnMessage) message).getImage()));
+            // control on the leader: if you are the leader you don't need to update the mission card image, otherwise update the image
+            Platform.runLater(()-> {
+                Client client = getClient();
+                LeaderResponse response_leader = null;
+                try {
+                    response_leader = (LeaderResponse) client.sendRequest(new LeaderRequest());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+
+                if(!response_leader.isLeader()){
+                    myImageDrawnCard.setTranslateX(0);
+                    myImageDrawnCard.setTranslateY(0);
+
+                    animationMoves(myImageDrawnCard);
+                    setCurrentCard(((NewCardDrawnMessage) message).getImage());
+                }
+            });
         }
         if(message instanceof LeaderUpdatedMessage){
             Platform.runLater(()-> {
@@ -316,6 +413,16 @@ public class MidGameController extends GUIController {
         if(message instanceof RewardMessage){
             Platform.runLater(()->{
                 acceptRewardPopup();
+            });
+        }
+        if(message instanceof ChoosePlanetMessage){
+            Platform.runLater(()->{
+                choosePlanetPopup(((ChoosePlanetMessage) message).getAvailablePlanets());
+            });
+        }
+        if(message instanceof UseShieldMessage){
+            Platform.runLater(()->{
+                useShieldPopup();
             });
         }
 
