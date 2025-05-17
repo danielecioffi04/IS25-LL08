@@ -25,7 +25,7 @@ public class AbandonedShipController extends CardController{
     }
 
     @Override
-    public void setRewardAccepted(int rewardAccepted){g
+    public void setRewardAccepted(int rewardAccepted){
         this.rewardAccepted = rewardAccepted;
     }
 
