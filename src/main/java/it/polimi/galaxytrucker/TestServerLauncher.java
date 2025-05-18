@@ -1,7 +1,6 @@
 package it.polimi.galaxytrucker;
 
 import it.polimi.galaxytrucker.Controller.MainController;
-import it.polimi.galaxytrucker.Controller.ShipBuildingController;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;

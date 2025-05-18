@@ -1,7 +1,6 @@
 package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
-import it.polimi.galaxytrucker.Model.Game.Exceptions.TileDeckAlreadyCreatedException;
 import it.polimi.galaxytrucker.Model.Tiles.CentralCabin;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;

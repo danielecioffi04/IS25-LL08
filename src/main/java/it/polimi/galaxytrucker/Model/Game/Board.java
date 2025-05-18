@@ -1023,15 +1023,18 @@ public class Board {
 
                 if(color == Color.GREEN && tile instanceof CargoHold && ((CargoHold) tile).countGoods() < ((CargoHold) tile).getN_slots()){
                     ((CargoHold) tile).addGood(color);
+                    return;
                 }
 
                 if(color == Color.RED && tile instanceof SpecialCargoHold && ((SpecialCargoHold) tile).countGoods() < ((SpecialCargoHold) tile).getN_slots()){
                     ((SpecialCargoHold) tile).addGood(color);
+                    return;
                 }
 
                 if((color == Color.YELLOW || color == Color.BLUE) && tile instanceof NormalCargoHold &&
                         ((NormalCargoHold)tile). countGoods() < ((NormalCargoHold)tile).getN_slots()){
                     ((NormalCargoHold) tile).addGood(color);
+                    return;
                 }
             }
         }

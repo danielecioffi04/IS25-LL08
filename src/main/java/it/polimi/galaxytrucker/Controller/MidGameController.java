@@ -10,11 +10,6 @@ import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.LeaderUpdatedMes
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.NewCardDrawnMessage;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.UpdatePositionsMessage;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
-import it.polimi.galaxytrucker.Model.Game.Board;
-import it.polimi.galaxytrucker.Model.Game.CardDeck;
-import it.polimi.galaxytrucker.Model.Game.Model;
-import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.UseShieldRequest;
 import it.polimi.galaxytrucker.Network.Requests.Utils.TileWrapper;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
 import it.polimi.galaxytrucker.Network.Responses.Response;

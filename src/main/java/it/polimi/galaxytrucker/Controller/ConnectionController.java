@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Controller;
 
+import it.polimi.galaxytrucker.GUI.menu.LobbyInfo;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
@@ -9,7 +10,6 @@ import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
 import it.polimi.galaxytrucker.Utils.ColorParser;
-import it.polimi.galaxytrucker.GUI.menu.LobbyInfo;
 
 /**
  * ConnectionController is a singleton class responsible for managing connections and

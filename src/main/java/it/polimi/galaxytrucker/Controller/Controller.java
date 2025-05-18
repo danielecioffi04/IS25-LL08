@@ -1,6 +1,5 @@
 package it.polimi.galaxytrucker.Controller;
 
-import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Server.Server;
 

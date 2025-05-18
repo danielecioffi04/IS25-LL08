@@ -1,7 +1,6 @@
 package it.polimi.galaxytrucker;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
-import it.polimi.galaxytrucker.GUI.menu.StartGameController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -23,8 +22,10 @@ public class GUILauncher extends Application {
         boolean connected = false;
         while(!connected){
             System.out.println("Insert server IP: ");
+            System.out.print(">> ");
             String serverAddress = scanner.nextLine();
             System.out.println("Insert server port: ");
+            System.out.print(">> ");
             int serverPort = scanner.nextInt();
             scanner.nextLine(); //consumes \n
 
@@ -33,7 +34,7 @@ public class GUILauncher extends Application {
                 connected = true;
                 System.out.println("Succesfully connected!");
             } catch (Exception e) {
-                System.err.println("An error occurred while trying to connect to the specified Server, check again and retry");
+                System.out.println("An error occurred while trying to connect to the specified Server, check again and retry");
             }
         }
 

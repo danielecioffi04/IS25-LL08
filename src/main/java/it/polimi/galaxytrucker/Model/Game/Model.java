@@ -3,7 +3,6 @@ package it.polimi.galaxytrucker.Model.Game;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidUsernameException;
-import it.polimi.galaxytrucker.Utils.CentralCabinImageParser;
 
 import java.util.ArrayList;
 import java.util.HashMap;

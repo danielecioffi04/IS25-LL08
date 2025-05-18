@@ -4,8 +4,6 @@ import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.IncompatibleCargoHoldElementException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
 
-import java.util.HashMap;
-
 public class SpecialCargoHold extends CargoHold{
     /**
      * CargoHold's constructor

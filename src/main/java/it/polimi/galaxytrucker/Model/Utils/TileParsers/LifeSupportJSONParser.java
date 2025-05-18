@@ -1,7 +1,6 @@
 package it.polimi.galaxytrucker.Model.Utils.TileParsers;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
-import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidConnectorTypeException;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidLifeSupportColorException;
 import it.polimi.galaxytrucker.Model.Tiles.LifeSupportSystem;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;

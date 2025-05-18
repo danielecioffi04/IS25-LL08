@@ -1,12 +1,11 @@
 package it.polimi.galaxytrucker.Model.Utils.CardParsers;
 
+import it.polimi.galaxytrucker.Model.Cards.Pirates;
+import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Enums.MeteorType;
-import it.polimi.galaxytrucker.Model.Cards.Pirates;
-import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
-import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONCardLvlException;
 import it.polimi.galaxytrucker.Model.Utils.Exceptions.InvalidJSONDirectionException;
 import it.polimi.galaxytrucker.Model.Utils.Exceptions.JSONParsingException;
 import org.json.JSONArray;

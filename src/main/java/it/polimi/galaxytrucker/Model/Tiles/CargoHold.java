@@ -4,7 +4,6 @@ import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.IncompatibleCargoHoldElementException;
 import it.polimi.galaxytrucker.Model.Tiles.Exceptions.InvalidGoodsToRemoveException;
 import it.polimi.galaxytrucker.Model.Tiles.Utils.Connector;
-import javafx.util.Pair;
 
 import java.util.HashMap;
 

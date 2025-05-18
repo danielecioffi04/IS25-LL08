@@ -1,15 +1,13 @@
 package it.polimi.galaxytrucker;
 
 import it.polimi.galaxytrucker.CLI.MainMenu.MainMenuController;
-import it.polimi.galaxytrucker.Controller.MainController;
 import it.polimi.galaxytrucker.Network.Client.Client;
-import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
 import java.util.Scanner;
 
 public class CLILauncher {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException, IOException {
         Scanner scanner = new Scanner(System.in);
         Client client = null;
         boolean connected = false;

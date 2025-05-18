@@ -2,7 +2,6 @@ package it.polimi.galaxytrucker.Controller.CardControllers;
 
 import it.polimi.galaxytrucker.Controller.MidGameController;
 import it.polimi.galaxytrucker.Model.Cards.CombatZone;
-import it.polimi.galaxytrucker.Model.Cards.Pirates;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 import it.polimi.galaxytrucker.Model.Enums.ProtectionType;
@@ -11,10 +10,8 @@ import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Model.Tiles.Tile;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.*;
 import it.polimi.galaxytrucker.Network.Server.Server;
-import javafx.util.Pair;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
 

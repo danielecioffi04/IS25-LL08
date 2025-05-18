@@ -1,7 +1,6 @@
 package it.polimi.galaxytrucker;
 
 import it.polimi.galaxytrucker.Controller.MainController;
-import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
@@ -17,6 +16,7 @@ public class ServerLauncher {
         while(!ok){
             try {
                 System.out.println("On what port do you want the server to run?");
+                System.out.print(">> ");
                 port = scan.nextInt();
                 scan.nextLine();
                 server = new Server(port);

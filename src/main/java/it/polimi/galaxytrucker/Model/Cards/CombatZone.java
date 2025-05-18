@@ -1,20 +1,12 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
-import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
-import it.polimi.galaxytrucker.Model.Enums.*;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Penalty;
+import it.polimi.galaxytrucker.Model.Enums.*;
 import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
-import it.polimi.galaxytrucker.Model.Tiles.Cabin;
-import it.polimi.galaxytrucker.Model.Tiles.CargoHold;
-import it.polimi.galaxytrucker.Model.Tiles.CentralCabin;
-import it.polimi.galaxytrucker.Model.Tiles.Exceptions.NoHumanToRemoveException;
-import javafx.util.Pair;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Random;
 
 public class CombatZone extends Card{
     private final HashMap<PenaltyRequirement, Penalty> penaltyMap;
