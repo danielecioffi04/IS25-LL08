@@ -43,8 +43,8 @@ public class CardDeck {
         levelTwoCards = new ArrayList<>();
         learningCards = new ArrayList<>();
 
-        allCards.addAll(AbandonedShipsJSONParser.parse());
         allCards.addAll(AbandonedStationsJSONParser.parse());
+        allCards.addAll(AbandonedShipsJSONParser.parse());
         allCards.addAll(CombatZonesJSONParser.parse());
         allCards.addAll(MeteorSwarmJSONParser.parse());
         allCards.addAll(PiratesJSONParser.parse());
@@ -163,15 +163,16 @@ public class CardDeck {
      * @return
      */
     public Card drawCard(){
-        if(travelDeck.size() == 0) return null;
-        int randomIndex = randomGenerator.nextInt(travelDeck.size());
-        Card result = travelDeck.get(randomIndex);
-
-        travelDeck.remove(result);
-        allCards.add(result);
-
-        currentCard = result;
-        return result;
+        return allCards.getFirst();
+//        if(travelDeck.size() == 0) return null;
+//        int randomIndex = randomGenerator.nextInt(travelDeck.size());
+//        Card result = travelDeck.get(randomIndex);
+//
+//        travelDeck.remove(result);
+//        allCards.add(result);
+//
+//        currentCard = result;
+//        return result;
     }
 
     /**
