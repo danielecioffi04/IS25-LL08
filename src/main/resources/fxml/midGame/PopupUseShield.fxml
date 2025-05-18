@@ -8,7 +8,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="208.0" prefWidth="373.0" stylesheets="@../../css/midGame/PopupAcceptReward.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.GUI.midGame.PopupUseShieldController">
     <children>
-        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="24.0" layoutY="39.0" prefHeight="63.0" prefWidth="314.0" text="Do you want to activate the shileds?" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="24.0" layoutY="39.0" prefHeight="63.0" prefWidth="314.0" text="Do you want to activate the shields?" textAlignment="CENTER" textFill="WHITE" wrapText="true">
             <font>
                 <Font name="Impact" size="24.0" />
             </font>
