@@ -487,6 +487,7 @@ public class Board {
             for(int col = 4; col < 11; col++){
                 if(this.cells[row][col] instanceof BatteryComponent && ((BatteryComponent) this.cells[row][col]).getN_batteries() > 0){
                     ((BatteryComponent) this.cells[row][col]).decrementBatteries();
+                    return;
                 }
             }
         }
@@ -745,26 +746,26 @@ public class Board {
                 }
 
                 if(!checkConnectors(row, col)){
-                    System.out.println("Cause: "+ row + "-" + col);
+                    System.out.println("Cause (checkConnectors = false): "+ row + "-" + col);
                     System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
 
                 ArrayList<Tile> notConnected = new ArrayList<>();
                 if(!checkLostComponent(this.cells[row][col], notConnected)){
-                    System.out.println("Cause: "+ row + "-" + col);
+                    System.out.println("Cause (checkLostComponent = false): "+ row + "-" + col);
                     System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
 
                 if(!isValidEngine(row, col)){
-                    System.out.println("Cause: "+ row + "-" + col);
+                    System.out.println("Cause (isValidEngine = false): "+ row + "-" + col);
                     System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
 
                 if(!isValidCannon(row, col)){
-                    System.out.println("Cause: "+ row + "-" + col);
+                    System.out.println("Cause (isValidCannon = false): "+ row + "-" + col);
                     System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
@@ -1095,7 +1096,7 @@ public class Board {
                         ((Cabin) t).insertYellowAlien();
                     }
                 }
-                if(t instanceof CentralCabin){
+                else if(t instanceof CentralCabin){
                     ((CentralCabin) t).setN_humans(2);
                 }
             }

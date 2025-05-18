@@ -25,9 +25,9 @@ public class TileDeck {
         hiddenTiles = new ArrayList<>();
         centralCabins = new ArrayList<>();
 
+        hiddenTiles.addAll(CannonJSONParser.parse());
         hiddenTiles.addAll(BatteryJSONParser.parse());
         hiddenTiles.addAll(CabinJSONParser.parse());
-        hiddenTiles.addAll(CannonJSONParser.parse());
         hiddenTiles.addAll(CargoHoldJSONParser.parse());
         hiddenTiles.addAll(EngineJSONParser.parse());
         hiddenTiles.addAll(LifeSupportJSONParser.parse());
@@ -85,6 +85,7 @@ public class TileDeck {
     public Tile getRandomTile(){
         int randomIndex = randomGenerator.nextInt(hiddenTiles.size());
         Tile result = hiddenTiles.get(randomIndex);
+//        Tile result = hiddenTiles.getFirst();
         result.setVisible(true);
         result.setPickable(false);
 
