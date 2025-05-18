@@ -90,7 +90,6 @@
                </font>
             </Label>
             <ImageView fx:id="myImageDrawnCard" fitHeight="275.0" fitWidth="200.0" layoutX="-227.0" layoutY="106.0" pickOnBounds="true" preserveRatio="true" />
-            <Button layoutX="626.0" layoutY="661.0" mnemonicParsing="false" onAction="#useShieldPopup" text="Button" />
             </children>
         </AnchorPane>
 

@@ -350,6 +350,31 @@ public class MidGameController extends GUIController {
         }
     }
 
+    public void useDoubleCannonPopup() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/PopupUseDoubleCannon.fxml"));
+            Parent popupRoot = fxmlLoader.load();
+
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setResizable(false);
+            popupStage.setScene(new Scene(popupRoot));
+
+            popupStage.setOnCloseRequest(event -> {
+                event.consume(); // don't close until I click on Yes or No Button
+            });
+
+            // get popup controller in order to get acces to the buttons
+            PopupUseDoubleCannonController controller = fxmlLoader.getController();
+            controller.setClient(getClient());
+            controller.setStage(popupStage); // Pass the stage to controller
+
+            popupStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 
 
     @Override
@@ -423,6 +448,11 @@ public class MidGameController extends GUIController {
         if(message instanceof UseShieldMessage){
             Platform.runLater(()->{
                 useShieldPopup();
+            });
+        }
+        if(message instanceof UseDoubleCannonMessage){
+            Platform.runLater(()->{
+                useDoubleCannonPopup();
             });
         }
 
