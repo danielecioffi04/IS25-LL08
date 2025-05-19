@@ -55,6 +55,8 @@ public class MidGameController extends GUIController {
     private ImageView myImageDashBoard;
     @FXML
     private ImageView myImageCardboard;
+    @FXML
+    private Label myDiceResultLabel;
 
     private MatchType matchType;
 
@@ -69,7 +71,6 @@ public class MidGameController extends GUIController {
     public void postInitialize() throws IOException {
         setBoardImageAndCardboardView();
         populateGridPane();
-        setupImageClickHandlers();      // HANDLER FOR MANIPULATING THE CLICK ON GRIDPANE1'S CELL
         setupOutsideClickHandler();     // HANDLER FOR REMOVING INFOBOX WHEN CLICKED OUTSIDE THE GRIDPANE
         disableUnavailableButtons();    // Checks if player is leader and disables buttons
         retrieveCurrentCard();
@@ -98,6 +99,7 @@ public class MidGameController extends GUIController {
     public void populateGridPane() throws IOException {
         Client client = getClient();
         GetBoardResponse response = (GetBoardResponse) client.sendRequest(new GetBoardRequest());
+        myGridPane1.getChildren().clear();
 
         for (int row = 5; row < 10;  row++){
             for (int col = 4; col < 11;  col++){
@@ -111,6 +113,8 @@ public class MidGameController extends GUIController {
                 }
             }
         }
+
+        setupImageClickHandlers();
     }
 
     private void setupImageClickHandlers() {
@@ -248,6 +252,11 @@ public class MidGameController extends GUIController {
         System.out.println(applyEffectRequest.isOk());
     }
 
+    //-------APPLY EFFECT--------//
+    public void shootMeteorOnClick(ActionEvent event) throws IOException {
+        getClient().sendRequest(new ShootAsteroidRequest());
+    }
+
     public void openPopup(MouseEvent event) {
         try {
             FXMLLoader fxmlLoader = null;
@@ -375,6 +384,10 @@ public class MidGameController extends GUIController {
         }
     }
 
+    public void setDiceResult(int result){
+        myDiceResultLabel.setText("Dice result: "+result);
+    }
+
 
 
     @Override
@@ -453,6 +466,20 @@ public class MidGameController extends GUIController {
         if(message instanceof UseDoubleCannonMessage){
             Platform.runLater(()->{
                 useDoubleCannonPopup();
+            });
+        }
+        if(message instanceof DiceResultMessage){
+            Platform.runLater(()->{
+                setDiceResult(((DiceResultMessage) message).getResult());
+            });
+        }
+        if(message instanceof ShipChangedMessage){
+            Platform.runLater(()->{
+                try {
+                    populateGridPane();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
             });
         }
 

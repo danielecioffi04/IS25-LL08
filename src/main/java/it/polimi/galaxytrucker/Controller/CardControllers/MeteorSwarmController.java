@@ -80,6 +80,7 @@ public class MeteorSwarmController extends CardController{
             if(target == null) continue;
 
             ProtectionType protectionType = p.getBoard().isTileProtected(dice, meteor, target);
+            System.out.println(protectionType);
             if(protectionType == ProtectionType.NOT_PROTECTED || !p.getBoard().hasBatteries()) p.getBoard().meteorHit(dice, meteor, false);
             else if(protectionType == ProtectionType.SHIELD){
                 Server.sendMessageToUser(p.getUsername(), new UseShieldMessage());
@@ -98,6 +99,7 @@ public class MeteorSwarmController extends CardController{
             }
             shieldChoices.put(p, 0);
             cannonChoices.put(p, 0);
+            Server.sendMessageToUser(p.getUsername(), new ShipChangedMessage());
         }
         nAsteroidShots++;
 

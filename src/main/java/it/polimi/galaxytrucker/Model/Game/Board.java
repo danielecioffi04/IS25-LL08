@@ -649,6 +649,7 @@ public class Board {
      * @return whether the ship is protected or not
      */
     public boolean shieldProtection(Direction dir){
+        if(!hasBatteries()) return false;
         if(dir == Direction.LEFT) return leftProtection();
         else if(dir == Direction.RIGHT) return rightProtection();
         else if(dir == Direction.UP) return topProtection();
@@ -685,6 +686,7 @@ public class Board {
      * @return
      */
     public Cannon cannonProtection(int trajectory, Direction direction){
+        if(!hasBatteries()) return null;
         if(direction == Direction.UP || direction == Direction.DOWN) return findCannon(trajectory, direction);
         else{
             if(this.matchType == MatchType.LEVEL_TWO){
@@ -927,6 +929,7 @@ public class Board {
                 }
                 break;
         }
+        System.out.println("No tile hit from direction "+ direction);
         return null; //no tile found
     }
 
@@ -977,8 +980,7 @@ public class Board {
         if(protectionType == ProtectionType.SHIELD || protectionType == ProtectionType.DOUBLE_CANNON){
             if(!ok) destroyComponent(row, col);
             else{
-                BatteryComponent batteryComponent = null; //WIP - comunicazione con server per scegliere batteria
-                batteryComponent.decrementBatteries();
+                useBatteries();
             }
         }
     }
