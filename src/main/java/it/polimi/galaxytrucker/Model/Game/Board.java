@@ -993,19 +993,17 @@ public class Board {
         int goodsRemoved = 0;
 
         for(int row = 5; row < 10; row++) {
-            if(goodsRemoved == goodsToRemove) break;
-
             for (int col = 4; col < 11; col++) {
                 if(goodsRemoved == goodsToRemove) break;
 
                 if(this.cells[row][col] instanceof CargoHold){
                     HashMap<Color, Integer> goods = ((CargoHold) this.cells[row][col]).getGoods();
-                    goods.forEach((color, count) -> {
-                        if(color == colorToCheck && count > 0){
-                            count--;  //--> comunicazione alla gui per togliere le immagini delle risorse che vengono rimosse
+                    for(Color c : goods.keySet()){
+                        if(c == colorToCheck && goods.get(c) > 0){
+                            goods.put(c, goods.get(c)-1);
+                            goodsRemoved++;
                         }
-                    });
-                    goodsRemoved++;
+                    }
                 }
             }
         }

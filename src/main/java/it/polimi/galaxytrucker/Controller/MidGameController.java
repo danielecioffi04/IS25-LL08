@@ -213,11 +213,11 @@ public class MidGameController extends Controller {
                 cardControllerRegistry.setCurrentCardController(new PlanetsController(getServer(), (Planets) card));
                 break;
 
-            case CardType.SLAVERS:
+            case CardType.SLAVERS: //DONE
                 cardControllerRegistry.setCurrentCardController(new SlaversController(getServer(), (Slavers)card));
                 break;
 
-            case CardType.SMUGGLERS:
+            case CardType.SMUGGLERS: //DONE
                 cardControllerRegistry.setCurrentCardController(new SmugglersController(getServer(), (Smugglers) card));
                 break;
         }

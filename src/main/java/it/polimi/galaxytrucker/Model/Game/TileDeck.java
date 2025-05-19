@@ -85,7 +85,6 @@ public class TileDeck {
     public Tile getRandomTile(){
         int randomIndex = randomGenerator.nextInt(hiddenTiles.size());
         Tile result = hiddenTiles.get(randomIndex);
-//        Tile result = hiddenTiles.getFirst();
         result.setVisible(true);
         result.setPickable(false);
 
