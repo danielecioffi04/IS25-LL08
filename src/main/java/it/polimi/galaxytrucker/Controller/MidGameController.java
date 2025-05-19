@@ -189,7 +189,7 @@ public class MidGameController extends Controller {
                 cardControllerRegistry.setCurrentCardController(new AbandonedShipController(getServer(), (AbandonedShip) card));
                 break;
 
-            case CardType.ABANDONED_STATION:
+            case CardType.ABANDONED_STATION: //DONE
                 cardControllerRegistry.setCurrentCardController(new AbandonedStationController(getServer(), (AbandonedStation) card));
                 break;
 
@@ -209,15 +209,15 @@ public class MidGameController extends Controller {
                 cardControllerRegistry.setCurrentCardController(new PiratesController(getServer(), (Pirates)card));
                 break;
 
-            case CardType.PLANET:
+            case CardType.PLANET: //DONE
                 cardControllerRegistry.setCurrentCardController(new PlanetsController(getServer(), (Planets) card));
                 break;
 
-            case CardType.SLAVERS:
+            case CardType.SLAVERS: //DONE
                 cardControllerRegistry.setCurrentCardController(new SlaversController(getServer(), (Slavers)card));
                 break;
 
-            case CardType.SMUGGLERS:
+            case CardType.SMUGGLERS: //DONE
                 cardControllerRegistry.setCurrentCardController(new SmugglersController(getServer(), (Smugglers) card));
                 break;
         }

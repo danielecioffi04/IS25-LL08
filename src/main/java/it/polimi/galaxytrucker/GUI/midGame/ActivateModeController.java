@@ -94,6 +94,8 @@ public class ActivateModeController extends GUIController {
             throw new RuntimeException(e);
         }
 
+        System.out.println("Cannon activation: "+activateDoubleCannonResponse);
+
         if(activateDoubleCannonResponse.isOk()){
             target.setDisable(true);
             target.setOpacity(0.5);

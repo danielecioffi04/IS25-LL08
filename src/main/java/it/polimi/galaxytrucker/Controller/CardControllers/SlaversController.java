@@ -101,7 +101,13 @@ public class SlaversController extends CardController{
                 throw new RuntimeException(e);
             }
 
-            while(rewardAccepted == 0){}
+            while(rewardAccepted == 0){
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
 
             if(rewardAccepted == 1){
                 card.applyReward(model.getCardboard(), winner);
