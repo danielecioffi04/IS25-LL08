@@ -1,5 +1,7 @@
 package it.polimi.galaxytrucker.CLI.Screens;
 
+import it.polimi.galaxytrucker.CLI.ASCII_ART.ASCIIStrings;
+import it.polimi.galaxytrucker.CLI.ASCII_ART.AsciiArtCentering;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.MessageListener;
 
@@ -9,12 +11,16 @@ import java.util.Scanner;
 public abstract class CLIController implements MessageListener {
     private final Client client;
     protected volatile boolean isDisconnected = false;
+    protected volatile AsciiArtCentering asciiArtCentering;
+    protected volatile ASCIIStrings asciiStrings;
     private Scanner scanner;
 
     protected CLIController(Client client) {
         this.client = client;
         scanner = new Scanner(System.in);
         client.addMessageListener(this);
+        asciiArtCentering = new AsciiArtCentering();
+        asciiStrings = new ASCIIStrings();
     }
 
     public Scanner getScanner() {

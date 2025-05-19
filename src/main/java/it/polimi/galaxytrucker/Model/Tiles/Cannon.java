@@ -94,6 +94,6 @@ public class Cannon extends Tile{
                 ", shootingDirection=" + shootingDirection +
                 ", defaultFirepower=" + defaultFirepower +
                 ", firepower=" + firepower +
-                '}';
+                '}' + super.toString();
     }
 }

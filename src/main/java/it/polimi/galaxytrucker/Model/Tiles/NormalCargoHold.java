@@ -23,25 +23,6 @@ public class NormalCargoHold extends CargoHold {
         super(right_side, left_side, top_side, bottom_side, n_slots, image);
     }
 
-    /*
-    @Override
-    public void addGoods(HashMap<Color, Integer> goods) throws IncompatibleCargoHoldElementException {
-
-        if(goods.containsKey(Color.RED)){
-            throw new IncompatibleCargoHoldElementException();
-        }
-
-        goods.forEach((color, count) -> {
-            if(countGoods() >= getN_slots()){
-                System.out.println("Full");
-            }
-            else{
-                if(getGoods().get(color) != null) getGoods().put(color, getGoods().get(color) + 1);
-                getGoods().putIfAbsent(color, count);
-            }
-        });
-    }
-    */
 
     /**
      * adds a single box of goods to the ship

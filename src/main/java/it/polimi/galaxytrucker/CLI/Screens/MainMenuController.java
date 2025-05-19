@@ -19,8 +19,6 @@ import java.util.InputMismatchException;
 import java.util.NoSuchElementException;
 
 public class MainMenuController extends CLIController{
-    private final AsciiArtCentering asciiArtCentering = new AsciiArtCentering();
-    private final ASCIIStrings asciiStrings = new ASCIIStrings();
 
     public MainMenuController(Client client) {
         super(client);
@@ -161,7 +159,7 @@ public class MainMenuController extends CLIController{
             if (isDisconnected) return -1; // O lancia un'eccezione, a seconda della gestione
 
             System.out.println("Number of players? (2-4)");
-            System.out.println(">> ");
+            System.out.print(">> ");
             try{
                 players = getScanner().nextInt();
             }
@@ -327,6 +325,7 @@ public class MainMenuController extends CLIController{
             System.out.println("2. Yellow");
             System.out.println("3. Green");
             System.out.println("4. Blue");
+            System.out.print(">> ");
             int choice = 0;
             try{
                 choice = getScanner().nextInt();
@@ -365,19 +364,33 @@ public class MainMenuController extends CLIController{
 
 
     public void switchToWaitingScene() throws IOException {
+        getClient().removeMessageListener(this);
+        /*
         if (getScanner() != null) {
             getScanner().close();
             setScanner(null); // Rimuovi il riferimento
         }
+        */
+
         WaitingController waitingController = new WaitingController(getClient());
         waitingController.drawInterface();
     }
 
-    public void switchToShipBuildingScene(){
-        //
+    public void switchToShipBuildingScene() throws IOException, InterruptedException {
+        getClient().removeMessageListener(this);
+        /*
+        if (getScanner() != null) {
+            getScanner().close();
+            setScanner(null); // Rimuovi il riferimento
+        }
+        */
+
+        CLIShipBuildingController shipBuildingController = new CLIShipBuildingController(getClient());
+        shipBuildingController.drawInterface();
     }
 
     public void switchToDisconnectionScene(){
+        getClient().removeMessageListener(this);
         if (getScanner() != null) {
             getScanner().close();
             setScanner(null); // Rimuovi il riferimento

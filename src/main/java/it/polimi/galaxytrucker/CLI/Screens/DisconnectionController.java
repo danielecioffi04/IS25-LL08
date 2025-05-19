@@ -9,8 +9,6 @@ import it.polimi.galaxytrucker.Network.Messages.Message;
 import java.io.IOException;
 
 public class DisconnectionController extends CLIController{
-    private final AsciiArtCentering asciiArtCentering = new AsciiArtCentering();
-    private final ASCIIStrings asciiStrings = new ASCIIStrings();
 
     protected DisconnectionController(Client client) {
         super(client);

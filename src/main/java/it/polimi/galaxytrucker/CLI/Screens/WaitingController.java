@@ -13,15 +13,14 @@ import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.GetUsername
 import java.io.IOException;
 
 public class WaitingController extends CLIController{
-    private final AsciiArtCentering asciiArtCentering = new AsciiArtCentering();
-    private final ASCIIStrings asciiStrings = new ASCIIStrings();
+    private boolean lobbyReady = false;
 
     protected WaitingController(Client client) {
         super(client);
     }
 
     @Override
-    public void drawInterface() throws IOException {
+    public void drawInterface() throws IOException{
         clearConsole();
         asciiArtCentering.drawAscii(asciiStrings.getWaiting(), AnsiColors.GREEN);
         GetUsernameAndColorResponse response = (GetUsernameAndColorResponse) getClient().sendRequest(new GetUsernameAndColorRequest());
@@ -30,18 +29,26 @@ public class WaitingController extends CLIController{
         System.out.println("Waiting for players...");
 
         while(true) {
-            if(isDisconnected){
+            if(isDisconnected || lobbyReady) {
                 break;
             }
         } //aspettando che entrino players
 
         if(isDisconnected) switchToDisconnectionScene();
+        if(lobbyReady) {switchToShipBuildingScene();}
     }
 
     @Override
     public void onMessageReceived(Message message) {
         if(message instanceof LobbyReadyMessage){
-            //
+            this.lobbyReady = true; // Imposta il flag
+            System.out.println("\nLOBBY READY!");
+
+            /*
+            if (getScanner() != null) {
+                getScanner().close();
+            }
+             */
         }
         if(message instanceof DisconnectedMessage){
             this.isDisconnected = true; // Imposta il flag
@@ -54,11 +61,25 @@ public class WaitingController extends CLIController{
     }
 
     public void switchToDisconnectionScene(){
+        getClient().removeMessageListener(this);
         if (getScanner() != null) {
             getScanner().close();
             setScanner(null); // Rimuovi il riferimento
         }
         DisconnectionController disconnectionController = new DisconnectionController(getClient());
         disconnectionController.drawInterface();
+    }
+
+    public void switchToShipBuildingScene() throws IOException{
+        getClient().removeMessageListener(this);
+        /*
+        if (getScanner() != null) {
+            getScanner().close();
+            setScanner(null); // Rimuovi il riferimento
+        }
+        */
+
+        CLIShipBuildingController shipBuildingController = new CLIShipBuildingController(getClient());
+        shipBuildingController.drawInterface();
     }
 }

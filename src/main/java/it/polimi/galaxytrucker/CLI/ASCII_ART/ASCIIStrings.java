@@ -78,7 +78,29 @@ public class ASCIIStrings {
                                                                                        \s
             
             """;
-
+    private final String shipBuilding = """
+            
+            .______    __    __   __   __       _______    \s
+            |   _  \\  |  |  |  | |  | |  |     |       \\   \s
+            |  |_)  | |  |  |  | |  | |  |     |  .--.  |  \s
+            |   _  <  |  |  |  | |  | |  |     |  |  |  |  \s
+            |  |_)  | |  `--'  | |  | |  `----.|  '--'  |  \s
+            |______/   \\______/  |__| |_______||_______/   \s
+            ____    ____   ______    __    __  .______     \s
+            \\   \\  /   /  /  __  \\  |  |  |  | |   _  \\    \s
+             \\   \\/   /  |  |  |  | |  |  |  | |  |_)  |   \s
+              \\_    _/   |  |  |  | |  |  |  | |      /    \s
+                |  |     |  `--'  | |  `--'  | |  |\\  \\----.
+                |__|      \\______/   \\______/  | _| `._____|
+                    _______. __    __   __  .______        \s
+                   /       ||  |  |  | |  | |   _  \\       \s
+                  |   (----`|  |__|  | |  | |  |_)  |      \s
+                   \\   \\    |   __   | |  | |   ___/       \s
+               .----)   |   |  |  |  | |  | |  |           \s
+               |_______/    |__|  |__| |__| | _|           \s
+                                                           \s
+            
+            """;
     public String getJoiningGame() {
         return joiningGame;
     }
@@ -98,4 +120,6 @@ public class ASCIIStrings {
     public String getError() {return error;}
 
     public String getWaiting() {return waiting;}
+
+    public String getShipBuilding() {return shipBuilding;}
 }
