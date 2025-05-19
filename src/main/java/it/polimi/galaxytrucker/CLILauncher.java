@@ -3,13 +3,13 @@ package it.polimi.galaxytrucker;
 import it.polimi.galaxytrucker.CLI.ASCII_ART.ASCIIStrings;
 import it.polimi.galaxytrucker.CLI.ASCII_ART.AnsiColors;
 import it.polimi.galaxytrucker.CLI.ASCII_ART.AsciiArtCentering;
-import it.polimi.galaxytrucker.CLI.MainMenu.MainMenuController;
-import it.polimi.galaxytrucker.Controller.MainController;
+import it.polimi.galaxytrucker.CLI.Screens.MainMenuController;
 import it.polimi.galaxytrucker.Network.Client.Client;
-import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
 import java.util.Scanner;
+
+import static it.polimi.galaxytrucker.CLI.Screens.CLIController.clearConsole;
 
 public class CLILauncher {
     private static AsciiArtCentering asciiArtCentering = new AsciiArtCentering();
@@ -19,6 +19,7 @@ public class CLILauncher {
         Scanner scanner = new Scanner(System.in);
         Client client = null;
         boolean connected = false;
+        clearConsole();
         asciiArtCentering.drawAscii(asciiStrings.getLogin(), AnsiColors.GREEN);
 
         while(!connected){

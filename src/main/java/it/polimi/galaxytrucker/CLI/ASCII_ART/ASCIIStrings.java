@@ -56,6 +56,29 @@ public class ASCIIStrings {
                                                     \s
             
             """;
+
+    private final String error = """
+             _______ .______      .______        ______   .______     \s
+            |   ____||   _  \\     |   _  \\      /  __  \\  |   _  \\    \s
+            |  |__   |  |_)  |    |  |_)  |    |  |  |  | |  |_)  |   \s
+            |   __|  |      /     |      /     |  |  |  | |      /    \s
+            |  |____ |  |\\  \\----.|  |\\  \\----.|  `--'  | |  |\\  \\----.
+            |_______|| _| `._____|| _| `._____| \\______/  | _| `._____|
+                                                                      \s
+            """;
+
+    private final String waiting = """
+            
+            ____    __    ____      ___       __  .___________. __  .__   __.   _______\s
+            \\   \\  /  \\  /   /     /   \\     |  | |           ||  | |  \\ |  |  /  _____|
+             \\   \\/    \\/   /     /  ^  \\    |  | `---|  |----`|  | |   \\|  | |  |  __ \s
+              \\            /     /  /_\\  \\   |  |     |  |     |  | |  . `  | |  | |_ |\s
+               \\    /\\    /     /  _____  \\  |  |     |  |     |  | |  |\\   | |  |__| |\s
+                \\__/  \\__/     /__/     \\__\\ |__|     |__|     |__| |__| \\__|  \\______|\s
+                                                                                       \s
+            
+            """;
+
     public String getJoiningGame() {
         return joiningGame;
     }
@@ -71,4 +94,8 @@ public class ASCIIStrings {
     public String getMenu() {
         return menu;
     }
+
+    public String getError() {return error;}
+
+    public String getWaiting() {return waiting;}
 }

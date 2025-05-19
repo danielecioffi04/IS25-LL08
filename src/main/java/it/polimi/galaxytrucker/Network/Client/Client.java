@@ -64,7 +64,11 @@ public class Client implements NetworkIO {
             } catch (ClassNotFoundException e) {
                 e.printStackTrace();
             } catch (IOException e){
-                sendDisconnectionMessage();
+                try {
+                    sendDisconnectionMessage();
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
             }
         });
 
@@ -142,7 +146,7 @@ public class Client implements NetworkIO {
      * The {@link DisconnectedMessage} includes a cause message describing the disconnection
      * ("Client Disconnected").
      */
-    private void sendDisconnectionMessage(){
+    private void sendDisconnectionMessage() throws IOException {
         for(MessageListener listener : listeners){
             listener.onMessageReceived(new DisconnectedMessage("Client Disconnected"));
         }

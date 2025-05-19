@@ -1,10 +1,14 @@
 package it.polimi.galaxytrucker.Controller;
 
+import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.JoinGameRequest;
+import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.GetUsernameAndColorRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.JoinGameResponse;
+import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.GetUsernameAndColorResponse;
+import it.polimi.galaxytrucker.Network.Responses.Response;
 import it.polimi.galaxytrucker.Network.Responses.Utils.JoinGameResponseCause;
 import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 import it.polimi.galaxytrucker.Network.Server.Server;
@@ -115,5 +119,12 @@ public class ConnectionController extends Controller{
             }
             return new JoinGameResponse(requestID, true, canSkipLoading, joinGameResponseCause);
         }
+    }
+
+    public Response getUsernameAndColor(ClientHandler clientHandler, GetUsernameAndColorRequest request){
+        String username = clientHandler.getUsername();
+        Color color = clientHandler.getColor();
+
+        return new GetUsernameAndColorResponse(request.getRequestID(), username, color);
     }
 }
