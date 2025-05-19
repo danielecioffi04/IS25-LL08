@@ -80,12 +80,16 @@ public class CLIShipBuildingController extends CLIController{
     }
 
     public void drawTile() throws IOException {
-        System.out.println("ciao");
         if(isDisconnected || shipPhaseEnded) {return;}
         DrawTileResponse drawTileResponse = (DrawTileResponse) getClient().sendRequest(new DrawTileRequest());
         GetTileFromImageResponse getTileFromImageResponse = (GetTileFromImageResponse) getClient().sendRequest(new GetTileFromImageRequest(drawTileResponse.getTileImage()));
 
+        clearConsole();
+        asciiArtCentering.drawAscii(asciiStrings.getShipBuilding(), AnsiColors.GREEN);
+
+        System.out.println();
         System.out.println(getTileFromImageResponse.getTile());
+        System.out.println();
     }
 
     @Override

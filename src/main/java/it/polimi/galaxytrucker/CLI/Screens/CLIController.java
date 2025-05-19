@@ -13,11 +13,10 @@ public abstract class CLIController implements MessageListener {
     protected volatile boolean isDisconnected = false;
     protected volatile AsciiArtCentering asciiArtCentering;
     protected volatile ASCIIStrings asciiStrings;
-    private Scanner scanner;
+    private Scanner scanner = new Scanner(System.in);;
 
     protected CLIController(Client client) {
         this.client = client;
-        scanner = new Scanner(System.in);
         client.addMessageListener(this);
         asciiArtCentering = new AsciiArtCentering();
         asciiStrings = new ASCIIStrings();
