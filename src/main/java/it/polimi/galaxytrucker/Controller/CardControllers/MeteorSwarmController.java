@@ -73,6 +73,7 @@ public class MeteorSwarmController extends CardController{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        model.getCardboard().checkAndSetLosers();
     }
 
     public void shootAsteroids() throws IOException {

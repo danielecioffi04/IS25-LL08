@@ -37,6 +37,7 @@ public class StardustController extends CardController{
         ctx.setCardboard(model.getCardboard());
         card.effect(ctx);
         try {
+            model.getCardboard().checkAndSetLosers();
             MidGameController.getInstance().updatePositions();
         } catch (IOException e) {
             throw new RuntimeException(e);

@@ -54,7 +54,13 @@ public class OpenSpaceController extends CardController{
                 throw new RuntimeException(e);
             }
 
-            while (!selectionPhases.get(p)) {}
+            while (!selectionPhases.get(p)) {
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
         }
 
         EffectContext ctx = new EffectContext();
@@ -64,6 +70,7 @@ public class OpenSpaceController extends CardController{
 
         MidGameController midGameController = MidGameController.getInstance();
         try {
+            model.getCardboard().checkAndSetLosers();
             midGameController.updatePositions();
         } catch (IOException e) {
             throw new RuntimeException(e);

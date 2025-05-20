@@ -43,6 +43,14 @@ public class CardboardLevel2Controller extends GUIController {
     @FXML private ImageView myImage_23;
     @FXML private ImageView myImage_24;
     private List<ImageView> imageViews;
+    @FXML
+    private ImageView myLoserRed;
+    @FXML
+    private ImageView myLoserGreen;
+    @FXML
+    private ImageView myLoserBlue;
+    @FXML
+    private ImageView myLoserYellow;
 
     @FXML
     private void initialize() {
@@ -89,6 +97,31 @@ public class CardboardLevel2Controller extends GUIController {
                     break;
             }
         });
+
+        for(Color c : getPositionsResponse.getLosers()){
+            Image image = null;
+            switch(c){
+                case RED:
+                    image = new Image(getClass().getResourceAsStream("/Images/GUImidGame/red_shuttle.png"));
+                    myLoserRed.setImage(image);
+                    break;
+
+                case YELLOW:
+                    image = new Image(getClass().getResourceAsStream("/Images/GUImidGame/yellow_shuttle.png"));
+                    myLoserYellow.setImage(image);
+                    break;
+
+                case GREEN:
+                    image = new Image(getClass().getResourceAsStream("/Images/GUImidGame/green_shuttle.png"));
+                    myLoserGreen.setImage(image);
+                    break;
+
+                case BLUE:
+                    image = new Image(getClass().getResourceAsStream("/Images/GUImidGame/blue_shuttle.png"));
+                    myLoserBlue.setImage(image);
+                    break;
+            }
+        }
     }
 
     @Override

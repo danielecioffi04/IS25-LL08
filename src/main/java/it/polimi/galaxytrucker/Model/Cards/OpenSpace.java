@@ -6,6 +6,8 @@ import it.polimi.galaxytrucker.Model.Enums.CardType;
 import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
 
+import java.util.ArrayList;
+
 public class OpenSpace extends Card{
     public OpenSpace(CardLevel lvl, Boolean learning, CardType type, String image) {
         super(learning, type, image, lvl);
@@ -19,14 +21,18 @@ public class OpenSpace extends Card{
     @Override
     public void effect(EffectContext ctx) {
         Cardboard cardboard = ctx.getCardboard();
+        System.out.println("Number of players in cardboard: "+cardboard.getOrderedPlayers().size());
+        ArrayList<Player> losers = new ArrayList<>();
         for(Player p : cardboard.getOrderedPlayers()){
             int steps = p.getBoard().countEffectiveEnginePower();
+            System.out.println("Color: "+p.getColor()+" steps "+steps);
             if(steps == 0){
-                cardboard.setLoser(p);
-                return;
+                losers.add(p);
             }
             cardboard.incrementPosition(p, steps);
         }
+        for(Player p : losers) cardboard.setLoser(p);
+        System.out.println("ALL LOSERS: "+ cardboard.getLosers().size());
     }
 
     @Override

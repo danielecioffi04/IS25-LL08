@@ -68,6 +68,7 @@ public class AbandonedShipController extends CardController{
 
         MidGameController midGameController = MidGameController.getInstance();
         try {
+            model.getCardboard().checkAndSetLosers();
             midGameController.updatePositions();
         } catch (IOException e) {
             throw new RuntimeException(e);

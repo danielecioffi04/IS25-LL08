@@ -170,6 +170,8 @@ public class CardDeck {
         allCards.add(result);
 
         currentCard = result;
+
+        System.out.println("Remaining cards: "+travelDeck.size());
         return result;
     }
 

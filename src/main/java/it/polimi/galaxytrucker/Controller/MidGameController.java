@@ -107,12 +107,17 @@ public class MidGameController extends Controller {
 
     public Response getPositions(GetPositionsRequest request){
         HashMap<Color, Integer> positions = new HashMap<>();
+        ArrayList<Color> losers = new ArrayList<>();
         ArrayList<Player> players = model.getCardboard().getOrderedPlayers();
+
         for(Player p : players){
             positions.put(p.getColor(), p.getPosition());
         }
+        for(Player p : model.getCardboard().getLosers()){
+            losers.add(p.getColor());
+        }
 
-        return new GetPositionsResponse(request.getRequestID(), positions);
+        return new GetPositionsResponse(request.getRequestID(), positions, losers);
     }
 
     public Response seeOtherEnginePowers(ClientHandler clientHandler, SeeOtherEnginepowersRequest request){
@@ -291,7 +296,7 @@ public class MidGameController extends Controller {
     public void updatePositions() throws IOException {
         HashMap<Color, Integer> positions = new HashMap<>();
 
-        for(Player player : model.getPlayers()){
+        for(Player player : model.getCardboard().getOrderedPlayers()){
             positions.put(player.getColor(), player.getPosition());
         }
         getServer().broadcastMessage(new UpdatePositionsMessage(positions));

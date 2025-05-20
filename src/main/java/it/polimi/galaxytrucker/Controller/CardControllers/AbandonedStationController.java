@@ -65,6 +65,7 @@ public class AbandonedStationController extends CardController{
 
         MidGameController midGameController = MidGameController.getInstance();
         try {
+            model.getCardboard().checkAndSetLosers();
             midGameController.updatePositions();
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -74,5 +75,6 @@ public class AbandonedStationController extends CardController{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        model.getCardboard().checkAndSetLosers();
     }
 }

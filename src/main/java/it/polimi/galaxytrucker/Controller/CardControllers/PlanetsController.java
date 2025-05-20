@@ -71,6 +71,7 @@ public class PlanetsController extends CardController{
         //Broadcast modifiche
         MidGameController midGameController = MidGameController.getInstance();
         try {
+            model.getCardboard().checkAndSetLosers();
             midGameController.updatePositions();
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -80,5 +81,6 @@ public class PlanetsController extends CardController{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
     }
 }

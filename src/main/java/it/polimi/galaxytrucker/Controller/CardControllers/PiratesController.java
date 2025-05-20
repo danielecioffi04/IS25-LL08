@@ -150,6 +150,7 @@ public class PiratesController extends CardController{
         //Broadcast modifiche
         MidGameController midGameController = MidGameController.getInstance();
         try {
+            model.getCardboard().checkAndSetLosers();
             midGameController.updatePositions();
         } catch (IOException e) {
             throw new RuntimeException(e);

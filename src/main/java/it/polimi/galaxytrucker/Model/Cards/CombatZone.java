@@ -30,7 +30,7 @@ public class CombatZone extends Card{
 
         for(HashMap.Entry<PenaltyRequirement, Penalty> entry : penaltyMap.entrySet()){
             Player target = findTarget(cardboard, entry.getKey());
-            applyPenalty(ctx, entry.getValue(), target);
+            if(target != null) applyPenalty(ctx, entry.getValue(), target);
         }
     }
 
@@ -85,6 +85,8 @@ public class CombatZone extends Card{
     private Player findTarget(Cardboard cardboard, PenaltyRequirement penReq){
         Player target = null;
         int min;
+
+        if(cardboard.getOrderedPlayers().size() == 0) return null;
 
         switch (penReq){
             case PenaltyRequirement.ASTRONAUTS:

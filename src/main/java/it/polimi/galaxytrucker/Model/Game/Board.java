@@ -546,7 +546,10 @@ public class Board {
                 }
             }
         }
-        if(((CentralCabin) this.cells[7][7]).getN_humans() > 0) ((CentralCabin) this.cells[7][7]).decrementHumans();
+        if(((CentralCabin) this.cells[7][7]).getN_humans() > 0){
+            ((CentralCabin) this.cells[7][7]).decrementHumans();
+            return true;
+        }
         return false;
     }
 

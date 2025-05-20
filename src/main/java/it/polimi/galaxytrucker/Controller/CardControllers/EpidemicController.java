@@ -1,5 +1,6 @@
 package it.polimi.galaxytrucker.Controller.CardControllers;
 
+import it.polimi.galaxytrucker.Controller.MidGameController;
 import it.polimi.galaxytrucker.Model.Cards.Epidemic;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Game.Model;
@@ -43,10 +44,19 @@ public class EpidemicController extends CardController{
         ctx.setCardboard(model.getCardboard());
         card.effect(ctx);
 
+        MidGameController midGameController = MidGameController.getInstance();
+        try {
+            model.getCardboard().checkAndSetLosers();
+            midGameController.updatePositions();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
         try {
             Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectEndedMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
     }
 }

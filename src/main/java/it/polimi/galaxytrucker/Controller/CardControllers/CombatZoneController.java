@@ -64,7 +64,7 @@ public class CombatZoneController extends CardController{
                 throw new RuntimeException(e);
             }
 
-            while (selectionPhases.get(p) == false) {
+            while (!selectionPhases.get(p)) {
                 try {
                     Thread.sleep(500);
                 } catch (InterruptedException e) {
@@ -98,6 +98,7 @@ public class CombatZoneController extends CardController{
         //Broadcast modifiche
         MidGameController midGameController = MidGameController.getInstance();
         try {
+            model.getCardboard().checkAndSetLosers();
             midGameController.updatePositions();
         } catch (IOException e) {
             throw new RuntimeException(e);
