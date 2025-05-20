@@ -132,28 +132,30 @@ public class CombatZoneController extends CardController{
         int dice = rand.nextInt(11)+2;
 
         //comunica trajectory
-        Server.sendMessageToUser(ctx.getTarget().getUsername(), new DiceResultMessage(dice));
 
 
-        Meteor meteor = ctx.getMeteors().get(nAsteroidShots);
+        Meteor meteor = card.getMeteors().get(nAsteroidShots);
+        Server.sendMessageToUser(ctx.getTarget().getUsername(), new DiceResultMessage(dice, meteor.getDirection(), meteor.isBig()));
 
         //controlla dove colpisce
 
         Tile target = ctx.getTarget().getBoard().findFirstHitTile(dice, meteor.getDirection());
-        if(target == null) return;
 
-        ProtectionType protectionType = ctx.getTarget().getBoard().isTileProtected(dice, meteor, target);
-        if(protectionType == ProtectionType.NOT_PROTECTED || !ctx.getTarget().getBoard().hasBatteries()) ctx.getTarget().getBoard().meteorHit(dice, meteor, false);
-        else{
-            Server.sendMessageToUser(ctx.getTarget().getUsername(), new UseShieldMessage());
-            while(shieldChoices.get(ctx.getTarget()) == 0){}
-            if(shieldChoices.get(ctx.getTarget()) == 1) ctx.getTarget().getBoard().meteorHit(dice, meteor, true);
-            else ctx.getTarget().getBoard().meteorHit(dice, meteor, false);
+        if(target != null){
+            ProtectionType protectionType = ctx.getTarget().getBoard().isTileProtected(dice, meteor, target);
+            if(protectionType == ProtectionType.NOT_PROTECTED || !ctx.getTarget().getBoard().hasBatteries()) ctx.getTarget().getBoard().meteorHit(dice, meteor, false);
+            else{
+                Server.sendMessageToUser(ctx.getTarget().getUsername(), new UseShieldMessage());
+                while(shieldChoices.get(ctx.getTarget()) == 0){}
+                if(shieldChoices.get(ctx.getTarget()) == 1) ctx.getTarget().getBoard().meteorHit(dice, meteor, true);
+                else ctx.getTarget().getBoard().meteorHit(dice, meteor, false);
+            }
+            shieldChoices.put(ctx.getTarget(), 0);
         }
-        shieldChoices.put(ctx.getTarget(), 0);
 
         nAsteroidShots++;
 
-        if(nAsteroidShots == ctx.getMeteors().size()) asteroidPhaseEnded = true;
+        if(nAsteroidShots == card.getMeteors().size()) asteroidPhaseEnded = true;
+        System.out.println("Meteors size: " + card.getMeteors().size());
     }
 }

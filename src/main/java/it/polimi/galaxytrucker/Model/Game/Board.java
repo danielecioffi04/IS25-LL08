@@ -1052,12 +1052,13 @@ public class Board {
         int batteriesRemoved = 0;
 
         for(int row = 5; row < 10; row++) {
-            if (batteriesRemoved == batteriesToRemove) return;
             for (int col = 4; col < 11; col++) {
                 if(batteriesRemoved == batteriesToRemove) return;
                 if(this.cells[row][col] instanceof BatteryComponent && ((BatteryComponent) this.cells[row][col]).getN_batteries() > 0){
-                    ((BatteryComponent) this.cells[row][col]).decrementBatteries();
-                    batteriesRemoved++;
+                    while(((BatteryComponent) this.cells[row][col]).getN_batteries() > 0 && batteriesRemoved < batteriesToRemove){
+                        ((BatteryComponent) this.cells[row][col]).decrementBatteries();
+                        batteriesRemoved++;
+                    }
                 }
             }
         }
@@ -1094,10 +1095,12 @@ public class Board {
                         purpleAlien = true;
                         ((Cabin) t).insertPurpleAlien();
                     }
+                    else if(nearLifeSupport != null && nearLifeSupport.getColor() == Color.PURPLE && purpleAlien) ((Cabin) t).setN_humans(2);
                     else if(nearLifeSupport != null && nearLifeSupport.getColor() == Color.YELLOW && !yellowAlien){
                         yellowAlien = true;
                         ((Cabin) t).insertYellowAlien();
                     }
+                    else if(nearLifeSupport != null && nearLifeSupport.getColor() == Color.YELLOW && yellowAlien) ((Cabin) t).setN_humans(2);
                 }
                 else if(t instanceof CentralCabin){
                     ((CentralCabin) t).setN_humans(2);

@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Model.Game;
 
 import it.polimi.galaxytrucker.Model.Cards.AbandonedShip;
+import it.polimi.galaxytrucker.Model.Cards.CombatZone;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Model.Cards.Card;
@@ -43,13 +44,13 @@ public class CardDeck {
         levelTwoCards = new ArrayList<>();
         learningCards = new ArrayList<>();
 
-        allCards.addAll(PiratesJSONParser.parse());
-        allCards.addAll(MeteorSwarmJSONParser.parse());
-        allCards.addAll(SmugglersJSONParser.parse());
-        allCards.addAll(SlaversJSONParser.parse());
-        allCards.addAll(AbandonedStationsJSONParser.parse());
-        allCards.addAll(AbandonedShipsJSONParser.parse());
         allCards.addAll(CombatZonesJSONParser.parse());
+        allCards.addAll(MeteorSwarmJSONParser.parse());
+        allCards.addAll(PiratesJSONParser.parse());
+        allCards.addAll(SmugglersJSONParser.parse());
+        allCards.addAll(AbandonedStationsJSONParser.parse());
+        allCards.addAll(SlaversJSONParser.parse());
+        allCards.addAll(AbandonedShipsJSONParser.parse());
         allCards.addAll(PlanetsJSONParser.parse());
         allCards.addAll(NoAttributesCard.getCards());
         setDecks();
@@ -172,6 +173,7 @@ public class CardDeck {
         currentCard = result;
 
         System.out.println("Remaining cards: "+travelDeck.size());
+
         return result;
     }
 

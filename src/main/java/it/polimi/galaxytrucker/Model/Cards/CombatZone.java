@@ -1,11 +1,14 @@
 package it.polimi.galaxytrucker.Model.Cards;
 
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
+import it.polimi.galaxytrucker.Model.Cards.Utils.Meteor;
 import it.polimi.galaxytrucker.Model.Cards.Utils.Penalty;
 import it.polimi.galaxytrucker.Model.Enums.*;
 import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Player;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class CombatZone extends Card{
@@ -23,6 +26,13 @@ public class CombatZone extends Card{
 
     public HashMap<PenaltyRequirement, Penalty> getPenaltyMap() {
         return penaltyMap;
+    }
+
+    public ArrayList<Meteor> getMeteors(){
+        for(Penalty p : penaltyMap.values()){
+            if(p.getEffect() == PenaltyEffect.METEORS) return p.getMeteors();
+        }
+        return null;
     }
 
     public void effect(EffectContext ctx) {
@@ -93,7 +103,7 @@ public class CombatZone extends Card{
                 target = cardboard.getOrderedPlayers().getFirst();
                 min = target.getBoard().countShipCrew();
                 for(Player p : cardboard.getOrderedPlayers()){
-                    if(p.getBoard().countShipCrew() < min){
+                    if(p.getBoard().countShipCrew() < min || (p.getBoard().countShipCrew() == min) && p.getPosition() < target.getPosition()){
                         target = p;
                         min = target.getBoard().countShipCrew();
                     }
@@ -105,7 +115,7 @@ public class CombatZone extends Card{
                 min = target.getBoard().countEffectiveEnginePower();
 
                 for(Player p : cardboard.getOrderedPlayers()){
-                    if(p.getBoard().countEffectiveEnginePower() < min){
+                    if(p.getBoard().countEffectiveEnginePower() < min || ((p.getBoard().countEffectiveEnginePower() == min) && p.getPosition() < target.getPosition())){
                         target = p;
                         min = target.getBoard().countEffectiveEnginePower();
                     }
@@ -116,7 +126,7 @@ public class CombatZone extends Card{
                 target = cardboard.getOrderedPlayers().getFirst();
                 double minFP = target.getBoard().countEffectiveFirePower();
                 for(Player p : cardboard.getOrderedPlayers()){
-                    if(p.getBoard().countEffectiveFirePower() < minFP){
+                    if(p.getBoard().countEffectiveFirePower() < minFP || (p.getBoard().countEffectiveFirePower() == minFP && p.getPosition() < target.getPosition())){
                         target = p;
                         minFP = target.getBoard().countEffectiveFirePower();
                     }

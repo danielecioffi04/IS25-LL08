@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.GUI.midGame;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.Model.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
@@ -189,6 +190,9 @@ public class MidGameController extends GUIController {
     private void disableUnavailableButtons() throws IOException {
         LeaderResponse leaderResponse = (LeaderResponse) getClient().sendRequest(new LeaderRequest());
         if(!leaderResponse.isLeader()) myLeaderButtonsVBox.setVisible(false);
+        else{
+            myLeaderButtonsVBox.setVisible(true);
+        }
     }
 
 
@@ -401,8 +405,8 @@ public class MidGameController extends GUIController {
         }
     }
 
-    public void setDiceResult(int result){
-        myDiceResultLabel.setText("Dice result: "+result);
+    public void setDiceResult(int result, Direction direction, boolean big){
+        myDiceResultLabel.setText("Dice result: "+result + " Direction: "+direction + " Big: "+big);
     }
 
 
@@ -487,7 +491,7 @@ public class MidGameController extends GUIController {
         }
         if(message instanceof DiceResultMessage){
             Platform.runLater(()->{
-                setDiceResult(((DiceResultMessage) message).getResult());
+                setDiceResult(((DiceResultMessage) message).getResult(), ((DiceResultMessage) message).getDirection(), ((DiceResultMessage) message).isBig());
             });
         }
         if(message instanceof ShipChangedMessage){

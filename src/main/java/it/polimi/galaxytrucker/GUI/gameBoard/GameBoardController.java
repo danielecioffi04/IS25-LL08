@@ -490,6 +490,7 @@ public class GameBoardController extends GUIController implements Initializable 
     //              -       DISCARD TILE        -
 
     public void handleDiscardButton(ActionEvent event) throws IOException {
+        draggedTile = null;
         if (myImageCurrentTile.getImage() != null){
             Client client = getClient();
             DiscardTileResponse response = (DiscardTileResponse) client.sendRequest(new DiscardTileRequest(myImageCurrentTile.getImage().getUrl()));

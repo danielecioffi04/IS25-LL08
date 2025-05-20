@@ -82,9 +82,8 @@ public class MeteorSwarmController extends CardController{
         int dice = rand.nextInt(11)+2;
 
         //comunica trajectory
-        for(Player p : model.getCardboard().getOrderedPlayers()) Server.sendMessageToUser(p.getUsername(), new DiceResultMessage(dice));
-
         Meteor meteor = card.getMeteors().get(nAsteroidShots);
+        for(Player p : model.getCardboard().getOrderedPlayers()) Server.sendMessageToUser(p.getUsername(), new DiceResultMessage(dice, meteor.getDirection(), meteor.isBig()));
 
         //controlla dove colpisce
         for(Player p : model.getCardboard().getOrderedPlayers()){

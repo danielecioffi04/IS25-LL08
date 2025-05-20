@@ -7,19 +7,20 @@ import it.polimi.galaxytrucker.Model.Game.Exceptions.PlayerAlreadyInsertedInCard
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Cardboard {
     private static Cardboard instance;
-    private ArrayList<Player> players;
-    private ArrayList<Player> losers;
+    private CopyOnWriteArrayList<Player> players;
+    private CopyOnWriteArrayList<Player> losers;
     private String image;
     private MatchType matchType;
     private int nPositions;
     private Player leader;
 
     private Cardboard(ArrayList<Player> players, MatchType matchType) {
-        this.players = new ArrayList<>();
-        this.losers = new ArrayList<>();
+        this.players = new CopyOnWriteArrayList<>();
+        this.losers = new CopyOnWriteArrayList<>();
 
         this.players.addAll(players);
         this.matchType = matchType;
@@ -43,14 +44,14 @@ public class Cardboard {
         return instance;
     }
 
-    public ArrayList<Player> getOrderedPlayers() {
+    public CopyOnWriteArrayList<Player> getOrderedPlayers() {
         players.sort(Comparator.comparingInt(
                 p -> (this.leader.getPosition() - p.getPosition() + 24) % 24
         ));
         return players;
     }
 
-    public ArrayList<Player> getLosers() {
+    public CopyOnWriteArrayList<Player> getLosers() {
         return losers;
     }
 

@@ -21,6 +21,7 @@ import javafx.util.Pair;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Controls the mid-game phase of the game, handling operations such as retrieving the board state,
@@ -108,7 +109,7 @@ public class MidGameController extends Controller {
     public Response getPositions(GetPositionsRequest request){
         HashMap<Color, Integer> positions = new HashMap<>();
         ArrayList<Color> losers = new ArrayList<>();
-        ArrayList<Player> players = model.getCardboard().getOrderedPlayers();
+        CopyOnWriteArrayList<Player> players = model.getCardboard().getOrderedPlayers();
 
         for(Player p : players){
             positions.put(p.getColor(), p.getPosition());

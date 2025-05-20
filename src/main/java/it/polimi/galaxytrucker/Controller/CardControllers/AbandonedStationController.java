@@ -37,7 +37,7 @@ public class AbandonedStationController extends CardController{
             throw new RuntimeException(e);
         }
         for (Player player : model.getCardboard().getOrderedPlayers()) {
-            if(player.getBoard().countShipCrew() > card.getAstronautRequirement()){
+            if(player.getBoard().countShipCrew() >= card.getAstronautRequirement()){
                 try{
                     Server.sendMessageToUser(player.getUsername(), new RewardMessage());
                 } catch (IOException e) {
@@ -75,6 +75,5 @@ public class AbandonedStationController extends CardController{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        model.getCardboard().checkAndSetLosers();
     }
 }

@@ -344,7 +344,7 @@
         },
         {
           "direction": "up",
-          "big": false
+          "big": true
         }
       ]
     }
@@ -599,7 +599,7 @@
       "level": 2,
       "image": "012",
       "firepowerRequirement": 8,
-      "boxPenalty": 1,
+      "boxPenalty": 3,
       "daysPenalty": 0,
       "reward": {
         "yellow": 2,

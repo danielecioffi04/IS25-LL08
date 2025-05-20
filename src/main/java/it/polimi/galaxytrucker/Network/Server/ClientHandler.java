@@ -94,7 +94,14 @@ public class ClientHandler implements NetworkIO {
         Thread listener = new Thread(() -> {
             try {
                 while (true) {
-                    Object obj = receiveObject(this.socketWrapper);
+                    Object obj = null;
+                    try {
+                        obj = receiveObject(this.socketWrapper);
+                    } catch (ClassCastException | IOException e) {
+                        obj = receiveObject(this.socketWrapper);
+                    } catch (ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
 
                     if (obj instanceof Request) {
                         handleRequest((Request) obj);

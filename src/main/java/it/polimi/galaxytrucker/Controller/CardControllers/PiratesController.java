@@ -170,9 +170,9 @@ public class PiratesController extends CardController{
         int dice = rand.nextInt(11)+2;
 
         //comunica trajectory
-        for(Player p : losers) Server.sendMessageToUser(p.getUsername(), new DiceResultMessage(dice));
 
         Meteor meteor = card.getMeteors().get(nAsteroidShots);
+        for(Player p : losers) Server.sendMessageToUser(p.getUsername(), new DiceResultMessage(dice, meteor.getDirection(), meteor.isBig()));
 
         //controlla dove colpisce
         for(Player p : losers){
@@ -180,7 +180,7 @@ public class PiratesController extends CardController{
             if(target == null) continue;
 
             ProtectionType protectionType = p.getBoard().isTileProtected(dice, meteor, target);
-            if(protectionType == ProtectionType.NOT_PROTECTED || !p.getBoard().hasBatteries()) p.getBoard().meteorHit(dice, meteor, false);
+            if(protectionType != ProtectionType.SHIELD) p.getBoard().meteorHit(dice, meteor, false);
             else{
                 Server.sendMessageToUser(p.getUsername(), new UseShieldMessage());
                 while(shieldChoices.get(p) == 0){}
@@ -188,6 +188,8 @@ public class PiratesController extends CardController{
                 else p.getBoard().meteorHit(dice, meteor, false);
             }
             shieldChoices.put(p, 0);
+
+            Server.sendMessageToUser(p.getUsername(), new ShipChangedMessage());
         }
         nAsteroidShots++;
 
