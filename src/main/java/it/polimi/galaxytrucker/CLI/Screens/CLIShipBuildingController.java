@@ -40,22 +40,23 @@ public class CLIShipBuildingController extends CLIController{
             System.out.println("4. End assembly");
             System.out.print(">> ");
 
-            int choice = 0;
+            String input;
             try {
-                choice = getScanner().nextInt();
-            } catch (InputMismatchException e) {
-                System.out.println();
-                System.out.println("ERROR - Insert an integer number. Please try again.");
-                System.out.println();
-                getScanner().nextLine();
-                continue;
-            }catch (NoSuchElementException | IllegalStateException e) {
-                System.err.println("Input stream closed due to server disconnection. Exiting main menu.");
+                input = getScanner().nextLine();
+            } catch (NoSuchElementException | IllegalStateException e) {
                 isDisconnected = true;
                 break;
             }
 
-            getScanner().nextLine();
+            if (isDisconnected || shipPhaseEnded) break;
+
+            int choice;
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("\nERROR - Insert an integer number. Please try again.\n");
+                continue;
+            }
 
             if (isDisconnected || shipPhaseEnded) {
                 break;
@@ -71,11 +72,20 @@ public class CLIShipBuildingController extends CLIController{
             }
         }
 
-        if(isDisconnected) {
+        if (isDisconnected) {
+            System.out.println("\nSERVER DISCONNECTED - press Enter to continue...");
+            try {
+                getScanner().nextLine(); // Solo una pressione di invio
+            } catch (NoSuchElementException | IllegalStateException e) {
+                // ignore
+            }
             switchToDisconnectionScene();
-        }
-        else if(shipPhaseEnded) {
-            //switchToErrorFixingScene();
+        } else if (shipPhaseEnded) {
+            System.out.println("\nSHIP BUILDING PHASE ENDED - press Enter to continue...");
+            try {
+                getScanner().nextLine();
+            } catch (NoSuchElementException | IllegalStateException e) {}
+            // switchToErrorFixingScene();
         }
     }
 
@@ -96,22 +106,12 @@ public class CLIShipBuildingController extends CLIController{
     public void onMessageReceived(Message message) {
         if(message instanceof DisconnectedMessage){
             this.isDisconnected = true; // Imposta il flag
-            System.err.println("\nSERVER DISCONNECTED! - press \"enter\" to view the error page");
-
-            if (getScanner() != null) {
-                getScanner().close();
-            }
         }
         if(message instanceof HourglassUpdatedMessage){
 
         }
         if(message instanceof ErrorPhaseStartedMessage){
             this.shipPhaseEnded = true;
-            System.out.println("\nSHIP BUILDING PHASE ENDED - press \"enter\" to view the errors fixing page");
-
-            if (getScanner() != null) {
-                getScanner().close();
-            }
         }
     }
 

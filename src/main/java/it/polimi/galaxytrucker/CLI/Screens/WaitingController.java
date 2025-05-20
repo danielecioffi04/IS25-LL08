@@ -42,21 +42,9 @@ public class WaitingController extends CLIController{
     public void onMessageReceived(Message message) {
         if(message instanceof LobbyReadyMessage){
             this.lobbyReady = true; // Imposta il flag
-            System.out.println("\nLOBBY READY!");
-
-            /*
-            if (getScanner() != null) {
-                getScanner().close();
-            }
-             */
         }
         if(message instanceof DisconnectedMessage){
             this.isDisconnected = true; // Imposta il flag
-            System.err.println("\nSERVER DISCONNECTED! - press \"enter\" to view the error page");
-
-            if (getScanner() != null) {
-                getScanner().close();
-            }
         }
     }
 
@@ -72,13 +60,6 @@ public class WaitingController extends CLIController{
 
     public void switchToShipBuildingScene() throws IOException{
         getClient().removeMessageListener(this);
-        /*
-        if (getScanner() != null) {
-            getScanner().close();
-            setScanner(null); // Rimuovi il riferimento
-        }
-        */
-
         CLIShipBuildingController shipBuildingController = new CLIShipBuildingController(getClient());
         shipBuildingController.drawInterface();
     }

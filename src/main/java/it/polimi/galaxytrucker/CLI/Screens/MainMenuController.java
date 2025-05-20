@@ -25,7 +25,7 @@ public class MainMenuController extends CLIController{
     }
 
     @Override
-    public void drawInterface() throws InterruptedException, IOException {
+    public void drawInterface() throws IOException {
         //Pulisci terminale
         clearConsole();
         asciiArtCentering.drawAscii(asciiStrings.getMenu(), AnsiColors.GREEN);
@@ -36,20 +36,23 @@ public class MainMenuController extends CLIController{
             System.out.println("2. Join game");
             System.out.print(">> ");
 
-            int choice = 0;
+            String input;
             try {
-                choice = getScanner().nextInt();
-            } catch (InputMismatchException e) {
-                System.out.println("ERROR - Insert an integer number. Please try again.");
-                getScanner().nextLine();
-                continue;
+                input = getScanner().nextLine();
             } catch (NoSuchElementException | IllegalStateException e) {
-                System.err.println("Input stream closed due to server disconnection. Exiting main menu.");
                 isDisconnected = true;
                 break;
             }
 
-            getScanner().nextLine();
+            if (isDisconnected) break;
+
+            int choice;
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("\nERROR - Insert an integer number. Please try again.\n");
+                continue;
+            }
 
             if (isDisconnected) {
                 break;
@@ -59,7 +62,7 @@ public class MainMenuController extends CLIController{
                 case 1:
                     ok = createNewGame();
                     if(isDisconnected){
-                        ok = "";
+                        ok = "ok";
                         break;
                     }
                     if(!ok.equals("ok")){
@@ -73,7 +76,7 @@ public class MainMenuController extends CLIController{
                 case 2:
                     ok = joinGame();
                     if(isDisconnected){
-                        ok = "";
+                        ok = "ok";
                         break;
                     }
                     if(!ok.equals("ok")){
@@ -92,6 +95,12 @@ public class MainMenuController extends CLIController{
 
 
         if (isDisconnected) {
+            System.out.println("\nSERVER DISCONNECTED - press Enter to continue...");
+            try {
+                getScanner().nextLine(); // Solo una pressione di invio
+            } catch (NoSuchElementException | IllegalStateException e) {
+                // ignore
+            }
             switchToDisconnectionScene();
         }
         else{
@@ -99,7 +108,7 @@ public class MainMenuController extends CLIController{
         }
     }
 
-    public String createNewGame() throws InterruptedException, IOException {
+    public String createNewGame() throws IOException {
         if (isDisconnected) return "DISCONNECTED"; // Aggiungi un controllo iniziale
 
         clearConsole();
@@ -147,7 +156,6 @@ public class MainMenuController extends CLIController{
             return "ERROR - A game already exists, try to select \"Join game\"";
         }
         else{
-            //switchToWaitingScene(); // Questo potrebbe bloccare o inviare messaggi, potrebbe necessitare di un controllo `isDisconnected`
             return "ok";
         }
     }
@@ -160,19 +168,25 @@ public class MainMenuController extends CLIController{
 
             System.out.println("Number of players? (2-4)");
             System.out.print(">> ");
-            try{
-                players = getScanner().nextInt();
-            }
-            catch(InputMismatchException e){
-                System.out.println("ERROR - Insert an int number");
-                System.out.println();
-                getScanner().nextLine();
-                continue;
+            String input;
+            try {
+                input = getScanner().nextLine();
             } catch (NoSuchElementException | IllegalStateException e) {
-                isDisconnected = true; // Segnala disconnessione
-                return -1; // O gestisci come un errore fatale
+                isDisconnected = true;
+                break;
             }
-            getScanner().nextLine();
+
+            if (isDisconnected) break;
+
+            try {
+                players = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("\nERROR - Insert an integer number. Please try again.\n");
+                continue;
+            }
+
+            if (isDisconnected) break;
+
 
             if(players < 2 || players > 4){
                 System.out.println();
@@ -193,19 +207,27 @@ public class MainMenuController extends CLIController{
             System.out.println("1. level two");
             System.out.println("2. learning");
             System.out.print(">> ");
-            int choice = 0;
-            try{
-                choice = getScanner().nextInt();
-            }
-            catch(InputMismatchException e){
-                System.out.println("ERROR - Insert an int number");
-                System.out.println();
-            }
-            catch (NoSuchElementException | IllegalStateException e) {
+
+            String input;
+            try {
+                input = getScanner().nextLine();
+            } catch (NoSuchElementException | IllegalStateException e) {
                 isDisconnected = true;
-                return "DISCONNECTED";
+                break;
             }
-            getScanner().nextLine();
+
+            if (isDisconnected) break;
+
+            int choice;
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("\nERROR - Insert an integer number. Please try again.\n");
+                continue;
+            }
+
+            if (isDisconnected) break;
+
 
             switch (choice){
                 case 1:
@@ -225,7 +247,7 @@ public class MainMenuController extends CLIController{
         return flightType;
     }
 
-    public String joinGame() throws InterruptedException, IOException {
+    public String joinGame() throws IOException {
         if (isDisconnected) return "DISCONNECTED"; // Controllo iniziale
 
         clearConsole();
@@ -255,18 +277,25 @@ public class MainMenuController extends CLIController{
             System.out.println("4. Blue");
             System.out.print(">> ");
 
-            int choice = 0;
-            try{
-                choice = getScanner().nextInt();
-            }
-            catch(InputMismatchException e){
-                System.out.println("ERROR - Insert an int number");
-                System.out.println();
+            String input;
+            try {
+                input = getScanner().nextLine();
             } catch (NoSuchElementException | IllegalStateException e) {
                 isDisconnected = true;
-                return "DISCONNECTED";
+                break;
             }
-            getScanner().nextLine();
+
+            if (isDisconnected) break;
+
+            int choice;
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("\nERROR - Insert an integer number. Please try again.\n");
+                continue;
+            }
+
+            if (isDisconnected) break;
 
             switch (choice){
                 case 1:
@@ -289,15 +318,13 @@ public class MainMenuController extends CLIController{
         }
 
         JoinGameResponse joinGameResponse = (JoinGameResponse) getClient().sendRequest(new JoinGameRequest(username, color));
-        if(joinGameResponse.isOk() && !joinGameResponse.isCanSkipLoading()){
-            switchToWaitingScene();
+        if(joinGameResponse.isOk()){
+            if(isDisconnected){
+                return "DISCONNECTED";
+            }
             return "ok";
         }
-        else if(joinGameResponse.isOk() && joinGameResponse.isCanSkipLoading()){
-            switchToShipBuildingScene();
-            return "ok";
-        }
-        else if(!joinGameResponse.isOk()){
+        else{
             switch(joinGameResponse.getCause()){
                 case JoinGameResponseCause.FULL:
                     return "ERROR - lobby is full";
@@ -326,19 +353,28 @@ public class MainMenuController extends CLIController{
             System.out.println("3. Green");
             System.out.println("4. Blue");
             System.out.print(">> ");
-            int choice = 0;
-            try{
-                choice = getScanner().nextInt();
-            }
-            catch(InputMismatchException e){
-                System.out.println("ERROR - Insert an int number");
-                System.out.println();
-            }
-            catch (NoSuchElementException | IllegalStateException e) {
+
+            String input;
+            try {
+                input = getScanner().nextLine();
+            } catch (NoSuchElementException | IllegalStateException e) {
                 isDisconnected = true;
-                return "DISCONNECTED";
+                break;
             }
-            getScanner().nextLine();
+
+            if (isDisconnected) break;
+
+            int choice;
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("\nERROR - Insert an integer number. Please try again.\n");
+                continue;
+            }
+
+            if (isDisconnected) {
+                break;
+            }
 
             switch (choice){
                 case 1:
@@ -365,26 +401,12 @@ public class MainMenuController extends CLIController{
 
     public void switchToWaitingScene() throws IOException {
         getClient().removeMessageListener(this);
-        /*
-        if (getScanner() != null) {
-            getScanner().close();
-            setScanner(null); // Rimuovi il riferimento
-        }
-        */
-
         WaitingController waitingController = new WaitingController(getClient());
         waitingController.drawInterface();
     }
 
-    public void switchToShipBuildingScene() throws IOException, InterruptedException {
+    public void switchToShipBuildingScene() throws IOException {
         getClient().removeMessageListener(this);
-        /*
-        if (getScanner() != null) {
-            getScanner().close();
-            setScanner(null); // Rimuovi il riferimento
-        }
-        */
-
         CLIShipBuildingController shipBuildingController = new CLIShipBuildingController(getClient());
         shipBuildingController.drawInterface();
     }
@@ -403,11 +425,6 @@ public class MainMenuController extends CLIController{
     public void onMessageReceived(Message message) {
         if(message instanceof DisconnectedMessage){
             this.isDisconnected = true; // Imposta il flag
-            System.err.println("\nSERVER DISCONNECTED! - press \"enter\" to view the error page");
-
-            if (getScanner() != null) {
-                getScanner().close();
-            }
         }
     }
 }
