@@ -49,6 +49,11 @@ public class CombatZoneController extends CardController{
 
     @Override
     public void run() {
+        try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectStartedMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         ctx.setCardboard(model.getCardboard());
 
         for(Player p : model.getCardboard().getOrderedPlayers()) {
@@ -100,6 +105,12 @@ public class CombatZoneController extends CardController{
 
         deactivateCannons();
         deactivateEngines();
+
+        try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectEndedMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private void deactivateCannons(){

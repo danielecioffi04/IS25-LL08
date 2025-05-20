@@ -197,7 +197,7 @@ public class MidGameController extends Controller {
                 cardControllerRegistry.setCurrentCardController(new CombatZoneController(getServer(), (CombatZone) card));
                 break;
 
-            case CardType.METEOR_SWARM:
+            case CardType.METEOR_SWARM: //DONE
                 cardControllerRegistry.setCurrentCardController(new MeteorSwarmController(getServer(), (MeteorSwarm) card));
                 break;
 

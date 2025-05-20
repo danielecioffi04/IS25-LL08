@@ -43,13 +43,13 @@ public class CardDeck {
         levelTwoCards = new ArrayList<>();
         learningCards = new ArrayList<>();
 
+        allCards.addAll(PiratesJSONParser.parse());
         allCards.addAll(MeteorSwarmJSONParser.parse());
         allCards.addAll(SmugglersJSONParser.parse());
         allCards.addAll(SlaversJSONParser.parse());
         allCards.addAll(AbandonedStationsJSONParser.parse());
         allCards.addAll(AbandonedShipsJSONParser.parse());
         allCards.addAll(CombatZonesJSONParser.parse());
-        allCards.addAll(PiratesJSONParser.parse());
         allCards.addAll(PlanetsJSONParser.parse());
         allCards.addAll(NoAttributesCard.getCards());
         setDecks();

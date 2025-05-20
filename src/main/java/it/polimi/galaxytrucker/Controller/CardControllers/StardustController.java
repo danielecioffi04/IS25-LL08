@@ -4,6 +4,8 @@ import it.polimi.galaxytrucker.Controller.MidGameController;
 import it.polimi.galaxytrucker.Model.Cards.Stardust;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Game.Model;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.EffectEndedMessage;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.EffectStartedMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
@@ -26,11 +28,22 @@ public class StardustController extends CardController{
 
     @Override
     public void run() {
+        try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectStartedMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         EffectContext ctx = new EffectContext();
         ctx.setCardboard(model.getCardboard());
         card.effect(ctx);
         try {
             MidGameController.getInstance().updatePositions();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectEndedMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

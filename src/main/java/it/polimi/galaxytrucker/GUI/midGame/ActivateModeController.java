@@ -4,15 +4,9 @@ import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.ActivateDoubleCannonRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.ActivateDoubleEngineRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.EndSelectionPhaseRequest;
-import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.GetBoardRequest;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.ActivateDoubleCannonResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.ActivateDoubleEngineResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.EndSelectionPhaseResponse;
-import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.GetBoardResponse;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
@@ -31,6 +25,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.IOException;
+import java.net.URL;
 
 public class ActivateModeController extends GUIController {
     @FXML
@@ -39,6 +34,8 @@ public class ActivateModeController extends GUIController {
     private Group myGroupBobby;
     @FXML
     private Label myLabelModeDescription;
+    @FXML
+    private ImageView myImageDrawnCard;
 
     private String mode;
     private Stage stage;
@@ -58,6 +55,23 @@ public class ActivateModeController extends GUIController {
     public void postInitialize() throws IOException {
         populateGridPane();
         setImageViewHandlers();
+        retrieveCurrentCard();
+    }
+
+    private void retrieveCurrentCard() throws IOException {
+        GetCurrentCardResponse getCurrentCardResponse = (GetCurrentCardResponse) getClient().sendRequest(new GetCurrentCardRequest());
+        System.out.println("Current card: "+getCurrentCardResponse.getImage());
+        if(getCurrentCardResponse.getImage() != null){
+            setCurrentCard(getCurrentCardResponse.getImage());
+        }
+    }
+
+    public void setCurrentCard(String imageName){
+        if(imageName != null){
+            URL imageUrl = getClass().getResource("/Images/Cards/"+imageName+ ".jpg");
+            Image image = new Image(imageUrl.toExternalForm());
+            myImageDrawnCard.setImage(image);
+        }
     }
 
     public void setImageViewHandlers(){

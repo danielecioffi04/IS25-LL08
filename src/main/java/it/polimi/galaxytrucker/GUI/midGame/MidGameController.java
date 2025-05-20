@@ -57,6 +57,12 @@ public class MidGameController extends GUIController {
     private ImageView myImageCardboard;
     @FXML
     private Label myDiceResultLabel;
+    @FXML
+    private Button myButtonApplyEffect;
+    @FXML
+    private Button myButtonShootMetheor;
+    @FXML
+    private Button myButtonDrawCard;
 
     private MatchType matchType;
 
@@ -217,7 +223,8 @@ public class MidGameController extends GUIController {
 
         animationMoves(myImageDrawnCard);
         setCurrentCard(drawCardResponse.getImage());
-
+        myButtonApplyEffect.setDisable(false);
+        myButtonDrawCard.setDisable(true);
     }
 
     void animationMoves (Node image) {
@@ -242,8 +249,18 @@ public class MidGameController extends GUIController {
     //-----RETRIEVE CURRENT CARD-----//
     public void retrieveCurrentCard() throws IOException {
         GetCurrentCardResponse getCurrentCardResponse = (GetCurrentCardResponse) getClient().sendRequest(new GetCurrentCardRequest());
+        System.out.println("Current card: "+getCurrentCardResponse.getImage());
+        if(getCurrentCardResponse.getImage() != null){
+            myImageDrawnCard.setTranslateX(0);
+            myImageDrawnCard.setTranslateY(0);
 
-        if(getCurrentCardResponse.getImage() != null) setCurrentCard(getCurrentCardResponse.getImage());
+            animationMoves(myImageDrawnCard);
+            setCurrentCard(getCurrentCardResponse.getImage());
+            myButtonDrawCard.setDisable(true);
+        }
+        else{
+            myButtonDrawCard.setDisable(false);
+        }
     }
 
     //-------APPLY EFFECT--------//
@@ -482,6 +499,26 @@ public class MidGameController extends GUIController {
                 }
             });
         }
-
+        if(message instanceof MeteorShootingPhaseStartedMessage){
+            Platform.runLater(()->{
+                myButtonShootMetheor.setVisible(true);
+            });
+        }
+        if(message instanceof MeteorShootingPhaseEndedMessage){
+            Platform.runLater(()->{
+                myButtonShootMetheor.setVisible(false);
+            });
+        }
+        if(message instanceof EffectStartedMessage){
+            Platform.runLater(()->{
+                myButtonApplyEffect.setDisable(false);
+            });
+        }
+        if(message instanceof EffectEndedMessage){
+            Platform.runLater(()->{
+                myButtonDrawCard.setDisable(false);
+                myButtonApplyEffect.setDisable(true);
+            });
+        }
     }
 }

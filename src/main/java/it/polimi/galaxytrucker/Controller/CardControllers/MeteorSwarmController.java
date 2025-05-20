@@ -46,6 +46,11 @@ public class MeteorSwarmController extends CardController{
     @Override
     public void run() {
         try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectStartedMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        try {
             Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseStartedMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -59,6 +64,12 @@ public class MeteorSwarmController extends CardController{
         }
         try {
             Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseEndedMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectEndedMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -67,17 +67,17 @@
             </ImageView>
             <VBox fx:id="myLeaderButtonsVBox" alignment="CENTER" layoutX="45.0" layoutY="413.0" prefHeight="242.0" prefWidth="200.0" spacing="35.0">
                <children>
-                  <Button fx:id="myButtonDrawCard" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#drawCardOnClick" prefHeight="60.0" prefWidth="165.0" styleClass="button-controls" stylesheets="@../../css/midGame/MidGame.css" text="Draw card" textFill="WHITE">
+                  <Button fx:id="myButtonDrawCard" disable="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#drawCardOnClick" prefHeight="60.0" prefWidth="165.0" styleClass="button-controls" stylesheets="@../../css/midGame/MidGame.css" text="Draw card" textFill="WHITE">
                      <font>
                         <Font name="Impact" size="16.0" />
                      </font>
                   </Button>
-                  <Button fx:id="myButtonApplyEffect" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#applyEffectOnClick" prefHeight="60.0" prefWidth="165.0" styleClass="button-controls" stylesheets="@../../css/midGame/MidGame.css" text="Apply effect">
+                  <Button fx:id="myButtonApplyEffect" disable="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#applyEffectOnClick" prefHeight="60.0" prefWidth="165.0" styleClass="button-controls" stylesheets="@../../css/midGame/MidGame.css" text="Apply effect">
                      <font>
                         <Font name="Impact" size="16.0" />
                      </font>
                   </Button>
-                  <Button fx:id="myButtonShootMetheor" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#shootMeteorOnClick" prefHeight="60.0" prefWidth="165.0" styleClass="button-controls" stylesheets="@../../css/midGame/MidGame.css" text="Shoot Metheor" textFill="WHITE">
+                  <Button fx:id="myButtonShootMetheor" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#shootMeteorOnClick" prefHeight="60.0" prefWidth="165.0" styleClass="button-controls" stylesheets="@../../css/midGame/MidGame.css" text="Shoot Metheor" textFill="WHITE" visible="false">
                      <font>
                         <Font name="Impact" size="16.0" />
                      </font>

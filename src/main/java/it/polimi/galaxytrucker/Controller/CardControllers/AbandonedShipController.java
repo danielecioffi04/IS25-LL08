@@ -5,6 +5,8 @@ import it.polimi.galaxytrucker.Model.Cards.AbandonedShip;
 import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Model.Game.Player;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.EffectEndedMessage;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.EffectStartedMessage;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.RewardMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
@@ -29,6 +31,11 @@ public class AbandonedShipController extends CardController{
 
     @Override
     public void run() {
+        try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectStartedMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         for (Player player : model.getCardboard().getOrderedPlayers()) {
             if(player.getBoard().countShipCrew() > card.getAstronautRequirement()){
                 try{
@@ -62,6 +69,12 @@ public class AbandonedShipController extends CardController{
         MidGameController midGameController = MidGameController.getInstance();
         try {
             midGameController.updatePositions();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectEndedMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

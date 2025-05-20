@@ -68,6 +68,11 @@ public class PiratesController extends CardController{
 
     @Override
     public void run() {
+        try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectStartedMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         Player winner = null;
 
         for(Player p : model.getCardboard().getOrderedPlayers()){
@@ -128,7 +133,13 @@ public class PiratesController extends CardController{
                 throw new RuntimeException(e);
             }
         }
-        while(!asteroidPhaseEnded){}
+        while(!asteroidPhaseEnded){
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
 
         try {
             Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseEndedMessage());
@@ -145,6 +156,11 @@ public class PiratesController extends CardController{
         }
 
         deactivateCannons();
+        try {
+            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectEndedMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void shootAsteroids() throws IOException {
