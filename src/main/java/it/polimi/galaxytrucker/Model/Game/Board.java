@@ -1089,7 +1089,7 @@ public class Board {
                     else if(t.getTop_side().getTile() instanceof LifeSupportSystem) nearLifeSupport = (LifeSupportSystem) t.getTop_side().getTile();
                     else if(t.getBottom_side().getTile() instanceof LifeSupportSystem) nearLifeSupport = (LifeSupportSystem) t.getBottom_side().getTile();
 
-                    if(nearLifeSupport == null && purpleAlien && yellowAlien) ((Cabin) t).setN_humans(2);
+                    if(nearLifeSupport == null || (purpleAlien && yellowAlien)) ((Cabin) t).setN_humans(2);
                     else if(nearLifeSupport != null && nearLifeSupport.getColor() == Color.PURPLE && !purpleAlien){
                         purpleAlien = true;
                         ((Cabin) t).insertPurpleAlien();
