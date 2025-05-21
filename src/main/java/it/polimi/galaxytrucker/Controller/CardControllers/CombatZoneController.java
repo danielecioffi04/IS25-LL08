@@ -66,7 +66,7 @@ public class CombatZoneController extends CardController{
 
             while (!selectionPhases.get(p)) {
                 try {
-                    Thread.sleep(500);
+                    Thread.sleep(100);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
@@ -75,24 +75,26 @@ public class CombatZoneController extends CardController{
 
         card.effect(ctx);
 
-        try {
-            Server.sendMessageToUser(ctx.getTarget().getUsername(), new MeteorShootingPhaseStartedMessage());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-        while(!asteroidPhaseEnded){
+        if(ctx.getTarget() != null){
             try {
-                Thread.sleep(500);
-            } catch (InterruptedException e) {
+                Server.sendMessageToUser(ctx.getTarget().getUsername(), new MeteorShootingPhaseStartedMessage());
+            } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-        }
 
-        try {
-            Server.sendMessageToUser(ctx.getTarget().getUsername(), new MeteorShootingPhaseEndedMessage());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+            while(!asteroidPhaseEnded){
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+
+            try {
+                Server.sendMessageToUser(ctx.getTarget().getUsername(), new MeteorShootingPhaseEndedMessage());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
 
         //Broadcast modifiche

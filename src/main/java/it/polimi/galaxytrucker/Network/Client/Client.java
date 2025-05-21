@@ -13,9 +13,7 @@ import java.io.IOException;
 import java.net.Socket;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.*;
 
 /**
  * The Client class represents a network client that communicates with a server.
@@ -63,6 +61,12 @@ public class Client implements NetworkIO {
             } catch (ClassNotFoundException e) {
                 e.printStackTrace();
             } catch (IOException e){
+                try {
+                    System.out.println("closing socket...");
+                    socketWrapper.getSocket().close();
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
                 sendDisconnectionMessage();
             }
         });
@@ -77,14 +81,19 @@ public class Client implements NetworkIO {
      * @return response
      *
      */
-    public Response sendRequest(Request request) throws IOException {
+    public synchronized Response sendRequest(Request request) throws IOException {
         CompletableFuture<Response> future = new CompletableFuture<>();
         pendingRequests.put(request.getRequestID(), future);
         sendRequest(this.socketWrapper, request);
-        /**
-         * When the listener thread receives the corresponding response it completes the future and unlocks future.join()
-         */
-        return future.join();
+
+        try {
+            return future.orTimeout(500, TimeUnit.MILLISECONDS).join();
+        } catch (CompletionException e) {
+            System.err.println("Request timeout for ID: " + request.getRequestID());
+        } finally {
+            pendingRequests.remove(request.getRequestID());
+        }
+        return null;
     }
 
     /**
@@ -125,8 +134,9 @@ public class Client implements NetworkIO {
      * @param message the incoming message to handle. It is an instance of {@code Message}.
      * @throws IOException if an I/O error occurs while sending the acknowledgment.
      */
-    private void handleMessage(Message message) throws IOException {
-        sendMessageAck(this.socketWrapper, new MessageAcknowledgement());
+    private synchronized void handleMessage(Message message) throws IOException {
+        sendMessageAck(this.socketWrapper, new MessageAcknowledgement(message.getMessageId()));
+        System.out.println(message + " Ack inviato");
         for (MessageListener listener : listeners) {
             listener.onMessageReceived(message);
         }

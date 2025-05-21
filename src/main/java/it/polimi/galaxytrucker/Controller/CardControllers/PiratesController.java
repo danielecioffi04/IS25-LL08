@@ -85,7 +85,7 @@ public class PiratesController extends CardController{
 
             while(selectionPhases.get(p) == false){
                 try {
-                    Thread.sleep(500);
+                    Thread.sleep(100);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
@@ -135,7 +135,7 @@ public class PiratesController extends CardController{
         }
         while(!asteroidPhaseEnded){
             try {
-                Thread.sleep(500);
+                Thread.sleep(100);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }

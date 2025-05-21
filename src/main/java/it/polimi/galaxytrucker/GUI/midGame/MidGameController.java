@@ -4,6 +4,7 @@ import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.Model.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.*;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
@@ -522,6 +523,15 @@ public class MidGameController extends GUIController {
             Platform.runLater(()->{
                 myButtonDrawCard.setDisable(false);
                 myButtonApplyEffect.setDisable(true);
+            });
+        }
+        if(message instanceof DisconnectedMessage){
+            Platform.runLater(()->{
+                try {
+                    handleDisconnection(root, (Stage) myLabelinfo.getScene().getWindow(), scene);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
             });
         }
     }

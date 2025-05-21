@@ -16,12 +16,14 @@ import java.io.ObjectOutputStream;
 public interface NetworkIO {
     default void sendMessage(SocketWrapper socketWrapper, Message message) throws IOException {
         ObjectOutputStream out = socketWrapper.getOut();
+        out.reset();
         out.writeObject(message);
         out.flush();
     }
 
     default void sendMessageAck(SocketWrapper socketWrapper, MessageAcknowledgement messageAck) throws IOException {
         ObjectOutputStream out = socketWrapper.getOut();
+        out.reset();
         out.writeObject(messageAck);
         out.flush();
     }

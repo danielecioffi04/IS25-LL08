@@ -3,6 +3,7 @@ package it.polimi.galaxytrucker.Network.Server;
 import it.polimi.galaxytrucker.Controller.ConnectionController;
 import it.polimi.galaxytrucker.Model.Enums.Color;
 import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages.HourglassUpdatedMessage;
 import it.polimi.galaxytrucker.Network.Utils.NetworkIO;
 
 import java.io.IOException;
@@ -54,14 +55,20 @@ public class Server implements NetworkIO {
         for(ClientHandler c : clientHandlers){
             boolean response = c.sendMessage(message);
             if(!response){
-                while(!response) {
+                for(int i=0 ; i<5 && !response; i++){
                     try {
-                        Thread.sleep(1000);
+                        Thread.sleep(200);
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);
                     }
                     System.err.println("Client "+ c.getID() +" didn't receive the message, sending again...");
                     response = c.sendMessage(message);
+                }
+                if(!response){
+                    System.err.println("Server Crashed");
+                    for(ClientHandler c1 : clientHandlers){
+                        c1.getSocketWrapper().getSocket().close();
+                    }
                 }
             }
         }
@@ -94,17 +101,25 @@ public class Server implements NetworkIO {
     }
 
     public static void sendMessageToUser(String username, Message message) throws IOException {
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
         for(ClientHandler c : clientHandlers){
             if(c.getUsername().equals(username)){
                 boolean response = c.sendMessage(message);
-                while(!response) {
-                    System.err.println("Client "+ c.getID() +" didn't receive the message, sending again...");
-                    response = c.sendMessage(message);
+                if(!response){
+                    for(int i=0 ; i<5 && !response; i++){
+                        try {
+                            Thread.sleep(200);
+                        } catch (InterruptedException e) {
+                            throw new RuntimeException(e);
+                        }
+                        System.err.println("Client "+ c.getID() +" didn't receive the message, sending again...");
+                        response = c.sendMessage(message);
+                    }
+                    if(!response){
+                        System.err.println("Server Crashed");
+                        for(ClientHandler c1 : clientHandlers){
+                            c1.getSocketWrapper().getSocket().close();
+                        }
+                    }
                 }
             }
         }

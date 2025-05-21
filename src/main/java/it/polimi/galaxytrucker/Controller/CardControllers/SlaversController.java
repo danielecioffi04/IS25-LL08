@@ -75,7 +75,7 @@ public class SlaversController extends CardController{
 
             while(selectionPhases.get(p) == false){
                 try {
-                    Thread.sleep(500);
+                    Thread.sleep(100);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
@@ -110,7 +110,7 @@ public class SlaversController extends CardController{
 
             while(rewardAccepted == 0){
                 try {
-                    Thread.sleep(500);
+                    Thread.sleep(100);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }

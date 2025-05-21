@@ -10,8 +10,10 @@ import it.polimi.galaxytrucker.Network.Utils.SocketWrapper;
 
 import java.io.IOException;
 import java.net.Socket;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -23,7 +25,7 @@ public class ClientHandler implements NetworkIO {
     private final SocketWrapper socketWrapper;
     private String username;
     private Color color;
-    private CompletableFuture<Boolean> currentFuture;
+    private final ConcurrentHashMap<UUID, CompletableFuture<Boolean>> pendingAcks = new ConcurrentHashMap<>();
 
     public ClientHandler(Server server, int ID, Socket socket) {
         this.server = server;
@@ -32,9 +34,6 @@ public class ClientHandler implements NetworkIO {
         startListenerThread();
     }
 
-    public CompletableFuture<Boolean> getCurrentFuture() {
-        return currentFuture;
-    }
 
     public Server getServer() {
         return server;
@@ -69,21 +68,26 @@ public class ClientHandler implements NetworkIO {
      * @param message message object to be sent
      * @return acknowledgement
      */
-    public boolean sendMessage(Message message) throws IOException {
-        if(currentFuture != null && !currentFuture.isDone()) return false;
+    public synchronized boolean sendMessage(Message message) throws IOException {
+        UUID id = message.getMessageId();
+        CompletableFuture<Boolean> ackFuture = new CompletableFuture<>();
+
+        pendingAcks.put(id, ackFuture);
+
+        // Timeout di 2 secondi
+        ackFuture.orTimeout(2, TimeUnit.SECONDS);
 
         sendMessage(this.socketWrapper, message);
-        currentFuture = new CompletableFuture<>();
-
-        // Imposta il timeout
-        currentFuture.orTimeout(2, TimeUnit.SECONDS);
+        System.out.println("Sent message: " + id);
 
         try {
-            currentFuture.join();
+            ackFuture.join(); // aspetta l'ACK
             return true;
         } catch (CompletionException e) {
-            //System.err.println("Timeout");
+            System.err.println("Timeout for message: " + id);
             return false;
+        } finally {
+            pendingAcks.remove(id); // sempre rimuovi dalla mappa
         }
     }
 
@@ -94,19 +98,19 @@ public class ClientHandler implements NetworkIO {
         Thread listener = new Thread(() -> {
             try {
                 while (true) {
-                    Object obj = null;
-                    try {
-                        obj = receiveObject(this.socketWrapper);
-                    } catch (ClassCastException | IOException e) {
-                        obj = receiveObject(this.socketWrapper);
-                    } catch (ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
+                    Object obj = receiveObject(this.socketWrapper);
 
                     if (obj instanceof Request) {
                         handleRequest((Request) obj);
-                    } else if (obj instanceof MessageAcknowledgement) {
-                        currentFuture.complete((true));
+                    } else if (obj instanceof MessageAcknowledgement ack) {
+                        UUID ackId = ack.getMessageID();
+                        CompletableFuture<Boolean> future = pendingAcks.get(ackId);
+                        if (future != null) {
+                            future.complete(true);
+                            System.out.println("ACK ricevuto per: " + ackId);
+                        } else {
+                            System.err.println("ACK ricevuto ma nessun future trovato per: " + ackId);
+                        }
                     } else {
                         System.err.println("Unknown message received: " + obj);
                     }
@@ -126,7 +130,7 @@ public class ClientHandler implements NetworkIO {
      * @param request the request object sent by the client. It encapsulates the data and
      *                logic necessary to generate an appropriate response based on the server's state.
      */
-    private void handleRequest(Request request) throws IOException {
+    private synchronized void handleRequest(Request request) throws IOException {
         Response response = request.handle(this);
         sendResponse(this.socketWrapper, response);
     }

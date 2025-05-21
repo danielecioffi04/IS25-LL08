@@ -57,7 +57,7 @@ public class MeteorSwarmController extends CardController{
         }
         while(!asteroidPhaseEnded){
             try {
-                Thread.sleep(500);
+                Thread.sleep(100);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }

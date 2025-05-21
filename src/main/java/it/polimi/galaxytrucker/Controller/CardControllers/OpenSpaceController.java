@@ -56,7 +56,7 @@ public class OpenSpaceController extends CardController{
 
             while (!selectionPhases.get(p)) {
                 try {
-                    Thread.sleep(500);
+                    Thread.sleep(100);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
