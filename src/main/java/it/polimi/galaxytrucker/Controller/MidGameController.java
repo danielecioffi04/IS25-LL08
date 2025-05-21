@@ -46,6 +46,10 @@ public class MidGameController extends Controller {
         return instance;
     }
 
+    public CardControllerRegistry getCardControllerRegistry() {
+        return cardControllerRegistry;
+    }
+
     public static MidGameController getInstance() {
         return instance;
     }
@@ -56,6 +60,10 @@ public class MidGameController extends Controller {
 
     public boolean isMidGameEnded() {
         return midGameEnded;
+    }
+
+    public void setMidGameEnded(boolean midGameEnded) {
+        this.midGameEnded = midGameEnded;
     }
 
     public Response getBoard(ClientHandler clientHandler, GetBoardRequest request){

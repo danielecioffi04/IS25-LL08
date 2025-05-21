@@ -25,6 +25,7 @@ public class ClientHandler implements NetworkIO {
     private final SocketWrapper socketWrapper;
     private String username;
     private Color color;
+    private final ConcurrentHashMap<String, Response> processedRequestsCache = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<UUID, CompletableFuture<Boolean>> pendingAcks = new ConcurrentHashMap<>();
 
     public ClientHandler(Server server, int ID, Socket socket) {
@@ -131,7 +132,17 @@ public class ClientHandler implements NetworkIO {
      *                logic necessary to generate an appropriate response based on the server's state.
      */
     private synchronized void handleRequest(Request request) throws IOException {
+        String requestID = request.getRequestID();
+
+        // Controlla se la richiesta è già stata elaborata
+        if (processedRequestsCache.containsKey(requestID)) {
+            System.out.println("Duplicate request received, sending cached response for ID: " + requestID);
+            sendResponse(this.socketWrapper, processedRequestsCache.get(requestID));
+            return;
+        }
+
         Response response = request.handle(this);
+        processedRequestsCache.put(requestID, response); // Memorizza la risposta nella cache
         sendResponse(this.socketWrapper, response);
     }
 }

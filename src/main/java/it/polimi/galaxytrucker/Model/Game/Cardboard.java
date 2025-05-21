@@ -45,6 +45,7 @@ public class Cardboard {
     }
 
     public CopyOnWriteArrayList<Player> getOrderedPlayers() {
+        System.out.println("active players: " + players.size());
         players.sort(Comparator.comparingInt(
                 p -> (this.leader.getPosition() - p.getPosition() + 24) % 24
         ));
@@ -121,6 +122,10 @@ public class Cardboard {
     public void setLoser(Player p){
         players.remove(p);
         losers.add(p);
+
+        if(leader == p && getOrderedPlayers().size() != 0){
+            leader = getOrderedPlayers().getFirst();
+        }
     }
 
     /**

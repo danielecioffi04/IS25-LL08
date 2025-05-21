@@ -1,12 +1,15 @@
 package it.polimi.galaxytrucker.GUI.midGame;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
+import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.GetMatchTypeRequest;
 import it.polimi.galaxytrucker.Network.Responses.ConnectionResponses.CreateGameResponse;
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.*;
+import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.GetMatchTypeResponse;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
@@ -36,6 +39,8 @@ public class ActivateModeController extends GUIController {
     private Label myLabelModeDescription;
     @FXML
     private ImageView myImageDrawnCard;
+    @FXML
+    private ImageView myImageDashBoard;
 
     private String mode;
     private Stage stage;
@@ -53,9 +58,22 @@ public class ActivateModeController extends GUIController {
     }
 
     public void postInitialize() throws IOException {
+        setBoardImage();
         populateGridPane();
         setImageViewHandlers();
         retrieveCurrentCard();
+    }
+
+    private void setBoardImage() throws IOException {
+        GetMatchTypeResponse getMatchTypeResponse = (GetMatchTypeResponse) getClient().sendRequest(new GetMatchTypeRequest());
+        if(getMatchTypeResponse.getMatchType() == MatchType.LEARNING){
+            Image image = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1.jpg"));
+            myImageDashBoard.setImage(image);
+        }
+        else{
+            Image image = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1b.jpg"));
+            myImageDashBoard.setImage(image);
+        }
     }
 
     private void retrieveCurrentCard() throws IOException {

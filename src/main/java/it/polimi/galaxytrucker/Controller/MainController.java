@@ -6,6 +6,7 @@ import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.LobbyReadyMessage;
 import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseStartedMessage;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.MidGameEndedMessage;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
@@ -78,9 +79,13 @@ public class MainController{
         fixErrorsController.broadcastMessageLater(new ErrorPhaseEndedMessage());
     }
 
-    private void waitForMidGame() throws InterruptedException {
+    private void waitForMidGame() throws InterruptedException, IOException {
         while(!midGameController.isMidGameEnded()){
             Thread.sleep(500);
+            if(model.getCardboard().getOrderedPlayers().size() == 0  || model.getCardDeck().getTravelDeck().size() == 0){
+                midGameController.setMidGameEnded(true);
+            }
         }
+        server.broadcastMessage(new MidGameEndedMessage());
     }
 }

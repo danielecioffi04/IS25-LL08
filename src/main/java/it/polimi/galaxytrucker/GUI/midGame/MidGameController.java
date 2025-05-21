@@ -190,6 +190,7 @@ public class MidGameController extends GUIController {
     //--------DISABLE LEADER BUTTONS----------//
     private void disableUnavailableButtons() throws IOException {
         LeaderResponse leaderResponse = (LeaderResponse) getClient().sendRequest(new LeaderRequest());
+
         if(!leaderResponse.isLeader()) myLeaderButtonsVBox.setVisible(false);
         else{
             myLeaderButtonsVBox.setVisible(true);
@@ -207,6 +208,20 @@ public class MidGameController extends GUIController {
         controller.setClient(getClient());
         ((ActivateModeController) controller).setMode(mode);
         ((ActivateModeController) controller).postInitialize();
+
+        stage = (Stage) (myImageDrawnCard.getScene().getWindow());
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public void switchToFinalScores() throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/finalScores/FinalScores.fxml"));
+
+        root = loader.load();
+        GUIController controller = loader.getController();
+        controller.setClient(getClient());
 
         stage = (Stage) (myImageDrawnCard.getScene().getWindow());
         scene = new Scene(root);
@@ -288,10 +303,16 @@ public class MidGameController extends GUIController {
             Parent popupRoot = fxmlLoader.load();
 
             CardboardLevel2Controller cardboardLevel2Controller;
+            LearningCardBoardController learningCardBoardController;
             if(matchType == MatchType.LEVEL_TWO){
                 cardboardLevel2Controller = fxmlLoader.getController();
                 cardboardLevel2Controller.setClient(getClient());
                 cardboardLevel2Controller.postInitialize();
+            }
+            else{
+                learningCardBoardController = fxmlLoader.getController();
+                learningCardBoardController.setClient(getClient());
+                learningCardBoardController.postInitialize();
             }
 
             Stage popupStage = new Stage();
@@ -529,6 +550,15 @@ public class MidGameController extends GUIController {
             Platform.runLater(()->{
                 try {
                     handleDisconnection(root, (Stage) myLabelinfo.getScene().getWindow(), scene);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof MidGameEndedMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToFinalScores();
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

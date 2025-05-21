@@ -11,6 +11,7 @@ import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class EndGameController extends Controller {
     private static EndGameController instance;
@@ -31,7 +32,7 @@ public class EndGameController extends Controller {
     }
 
     public Response getPlayersCredits(ClientHandler clientHandler, GetPlayersCreditsRequest request) {
-        ArrayList<Player> orderedPlayers = model.getCardboard().getOrderedPlayers();
+        CopyOnWriteArrayList<Player> orderedPlayers = model.getCardboard().getOrderedPlayers();
         String[] playerNames = new String[orderedPlayers.size()];
         int[] lostComponents = new int[orderedPlayers.size()];
         int[] positionPoints = new int[orderedPlayers.size()];

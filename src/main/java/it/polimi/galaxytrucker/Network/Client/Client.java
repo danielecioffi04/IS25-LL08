@@ -82,17 +82,25 @@ public class Client implements NetworkIO {
      *
      */
     public synchronized Response sendRequest(Request request) throws IOException {
-        CompletableFuture<Response> future = new CompletableFuture<>();
-        pendingRequests.put(request.getRequestID(), future);
-        sendRequest(this.socketWrapper, request);
+        final int MAX_RETRIES = 3; // Numero massimo di tentativi
+        final long TIMEOUT_MS = 500; // Timeout per ogni tentativo
 
-        try {
-            return future.orTimeout(500, TimeUnit.MILLISECONDS).join();
-        } catch (CompletionException e) {
-            System.err.println("Request timeout for ID: " + request.getRequestID());
-        } finally {
-            pendingRequests.remove(request.getRequestID());
+        // Crea la CompletableFuture una volta sola per l'intera sequenza di ritentativi
+        CompletableFuture<Response> future = pendingRequests.computeIfAbsent(request.getRequestID(), k -> new CompletableFuture<>());
+
+        for (int i = 0; i < MAX_RETRIES; i++) {
+            try {
+                sendRequest(this.socketWrapper, request);
+                return future.orTimeout(TIMEOUT_MS, TimeUnit.MILLISECONDS).join();
+            } catch (CompletionException e) {
+                if (future.isDone() && !future.isCompletedExceptionally()) {
+                    return future.join();
+                }
+                System.err.println("Request timeout for ID: " + request.getRequestID() + ". Retrying... (" + (i + 1) + "/" + MAX_RETRIES + ")");
+            }
         }
+        System.err.println("Request failed after multiple retries for ID: " + request.getRequestID());
+        pendingRequests.remove(request.getRequestID());
         return null;
     }
 
@@ -117,11 +125,16 @@ public class Client implements NetworkIO {
      * @param response
      */
     private void handleResponse(Response response) {
-        CompletableFuture<Response> future = pendingRequests.remove(response.getRequestID());
+        CompletableFuture<Response> future = pendingRequests.get(response.getRequestID());
         if (future != null) {
-            future.complete(response);
+            if (future.complete(response)) {
+                System.out.println("Response received and processed for ID: " + response.getRequestID());
+                pendingRequests.remove(response.getRequestID());
+            } else {
+                System.err.println("Response for ID: " + response.getRequestID() + " received but future already completed.");
+            }
         } else {
-            System.err.println("Unwanted response: " + response);
+            System.err.println("Unwanted response: " + response + " for ID: " + response.getRequestID() + ". No pending request found.");
         }
     }
 

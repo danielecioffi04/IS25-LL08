@@ -23,6 +23,7 @@ module it.polimi.galaxytrucker {
     exports it.polimi.galaxytrucker.GUI.menu;
     exports it.polimi.galaxytrucker.GUI.gameBoard;
     exports it.polimi.galaxytrucker.GUI.midGame;
+    exports it.polimi.galaxytrucker.GUI.finalScores;
     exports it.polimi.galaxytrucker.Model.Tiles;
     exports it.polimi.galaxytrucker.Model.Tiles.Exceptions;
     exports it.polimi.galaxytrucker.Model.Tiles.Utils;
