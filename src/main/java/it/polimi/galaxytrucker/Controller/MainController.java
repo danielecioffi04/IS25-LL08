@@ -23,6 +23,7 @@ public class MainController{
     private ShipBuildingController shipBuildingController;
     private FixErrorsController fixErrorsController;
     private MidGameController midGameController;
+    private EndGameController endGameController;
     private Model model;
 
     public MainController(Server server) throws IOException {
@@ -71,6 +72,7 @@ public class MainController{
 
     private void waitForCheckErrorsPhase() throws InterruptedException, IOException {
         midGameController = MidGameController.getInstance(server);
+        endGameController = EndGameController.getInstance(server);
         shipBuildingController.broadcastMessageLater(new ErrorPhaseStartedMessage());
         while(!fixErrorsController.isCheckErrorsEnded()){
             Thread.sleep(500);
