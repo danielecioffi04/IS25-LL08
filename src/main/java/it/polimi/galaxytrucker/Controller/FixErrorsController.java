@@ -65,7 +65,6 @@ public class FixErrorsController extends Controller {
             return new RemoveTileResponse(request.getRequestID(), false);
         }
 
-        target.setCredits(target.getCredits() - 1);
         return new RemoveTileResponse(request.getRequestID(), true);
     }
 

@@ -22,6 +22,7 @@ public class Board {
     private Tile reservingComponent1;
     private Tile reservingComponent2;
     private ArrayList<Tile> lostComponents;
+    private int countLostComponents;
     private MatchType matchType;
 
     /**
@@ -33,9 +34,18 @@ public class Board {
         this.reservingComponent1 = null;
         this.reservingComponent2 = null;
         this.lostComponents = new ArrayList<>();
+        this.countLostComponents = 0;
 
         String centralCabinImage = CentralCabinImageParser.parseColor(color);
         addComponent(TileDeck.getInstance().getTile(centralCabinImage), 7, 7, 0);
+    }
+
+    public int getCountLostComponents() {
+        return countLostComponents;
+    }
+
+    public void setCountLostComponents(int n){
+        this.countLostComponents = n;
     }
 
     /**
@@ -94,9 +104,6 @@ public class Board {
         }
     }
 
-    //FAI REMOVETILE (USATO QUANDO CI SONO ERRORI NELLA COSTRUZIONE DELLA NAVE)
-    //PER POI CAMBIARE I CONNETTORI
-
     /**
      * removes a selected tile
      * @param row
@@ -107,6 +114,7 @@ public class Board {
         if(this.cells[row][col] != null){
             updateConnAfterRem(row, col);
             this.cells[row][col] = null;
+            this.countLostComponents++;
         }
         else{
             throw new EmptyCellException();
@@ -173,6 +181,7 @@ public class Board {
         if(!bottom){chainDestruction(lostBottom);}
 
         this.cells[row][col] = null;
+        this.countLostComponents++;
     }
 
     /**
@@ -255,8 +264,9 @@ public class Board {
     private void deleteTileChain(Tile tile){
         for(int row = 5; row < 10; row++) {
             for (int col = 4; col < 11; col++) {
-                if(this.cells[row][col] == tile){
+                if(this.cells[row][col] == tile && this.cells[row][col] != null){
                     this.cells[row][col] = null;
+                    this.countLostComponents++;
                 }
             }
         }
@@ -1109,5 +1119,24 @@ public class Board {
         }
     }
 
+    public int saleOfGoods(){
+        int count = 0;
+
+        for(int row = 5; row < 10; row++) {
+            for (int col = 4; col < 11; col++) {
+                if(this.cells[row][col] instanceof CargoHold){
+                    HashMap<Color, Integer> goods = ((CargoHold)this.cells[row][col]).getGoods();
+                    for(Color c : goods.keySet()){
+                        if(c == Color.RED){count += 4*goods.get(c);}
+                        else if(c == Color.YELLOW){count += 3*goods.get(c);}
+                        else if(c == Color.GREEN){count += 2*goods.get(c);}
+                        else{count += goods.get(c);}
+                    }
+                }
+            }
+        }
+
+        return count;
+    }
 }
 
