@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.effect.Glow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
@@ -28,31 +29,31 @@
                   <Glow level="0.51" />
                </effect>
             </Line>
-            <HBox alignment="CENTER" layoutX="204.0" layoutY="126.0" prefHeight="49.0" prefWidth="554.0" spacing="60.0">
+            <HBox alignment="CENTER" layoutX="175.0" layoutY="126.0" prefHeight="50.0" prefWidth="584.0" spacing="35.0">
                <children>
-                  <Label text="CAT 1" textFill="WHITE">
+                  <Label text="LOST COMPONENTS" textFill="WHITE">
                      <font>
-                        <Font name="Impact" size="18.0" />
+                        <Font name="Impact" size="17.0" />
                      </font>
                   </Label>
-                  <Label text="CAT 2" textFill="WHITE">
+                  <Label text="POSITION" textFill="WHITE">
                      <font>
-                        <Font name="Impact" size="18.0" />
+                        <Font name="Impact" size="17.0" />
                      </font>
                   </Label>
-                  <Label text="CAT 3" textFill="WHITE">
+                  <Label text="SALES OF GOODS" textFill="WHITE">
                      <font>
-                        <Font name="Impact" size="18.0" />
+                        <Font name="Impact" size="17.0" />
                      </font>
                   </Label>
-                  <Label text="CAT 4" textFill="WHITE">
+                  <Label text="SHIP" textFill="WHITE">
                      <font>
-                        <Font name="Impact" size="18.0" />
+                        <Font name="Impact" size="17.0" />
                      </font>
                   </Label>
                   <Label text="SCORE" textFill="WHITE">
                      <font>
-                        <Font name="Impact" size="18.0" />
+                        <Font name="Impact" size="17.0" />
                      </font>
                   </Label>
                </children>
@@ -61,145 +62,6 @@
             <Rectangle arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="254.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
             <Rectangle arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="333.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
             <Rectangle arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="413.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
-            <VBox alignment="TOP_CENTER" layoutX="227.0" layoutY="176.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="304.0" prefWidth="100.0" spacing="62.0">
-               <children>
-                  <Label fx:id="myLabelCAT1_1" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT1_2" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT1_3" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT1_4" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-               </children>
-               <padding>
-                  <Insets top="25.0" />
-               </padding>
-            </VBox>
-            <VBox alignment="TOP_CENTER" layoutX="326.0" layoutY="176.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="304.0" prefWidth="100.0" spacing="62.0">
-               <children>
-                  <Label fx:id="myLabelCAT2_1" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT2_2" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT2_3" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT2_4" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-               </children>
-               <padding>
-                  <Insets top="25.0" />
-               </padding>
-            </VBox>
-            <VBox alignment="TOP_CENTER" layoutX="426.0" layoutY="176.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="304.0" prefWidth="100.0" spacing="62.0">
-               <children>
-                  <Label fx:id="myLabelCAT3_1" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT3_2" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT3_3" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT3_4" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-               </children>
-               <padding>
-                  <Insets top="25.0" />
-               </padding>
-            </VBox>
-            <VBox alignment="TOP_CENTER" layoutX="525.0" layoutY="176.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="304.0" prefWidth="100.0" spacing="62.0">
-               <children>
-                  <Label fx:id="myLabelCAT4_1" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT4_2" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT4_3" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelCAT4_4" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-               </children>
-               <padding>
-                  <Insets top="25.0" />
-               </padding>
-            </VBox>
-            <VBox alignment="TOP_CENTER" layoutX="632.0" layoutY="176.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="304.0" prefWidth="100.0" spacing="62.0">
-               <children>
-                  <Label fx:id="myLabelSCORE1" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelSCORE2" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelSCORE3" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="myLabelSCORE4" text="Label" textFill="WHITE">
-                     <font>
-                        <Font name="Impact" size="12.0" />
-                     </font>
-                  </Label>
-               </children>
-               <padding>
-                  <Insets top="25.0" />
-               </padding>
-            </VBox>
-            <ImageView fx:id="myImage1" fitHeight="107.0" fitWidth="62.0" layoutX="92.0" layoutY="154.0" pickOnBounds="true" preserveRatio="true" rotate="90.0" />
-            <ImageView fx:id="myImage11" fitHeight="107.0" fitWidth="62.0" layoutX="92.0" layoutY="233.0" pickOnBounds="true" preserveRatio="true" rotate="90.0" />
-            <ImageView fx:id="myImage12" fitHeight="107.0" fitWidth="62.0" layoutX="92.0" layoutY="310.0" pickOnBounds="true" preserveRatio="true" rotate="90.0" />
-            <ImageView fx:id="myImage111" fitHeight="107.0" fitWidth="62.0" layoutX="92.0" layoutY="391.0" pickOnBounds="true" preserveRatio="true" rotate="90.0" />
             <ImageView fitHeight="93.0" fitWidth="273.0" layoutX="96.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true" rotate="2.0">
                <image>
                   <Image url="@../../Images/GUIFinalScore/final_title.png" />
@@ -210,6 +72,143 @@
                   <Image url="@../../Images/GUIFinalScore/score_title.png" />
                </image>
             </ImageView>
+            <GridPane fx:id="myGridPanePoints" alignment="CENTER" layoutX="204.0" layoutY="166.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="319.0" prefWidth="542.0">
+              <columnConstraints>
+                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="176.8000244140625" minWidth="110.0" prefWidth="135.7999755859375" />
+                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="133.2" minWidth="43.999975585937506" prefWidth="128.59999999999997" />
+                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="145.80002441406248" minWidth="38.400000000000034" prefWidth="113.80000000000001" />
+                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="104.79996337890623" minWidth="11.999975585937477" prefWidth="88.00009765624998" />
+                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="105.59995117187498" minWidth="43.19992675781248" prefWidth="76.79990234374998" />
+              </columnConstraints>
+              <rowConstraints>
+                 <RowConstraints maxHeight="-Infinity" minHeight="80.0" prefHeight="80.0" vgrow="SOMETIMES" />
+                 <RowConstraints maxHeight="-Infinity" minHeight="80.0" prefHeight="80.0" vgrow="SOMETIMES" />
+                 <RowConstraints maxHeight="-Infinity" minHeight="80.0" prefHeight="80.0" vgrow="SOMETIMES" />
+                 <RowConstraints maxHeight="-Infinity" minHeight="80.0" prefHeight="80.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Label fx:id="myLabel00" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel01" alignment="CENTER" prefHeight="18.0" prefWidth="136.0" textFill="WHITE" GridPane.columnIndex="1">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel02" alignment="CENTER" prefHeight="18.0" prefWidth="125.0" textFill="WHITE" GridPane.columnIndex="2">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel03" alignment="CENTER" prefHeight="18.0" prefWidth="114.0" textFill="WHITE" GridPane.columnIndex="3">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel04" alignment="CENTER" prefHeight="18.0" prefWidth="67.0" textFill="WHITE" GridPane.columnIndex="4">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel10" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel11" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel12" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel13" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel14" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel20" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.rowIndex="2">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel21" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel22" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel23" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel24" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="2">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel30" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.rowIndex="3">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel31" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel32" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel33" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="3">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="myLabel34" alignment="CENTER" prefHeight="18.0" prefWidth="149.0" textFill="WHITE" GridPane.columnIndex="4" GridPane.rowIndex="3">
+                     <font>
+                        <Font name="Impact" size="15.0" />
+                     </font>
+                  </Label>
+               </children>
+            </GridPane>
+            <Label fx:id="myLabelPlayer0" alignment="CENTER" layoutX="67.0" layoutY="198.0" prefHeight="18.0" prefWidth="108.0" textFill="WHITE">
+               <font>
+                  <Font name="Impact" size="15.0" />
+               </font>
+            </Label>
+            <Label fx:id="myLabelPlayer1" alignment="CENTER" layoutX="67.0" layoutY="277.0" prefHeight="18.0" prefWidth="108.0" textFill="WHITE">
+               <font>
+                  <Font name="Impact" size="15.0" />
+               </font>
+            </Label>
+            <Label fx:id="myLabelPlayer2" alignment="CENTER" layoutX="68.0" layoutY="357.0" prefHeight="18.0" prefWidth="108.0" textFill="WHITE">
+               <font>
+                  <Font name="Impact" size="15.0" />
+               </font>
+            </Label>
+            <Label fx:id="myLabelPlayer3" alignment="CENTER" layoutX="68.0" layoutY="435.0" prefHeight="18.0" prefWidth="108.0" textFill="WHITE">
+               <font>
+                  <Font name="Impact" size="15.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
    </children>

@@ -25,10 +25,13 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 
@@ -44,10 +47,16 @@ public class ErrorCheckingGameBoardController extends GUIController {
     private Group myErrorGroup;
     @FXML
     private ImageView myImageDashBoard;
+    @FXML
+    private Label myLabelNumberOfTiles;
+    @FXML
+    private StackPane myStackPaneRemovedTiles;
 
     private Stage stage;
     private Scene scene;
     private Parent root;
+
+    private int numberOfRemovedTiles = 0;
 
     public void initialize (){
         setupDestroy();     // SETUP TO INITIALIZE ALL THE TILES, SO THEY CAN BE DESTROYED
@@ -57,6 +66,7 @@ public class ErrorCheckingGameBoardController extends GUIController {
     public void postinItialize() throws IOException {
         setBoardImageView();
         populateGridPaneWithTiles();
+        myLabelNumberOfTiles.setText(String.valueOf(numberOfRemovedTiles));
     }
 
     public void switchToNextScene() throws IOException {
@@ -136,6 +146,19 @@ public class ErrorCheckingGameBoardController extends GUIController {
             System.out.println(response.isOk());
 
             if(response.isOk()){
+                numberOfRemovedTiles ++;
+                myLabelNumberOfTiles.setText(String.valueOf(numberOfRemovedTiles));
+
+                Image image = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/tile_face_down.png"));
+                ImageView imageView = new ImageView(image);
+
+                imageView.setFitWidth(300);
+                imageView.setFitHeight(300);
+
+                imageView.setTranslateY(- numberOfRemovedTiles*10);
+
+                myStackPaneRemovedTiles.getChildren().add(imageView);
+
                 clickedTile.setImage(null);
                 clickedTile.setRotate(0);
             }

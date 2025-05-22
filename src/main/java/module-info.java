@@ -15,6 +15,7 @@ module it.polimi.galaxytrucker {
     opens it.polimi.galaxytrucker.GUI.menu to javafx.fxml;
     opens it.polimi.galaxytrucker.GUI.gameBoard to javafx.fxml;
     opens it.polimi.galaxytrucker.GUI.midGame to javafx.fxml;
+    opens it.polimi.galaxytrucker.GUI.finalScores to javafx.fxml;
 
     // Public API exports
     exports it.polimi.galaxytrucker;
