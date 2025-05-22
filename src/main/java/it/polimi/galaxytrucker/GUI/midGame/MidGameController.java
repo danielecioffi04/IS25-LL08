@@ -532,6 +532,7 @@ public class MidGameController extends GUIController {
         }
         if(message instanceof MeteorShootingPhaseEndedMessage){
             Platform.runLater(()->{
+                System.out.println("METEOR PHASE STARTED");
                 myButtonShootMetheor.setVisible(false);
             });
         }

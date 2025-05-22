@@ -83,7 +83,7 @@ public class Client implements NetworkIO {
      */
     public synchronized Response sendRequest(Request request) throws IOException {
         final int MAX_RETRIES = 3; // Numero massimo di tentativi
-        final long TIMEOUT_MS = 500; // Timeout per ogni tentativo
+        final long TIMEOUT_MS = 1000; // Timeout per ogni tentativo
 
         // Crea la CompletableFuture una volta sola per l'intera sequenza di ritentativi
         CompletableFuture<Response> future = pendingRequests.computeIfAbsent(request.getRequestID(), k -> new CompletableFuture<>());
@@ -100,7 +100,6 @@ public class Client implements NetworkIO {
             }
         }
         System.err.println("Request failed after multiple retries for ID: " + request.getRequestID());
-        pendingRequests.remove(request.getRequestID());
         return null;
     }
 
