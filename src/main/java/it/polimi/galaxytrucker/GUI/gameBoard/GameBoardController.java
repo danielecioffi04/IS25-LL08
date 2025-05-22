@@ -93,6 +93,8 @@ public class GameBoardController extends GUIController implements Initializable 
     private ImageView myImageDashBoard;
     @FXML
     private Group myErrorGroup;
+    @FXML
+    private Label myLabelError;
 
 
     private ImageView draggedTile = null;
@@ -803,6 +805,7 @@ public class GameBoardController extends GUIController implements Initializable 
         Client client = getClient();
         EndShipResponse response = (EndShipResponse) client.sendRequest(new EndShipRequest(position));
         if(response.isOk()) {
+            myLabelError.setVisible(false);
             getClient().removeMessageListener(this);
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/LoadingGameBoard.fxml"));
 
@@ -815,7 +818,7 @@ public class GameBoardController extends GUIController implements Initializable 
             stage.show();
         }
         else{
-            System.out.println(" Can't take position value");
+            myLabelError.setVisible(true);
         }
     }
 

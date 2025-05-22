@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.GUI.midGame;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.GUI.finalScores.FinalScoresController;
 import it.polimi.galaxytrucker.Model.Enums.Direction;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
@@ -220,8 +221,9 @@ public class MidGameController extends GUIController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/finalScores/FinalScores.fxml"));
 
         root = loader.load();
-        GUIController controller = loader.getController();
+        FinalScoresController controller = loader.getController();
         controller.setClient(getClient());
+        controller.postInitialize();
 
         stage = (Stage) (myImageDrawnCard.getScene().getWindow());
         scene = new Scene(root);

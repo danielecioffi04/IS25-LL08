@@ -192,6 +192,14 @@
                   </Button>
                </children>
             </HBox>
+            <Label fx:id="myLabelError" alignment="CENTER" contentDisplay="CENTER" layoutY="126.0" prefHeight="24.0" prefWidth="700.0" text="This position has already been taken" textFill="RED" visible="false">
+               <font>
+                  <Font name="Impact" size="18.0" />
+               </font>
+               <effect>
+                  <Glow level="0.52" />
+               </effect>
+            </Label>
          </children>
       </AnchorPane>
 
