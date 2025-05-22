@@ -64,7 +64,7 @@
                   <Font name="Impact" size="18.0" />
                </font>
             </Label>
-            <Label fx:id="myLabelNumberOfTiles" alignment="CENTER" layoutX="1166.0" layoutY="115.0" prefHeight="46.0" prefWidth="54.0" textFill="WHITE">
+            <Label fx:id="myLabelNumberOfTiles" alignment="CENTER" layoutX="1134.0" layoutY="106.0" prefHeight="46.0" prefWidth="54.0" textFill="WHITE">
                <font>
                   <Font name="Impact" size="18.0" />
                </font>
@@ -88,6 +88,7 @@
                   </Label>
                </children>
             </Group>
+            <StackPane fx:id="myStackPaneRemovedTiles" alignment="BOTTOM_CENTER" layoutX="901.0" layoutY="172.0" prefHeight="174.0" prefWidth="200.0" />
             </children>
         </AnchorPane>
 
