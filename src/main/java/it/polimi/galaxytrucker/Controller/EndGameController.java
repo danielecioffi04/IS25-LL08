@@ -32,7 +32,7 @@ public class EndGameController extends Controller {
     }
 
     public Response getPlayersCredits(ClientHandler clientHandler, GetPlayersCreditsRequest request) {
-        CopyOnWriteArrayList<Player> orderedPlayers = model.getCardboard().getOrderedPlayers();
+        ArrayList<Player> orderedPlayers = model.getPlayers();g
         String[] playerNames = new String[orderedPlayers.size()];
         int[] lostComponents = new int[orderedPlayers.size()];
         int[] positionPoints = new int[orderedPlayers.size()];
