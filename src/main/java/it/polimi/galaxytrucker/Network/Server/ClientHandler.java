@@ -69,7 +69,7 @@ public class ClientHandler implements NetworkIO {
      * @param message message object to be sent
      * @return acknowledgement
      */
-    public synchronized boolean sendMessage(Message message) throws IOException {
+    public boolean sendMessage(Message message) throws IOException {
         UUID id = message.getMessageId();
         CompletableFuture<Boolean> ackFuture = new CompletableFuture<>();
 
@@ -131,7 +131,7 @@ public class ClientHandler implements NetworkIO {
      * @param request the request object sent by the client. It encapsulates the data and
      *                logic necessary to generate an appropriate response based on the server's state.
      */
-    private synchronized void handleRequest(Request request) throws IOException {
+    private void handleRequest(Request request) throws IOException {
         String requestID = request.getRequestID();
 
         // Controlla se la richiesta è già stata elaborata

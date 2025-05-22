@@ -26,7 +26,7 @@ import java.util.concurrent.*;
  * their corresponding responses.
  */
 public class Client implements NetworkIO {
-    private final Map<String, CompletableFuture<Response>> pendingRequests;
+    private final ConcurrentHashMap<String, CompletableFuture<Response>> pendingRequests;
     private final List<MessageListener> listeners = new CopyOnWriteArrayList<>();
     private SocketWrapper socketWrapper;
 
@@ -81,26 +81,44 @@ public class Client implements NetworkIO {
      * @return response
      *
      */
-    public synchronized Response sendRequest(Request request) throws IOException {
-        final int MAX_RETRIES = 3; // Numero massimo di tentativi
-        final long TIMEOUT_MS = 1000; // Timeout per ogni tentativo
+    public Response sendRequest(Request request) throws IOException {
+        final int MAX_RETRIES = 5;
+        final long TIMEOUT_MS = 1000;
 
-        // Crea la CompletableFuture una volta sola per l'intera sequenza di ritentativi
-        CompletableFuture<Response> future = pendingRequests.computeIfAbsent(request.getRequestID(), k -> new CompletableFuture<>());
+        String requestId = request.getRequestID();
+        CompletableFuture<Response> future = pendingRequests.computeIfAbsent(
+                request.getRequestID(), k -> new CompletableFuture<>()
+        );
 
         for (int i = 0; i < MAX_RETRIES; i++) {
             try {
+                System.out.println("Sending request attempt " + (i + 1) + "/" + MAX_RETRIES + " for ID: " + requestId);
                 sendRequest(this.socketWrapper, request);
-                return future.orTimeout(TIMEOUT_MS, TimeUnit.MILLISECONDS).join();
-            } catch (CompletionException e) {
-                if (future.isDone() && !future.isCompletedExceptionally()) {
+
+                // Aspetta TIMEOUT_MS, ma se già completato, ritorna subito
+                return future.get(TIMEOUT_MS, TimeUnit.MILLISECONDS);
+            } catch (TimeoutException e) {
+                System.err.println("Timeout waiting for response ID: " + requestId + ". Retrying...");
+                if (future.isDone()) {
+                    // risposta arrivata tra un ciclo e l’altro
                     return future.join();
                 }
-                System.err.println("Request timeout for ID: " + request.getRequestID() + ". Retrying... (" + (i + 1) + "/" + MAX_RETRIES + ")");
+            } catch (ExecutionException e) {
+                System.err.println("Execution error on response ID: " + requestId + ": " + e.getCause());
+                break;
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
             }
         }
-        System.err.println("Request failed after multiple retries for ID: " + request.getRequestID());
-        return null;
+
+        System.err.println("Timeout retries exhausted. Waiting indefinitely for last chance for ID: " + requestId);
+        try {
+            return future.get(); // aspetta indefinitamente dopo i retry
+        } catch (InterruptedException | ExecutionException e) {
+            System.err.println("Final wait failed for ID: " + requestId);
+            return null;
+        }
     }
 
     /**
@@ -124,6 +142,7 @@ public class Client implements NetworkIO {
      * @param response
      */
     private void handleResponse(Response response) {
+        System.out.println("handling response " + response.getRequestID());
         CompletableFuture<Response> future = pendingRequests.get(response.getRequestID());
         if (future != null) {
             if (future.complete(response)) {
@@ -146,7 +165,7 @@ public class Client implements NetworkIO {
      * @param message the incoming message to handle. It is an instance of {@code Message}.
      * @throws IOException if an I/O error occurs while sending the acknowledgment.
      */
-    private synchronized void handleMessage(Message message) throws IOException {
+    private void handleMessage(Message message) throws IOException {
         sendMessageAck(this.socketWrapper, new MessageAcknowledgement(message.getMessageId()));
         System.out.println(message + " Ack inviato");
         for (MessageListener listener : listeners) {

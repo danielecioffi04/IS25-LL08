@@ -15,17 +15,21 @@ import java.io.ObjectOutputStream;
  */
 public interface NetworkIO {
     default void sendMessage(SocketWrapper socketWrapper, Message message) throws IOException {
-        ObjectOutputStream out = socketWrapper.getOut();
-        out.reset();
-        out.writeObject(message);
-        out.flush();
+        synchronized (socketWrapper){
+            ObjectOutputStream out = socketWrapper.getOut();
+            out.reset();
+            out.writeObject(message);
+            out.flush();
+        }
     }
 
     default void sendMessageAck(SocketWrapper socketWrapper, MessageAcknowledgement messageAck) throws IOException {
-        ObjectOutputStream out = socketWrapper.getOut();
-        out.reset();
-        out.writeObject(messageAck);
-        out.flush();
+        synchronized (socketWrapper){
+            ObjectOutputStream out = socketWrapper.getOut();
+            out.reset();
+            out.writeObject(messageAck);
+            out.flush();
+        }
     }
 
     default Object receiveObject(SocketWrapper socketWrapper) throws IOException, ClassNotFoundException {
@@ -34,32 +38,20 @@ public interface NetworkIO {
     }
 
     default void sendRequest(SocketWrapper socketWrapper, Request request) throws IOException {
-        ObjectOutputStream out = socketWrapper.getOut();
-        out.writeObject(request);
-        out.flush();
-    }
-
-    default Request receiveRequest(SocketWrapper socketWrapper) throws IOException, ClassNotFoundException {
-        ObjectInputStream in = socketWrapper.getIn();
-        if (in == null) {
-            throw new IOException("Input stream is null, possibly due to client disconnection.");
-        }
-        try {
-            return (Request) in.readObject();
-        } catch (EOFException e) {
-            System.err.println("Client closed the connection unexpectedly: " + e.getMessage());
-            return null; // Return null to indicate that client disconnected
+        synchronized (socketWrapper){
+            ObjectOutputStream out = socketWrapper.getOut();
+            out.reset();
+            out.writeObject(request);
+            out.flush();
         }
     }
 
     default void sendResponse(SocketWrapper socketWrapper, Response response) throws IOException {
-        ObjectOutputStream out = socketWrapper.getOut();
-        out.writeObject(response);
-        out.flush();
-    }
-
-    default Response receiveResponse(SocketWrapper socketWrapper) throws IOException, ClassNotFoundException {
-        ObjectInputStream in = socketWrapper.getIn();
-        return (Response) in.readObject();
+        synchronized (socketWrapper){
+            ObjectOutputStream out = socketWrapper.getOut();
+            out.reset();
+            out.writeObject(response);
+            out.flush();
+        }
     }
 }
