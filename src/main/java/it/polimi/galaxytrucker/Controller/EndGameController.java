@@ -33,6 +33,7 @@ public class EndGameController extends Controller {
     public Response getPlayersCredits(ClientHandler clientHandler, GetPlayersCreditsRequest request) {
         ArrayList<Player> orderedPlayers = model.getCardboard().getOrderedPlayers();
         String[] playerNames = new String[orderedPlayers.size()];
+        int[] totalPoints = new int[orderedPlayers.size()];
         int[] lostComponents = new int[orderedPlayers.size()];
         int[] positionPoints = new int[orderedPlayers.size()];
         int[] saleOfGoods = new int[orderedPlayers.size()];
@@ -90,10 +91,11 @@ public class EndGameController extends Controller {
             if(player.getBoard().countExposedConnectors() == minExposedConnectors) {
                 player.setCredits(player.getCredits() + bestLookingShip);
                 bestLookingShipPoints[i] = bestLookingShip;
+                totalPoints[i] = player.getCredits();
             }
             i++;
         }
 
-        return new GetPlayersCreditsResponse(request.requestID, playerNames, lostComponents, positionPoints, saleOfGoods, bestLookingShipPoints);
+        return new GetPlayersCreditsResponse(request.requestID, playerNames, totalPoints, lostComponents, positionPoints, saleOfGoods, bestLookingShipPoints);
     }
 }

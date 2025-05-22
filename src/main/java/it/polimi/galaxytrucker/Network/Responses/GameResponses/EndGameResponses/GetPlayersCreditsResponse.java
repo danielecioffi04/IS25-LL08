@@ -4,14 +4,16 @@ import it.polimi.galaxytrucker.Network.Responses.Response;
 
 public class GetPlayersCreditsResponse extends Response {
     private String[] playerNames;
+    private int[] totalPoints;
     private int[] lostComponents;
     private int[] positionPoints;
     private int[] saleOfGoods;
     private int[] bestLookingShipPoints;
 
-    public GetPlayersCreditsResponse(String requestID, String[] playerNames, int[] lostComponents, int[] positionPoints, int[] saleOfGoods, int[] bestLookingShipPoints) {
+    public GetPlayersCreditsResponse(String requestID, String[] playerNames, int[] totalPoints, int[] lostComponents, int[] positionPoints, int[] saleOfGoods, int[] bestLookingShipPoints) {
         super(requestID);
         this.playerNames = playerNames;
+        this.totalPoints = totalPoints;
         this.lostComponents = lostComponents;
         this.positionPoints = positionPoints;
         this.saleOfGoods = saleOfGoods;
@@ -21,6 +23,8 @@ public class GetPlayersCreditsResponse extends Response {
     public String[] getPlayerNames() {
         return playerNames;
     }
+
+    public int[] getTotalPoints() {return totalPoints;}
 
     public int[] getLostComponents() {
         return lostComponents;
