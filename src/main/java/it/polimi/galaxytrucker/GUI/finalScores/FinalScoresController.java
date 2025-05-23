@@ -64,6 +64,14 @@ public class FinalScoresController extends GUIController {
     private Label myLabel33;
     @FXML
     private Label myLabel34;
+    @FXML
+    private Label myLabel05;
+    @FXML
+    private Label myLabel15;
+    @FXML
+    private Label myLabel25;
+    @FXML
+    private Label myLabel35;
 
 
 
@@ -85,35 +93,40 @@ public class FinalScoresController extends GUIController {
             int positionPoints = response.getPositionPoints()[i];
             int salesOfGoods = response.getSaleOfGoods()[i];
             int bestLookingShipPoints = response.getBestLookingShipPoints()[i];
-            int totalScore =  positionPoints - numberOfLostComponents + salesOfGoods + bestLookingShipPoints;
+            int cardPoints = response.getCardPoints()[i];
+            int totalScore =  response.getTotalPoints()[i];
             if(i == 0){
                 myLabelPlayer0.setText(response.getPlayerNames()[i]);
                 myLabel00.setText(String.valueOf(numberOfLostComponents));
                 myLabel01.setText(String.valueOf(positionPoints));
                 myLabel02.setText(String.valueOf(salesOfGoods));
                 myLabel03.setText(String.valueOf(bestLookingShipPoints));
-                myLabel04.setText(String.valueOf(totalScore));
+                myLabel04.setText(String.valueOf(cardPoints));
+                myLabel05.setText(String.valueOf(totalScore));
             }else if ( i == 1){
                 myLabelPlayer1.setText(response.getPlayerNames()[i]);
                 myLabel10.setText(String.valueOf(numberOfLostComponents));
                 myLabel11.setText(String.valueOf(positionPoints));
                 myLabel12.setText(String.valueOf(salesOfGoods));
                 myLabel13.setText(String.valueOf(bestLookingShipPoints));
-                myLabel14.setText(String.valueOf(totalScore));
+                myLabel14.setText(String.valueOf(cardPoints));
+                myLabel15.setText(String.valueOf(totalScore));
             }else if ( i == 2){
                 myLabelPlayer2.setText(response.getPlayerNames()[i]);
                 myLabel20.setText(String.valueOf(numberOfLostComponents));
                 myLabel21.setText(String.valueOf(positionPoints));
                 myLabel22.setText(String.valueOf(salesOfGoods));
                 myLabel23.setText(String.valueOf(bestLookingShipPoints));
-                myLabel24.setText(String.valueOf(totalScore));
+                myLabel24.setText(String.valueOf(cardPoints));
+                myLabel25.setText(String.valueOf(totalScore));
             }else if ( i == 3){
                 myLabelPlayer3.setText(response.getPlayerNames()[i]);
                 myLabel30.setText(String.valueOf(numberOfLostComponents));
                 myLabel31.setText(String.valueOf(positionPoints));
                 myLabel32.setText(String.valueOf(salesOfGoods));
                 myLabel33.setText(String.valueOf(bestLookingShipPoints));
-                myLabel34.setText(String.valueOf(totalScore));
+                myLabel34.setText(String.valueOf(cardPoints));
+                myLabel35.setText(String.valueOf(totalScore));
             }
 
         }
