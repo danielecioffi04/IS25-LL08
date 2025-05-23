@@ -94,8 +94,8 @@ public class EndGameController extends Controller {
             if(player.getBoard().countExposedConnectors() == minExposedConnectors) {
                 player.setCredits(player.getCredits() + bestLookingShip);
                 bestLookingShipPoints[i] = bestLookingShip;
-                totalPoints[i] = player.getCredits();
             }
+            totalPoints[i] = player.getCredits();
             i++;
         }
 
