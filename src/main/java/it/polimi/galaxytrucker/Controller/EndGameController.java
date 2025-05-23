@@ -34,6 +34,8 @@ public class EndGameController extends Controller {
     public Response getPlayersCredits(ClientHandler clientHandler, GetPlayersCreditsRequest request) {
         ArrayList<Player> orderedPlayers = model.getPlayers();
         String[] playerNames = new String[orderedPlayers.size()];
+        int[] totalPoints = new int[orderedPlayers.size()];
+        int[] cardPoints = new int[orderedPlayers.size()];
         int[] lostComponents = new int[orderedPlayers.size()];
         int[] positionPoints = new int[orderedPlayers.size()];
         int[] saleOfGoods = new int[orderedPlayers.size()];
@@ -51,7 +53,8 @@ public class EndGameController extends Controller {
 
         int i = 0;
         for (Player player : orderedPlayers) {
-            playerNames[i] = player.getUsername(); //add name
+            playerNames[i] = player.getUsername();//add name
+            cardPoints[i] = player.getCredits();
 
             //add not used reserved components to lost components
             if(player.getBoard().getReservingComponent1() != null) {
@@ -91,10 +94,11 @@ public class EndGameController extends Controller {
             if(player.getBoard().countExposedConnectors() == minExposedConnectors) {
                 player.setCredits(player.getCredits() + bestLookingShip);
                 bestLookingShipPoints[i] = bestLookingShip;
+                totalPoints[i] = player.getCredits();
             }
             i++;
         }
 
-        return new GetPlayersCreditsResponse(request.requestID, playerNames, lostComponents, positionPoints, saleOfGoods, bestLookingShipPoints);
+        return new GetPlayersCreditsResponse(request.requestID, playerNames, totalPoints, cardPoints, lostComponents, positionPoints, saleOfGoods, bestLookingShipPoints);
     }
 }
