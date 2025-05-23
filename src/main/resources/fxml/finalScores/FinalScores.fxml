@@ -58,10 +58,10 @@
                   </Label>
                </children>
             </HBox>
-            <Rectangle arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="175.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
-            <Rectangle arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="254.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
-            <Rectangle arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="333.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
-            <Rectangle arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="413.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
+            <Rectangle fx:id="myRectangle0" arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="175.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
+            <Rectangle fx:id="myRectangle1" arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="254.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
+            <Rectangle fx:id="myRectangle2" arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="333.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
+            <Rectangle fx:id="myRectangle3" arcHeight="50.0" arcWidth="5.0" fill="#511ba1" height="65.0" layoutX="17.0" layoutY="413.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeMiterLimit="100.0" strokeType="OUTSIDE" width="730.0" />
             <ImageView fitHeight="93.0" fitWidth="273.0" layoutX="96.0" layoutY="23.0" pickOnBounds="true" preserveRatio="true" rotate="2.0">
                <image>
                   <Image url="@../../Images/GUIFinalScore/final_title.png" />
