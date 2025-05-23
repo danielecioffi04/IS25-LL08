@@ -49,7 +49,7 @@ public class EndGameController extends Controller {
         if(model.getMatchType() == MatchType.LEVEL_TWO){ bestLookingShip = 4;}
         else{bestLookingShip = 2;}
 
-        int minExposedConnectors = -1;
+        int minExposedConnectors = 512;
 
         int i = 0;
         for (Player player : orderedPlayers) {
