@@ -37,7 +37,6 @@ public class CombatZone extends Card{
 
     public void effect(EffectContext ctx) {
         Cardboard cardboard = ctx.getCardboard();
-g
         if(cardboard.getOrderedPlayers().size() == 1) return;
 
         for(HashMap.Entry<PenaltyRequirement, Penalty> entry : penaltyMap.entrySet()){
