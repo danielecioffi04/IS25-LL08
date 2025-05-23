@@ -94,7 +94,7 @@ public class FinalScoresController extends GUIController {
             int salesOfGoods = response.getSaleOfGoods()[i];
             int bestLookingShipPoints = response.getBestLookingShipPoints()[i];
             int cardPoints = response.getCardPoints()[i];
-            int totalScore =  response.getTotalPoints()[i];
+            int totalScore =  positionPoints - numberOfLostComponents + salesOfGoods + bestLookingShipPoints + cardPoints;
             if(i == 0){
                 myLabelPlayer0.setText(response.getPlayerNames()[i]);
                 myLabel00.setText(String.valueOf(numberOfLostComponents));

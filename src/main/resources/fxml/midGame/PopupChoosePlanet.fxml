@@ -9,7 +9,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="208.0" prefWidth="373.0" stylesheets="@../../css/midGame/PopupChoosePlanet.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.GUI.midGame.PopupChoosePlanetController">
     <children>
-        <Label fx:id="myLabelTitle" alignment="CENTER" contentDisplay="CENTER" layoutX="18.0" layoutY="13.0" prefHeight="66.0" prefWidth="337.0" text="Choose a planet to leave the goods on" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+        <Label fx:id="myLabelTitle" alignment="CENTER" contentDisplay="CENTER" layoutX="18.0" layoutY="13.0" prefHeight="66.0" prefWidth="337.0" text="Choose a planet to take the goods from" textAlignment="CENTER" textFill="WHITE" wrapText="true">
             <font>
                 <Font name="Impact" size="24.0" />
             </font>
