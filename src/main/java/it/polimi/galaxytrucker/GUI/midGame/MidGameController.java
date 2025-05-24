@@ -66,6 +66,10 @@ public class MidGameController extends GUIController {
     private Button myButtonShootMetheor;
     @FXML
     private Button myButtonDrawCard;
+    @FXML
+    private ImageView myImageDice1;
+    @FXML
+    private ImageView myImageDice2;
 
     private MatchType matchType;
 
@@ -168,7 +172,7 @@ public class MidGameController extends GUIController {
     }
 
     private void setupOutsideClickHandler() {
-        javafx.application.Platform.runLater(() -> {
+        Platform.runLater(() -> {
             myGridPane1.getScene().addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
                 Node target = (Node) event.getTarget();
                 if (!isDescendant(myGridPane1, target) && !isDescendant(myAnchorPaneInfobox, target)) {
@@ -247,6 +251,10 @@ public class MidGameController extends GUIController {
         setCurrentCard(drawCardResponse.getImage());
         myButtonApplyEffect.setDisable(false);
         myButtonDrawCard.setDisable(true);
+
+
+
+
     }
 
     void animationMoves (Node image) {
@@ -431,7 +439,67 @@ public class MidGameController extends GUIController {
 
     public void setDiceResult(int result, Direction direction, boolean big){
         myDiceResultLabel.setText("Dice result: "+result + " Direction: "+direction + " Big: "+big);
+        if (result == 2){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice1.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice1.png"));
+            myImageDice2.setImage(imageDice2);
+        }else if (result == 3){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice1.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice2.png"));
+            myImageDice2.setImage(imageDice2);
+        }else if (result == 4){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice2.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice2.png"));
+            myImageDice2.setImage(imageDice2);
+        }else if (result == 5){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice1.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice4.png"));
+            myImageDice2.setImage(imageDice2);
+        }else if (result == 6){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice3.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice3.png"));
+            myImageDice2.setImage(imageDice2);
+        }else if (result == 7){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice1.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice6.png"));
+            myImageDice2.setImage(imageDice2);
+        }else if (result == 8){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice4.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice4.png"));
+            myImageDice2.setImage(imageDice2);
+        }else if (result == 9){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice3.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice6.png"));
+            myImageDice2.setImage(imageDice2);
+        }else if (result == 10){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice5.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice5.png"));
+            myImageDice2.setImage(imageDice2);
+        }else if (result == 11){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice5.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice6.png"));
+            myImageDice2.setImage(imageDice2);
+        }else if (result == 12){
+            Image imageDice1 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice6.png"));
+            myImageDice1.setImage(imageDice1);
+            Image imageDice2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/Dice6.png"));
+            myImageDice2.setImage(imageDice2);
+        }
     }
+
+
+
+
 
 
 
@@ -454,6 +522,7 @@ public class MidGameController extends GUIController {
 
                     animationMoves(myImageDrawnCard);
                     setCurrentCard(((NewCardDrawnMessage) message).getImage());
+
                 }
             });
         }

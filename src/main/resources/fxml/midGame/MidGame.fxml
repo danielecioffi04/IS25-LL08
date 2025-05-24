@@ -85,12 +85,14 @@
                </font>
             </Label>
             <ImageView fx:id="myImageDrawnCard" fitHeight="275.0" fitWidth="200.0" layoutX="-227.0" layoutY="106.0" pickOnBounds="true" preserveRatio="true" />
-            <Label fx:id="myDiceResultLabel" alignment="CENTER" layoutX="492.0" layoutY="654.0" prefHeight="17.0" prefWidth="312.0" textFill="WHITE" />
+            <Label fx:id="myDiceResultLabel" alignment="CENTER" layoutX="1017.0" layoutY="493.0" prefHeight="18.0" prefWidth="258.0" textFill="WHITE" />
             <Button fx:id="myButtonShootMetheor" layoutX="63.0" layoutY="609.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#shootMeteorOnClick" prefHeight="60.0" prefWidth="165.0" styleClass="button-controls" stylesheets="@../../css/midGame/MidGame.css" text="Shoot Metheor" textFill="WHITE" visible="false">
                <font>
                   <Font name="Impact" size="16.0" />
                </font>
             </Button>
+            <ImageView fx:id="myImageDice1" fitHeight="95.0" fitWidth="94.0" layoutX="1042.0" layoutY="513.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="myImageDice2" fitHeight="95.0" fitWidth="94.0" layoutX="1141.0" layoutY="514.0" pickOnBounds="true" preserveRatio="true" />
             </children>
         </AnchorPane>
 

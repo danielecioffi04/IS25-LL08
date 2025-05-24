@@ -25,6 +25,8 @@ public class PopupChoosePlanetController extends GUIController {
     private Button myButton_4;
     @FXML
     private Label myLabelAlreadyChoosen;
+    @FXML
+    private Button myButton_none;
 
     private Stage stage;
     private ArrayList<Integer> listNumberOfPlanets;
@@ -49,6 +51,7 @@ public class PopupChoosePlanetController extends GUIController {
         myButton_2.setVisible(false);
         myButton_3.setVisible(false);
         myButton_4.setVisible(false);
+        myButton_none.setVisible(false);
         for(Integer x : listNumberOfPlanets){
             switch(x){
                 case 0:
@@ -66,6 +69,7 @@ public class PopupChoosePlanetController extends GUIController {
 
             }
         }
+        myButton_none.setVisible(true);
 
     }
 
@@ -104,6 +108,15 @@ public class PopupChoosePlanetController extends GUIController {
             }else {
                 myLabelAlreadyChoosen.setVisible(true);
             }
+        }else if (event.getSource() == myButton_none){
+            ChoosePlanetResponse response_free = (ChoosePlanetResponse) client.sendRequest(new ChoosePlanetRequest(-2));
+            if(response_free.isOk()) {
+                myLabelAlreadyChoosen.setVisible(false);
+                stage.close();
+            }else {
+                System.out.println("error on closing popup");
+            }
+
         }
 
 
