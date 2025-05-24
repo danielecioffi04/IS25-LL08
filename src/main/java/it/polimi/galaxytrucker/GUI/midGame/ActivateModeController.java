@@ -1,9 +1,11 @@
 package it.polimi.galaxytrucker.GUI.midGame;
 
 import it.polimi.galaxytrucker.GUI.GUIController;
+import it.polimi.galaxytrucker.GUI.finalScores.FinalScoresController;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.MidGameEndedMessage;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.ShipBuildingRequests.GetMatchTypeRequest;
@@ -12,6 +14,7 @@ import it.polimi.galaxytrucker.Network.Responses.GameResponses.MidGameResponses.
 import it.polimi.galaxytrucker.Network.Responses.GameResponses.ShipBuildingResponses.GetMatchTypeResponse;
 import it.polimi.galaxytrucker.Utils.DegreeConverter;
 import javafx.animation.TranslateTransition;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
@@ -216,6 +219,23 @@ public class ActivateModeController extends GUIController {
         }
     }
 
+    public void switchToFinalScores() throws IOException {
+        getClient().removeMessageListener(this);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/finalScores/FinalScores.fxml"));
+
+        root = loader.load();
+        FinalScoresController controller = loader.getController();
+        controller.setClient(getClient());
+        controller.postInitialize();
+
+        stage = (Stage) (myImageDrawnCard.getScene().getWindow());
+        scene = new Scene(root);
+        if(stage != null){
+            stage.setScene(scene);
+            stage.show();
+        }
+    }
+
     void animationMoves (Node group) {
         TranslateTransition translate = new TranslateTransition();
         translate.setNode(group);
@@ -229,6 +249,14 @@ public class ActivateModeController extends GUIController {
 
     @Override
     public void onMessageReceived(Message message) {
-        
+        if(message instanceof MidGameEndedMessage){
+            Platform.runLater(()->{
+                try {
+                    switchToFinalScores();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
     }
 }

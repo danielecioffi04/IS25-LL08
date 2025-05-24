@@ -51,8 +51,11 @@ public class MeteorSwarmController extends CardController{
             throw new RuntimeException(e);
         }
         try {
+            Thread.sleep(100);
             Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseStartedMessage());
         } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
         while(!asteroidPhaseEnded){
@@ -63,7 +66,7 @@ public class MeteorSwarmController extends CardController{
             }
         }
         try {
-            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseEndedMessage());
+            getServer().broadcastMessage(new MeteorShootingPhaseEndedMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

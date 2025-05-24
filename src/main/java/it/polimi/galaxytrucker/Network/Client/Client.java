@@ -92,7 +92,7 @@ public class Client implements NetworkIO {
 
         for (int i = 0; i < MAX_RETRIES; i++) {
             try {
-                System.out.println("Sending request attempt " + (i + 1) + "/" + MAX_RETRIES + " for ID: " + requestId);
+                //System.out.println("Sending request attempt " + (i + 1) + "/" + MAX_RETRIES + " for ID: " + requestId);
                 sendRequest(this.socketWrapper, request);
 
                 // Aspetta TIMEOUT_MS, ma se già completato, ritorna subito
@@ -142,11 +142,11 @@ public class Client implements NetworkIO {
      * @param response
      */
     private void handleResponse(Response response) {
-        System.out.println("handling response " + response.getRequestID());
+        //System.out.println("handling response " + response.getRequestID());
         CompletableFuture<Response> future = pendingRequests.get(response.getRequestID());
         if (future != null) {
             if (future.complete(response)) {
-                System.out.println("Response received and processed for ID: " + response.getRequestID());
+                //System.out.println("Response received and processed for ID: " + response.getRequestID());
                 pendingRequests.remove(response.getRequestID());
             } else {
                 System.err.println("Response for ID: " + response.getRequestID() + " received but future already completed.");
@@ -167,7 +167,7 @@ public class Client implements NetworkIO {
      */
     private void handleMessage(Message message) throws IOException {
         sendMessageAck(this.socketWrapper, new MessageAcknowledgement(message.getMessageId()));
-        System.out.println(message + " Ack inviato");
+        //System.out.println(message + " Ack inviato");
         for (MessageListener listener : listeners) {
             listener.onMessageReceived(message);
         }

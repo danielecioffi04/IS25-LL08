@@ -46,6 +46,8 @@ public class OpenSpaceController extends CardController{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        model.getCardboard().checkAndSetLosers();
         for(Player p : model.getCardboard().getOrderedPlayers()) {
             //invia message a p di scegliere motori
             try {
@@ -56,7 +58,8 @@ public class OpenSpaceController extends CardController{
 
             while (!selectionPhases.get(p)) {
                 try {
-                    Thread.sleep(100);
+                    System.out.println("Waiting for player to choose...");
+                    Thread.sleep(1000);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }

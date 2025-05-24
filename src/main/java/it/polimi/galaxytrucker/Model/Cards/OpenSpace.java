@@ -25,14 +25,12 @@ public class OpenSpace extends Card{
         ArrayList<Player> losers = new ArrayList<>();
         for(Player p : cardboard.getOrderedPlayers()){
             int steps = p.getBoard().countEffectiveEnginePower();
-            System.out.println("Color: "+p.getColor()+" steps "+steps);
             if(steps == 0){
                 losers.add(p);
             }
             cardboard.incrementPosition(p, steps);
         }
         for(Player p : losers) cardboard.setLoser(p);
-        System.out.println("ALL LOSERS: "+ cardboard.getLosers().size());
     }
 
     @Override

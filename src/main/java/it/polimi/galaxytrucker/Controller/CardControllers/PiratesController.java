@@ -75,6 +75,7 @@ public class PiratesController extends CardController{
         }
         Player winner = null;
 
+        model.getCardboard().checkAndSetLosers();
         for(Player p : model.getCardboard().getOrderedPlayers()){
             //invia message a p di scegliere cannoni
             try {
@@ -118,33 +119,40 @@ public class PiratesController extends CardController{
                 throw new RuntimeException(e);
             }
 
-            while(rewardAccepted == 0){}
+            while(rewardAccepted == 0){
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
 
             if(rewardAccepted == 1){
                 card.applyReward(model.getCardboard(), winner);
             }
         }
         //ApplyPenalty losers
-        if(losers.isEmpty()) asteroidPhaseEnded = true;
-        else {
+        if(!losers.isEmpty()){
+            System.out.println("Activating metheor phase");
             try {
+                System.out.println("Sending meteorstarted to "+model.getCardboard().getLeader().getUsername());
                 Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseStartedMessage());
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-        }
-        while(!asteroidPhaseEnded){
+            while(!asteroidPhaseEnded){
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+
             try {
-                Thread.sleep(100);
-            } catch (InterruptedException e) {
+                getServer().broadcastMessage(new MeteorShootingPhaseEndedMessage());
+            } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-        }
-
-        try {
-            Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseEndedMessage());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
 
         //Broadcast modifiche

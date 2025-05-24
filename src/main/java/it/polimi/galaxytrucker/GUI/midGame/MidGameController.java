@@ -24,6 +24,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Bounds;
 import javafx.geometry.Point2D;
+import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -70,6 +71,8 @@ public class MidGameController extends GUIController {
     private ImageView myImageDice1;
     @FXML
     private ImageView myImageDice2;
+    @FXML
+    private Group myDiceResultGroup;
 
     private MatchType matchType;
 
@@ -599,12 +602,14 @@ public class MidGameController extends GUIController {
         if(message instanceof MeteorShootingPhaseStartedMessage){
             Platform.runLater(()->{
                 myButtonShootMetheor.setVisible(true);
+                myDiceResultGroup.setVisible(true);
             });
         }
         if(message instanceof MeteorShootingPhaseEndedMessage){
             Platform.runLater(()->{
                 System.out.println("METEOR PHASE STARTED");
                 myButtonShootMetheor.setVisible(false);
+                myDiceResultGroup.setVisible(false);
             });
         }
         if(message instanceof EffectStartedMessage){
