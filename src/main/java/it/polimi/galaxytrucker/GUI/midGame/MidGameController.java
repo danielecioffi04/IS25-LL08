@@ -587,6 +587,7 @@ public class MidGameController extends GUIController {
         }
         if(message instanceof DiceResultMessage){
             Platform.runLater(()->{
+                myDiceResultGroup.setVisible(true);
                 setDiceResult(((DiceResultMessage) message).getResult(), ((DiceResultMessage) message).getDirection(), ((DiceResultMessage) message).isBig());
             });
         }

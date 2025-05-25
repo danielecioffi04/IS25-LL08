@@ -120,7 +120,7 @@ public class Cardboard {
 
     public void setLoser(Player p){
         players.remove(p);
-        losers.add(p);
+        if(!losers.contains(p)) losers.add(p);
 
         if(leader == p && getOrderedPlayers().size() != 0){
             leader = getOrderedPlayers().getFirst();

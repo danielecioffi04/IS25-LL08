@@ -33,12 +33,13 @@ public class EndGameController extends Controller {
 
     public Response getPlayersCredits(ClientHandler clientHandler, GetPlayersCreditsRequest request) {
         CopyOnWriteArrayList<Player> orderedPlayers = model.getCardboard().getOrderedPlayers();
-        String[] playerNames = new String[orderedPlayers.size()];
-        int[] cardPoints = new int[orderedPlayers.size()];
-        int[] lostComponents = new int[orderedPlayers.size()];
-        int[] positionPoints = new int[orderedPlayers.size()];
-        int[] saleOfGoods = new int[orderedPlayers.size()];
-        int[] bestLookingShipPoints = new int[orderedPlayers.size()];
+        int arraySize = model.getPlayers().size();
+        String[] playerNames = new String[arraySize];
+        int[] cardPoints = new int[arraySize];
+        int[] lostComponents = new int[arraySize];
+        int[] positionPoints = new int[arraySize];
+        int[] saleOfGoods = new int[arraySize];
+        int[] bestLookingShipPoints = new int[arraySize];
 
         int finalPositionPoints;
         if(model.getMatchType() == MatchType.LEVEL_TWO){ finalPositionPoints = 8;}
@@ -52,6 +53,9 @@ public class EndGameController extends Controller {
 
         //players still in game
         int i = 0;
+
+        System.out.println("Player survived: " + model.getCardboard().getOrderedPlayers().size());
+        System.out.println("Player dead: " + model.getCardboard().getLosers().size());
         for (Player player : orderedPlayers) {
             playerNames[i] = player.getUsername();//add name
             cardPoints[i] = player.getCredits();
