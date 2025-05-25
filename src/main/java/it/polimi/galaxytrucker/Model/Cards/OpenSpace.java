@@ -8,6 +8,12 @@ import it.polimi.galaxytrucker.Model.Game.Player;
 
 import java.util.ArrayList;
 
+/**
+ * The OpenSpace class represents a specific type of card
+ * that impacts all players in the game by applying its effect.
+ * It extends the functionality of the Card base class, defining
+ * its unique behavior and properties.
+ */
 public class OpenSpace extends Card{
     public OpenSpace(CardLevel lvl, Boolean learning, CardType type, String image) {
         super(learning, type, image, lvl);

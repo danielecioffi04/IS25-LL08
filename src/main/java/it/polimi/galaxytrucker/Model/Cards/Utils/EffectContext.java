@@ -9,6 +9,11 @@ import javafx.util.Pair;
 
 import java.util.ArrayList;
 
+/**
+ * Represents the context for the application of an effect in the game.
+ * This context contains information about the target player, game elements,
+ * and the state of specific components needed to apply an effect.
+ */
 public class EffectContext {
     private Player target;
     private Cardboard cardboard;

@@ -8,6 +8,11 @@ import it.polimi.galaxytrucker.Model.Game.Player;
 
 import java.util.HashMap;
 
+/**
+ * Represents an abandoned station card in the game.
+ * This card provides a specific effect that applies penalties or rewards
+ * to a target player based on its properties.
+ */
 public class AbandonedStation extends Card{
     private final int astronautRequirement;
     private final int positionPenalty;
@@ -37,9 +42,13 @@ public class AbandonedStation extends Card{
     }
 
     /**
-     * Effect that applies to only one player (target)
-     * Method receives context: target, cardboard, boxes to add and adds them to the ship
-     * @param ctx
+     * Applies the effect of the AbandonedStation card to the targeted player within the game.
+     * This effect distributes rewards in the form of goods of different colors to the target player
+     * based on the predefined amounts specified in the reward mapping. Additionally, it penalizes
+     * the player by decrementing their position on the board by a specified amount.
+     *
+     * @param ctx the context in which the effect is being applied, containing necessary
+     *            game and player information such as the target player and the game board.
      */
     @Override
     public void effect(EffectContext ctx) {

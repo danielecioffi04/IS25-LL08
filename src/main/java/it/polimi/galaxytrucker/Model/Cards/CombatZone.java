@@ -11,6 +11,12 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * The CombatZone class represents a specific type of card used in the game.
+ * It extends the Card class and introduces additional functionality
+ * for applying penalties to players based on specific requirements.
+ * This card is typically used to introduce combat-related penalties into the game.
+ */
 public class CombatZone extends Card{
     private final HashMap<PenaltyRequirement, Penalty> penaltyMap;
 
@@ -35,6 +41,16 @@ public class CombatZone extends Card{
         return null;
     }
 
+    /**
+     * Applies the effects defined for the current context within the game. If the
+     * number of players in the game is one, the method returns immediately without
+     * applying any effects. Otherwise, iterates through the penalty map to find
+     * appropriate targets and applies penalties to them if applicable.
+     *
+     * @param ctx the context for the effect application, containing the state
+     *            of the game and necessary components for determining penalties and
+     *            their targets
+     */
     public void effect(EffectContext ctx) {
         Cardboard cardboard = ctx.getCardboard();
         if(cardboard.getOrderedPlayers().size() == 1) return;
@@ -45,6 +61,16 @@ public class CombatZone extends Card{
         }
     }
 
+    /**
+     * Applies a specific penalty to a target player based on the context of the game.
+     * The method processes different penalty effects such as position changes,
+     * astronaut deduction, cargo holds adjustments, or meteor impacts, and updates the
+     * game state accordingly.
+     *
+     * @param ctx the game context containing the state and components necessary for applying penalties
+     * @param penalty the penalty to be applied, defining the effect and its parameters
+     * @param target the player who is the target of the penalty
+     */
     private void applyPenalty(EffectContext ctx, Penalty penalty, Player target){
         Cardboard cardboard = ctx.getCardboard();
 
@@ -93,6 +119,16 @@ public class CombatZone extends Card{
         }
     }
 
+    /**
+     * Determines and returns the player who meets the penalty requirements based on the given
+     * criteria and ordered list of players from the provided Cardboard instance.
+     * The selection is based on specific penalty criteria such as astronauts, engine power,
+     * or firepower, resolving ties by checking player positions.
+     *
+     * @param cardboard the Cardboard instance containing the list of players and their game state
+     * @param penReq the penalty requirement that specifies the criteria to evaluate players
+     * @return the Player that matches the specified penalty criteria or null if no players are available
+     */
     private Player findTarget(Cardboard cardboard, PenaltyRequirement penReq){
         Player target = null;
         int min;

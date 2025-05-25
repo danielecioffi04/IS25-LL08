@@ -9,6 +9,11 @@ import it.polimi.galaxytrucker.Model.Game.Player;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * The Planets class is a specialized type of Card that represents planets in the game.
+ * Each Planet object defines a set of resource "boxes" that can be acquired by players,
+ * applies penalties to players' positions, and keeps track of available planets.
+ */
 public class Planets extends Card{
     private final ArrayList<HashMap<Color, Integer>> boxes;
     private final int positionPenalty;
@@ -45,6 +50,15 @@ public class Planets extends Card{
         ctx.getCardboard().decrementPosition(target, positionPenalty);
     }
 
+    /**
+     * Applies a given number of goods of the specified color to a target player's board.
+     * This method iterates over the count of goods to be added, and for each iteration,
+     * it places a good of the specified color using the target player's board.
+     *
+     * @param color the color of the goods to be added to the target player's board
+     * @param count the number of goods of the specified color to be added
+     * @param target the player to whom the goods will be allocated
+     */
     public void applyForColor(Color color, int count, Player target){
         while(count > 0){
             target.getBoard().placeGoods(color);

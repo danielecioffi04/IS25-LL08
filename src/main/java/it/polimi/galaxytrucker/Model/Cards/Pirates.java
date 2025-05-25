@@ -9,6 +9,13 @@ import it.polimi.galaxytrucker.Model.Game.Player;
 
 import java.util.ArrayList;
 
+/**
+ * Represents a Pirates card, which is a specific type of card in the game.
+ * This card introduces gameplay dynamics involving firepower comparison,
+ * meteors impact, rewards, and position penalties.
+ * It extends the Card class and implements a unique effect that evaluates
+ * the player's effective firepower to determine a winning condition.
+ */
 public class Pirates extends Card{
     private final int firepowerRequirement;
     private final ArrayList<Meteor> meteors;
@@ -23,6 +30,16 @@ public class Pirates extends Card{
         this.positionPenalty = positionPenalty;
     }
 
+    /**
+     * Determines the winner based on the effective firepower of the target player's board.
+     * Compares the target's effective firepower to the card's firepower requirement
+     * and sets the result in the game context.
+     *
+     * @param ctx The effect context containing the target player and relevant game data.
+     *            If the target's firepower exceeds the requirement, winner is set to 1.
+     *            If it is equal to the requirement, winner is set to 0.
+     *            Otherwise, winner is set to -1.
+     */
     @Override
     public void effect(EffectContext ctx) {
         Player target = ctx.getTarget();

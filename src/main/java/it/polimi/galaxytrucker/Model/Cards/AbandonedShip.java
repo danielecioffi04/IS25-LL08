@@ -7,6 +7,12 @@ import it.polimi.galaxytrucker.Model.Game.Cardboard;
 import it.polimi.galaxytrucker.Model.Game.Exceptions.InvalidEffectContextException;
 import it.polimi.galaxytrucker.Model.Game.Player;
 
+/**
+ * Represents the "Abandoned Ship" card in the game.
+ * This card applies effects based on the astronaut requirement, reward,
+ * and position penalty values. It extends the generic Card class and
+ * overrides its effect application logic for specific gameplay scenarios.
+ */
 public class AbandonedShip extends Card{
     private final int astronautRequirement;
     private final int reward;
@@ -31,6 +37,16 @@ public class AbandonedShip extends Card{
         return positionPenalty;
     }
 
+    /**
+     * Applies the effect of the "Abandoned Ship" card to the target player.
+     * The effect removes a specific number of crew members from the target's board,
+     * adds a reward to the target's credits, and decreases the target's position on the game board.
+     *
+     * @param ctx The context in which this effect is applied, containing the target player
+     *            and other necessary game state information. Must not be null, and must
+     *            include a valid target player and Cardboard instance.
+     * @throws InvalidEffectContextException If the context or required elements in the context are null.
+     */
     @Override
     public void effect(EffectContext ctx) {
         Player target = ctx.getTarget();

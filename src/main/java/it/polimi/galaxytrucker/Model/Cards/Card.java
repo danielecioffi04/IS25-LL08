@@ -4,6 +4,11 @@ import it.polimi.galaxytrucker.Model.Cards.Utils.EffectContext;
 import it.polimi.galaxytrucker.Model.Enums.CardLevel;
 import it.polimi.galaxytrucker.Model.Enums.CardType;
 
+/**
+ * The Card class represents an abstract base for all types of cards that can be used in the game.
+ * Each card has specific properties such as learning mode, type, image representation, level, and consultable status.
+ * Additionally, every card defines an abstract method `effect()` to implement its game-specific behavior.
+ */
 public abstract class Card {
     private final boolean learning;
     private final CardType type;
