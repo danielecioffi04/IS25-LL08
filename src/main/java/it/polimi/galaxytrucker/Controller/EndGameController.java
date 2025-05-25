@@ -32,7 +32,7 @@ public class EndGameController extends Controller {
     }
 
     public Response getPlayersCredits(ClientHandler clientHandler, GetPlayersCreditsRequest request) {
-        ArrayList<Player> orderedPlayers = model.getPlayers();
+        CopyOnWriteArrayList<Player> orderedPlayers = model.getCardboard().getOrderedPlayers();
         String[] playerNames = new String[orderedPlayers.size()];
         int[] cardPoints = new int[orderedPlayers.size()];
         int[] lostComponents = new int[orderedPlayers.size()];
@@ -50,6 +50,7 @@ public class EndGameController extends Controller {
 
         int minExposedConnectors = 512;
 
+        //players still in game
         int i = 0;
         for (Player player : orderedPlayers) {
             playerNames[i] = player.getUsername();//add name
@@ -70,24 +71,54 @@ public class EndGameController extends Controller {
             lostComponents[i] = player.getBoard().getCountLostComponents();
 
             //set positionPoints
-            positionPoints[i] = finalPositionPoints;
-            if(model.getMatchType() == MatchType.LEVEL_TWO){finalPositionPoints -= 2;}
-            else{finalPositionPoints -= 1;}
+            if(!model.getCardboard().getLosers().contains(player)) {
+                positionPoints[i] = finalPositionPoints;
+                if(model.getMatchType() == MatchType.LEVEL_TWO){finalPositionPoints -= 2;}
+                else{finalPositionPoints -= 1;}
+            }
 
             //sale of goods
             saleOfGoods[i] = player.getBoard().saleOfGoods();
 
             //find minimum numbers of exposed connectors
-            if(player.getBoard().countExposedConnectors() < minExposedConnectors) {
+            if(player.getBoard().countExposedConnectors() < minExposedConnectors && !model.getCardboard().getLosers().contains(player)) {
                 minExposedConnectors = player.getBoard().countExposedConnectors();
             }
 
             i++;
         }
 
+        for(Player player : model.getCardboard().getLosers()) {
+            playerNames[i] = player.getUsername();//add name
+            cardPoints[i] = player.getCredits();
+
+            //add not used reserved components to lost components
+            if(player.getBoard().getReservingComponent1() != null) {
+                player.getBoard().setCountLostComponents(player.getBoard().getCountLostComponents() + 1);
+                player.getBoard().setReservingComponent1(null);
+            }
+
+            if(player.getBoard().getReservingComponent2() != null) {
+                player.getBoard().setCountLostComponents(player.getBoard().getCountLostComponents() + 1);
+                player.getBoard().setReservingComponent2(null);
+            }
+
+            //add lost components to the list
+            lostComponents[i] = player.getBoard().getCountLostComponents();
+
+            //sale of goods
+            saleOfGoods[i] = player.getBoard().saleOfGoods() / 2;
+
+            positionPoints[i] = 0;
+
+            bestLookingShipPoints[i] = 0;
+
+            i++;
+        }
+
         i = 0;
         for (Player player : orderedPlayers) {
-            if(player.getBoard().countExposedConnectors() == minExposedConnectors) {
+            if(player.getBoard().countExposedConnectors() == minExposedConnectors && !model.getCardboard().getLosers().contains(player)) {
                 bestLookingShipPoints[i] = bestLookingShip;
             }
             i++;
