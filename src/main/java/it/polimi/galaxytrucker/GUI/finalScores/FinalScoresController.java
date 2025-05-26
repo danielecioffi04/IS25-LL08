@@ -74,15 +74,31 @@ public class FinalScoresController extends GUIController {
     private Label myLabel35;
 
 
-
-
+    /**
+     * Initializes the final scores screen by populating the scores of the players.
+     *
+     * This method is responsible for invoking `populatePlayersScores`, which retrieves
+     * player-related data such as names, scores from various components, and totals, and then
+     * updates the UI labels accordingly.
+     *
+     * @throws IOException If an error occurs during the retrieval of player scores or updating the UI.
+     */
     public void postInitialize() throws IOException {
         populatePlayersScores();
     }
 
 
-
-
+    /**
+     * Updates the UI with player scores and details based on data retrieved from the server.
+     *
+     * This method fetches player scores, such as position points, sales of goods, card points,
+     * best-looking ship points, and components lost, using a server request. It calculates the
+     * total score for each player, subtracting the number of lost components from the sum of
+     * the other scores. The player names and their respective scores are then displayed in the
+     * appropriate labels of the UI.
+     *
+     * @throws IOException If a communication error occurs during the fetch of player data from the server.
+     */
     public void populatePlayersScores() throws IOException {
         Client client = getClient();
         GetPlayersCreditsResponse response = (GetPlayersCreditsResponse) client.sendRequest(new GetPlayersCreditsRequest());

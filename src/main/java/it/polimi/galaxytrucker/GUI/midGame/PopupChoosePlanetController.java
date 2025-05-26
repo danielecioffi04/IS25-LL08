@@ -31,19 +31,48 @@ public class PopupChoosePlanetController extends GUIController {
     private Stage stage;
     private ArrayList<Integer> listNumberOfPlanets;
 
+    /**
+     * Sets the stage for the popup controller.
+     *
+     * @param stage The Stage object to be set, representing the current popup window.
+     */
     public void setStage(Stage stage) {
         this.stage = stage;
     }
 
+    /**
+     * Sets the list of numbers corresponding to planets and updates the visibility
+     * of UI components based on the provided list.
+     *
+     * @param list An ArrayList of Integer objects representing the indices of planets
+     *             to be displayed in the UI.
+     */
     public void setListNumberOfPlanets(ArrayList<Integer> list){
         this.listNumberOfPlanets = list;
         setPlanetVisibility();
     }
 
+    /**
+     * Initializes the state of the UI components for the popup.
+     *
+     * This method is responsible for setting the visibility of the
+     * "myLabelAlreadyChoosen" label to false, ensuring it is hidden
+     * when the popup is initialized. This prepares the UI for further
+     * interactions and updates based on user input or other logic.
+     */
     public void initialize(){
         myLabelAlreadyChoosen.setVisible(false);
     }
 
+    /**
+     * Updates the visibility of UI buttons based on the content of the provided list of planet indices.
+     *
+     * This method manipulates the visibility state of specific buttons (`myButton_1`, `myButton_2`,
+     * `myButton_3`, `myButton_4`, `myButton_none`) based on the integers provided in the `listNumberOfPlanets`.
+     * For indices 0, 1, 2, and 3, their corresponding buttons become visible, while all other buttons
+     * are initially hidden. Additionally, `myButton_none` is set to visible by default.
+     *
+     */
     // set clickable number (default = 4; if array's size <4, set not visible botton 4 )
     public void setPlanetVisibility(){
         int size = listNumberOfPlanets.size();
@@ -74,6 +103,16 @@ public class PopupChoosePlanetController extends GUIController {
     }
 
 
+    /**
+     * Processes the action event triggered when a button is clicked to handle a planet selection or no selection.
+     *
+     * Depending on the source of the event, it sends a request to the client to select a planet or indicate no selection.
+     * If the request is successful, it closes the popup stage and hides the "already chosen" label.
+     * Otherwise, it updates the UI to indicate an error or displays an error message in the console.
+     *
+     * @param event The ActionEvent triggered by a UI interaction (e.g., button click).
+     * @throws IOException If there's an issue while sending the request to the client.
+     */
     public void getResponse(ActionEvent event) throws IOException {
         Client client = getClient();
         if (event.getSource() == myButton_1) {

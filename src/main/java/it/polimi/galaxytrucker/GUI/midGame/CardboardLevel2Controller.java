@@ -52,6 +52,11 @@ public class CardboardLevel2Controller extends GUIController {
     @FXML
     private ImageView myLoserYellow;
 
+    /**
+     * Initializes the CardboardLevel2Controller by aggregating a predefined set of
+     * ImageView instances into a list. This method prepare the controller for
+     * subsequent operations by populating the `imageViews` list.
+     */
     @FXML
     private void initialize() {
         imageViews = Arrays.asList(
@@ -66,6 +71,16 @@ public class CardboardLevel2Controller extends GUIController {
         setPlayerPositions();
     }
 
+
+    /**
+     * Updates the visual representation of player positions and losers on the game board.
+     * This method retrieves the latest player positions and losers from the server
+     * via a `GetPositionsResponse`. It then clears any existing images from the board,
+     * and assigns new images corresponding to the positions of each player based on their color.
+     * Additionally, it marks players that are categorized as "losers" using specific visuals.
+     *
+     * @throws IOException if an error occurs during the server request or while accessing the image resources.
+     */
     private void setPlayerPositions() throws IOException {
         GetPositionsResponse getPositionsResponse = (GetPositionsResponse) getClient().sendRequest(new GetPositionsRequest());
 

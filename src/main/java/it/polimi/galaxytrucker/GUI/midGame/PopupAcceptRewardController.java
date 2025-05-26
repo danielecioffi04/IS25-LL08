@@ -27,10 +27,23 @@ public class PopupAcceptRewardController extends GUIController{
 
     private Stage stage;
 
+    /**
+     * Sets the stage for the current controller.
+     * @param stage the Stage instance to associate with the current controller
+     */
     public void setStage(Stage stage) {
         this.stage = stage;
     }
 
+    /**
+     * Processes the user response based on the triggered button click event.
+     * Sends a request to the server indicating the user's choice and handles the server's response.
+     * Closes the current stage after processing.
+     *
+     * @param event the ActionEvent triggered by the user's interaction with the UI element.
+     *              It is used to determine which button was clicked.
+     * @throws IOException if an error occurs while sending the request to the server or receiving the response.
+     */
     public void getResponse(ActionEvent event) throws IOException {
         Client client = getClient();
 
