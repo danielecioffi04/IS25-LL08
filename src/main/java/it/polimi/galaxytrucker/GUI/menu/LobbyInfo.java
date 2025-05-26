@@ -8,9 +8,18 @@ public class LobbyInfo implements Serializable {
     private String username = "";
     private String colorChoice = "";
 
+
     public LobbyInfo() {
     }
 
+    /**
+     * Constructs a new LobbyInfo instance with the specified parameters.
+     *
+     * @param players      the number of players participating in the lobby
+     * @param flightChoice the type of flight chosen for the lobby
+     * @param username     the username of the player creating or joining the lobby
+     * @param colorChoice  the selected color choice for the player's avatar or ship
+     */
     public LobbyInfo(int players, String flightChoice, String username, String colorChoice) {
         this.players = players;
         this.flightChoice = flightChoice;

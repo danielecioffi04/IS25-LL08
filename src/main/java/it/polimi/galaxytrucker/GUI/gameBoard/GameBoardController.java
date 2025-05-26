@@ -132,6 +132,16 @@ public class GameBoardController extends GUIController implements Initializable 
 
 
 
+    /**
+     * Configures the drag-and-drop functionality for the current tile in the game board.
+     *
+     * When a player interacts with the current tile:
+     * - The drag operation begins on mouse press, initializing necessary constraints.
+     * - The tile's position updates dynamically during the drag, based on cursor movement.
+     * - On release, the method completes the drag operation by placing the tile into
+     *   its corresponding grid or resetting its state, while ensuring game-specific rules are respected.
+     *
+     */
     public void setupTileDragAndDrop() {
         myImageCurrentTile.setOnMousePressed(this::handleTilePressed);
         myImageCurrentTile.setOnMouseDragged(this::handleTileDragged);
@@ -145,6 +155,24 @@ public class GameBoardController extends GUIController implements Initializable 
 
     }
 
+    /**
+     * Performs post-initialization tasks for the game board interface.
+     *
+     * Key functionalities:
+     * - Retrieves the central tile information and places its corresponding image
+     *   in the grid layout.
+     * - Determines the match type (e.g., learning mode or standard mode) and adapts
+     *   the interface:
+     *   - In learning mode:
+     *     - Sets the time indicator to "Infinite".
+     *     - Updates the background dashboard to display a specific image.
+     *     - Disables and hides the mission card buttons.
+     *   - In standard mode:
+     *     - Updates the background dashboard to display an alternate image.
+     *
+     * @throws IOException if an error occurs during communication with the server
+     *                     or while loading resources.
+     */
     public void postInitialize() throws IOException {
         Client client = getClient();
 
@@ -187,6 +215,18 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+    /**
+     * Configures drag-and-drop behavior for grid tiles within the specified {@code GridPane}.
+     *
+     * This method sets up event handlers for mouse interactions with {@code ImageView} nodes added
+     * to the provided {@code GridPane}. It enables functionality such as:
+     * - Initializing drag-and-drop on mouse press.
+     * - Handling tile selection on mouse click.
+     * - Updating the tile's position during drag operations.
+     * - Finalizing or resetting state on mouse release while adhering to game-specific rules.
+     *
+     * @param gridPane the {@code GridPane} component wherein tile drag-and-drop functionalities are configured.
+     */
     public void setupGridTileDragAndDrop(GridPane gridPane) {
         gridPane.getChildren().addListener((ListChangeListener<? super Node>) (c) -> {
             while (c.next()) {
@@ -203,6 +243,16 @@ public class GameBoardController extends GUIController implements Initializable 
         });
     }
 
+    /**
+     * Handles the click event on a grid tile within the game board.
+     *
+     * This method is invoked when a grid tile is clicked. It performs the following actions:
+     * - Ignores the event if the clicked tile is either the current tile being dragged or belongs to the list of locked tiles.
+     * - Toggles the selection state of the clicked tile. If the tile is already selected, it is deselected;
+     *   otherwise, it becomes the newly selected tile.
+     *
+     * @param event the {@code MouseEvent} triggered by the tile click.
+     */
     public void handleGridTileClicked(MouseEvent event) {
         ImageView clickedTile = (ImageView) event.getSource();
 
@@ -217,6 +267,17 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+    /**
+     * Handles the mouse press event on the current tile in the game board.
+     *
+     * This method is triggered when the user presses on the tile. It performs the following actions:
+     * - Checks if the tile has an image assigned to it.
+     * - Locks all other tiles in the first grid pane, except the currently pressed tile,
+     *   to prevent interaction during drag operations.
+     * - Initiates the drag operation for the currently pressed tile.
+     *
+     * @param event the {@code MouseEvent} triggered by pressing on the tile.
+     */
     public void handleTilePressed(MouseEvent event) {
         if (myImageCurrentTile.getImage() != null) {
             lockAllGridPane1TilesExcept(null);  //when I press on the image, all others images in gridPane1 are blocked
@@ -224,6 +285,18 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+    /**
+     * Handles the press event on a grid tile in the game board.
+     *
+     * This method is triggered when a tile within the grid is pressed. It performs the following actions:
+     * - Prevents any interaction if the tile is among the locked tiles.
+     * - Locks all tiles in the first grid pane except the currently pressed tile, or unlocks them if the
+     *   pressed tile is not part of the first grid pane.
+     * - Updates the source of the tile for drag operation initiation.
+     * - Starts the drag operation for the selected tile.
+     *
+     * @param event the {@code MouseEvent} triggered when the tile is pressed.
+     */
     public void handleGridTilePressed(MouseEvent event) {
         ImageView clickedTile = (ImageView) event.getSource();
         if (lockedTiles.contains(clickedTile)) {    //if i click on a blocked tile, I can't do anithing on that
@@ -241,6 +314,16 @@ public class GameBoardController extends GUIController implements Initializable 
         startDrag(sourceTile, event);
     }
 
+    /**
+     * Locks all tiles in the first grid pane except the specified {@code exception} tile.
+     *
+     * This method iterates through all child nodes of the {@code myGridPane1} and disables mouse
+     * interaction for all {@code ImageView} tiles, except for the provided {@code exception}
+     * tile. It also resets the opacity of the non-exception tiles to 1.0.
+     *
+     * @param exception the {@code ImageView} tile to exclude from being locked; if {@code null},
+     *                  all tiles in the grid pane will be locked.
+     */
     private void lockAllGridPane1TilesExcept(ImageView exception) {
         for (Node node : myGridPane1.getChildren()) {
             if (node instanceof ImageView) {
@@ -255,6 +338,19 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+    /**
+     * Initiates the drag operation for a specified {@code ImageView} source tile.
+     *
+     * This method prepares the necessary parameters and visual elements for a drag-and-drop
+     * operation. It creates a translucent copy of the source tile and updates its position
+     * to follow the mouse movements. The method also calculates the drag offset to ensure the
+     * tile appears correctly aligned with the cursor throughout the drag process.
+     *
+     * @param source the {@code ImageView} tile being dragged. Its image and properties are
+     *               used to initialize the draggable copy.
+     * @param event  the {@code MouseEvent} that triggered the drag operation, providing
+     *               information about the cursor's initial position.
+     */
     public void startDrag(ImageView source, MouseEvent event) {
         sourceDraggedTile = source.getParent();
         draggedTile = new ImageView(source.getImage());
@@ -272,6 +368,17 @@ public class GameBoardController extends GUIController implements Initializable 
         myAnchorPane.getChildren().add(draggedTile);
     }
 
+
+    /**
+     * Handles the drag event for a tile in the game board.
+     *
+     * This method updates the position of the currently dragged tile based on
+     * the movement of the mouse cursor. The new position is calculated by maintaining
+     * an offset so the tile aligns correctly under the cursor during the drag operation.
+     *
+     * @param event the {@code MouseEvent} triggered during the drag operation, containing
+     *              information about the current cursor position.
+     */
     public void handleTileDragged(MouseEvent event) {
         if (draggedTile != null) {
             draggedTile.setLayoutX(event.getSceneX() - dragOffsetX);
@@ -279,10 +386,30 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+    /**
+     * Handles the drag event for a grid tile within the game board.
+     *
+     * This method delegates the drag operation to {@code handleTileDragged}, which updates
+     * the position of the currently dragged tile based on the movement of the mouse cursor.
+     *
+     * @param event the {@code MouseEvent} triggered during the drag operation, containing
+     *              information about the current cursor position.
+     */
     public void handleGridTileDragged(MouseEvent event) {
         handleTileDragged(event);
     }
 
+
+    /**
+     * Handles the release of a tile after it is dragged and dropped within a UI grid pane.
+     * This method validates the drop location, adds the tile to the target grid pane if the
+     * position is valid, and manages interactions for game-specific logic, including client
+     * server communication for updating the game state.
+     *
+     * @param event The {@code MouseEvent} that triggered this action, providing details
+     *              about the position and context of the tile release.
+     * @throws IOException If there is an error during communication while processing the tile placement.
+     */
     public void handleTileReleased(MouseEvent event) throws IOException {
         if (draggedTile != null) {
             myAnchorPane.getChildren().remove(draggedTile);
@@ -383,6 +510,13 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+    /**
+     * Retrieves the row and column indices of the specified ImageView within a GridPane.
+     *
+     * @param imageView the ImageView whose position within the GridPane is to be determined
+     * @return a Pair containing the row index as the first value and column index as the second value,
+     *         or null if the ImageView is not found within the GridPane
+     */
     public Pair<Integer, Integer> getRowCol(ImageView imageView){
         for(Node node : myGridPane1.getChildren()){
             if(node == imageView){
@@ -395,6 +529,11 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
+    /**
+     * Handles the event when a grid tile is released.
+     *
+     * @param event the MouseEvent triggered by the tile release action
+     */
     public void handleGridTileReleased(MouseEvent event) {
         try {
             handleTileReleased(event);
@@ -403,11 +542,26 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+    /**
+     * Cleans up the state after a drag-and-drop operation.
+     *
+     * This method resets the dragged tile and source tile references
+     * to null, ensuring that any data associated with the drag operation
+     * is cleared and the system is ready for the next interaction.
+     */
     public void cleanupAfterDrag() {
         draggedTile = null;
         sourceTile = null;
     }
 
+    /**
+     * Rotates a tile based on the triggering button and the tile's current location.
+     * The method adjusts the rotation of a tile located in one of the specific containers
+     * or the current tile image view. Rotation is applied in increments of 90 degrees,
+     * either clockwise or counterclockwise, depending on the triggering button.
+     *
+     * @param event The ActionEvent triggered by a button, determining the rotation direction.
+     */
     public void rotateTile(ActionEvent event) {
         Button sourceButton = (Button) event.getSource();
         double rotationIncrement;
@@ -435,11 +589,13 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
-
-
-
-
-    //      -   HANDLE KEEP TILE    -
+    /**
+     * Handles the action when the "Keep" button is pressed. This method checks if the current tile has an image,
+     * creates a new image tile, and places it into the second grid pane at the next available empty cell.
+     *
+     * @param event the {@code ActionEvent} triggered by pressing the "Keep" button
+     * @throws IOException if an input or output exception occurs during the operation
+     */
     public void handleKeepButton(ActionEvent event) throws IOException {
         if (myImageCurrentTile.getImage() != null) {
             ImageView newTile = new ImageView(myImageCurrentTile.getImage());
@@ -454,6 +610,16 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+    /**
+     * Adds a tile to the GridPane at the specified column and row, while handling the
+     * reservation of the component through the client. If the response indicates success,
+     * the tile is added, and some UI components are updated accordingly.
+     *
+     * @param col The column index in the GridPane where the tile should be added.
+     * @param row The row index in the GridPane where the tile should be added.
+     * @param newTile The ImageView object representing the tile to be added.
+     * @throws IOException If an error occurs during the reservation request.
+     */
     public void addTileToGridPane2(int col, int row, ImageView newTile) throws IOException {
         Client client = getClient();
         ReserveComponentResponse response = (ReserveComponentResponse) client.sendRequest(new ReserveComponentRequest(newTile.getImage().getUrl()));
@@ -465,9 +631,14 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
-
-
-
+    /**
+     * Checks if a specified cell in the GridPane is empty.
+     *
+     * @param gridPane the GridPane to check for the cell's content
+     * @param column the column index of the cell
+     * @param row the row index of the cell
+     * @return true if the specified cell is empty, false otherwise
+     */
     public boolean isCellEmpty(GridPane gridPane, int column, int row) {
         for (Node node : gridPane.getChildren()) {
             Integer colIndex = GridPane.getColumnIndex(node);
@@ -484,13 +655,15 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
-
-
-
-
-
-    //              -       DISCARD TILE        -
-
+    /**
+     * Handles the discard button action. This method is triggered when the discard button
+     * is clicked. It sends a discard tile request to the server with the image URL of the
+     * currently selected tile. If the discard operation succeeds, the tile is removed and
+     * the draw button is enabled. Otherwise, an error message is logged.
+     *
+     * @param event the ActionEvent triggered when the discard button is clicked
+     * @throws IOException if an I/O error occurs while sending the discard tile request
+     */
     public void handleDiscardButton(ActionEvent event) throws IOException {
         draggedTile = null;
         if (myImageCurrentTile.getImage() != null){
@@ -511,15 +684,18 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
-
-
-
-
-
-
-
-    //              -       DRAW TILE         -
-
+    /**
+     * Handles the action triggered by the clicking of the "New Tile" button.
+     * This method performs the following operations:
+     * - Sends a request to place the last placed tile.
+     * - Handles any errors during the placement of the tile by displaying appropriate error messages.
+     * - Locks all tiles in the grid pane to prevent further modifications.
+     * - Sends a request to draw a new tile after placing the previous one.
+     * - Updates the UI to display the newly drawn tile.
+     *
+     * @param event the ActionEvent triggered when the "New Tile" button is clicked
+     * @throws IOException if an error occurs during the handling of tile image resources or client requests
+     */
     public void handleNewTileButton(ActionEvent event) throws IOException {
         Pair<Integer, Integer> rowCol = getRowCol(lastPlacedTile);
         if(lastPlacedTile != null){
@@ -567,24 +743,31 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
-
-
-
-
-
-
-
-
-    //              -   VIEW DISCARDED TILES    -
+    /**
+     * Handles the action event triggered when the "View Discarded Tiles" button is clicked.
+     * Sets the discarded tiles pane visibility to true and updates the images displayed in the discarded tiles section.
+     *
+     * @param event the action event that is triggered by clicking the "View Discarded Tiles" button
+     * @throws IOException if an input or output exception occurs during the process
+     */
     public void handleViewDiscardedTilesButton(ActionEvent event) throws IOException {
         myBorderPaneDiscardedTiles.setVisible(true);
         updateDiscardedTilesImages();
     }
 
 
-
+    /**
+     * Updates the display of discarded tile images in the user interface.
+     *
+     * This method retrieves a list of discarded tile image names from the server,
+     * clears any previously displayed discarded tiles from the corresponding
+     * user interface container, and adds new tile images to it. Each image added
+     * is initialized with specific dimensions, preserved aspect ratio, tile name
+     * stored in the user data, and a click event handler.
+     *
+     * @throws IOException if there is an error in retrieving the resources for the tile images.
+     */
     private void updateDiscardedTilesImages() throws IOException {
-
         // get the list of discarded tiles
         Client client = getClient();
         ViewDiscardedTilesResponse response = (ViewDiscardedTilesResponse) client.sendRequest(new ViewDiscardedTilesRequest());
@@ -609,6 +792,15 @@ public class GameBoardController extends GUIController implements Initializable 
 
     }
 
+    /**
+     * Handles the click event on a discarded tile. This method manages the selection
+     * and visual indication (opacity) of a tile when it is clicked by the user.
+     * It toggles the selection and ensures only one tile is visually highlighted at a time.
+     *
+     * @param event The MouseEvent triggered when a tile is clicked. Contains information
+     *              about the source of the event, which should be an ImageView representing
+     *              the clicked tile.
+     */
     public void handleDiscardedTileClick(MouseEvent event) {
         ImageView clickedTile = (ImageView) event.getSource();
 
@@ -629,6 +821,8 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
+    /**
+     * Handles the action for the back button. Performs operations when*/
     public void backButton(ActionEvent event) throws IOException {
         if (selectedDiscardedTile != null) {
             String selectedImageName = (String) selectedDiscardedTile.getUserData();
@@ -652,12 +846,16 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
-
-
-
-
-
-    //          -   VIEW MISSION CARDS  -
+    /**
+     * Handles the action of viewing mission cards. This method toggles the visibility
+     * of mission cards based on the interaction with specific buttons. If the same button
+     * is clicked again, it hides the mission cards and resets the associated states.
+     * Otherwise, it displays the mission cards corresponding to the clicked button.
+     *
+     * @param event the ActionEvent triggered when a button is clicked. It determines
+     *              which button initiated the method call.
+     * @throws IOException if there is an error while handling actions related to mission card visuals.
+     */
     public void viewMissionCards(ActionEvent event) throws IOException {
         myAnchorPaneMissionCards.setVisible(true);
         Button clickedButton = (Button) event.getSource();
@@ -708,6 +906,12 @@ public class GameBoardController extends GUIController implements Initializable 
         currentMissionButton = clickedButton;
     }
 
+
+    /**
+     * Sets the images of mission cards from a specified pile index.
+     * Retrieves card images from the client server and updates the image of three mission card views.
+     *
+     * @param pileIndex*/
     public void setImageMissionCard(int pileIndex) throws IOException {
         Client client = getClient();
         ViewCardsResponse response = (ViewCardsResponse) client.sendRequest(new ViewCardsRequest(pileIndex));
@@ -732,24 +936,11 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    //      -   HOURGLASS   -
+    /**
+     * Animates a button by rotating it around its Z-axis to create an hourglass effect.
+     *
+     * @param button The button to apply the hourglass rotation animation.
+     */
     public void animationHourglass (Button button){
         RotateTransition rotate = new RotateTransition();
         rotate.setNode(button);
@@ -760,6 +951,8 @@ public class GameBoardController extends GUIController implements Initializable 
         rotate.play();
     }
 
+    /**
+     * Rotates an hourglass animation when triggered by an action event*/
     public void rotateHourglass (ActionEvent event) throws IOException {
         Client client = getClient();
         FlipHourglassResponse response = (FlipHourglassResponse) client.sendRequest(new FlipHourglassRequest());
@@ -771,16 +964,23 @@ public class GameBoardController extends GUIController implements Initializable 
     }
 
 
-
-
-
-
-
-    //          -   END ASSEMBLY    -
+    /**
+     * Finalizes the current assembly process and updates the UI.
+     *
+     * @param event the ActionEvent triggered to call this method
+     */
     public void endAssembly(ActionEvent event){
         myAnchorPaneChoosePosition.setVisible(true);
     }
 
+
+    /**
+     * Sets the position based on the ActionEvent triggered by a RadioButton.
+     * The position is extracted from the text of the RadioButton and parsed into an integer.
+     * Enables the next menu button if the position is not zero.
+     *
+     * @param event the ActionEvent triggered by the RadioButton selection
+     * @throws IOException if an I/O error occurs during*/
     public void setPosition(ActionEvent event) throws IOException {
         RadioButton rButton = (RadioButton) event.getSource();
         String text = rButton.getText();
@@ -791,6 +991,15 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+
+    /**
+     * Handles the action event to transition back to the assembly state.
+     * It resets the position, disables certain UI elements, hides specific components,
+     * and clears any selected toggle in the position group.
+     *
+     * @param event the ActionEvent triggered by the user interaction
+     * @throws IOException if an input or output exception occurs during execution
+     */
     public void backToAssembly(ActionEvent event) throws IOException{
         position = 0;
         myButtonNextMenu.setDisable(true);
@@ -801,6 +1010,15 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+
+    /**
+     * Handles the transition to the next scene in the application. This method checks the response
+     * from the client after sending an EndShipRequest. If the response is valid, it loads the next
+     * scene and transitions to it. Otherwise, it displays an error message.
+     *
+     * @param event The action event triggered by a user interaction, typically linked to a button press.
+     * @throws IOException if an I/O error occurs during the loading of the next scene's FXML resource.
+     */
     public void switchToNextScene(ActionEvent event) throws IOException {
         Client client = getClient();
         EndShipResponse response = (EndShipResponse) client.sendRequest(new EndShipRequest(position));
@@ -822,6 +1040,13 @@ public class GameBoardController extends GUIController implements Initializable 
         }
     }
 
+    /**
+     * Switches the current interface to the error fixing mode by loading
+     * the ErrorCheckingGameBoard FXML file, initializing the corresponding controller,
+     * and updating the current stage and scene.
+     *
+     * @throws IOException if there is an error during loading the FXML resource.
+     */
     public void switchToFixErrors() throws IOException {
         getClient().removeMessageListener(this);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/ErrorCheckingGameBoard.fxml"));

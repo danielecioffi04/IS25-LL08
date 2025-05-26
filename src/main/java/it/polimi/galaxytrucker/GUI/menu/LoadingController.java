@@ -64,6 +64,18 @@ public class LoadingController extends GUIController implements Initializable {
 
     }
 
+    /**
+     * Switches the application's current scene to the Game Board scene.
+     *
+     * This method performs the following operations:
+     * 1. Removes the current instance of this controller as a message listener from the client.
+     * 2. Loads the Game Board scene from the corresponding FXML file.
+     * 3. Initializes the controller for the newly loaded scene and assigns the client to it.
+     * 4. Calls the post-initialization method for the Game Board scene controller.
+     * 5. Updates the application's stage and scene to display the new scene.
+     *
+     * @throws IOException if an error occurs during the loading of the FXML resource.
+     */
     public void switchScene() throws IOException {
         getClient().removeMessageListener(this);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/GameBoard.fxml"));
@@ -83,6 +95,19 @@ public class LoadingController extends GUIController implements Initializable {
         }
     }
 
+    /**
+     * Switches the current scene of the application to the Error Checking Game Board scene.
+     *
+     * This method performs the following actions:
+     * 1. Removes the current instance of this controller as a message listener from the client.
+     * 2. Loads the Error Checking Game Board scene from the corresponding FXML file.
+     * 3. Initializes the controller for the newly loaded scene and assigns the current client instance to it.
+     * 4. Executes the post-initialization logic for the Error Checking Game Board controller, which includes
+     *    setting up the game board and other components.
+     * 5. Updates the application's stage and scene to display the Error Checking Game Board.
+     *
+     * @throws IOException if an error occurs while loading the FXML resource.
+     */
     public void switchToFixErrors() throws IOException {
         getClient().removeMessageListener(this);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/gameBoard/ErrorCheckingGameBoard.fxml"));
@@ -98,6 +123,18 @@ public class LoadingController extends GUIController implements Initializable {
         stage.show();
     }
 
+    /**
+     * Switches the current scene of the application to the Mid-Game scene.
+     *
+     * This method performs the following operations:
+     * 1. Removes the current instance of this controller as a message listener from the client.
+     * 2. Loads the Mid-Game scene from the corresponding FXML file.
+     * 3. Initializes the controller for the newly loaded scene and assigns the current client instance to it.
+     * 4. Executes the post-initialization logic for the Mid-Game controller.
+     * 5. Updates the application's stage and scene to display the new Mid-Game scene.
+     *
+     * @throws IOException if an error occurs while loading the FXML resource.
+     */
     public void switchToMidGame() throws IOException {
         getClient().removeMessageListener(this);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/midGame/MidGame.fxml"));
@@ -116,20 +153,20 @@ public class LoadingController extends GUIController implements Initializable {
     void animationMoves (Node image, int delay, int Xdirection, int Ydirection){
         TranslateTransition translate = new TranslateTransition();
         translate.setNode(image);
-        translate.setDuration(Duration.millis(13000+delay)); //per settare la durata della traslazione
-        translate.setCycleCount(TranslateTransition.INDEFINITE); //quante volte si ripete la traslazione
+        translate.setDuration(Duration.millis(13000+delay));
+        translate.setCycleCount(TranslateTransition.INDEFINITE);
         translate.setByX(1000*Xdirection);
         translate.setByY(1000*Ydirection);
-        translate.setAutoReverse(true);//per far tornare indietro
-        translate.play(); //per attivare la translation
+        translate.setAutoReverse(true);
+        translate.play();
 
 
         RotateTransition rotate = new RotateTransition();
         rotate.setNode(image);
         rotate.setDuration(Duration.millis(10000+delay));
         rotate.setCycleCount(TranslateTransition.INDEFINITE);
-        rotate.setInterpolator(Interpolator.LINEAR);    //per far ruotare l'immagine senza che la rotazione rallenti quando torna nella posizione iniziale
-        rotate.setByAngle(360);  //quanto faccio ruotare
+        rotate.setInterpolator(Interpolator.LINEAR);
+        rotate.setByAngle(360);
         rotate.setAxis(Rotate.Z_AXIS);
         rotate.play();
 

@@ -46,6 +46,16 @@ public class OptionMenuController extends GUIController {
     @FXML
     private Label errorLabel;
 
+    /**
+     * Switches between different scenes in the application's user interface based on the type of action
+     * event triggered by a button and its label text ("Next" or "Back"). When the "Next" button is clicked,
+     * it sends a request to create a new game and, based on the response, either switches to the "Loading" scene
+     * or displays an error message. When the "Back" button is clicked, the method navigates back to the start game scene.
+     *
+     * @param event the action event triggered by the user, associated with a button click, which determines the scene switch logic.
+     * @throws IOException if an error occurs during scene loading or network communication.
+     * @throws ClassNotFoundException if the response object from the server cannot be deserialized.
+     */
     public void sceneSwitcher(ActionEvent event) throws IOException, ClassNotFoundException {
         Button button = (Button)event.getSource();
         if(button.getText().equals("Next")){
@@ -62,7 +72,15 @@ public class OptionMenuController extends GUIController {
         }
     }
 
-    //METHODS TO SWITCH TO ANOTHER SCENE
+
+    /**
+     * Switches the user interface to a new scene based on the provided FXML file.
+     * This method ensures proper setup of the new scene's controller and reassigns the stage's scene.
+     *
+     * @param event the ActionEvent triggered by the user's interaction, such as a button click
+     * @param fxmlFile the name of the FXML file to load, located in the /fxml/menu/ directory
+     * @throws IOException if an error occurs while loading the FXML file
+     */
     public void switchToScene(ActionEvent event, String fxmlFile) throws IOException {
         getClient().removeMessageListener(this);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/"+fxmlFile));
@@ -77,7 +95,15 @@ public class OptionMenuController extends GUIController {
         stage.show();
     }
 
-    //set number of players
+
+    /**
+     * Sets the number of players based on the selected radio button associated with the triggered action event.
+     * Parses the text of the selected radio button to determine the player count,
+     * updates the number of players in the lobby information, and verifies the current selections.
+     *
+     * @param event the action event triggered by a radio button click, used to determine the selected number of players
+     * @throws IOException if an error occurs during input or output operations
+     */
     public void setNumberOfPlayers(ActionEvent event) throws IOException{
         RadioButton rButton = (RadioButton) event.getSource();
         String text = rButton.getText();
@@ -86,7 +112,15 @@ public class OptionMenuController extends GUIController {
         checkSelections ();
     }
 
-    //set Flight choice
+
+    /**
+     * Handles the selection of flight mode based on the button clicked by the user.
+     * Updates the flight mode in the lobby information and visually indicates the selected button.
+     * Resets the styles of other flight mode buttons and checks the current selections.
+     *
+     * @param event the action event triggered by a button click, used to determine and update the selected flight mode
+     * @throws IOException if an error occurs during input or output operations
+     */
     public void setFlightChoice(ActionEvent event) throws IOException{
         Button button = (Button) event.getSource();
         flightMode = button.getText() ;
@@ -105,11 +139,24 @@ public class OptionMenuController extends GUIController {
         checkSelections ();
     }
 
+    /**
+     * Resets the style of the specified button by removing the "button-with-yellow-border" CSS class
+     * from its style class list.
+     *
+     * @param button the Button whose style is to be reset
+     */
     public void resetButtonStyle(Button button){
         button.getStyleClass().remove("button-with-yellow-border");
     }
 
-    //set Username
+
+    /**
+     * Sets the username based on the text entered in the source TextField of the triggered ActionEvent.
+     * Updates the username field, assigns it to the LobbyInfo object, and verifies current selections.
+     *
+     * @param event the ActionEvent triggered by the user
+     * @throws IOException if an error occurs during input or output operations
+     */
     public void setUsername(ActionEvent event) throws IOException{
         TextField textField = (TextField) event.getSource();
         username = textField.getText();
@@ -117,7 +164,16 @@ public class OptionMenuController extends GUIController {
         checkSelections ();
     }
 
-    //set Color
+
+    /**
+     * Sets the color choice based on the radio button selected during the action event.
+     * Updates the selected color, stores the choice in the lobby information,
+     * and verifies all selections in the current state of the application.
+     *
+     * @param event the ActionEvent triggered by the user's interaction with a radio button,
+     *              used to determine and update the selected color choice.
+     * @throws IOException if an error occurs during input or output operations.
+     */
     public void setColorChoice(ActionEvent event)throws IOException{
         RadioButton rButton = (RadioButton) event.getSource();
         color = rButton.getText();
@@ -125,6 +181,20 @@ public class OptionMenuController extends GUIController {
         checkSelections ();
     }
 
+
+    /**
+     * Validates the current state of user selections in the application's option menu.
+     * Determines whether all necessary fields (players, flightMode, color, and username)
+     * have valid values and enables or disables the "Next" button accordingly.
+     *
+     * The "Next" button (myButtonNext) is enabled if:
+     * - The number of players is greater than 0.
+     * - A flight mode selection is made.
+     * - A color selection is made.
+     * - A username is provided.
+     *
+     * If any of these conditions are not met, the "Next" button is disabled.
+     */
     public void checkSelections (){
         if ((players !=0) && (!(flightMode.isEmpty())) && (!(color.isEmpty())) && (!(username.isEmpty()))){
             myButtonNext.setDisable(false);
