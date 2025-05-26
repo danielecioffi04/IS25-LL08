@@ -42,6 +42,12 @@ public class LearningCardBoardController extends GUIController {
     @FXML
     private ImageView myLoserYellow;
 
+    /**
+     * Initializes the controller class. This method is automatically invoked after the
+     * FXML file has been loaded and is marked with the @FXML annotation to allow interaction
+     * between the FXML and the controller.
+     *
+     */
     @FXML
     private void initialize() {
         imageViews = Arrays.asList(
@@ -55,6 +61,17 @@ public class LearningCardBoardController extends GUIController {
         setPlayerPositions();
     }
 
+    /**
+     * Updates the positions of players' game pieces on the GUI based on the response
+     * from the server. The player positions are obtained using a {@link GetPositionsRequest},
+     * and the corresponding shuttle images are updated in the specified positions on the board.
+     * Any previously displayed images in those positions are cleared before new positions are set.
+     *
+     * Additionally, updates the GUI to display the game pieces of players who have lost the game,
+     * with each loser's shuttle displayed in a designated area on the interface.
+     *
+     * @throws IOException if an error occurs during communication with the server.
+     */
     private void setPlayerPositions() throws IOException {
         GetPositionsResponse getPositionsResponse = (GetPositionsResponse) getClient().sendRequest(new GetPositionsRequest());
 

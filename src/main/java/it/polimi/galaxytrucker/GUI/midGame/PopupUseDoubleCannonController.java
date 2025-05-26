@@ -35,6 +35,18 @@ public class PopupUseDoubleCannonController extends GUIController{
         this.stage = stage;
     }
 
+    /**
+     * Handles the response based on the user's action event originating from a button click.
+     * Depending on whether the event source is `myButtonYes` or `myButtonNo`, it sends the corresponding
+     * {@link UseDoubleCannonRequest} to the server using the {@link Client} instance, and processes
+     * the {@link UseDoubleCannonResponse}. If the response is successful, the current stage is closed.
+     * If the response indicates a failure for `myButtonYes`, logs the failure to the console.
+     *
+     * @param event the action event triggered by the user interaction with the UI components.
+     *              It determines which button triggered the event, and correspondingly manages
+     *              the server request and response.
+     * @throws IOException if an I/O error occurs while sending the request to the server.
+     */
     public void getResponse(ActionEvent event) throws IOException {
         Client client = getClient();
 

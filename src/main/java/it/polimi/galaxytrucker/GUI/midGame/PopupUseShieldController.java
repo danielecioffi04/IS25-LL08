@@ -29,10 +29,24 @@ public class PopupUseShieldController extends GUIController{
 
     private Stage stage;
 
+    /**
+     * Sets the stage for the controller.
+     *
+     * @param stage the {@link Stage} instance to be used by the controller
+     */
     public void setStage(Stage stage) {
         this.stage = stage;
     }
 
+    /**
+     * Handles the user action event related to the shield usage popup.
+     * Depending on the source of the event, the method sends a request to the server
+     * either for using the shield or not using it.
+     * If the response received from the server indicates success, the current stage is closed.
+     *
+     * @param event the action event triggered by user interaction with the popup buttons
+     * @throws IOException if an I/O error occurs during the request-response communication with the server
+     */
     public void getResponse(ActionEvent event) throws IOException {
         Client client = getClient();
 
