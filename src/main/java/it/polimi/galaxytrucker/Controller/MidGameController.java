@@ -68,6 +68,12 @@ public class MidGameController extends Controller {
 
     public Response getBoard(ClientHandler clientHandler, GetBoardRequest request){
         Board board = model.getBoard(clientHandler.getUsername());
+        TileWrapper[][] tiles = createTilesMatrix(board);
+
+        return new GetBoardResponse(request.getRequestID(), tiles);
+    }
+
+    private static TileWrapper[][] createTilesMatrix(Board board) {
         TileWrapper[][] tiles = new TileWrapper[13][13];
 
         for(int i = 0; i < 13; i++){
@@ -77,8 +83,17 @@ public class MidGameController extends Controller {
                 }
             }
         }
+        return tiles;
+    }
 
-        return new GetBoardResponse(request.getRequestID(), tiles);
+    public Response getAllPlayerBoards(ClientHandler clientHandler, GetAllBoardsRequest request){
+        ArrayList<TileWrapper[][]> boards = new ArrayList<>();
+
+        for(Player p : model.getPlayers()){
+            if(!p.getUsername().equals(clientHandler.getUsername())) boards.add(createTilesMatrix(p.getBoard()));
+        }
+
+        return new GetAllBoardsResponse(request.getRequestID(), boards, model.getMatchType());
     }
 
     public Response drawCard(ClientHandler clientHandler, DrawCardRequest request){
