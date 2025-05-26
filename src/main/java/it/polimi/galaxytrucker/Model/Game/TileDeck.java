@@ -35,7 +35,7 @@ public class TileDeck {
         hiddenTiles.addAll(StructuralModuleJSONParser.parse());
 
         //TEST PURPOSES
-        //visibleTiles.addAll(hiddenTiles);
+        visibleTiles.addAll(hiddenTiles);
 
         centralCabins.add(new CentralCabin(
                 new Connector(3, null),

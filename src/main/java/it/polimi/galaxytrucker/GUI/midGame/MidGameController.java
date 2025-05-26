@@ -602,24 +602,28 @@ public class MidGameController extends GUIController {
         }
         if(message instanceof MeteorShootingPhaseStartedMessage){
             Platform.runLater(()->{
+                System.out.println("Meteor shooting started message");
+                myButtonApplyEffect.setDisable(true);
                 myButtonShootMetheor.setVisible(true);
                 myDiceResultGroup.setVisible(true);
             });
         }
         if(message instanceof MeteorShootingPhaseEndedMessage){
             Platform.runLater(()->{
-                System.out.println("METEOR PHASE STARTED");
+                System.out.println("Meteor shooting ended message");
                 myButtonShootMetheor.setVisible(false);
                 myDiceResultGroup.setVisible(false);
             });
         }
         if(message instanceof EffectStartedMessage){
             Platform.runLater(()->{
+                System.out.println("Effect started message");
                 myButtonApplyEffect.setDisable(false);
             });
         }
         if(message instanceof EffectEndedMessage){
             Platform.runLater(()->{
+                System.out.println("Effect ended message");
                 myButtonDrawCard.setDisable(false);
                 myButtonApplyEffect.setDisable(true);
             });
