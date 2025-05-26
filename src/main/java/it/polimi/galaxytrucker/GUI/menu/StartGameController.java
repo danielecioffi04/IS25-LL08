@@ -41,6 +41,12 @@ public class StartGameController extends GUIController implements Initializable 
     @FXML
     private ImageView myImageGalaxyTrucker;
 
+    /**
+     * Handles the transition to a new game by loading the OptionMenu scene, setting up the controller,
+     * and switching the current window's scene.
+     *
+     * @throws IOException if loading the FXML file for the new scene fails
+     */
     public void handleNewGame(ActionEvent event) throws IOException {
         getClient().removeMessageListener(this);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/OptionMenu.fxml"));
@@ -55,6 +61,14 @@ public class StartGameController extends GUIController implements Initializable 
         stage.show();
     }
 
+    /**
+     * Handles the transition to the JoinOptionMenu scene.
+     * Removes the current object as a message listener from the client,
+     * loads the JoinOptionMenu FXML file, sets up its controller, and switches the current stage's scene.
+     *
+     * @param event the ActionEvent triggered by the user interaction that initiates the transition.
+     * @throws IOException if loading the JoinOptionMenu FXML file fails.
+     */
     public void handleJoinGame(ActionEvent event) throws IOException {
         getClient().removeMessageListener(this);
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/menu/JoinOptionMenu.fxml"));
@@ -69,7 +83,7 @@ public class StartGameController extends GUIController implements Initializable 
         stage.show();
     }
 
-    //metodo per la transizione
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
@@ -77,8 +91,8 @@ public class StartGameController extends GUIController implements Initializable 
         fade.setNode(myImageGalaxyTrucker);
         fade.setDuration(Duration.millis(5000));
         //fade.setCycleCount(TranslateTransition.);
-        fade.setInterpolator(Interpolator.LINEAR);    //per far ruotare l'immagine senza che la rotazione rallenti quando torna nella posizione iniziale
-        fade.setFromValue(0);   //se voglio fare scomparire l'immagine setFromValue(1), se la voglio fare comparire setFromValue(0), e setToValue() è il valore complementare
+        fade.setInterpolator(Interpolator.LINEAR);
+        fade.setFromValue(0);
         fade.setToValue(1);
         fade.play();
 
@@ -89,11 +103,19 @@ public class StartGameController extends GUIController implements Initializable 
 
     }
 
+    /**
+     * Animates a given image node by applying both translation and rotation effects.
+     *
+     * @param image the Node object to be animated.
+     * @param delay the delay in milliseconds added to the animation duration.
+     * @param direction the direction of the translation; positive values move the image
+     *                  to the right, and negative values move it to the left.
+     */
     void animationMoves (Node image, int delay, int direction){
         TranslateTransition translate = new TranslateTransition();
         translate.setNode(image);
-        translate.setDuration(Duration.millis(13000+delay)); //per settare la durata della traslazione
-        translate.setCycleCount(TranslateTransition.INDEFINITE); //quante volte si ripete la traslazione
+        translate.setDuration(Duration.millis(13000+delay));
+        translate.setCycleCount(TranslateTransition.INDEFINITE);
         translate.setByX(1000*direction);
         translate.setAutoReverse(true);//per far tornare indietro
         translate.play(); //per attivare la translation
@@ -103,8 +125,8 @@ public class StartGameController extends GUIController implements Initializable 
         rotate.setNode(image);
         rotate.setDuration(Duration.millis(10000+delay));
         rotate.setCycleCount(TranslateTransition.INDEFINITE);
-        rotate.setInterpolator(Interpolator.LINEAR);    //per far ruotare l'immagine senza che la rotazione rallenti quando torna nella posizione iniziale
-        rotate.setByAngle(360);  //quanto faccio ruotare
+        rotate.setInterpolator(Interpolator.LINEAR);
+        rotate.setByAngle(360);
         rotate.setAxis(Rotate.Z_AXIS);
         rotate.play();
 

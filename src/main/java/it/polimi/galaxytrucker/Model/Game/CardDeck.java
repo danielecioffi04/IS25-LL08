@@ -47,7 +47,13 @@ public class CardDeck {
         allCards.addAll(CombatZonesJSONParser.parse());
         allCards.addAll(PiratesJSONParser.parse());
         allCards.addAll(MeteorSwarmJSONParser.parse());
+<<<<<<< HEAD
         allCards.addAll(NoAttributesCard.getCards());
+=======
+        allCards.addAll(PiratesJSONParser.parse());
+        allCards.addAll(NoAttributesCard.getCards());
+        allCards.addAll(CombatZonesJSONParser.parse());
+>>>>>>> ec934b99a1970179694b9b3df0c40a5fbb39a9e8
         allCards.addAll(SmugglersJSONParser.parse());
         allCards.addAll(AbandonedStationsJSONParser.parse());
         allCards.addAll(SlaversJSONParser.parse());
