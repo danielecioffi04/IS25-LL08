@@ -5,6 +5,7 @@ import it.polimi.galaxytrucker.GUI.finalScores.FinalScoresController;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
 import it.polimi.galaxytrucker.Network.Messages.Message;
+import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.EffectEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.MidGameEndedMessage;
 import it.polimi.galaxytrucker.Network.Requests.ConnectionRequests.CreateGameRequest;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests.*;
@@ -153,6 +154,8 @@ public class ActivateModeController extends GUIController {
 
     public void setImageViewHandlers(){
         // Add handler in base of the mode
+        // Aggiunge un handler di click a tutte le ImageView nella GridPane in base alla mode settata
+        System.out.println(mode);
         for (Node node : myGridPane1.getChildren()) {
             if (node instanceof ImageView) {
                 if(mode.equals("Cannons")){
@@ -239,10 +242,13 @@ public class ActivateModeController extends GUIController {
         try {
             activateDoubleEngineResponse = (ActivateDoubleEngineResponse) getClient().sendRequest(new ActivateDoubleEngineRequest(row+5, col+4));
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            //e.printStackTrace();
         }
 
-        if(activateDoubleEngineResponse.isOk()) target.setDisable(true);
+        if(activateDoubleEngineResponse.isOk()){
+            target.setDisable(true);
+            target.setOpacity(0.5);
+        }
         else{
             ActivateDoubleCannonResponse activateDoubleCannonResponse = null;
             try {
@@ -251,7 +257,10 @@ public class ActivateModeController extends GUIController {
                 throw new RuntimeException(e);
             }
 
-            if(activateDoubleCannonResponse.isOk()) target.setDisable(true);
+            if(activateDoubleCannonResponse.isOk()){
+                target.setDisable(true);
+                target.setOpacity(0.5);
+            }
         }
     }
 
@@ -359,6 +368,11 @@ public class ActivateModeController extends GUIController {
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
+            });
+        }
+        if(message instanceof EffectEndedMessage){
+            Platform.runLater(()->{
+                System.err.println("Effect ended ma in wrong controller");
             });
         }
     }

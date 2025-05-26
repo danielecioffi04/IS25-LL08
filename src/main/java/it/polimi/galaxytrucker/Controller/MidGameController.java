@@ -319,6 +319,7 @@ public class MidGameController extends Controller {
             board.activateCannon(request.getRow(), request.getCol());
         }
         catch(Exception e){
+            e.printStackTrace();
             return new ActivateDoubleCannonResponse(request.getRequestID(), false, e.getMessage());
         }
 

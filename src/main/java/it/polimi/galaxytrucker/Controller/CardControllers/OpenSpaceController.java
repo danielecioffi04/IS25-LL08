@@ -81,8 +81,11 @@ public class OpenSpaceController extends CardController{
 
         deactivateEngines();
         try {
+            Thread.sleep(500);
             Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new EffectEndedMessage());
         } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
     }
