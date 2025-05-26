@@ -7,10 +7,10 @@ public class GetPlayersCreditsResponse extends Response {
     private int[] cardPoints;
     private int[] lostComponents;
     private int[] positionPoints;
-    private int[] saleOfGoods;
+    private double[] saleOfGoods;
     private int[] bestLookingShipPoints;
 
-    public GetPlayersCreditsResponse(String requestID, String[] playerNames, int[] cardPoints, int[] lostComponents, int[] positionPoints, int[] saleOfGoods, int[] bestLookingShipPoints) {
+    public GetPlayersCreditsResponse(String requestID, String[] playerNames, int[] cardPoints, int[] lostComponents, int[] positionPoints, double[] saleOfGoods, int[] bestLookingShipPoints) {
         super(requestID);
         this.playerNames = playerNames;
         this.cardPoints = cardPoints;
@@ -36,7 +36,7 @@ public class GetPlayersCreditsResponse extends Response {
         return positionPoints;
     }
 
-    public int[] getSaleOfGoods() {
+    public double[] getSaleOfGoods() {
         return saleOfGoods;
     }
 

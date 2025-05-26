@@ -38,7 +38,7 @@ public class EndGameController extends Controller {
         int[] cardPoints = new int[arraySize];
         int[] lostComponents = new int[arraySize];
         int[] positionPoints = new int[arraySize];
-        int[] saleOfGoods = new int[arraySize];
+        double[] saleOfGoods = new double[arraySize];
         int[] bestLookingShipPoints = new int[arraySize];
 
         int finalPositionPoints;
