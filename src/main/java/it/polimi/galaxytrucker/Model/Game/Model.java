@@ -93,6 +93,10 @@ public class Model {
         return null;
     }
 
+    public void removePlayer(String username){
+        Player p = findPlayer(username);
+        cardboard.setLoser(p);
+    }
 
     /**
      * sets player's board once is ready or when time runs out. This method will be invoked by the Server class

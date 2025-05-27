@@ -1,6 +1,7 @@
 package it.polimi.galaxytrucker.Network.Server;
 
 import it.polimi.galaxytrucker.Model.Enums.Color;
+import it.polimi.galaxytrucker.Model.Game.Model;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MessageAcknowledgement;
 import it.polimi.galaxytrucker.Network.Requests.Request;
@@ -117,7 +118,11 @@ public class ClientHandler implements NetworkIO {
                     }
                 }
             } catch (IOException | ClassNotFoundException e) {
-                System.err.println("Client "+getID()+" disconnected");
+                System.err.println("Client "+getID()+" disconnected, removing player from match");
+                if(Model.instance() != null){
+                    Model.instance().removePlayer(username);
+                    Server.removeHandler(this);
+                }
             }
         });
 

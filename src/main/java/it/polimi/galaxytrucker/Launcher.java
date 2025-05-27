@@ -14,6 +14,6 @@ public class Launcher {
         scan.nextLine();
 
         if(choice == 1) ServerLauncher.main(args);
-        else ClientLauncher.main(args);
+        else GUILauncher.main(args);
     }
 }

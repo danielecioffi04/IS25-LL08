@@ -100,6 +100,10 @@ public class Server implements NetworkIO {
         return false;
     }
 
+    public static void removeHandler(ClientHandler c){
+        clientHandlers.remove(c);
+    }
+
     public static void sendMessageToUser(String username, Message message) throws IOException {
         for(ClientHandler c : clientHandlers){
             if(c.getUsername().equals(username)){
