@@ -666,6 +666,7 @@ public class MidGameController extends GUIController {
             othersShipController.setClient(getClient());
             othersShipController.postInitialize();
 
+            popupStage.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();
         }

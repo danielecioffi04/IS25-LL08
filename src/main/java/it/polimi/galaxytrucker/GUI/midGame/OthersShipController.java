@@ -35,6 +35,7 @@ public class OthersShipController extends GUIController {
 
     public void postInitialize() throws IOException {
         setPlayersShip();
+        System.out.println("POST INITIALIZE COMPLETE!");
     }
 
     public void setPlayersShip() throws IOException {
@@ -59,7 +60,7 @@ public class OthersShipController extends GUIController {
 
         GridPane gridpane = new GridPane();
 
-        for (int i = 0; i < 3;  i++) {
+        for (int i = 0; i < response.getBoards().size();  i++) {
             if( i ==0 ){
                 gridpane = myGridPane0_1;
             }else if (i == 1){
