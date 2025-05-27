@@ -4,6 +4,7 @@ import it.polimi.galaxytrucker.Controller.MainController;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 import java.io.IOException;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class ServerLauncher {
@@ -22,7 +23,13 @@ public class ServerLauncher {
                 server = new Server(port);
                 ok = true;
             } catch (IOException | NumberFormatException e) {
-                System.err.println("Unable to run server, please specify another port");
+                System.out.println("Unable to run server, please specify another port");
+            } catch (InputMismatchException e){
+                scan.nextLine();
+                System.out.println("Invalid port, try again");
+            } catch (IllegalArgumentException e){
+                scan.nextLine();
+                System.out.println("Invalid port, try again");
             }
         }
 
