@@ -1,6 +1,6 @@
 # Software Engineering Project - 2024-2025
 
-![alt text](Derivelables/banner.jpg)
+![alt text](Deliverables/banner.jpg)
 
 Digitalization of the game [Galaxy Trucker](https://www.craniocreations.it/prodotto/galaxy-trucker).
 
@@ -72,11 +72,11 @@ mvn javafx:run
 
 ## CLI and GUI interfaces
 
-![alt text](Derivelables/GUI/MainMenu.png)
+![alt text](Deliverables/GUI/MainMenu.png)
 
-![alt text](Derivelables/GUI/ShipBuilding.png)
+![alt text](Deliverables/GUI/ShipBuilding.png)
 
-![alt text](Derivelables/GUI/FixErrors.png)
+![alt text](Deliverables/GUI/FixErrors.png)
 
 
 ## Group members
