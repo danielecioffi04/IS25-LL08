@@ -73,6 +73,9 @@ public class MidGameController extends GUIController {
     private ImageView myImageDice2;
     @FXML
     private Group myDiceResultGroup;
+    @FXML
+    private ImageView myImageSeeOthersShip;
+
 
     private MatchType matchType;
 
@@ -132,6 +135,7 @@ public class MidGameController extends GUIController {
             matchType = MatchType.LEARNING;
             Image image = new Image(getClass().getResourceAsStream("/Images/GUIGameBoard/cardboard-1.jpg"));
             myImageDashBoard.setImage(image);
+            myImageSeeOthersShip.setImage(image);
 
             Image image2 = new Image(getClass().getResourceAsStream("/Images/GUImidGame/cardboard-3.png"));
             myImageCardboard.setImage(image2);
@@ -299,12 +303,12 @@ public class MidGameController extends GUIController {
 
 
     /**
-     * Switches the current game view to the "Activate Mode" screen. This method loads the
-     * appropriate FXML file, initializes the associated controller, and sets up the scene
-     * and stage for the "Activate Mode" interface.
+     * Switches the current view to the "Activate Mode" interface. This method loads the
+     * ActivateMode.fxml file, initializes the associated controller, and sets up the stage
+     * with the new scene.
      *
-     * @throws IOException if an error occurs when loading the FXML file or setting up
-     *                      the scene and associated resources.
+     * @param mode the specific mode to set within the ActivateModeController.
+     * @throws IOException if there is an error during the loading of the FXML resource.
      */
     public void switchToActivateMode(String mode) throws IOException {
         getClient().removeMessageListener(this);
@@ -634,6 +638,46 @@ public class MidGameController extends GUIController {
             e.printStackTrace();
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+    public void seeOthersShip(MouseEvent event) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fxml/midGame/PopupOthersShip.fxml"));
+            Parent popupRoot = fxmlLoader.load();
+
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setResizable(false);
+            popupStage.setScene(new Scene(popupRoot));
+
+
+            OthersShipController othersShipController;
+            othersShipController = fxmlLoader.getController();
+            othersShipController.setClient(getClient());
+            othersShipController.postInitialize();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
+
+
+
+
+
 
     /**
      * Sets the dice result, including the numerical result, direction, and whether the dice result is considered "big."

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<AnchorPane prefHeight="630.0" prefWidth="864.0" stylesheets="@../../css/midGame/CarboardLevel2.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.galaxytrucker.GUI.midGame.OthersShipController">
+   <children>
+      <ImageView fx:id="myImage0" fitHeight="287.0" fitWidth="396.0" layoutX="15.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true" styleClass="image-shadow" />
+      <GridPane fx:id="myGridPane0_1" gridLinesVisible="true" layoutX="31.0" layoutY="35.0">
+          <columnConstraints>
+              <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+              <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+              <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+              <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+              <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+              <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+              <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+          </columnConstraints>
+          <rowConstraints>
+              <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+              <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+              <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+              <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+              <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+          </rowConstraints>
+      </GridPane>
+      <GridPane fx:id="myGridPane0_2" gridLinesVisible="true" layoutX="299.0" layoutY="30.0">
+          <columnConstraints>
+              <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+              <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+          </columnConstraints>
+          <rowConstraints>
+              <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+          </rowConstraints>
+      </GridPane>
+      <ImageView fx:id="myImage1" fitHeight="287.0" fitWidth="396.0" layoutX="454.0" layoutY="22.0" pickOnBounds="true" preserveRatio="true" styleClass="image-shadow" />
+      <GridPane fx:id="myGridPane1_1" gridLinesVisible="true" layoutX="470.0" layoutY="36.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+      </GridPane>
+      <GridPane fx:id="myGridPane1_2" gridLinesVisible="true" layoutX="738.0" layoutY="31.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+      </GridPane>
+      <ImageView fx:id="myImage2" fitHeight="287.0" fitWidth="396.0" layoutX="234.0" layoutY="329.0" pickOnBounds="true" preserveRatio="true" styleClass="image-shadow" />
+      <GridPane fx:id="myGridPane2_1" gridLinesVisible="true" layoutX="250.0" layoutY="343.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+      </GridPane>
+      <GridPane fx:id="myGridPane2_2" gridLinesVisible="true" layoutX="518.0" layoutY="338.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="52.0" prefWidth="52.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints maxHeight="-Infinity" minHeight="52.0" prefHeight="52.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+      </GridPane>
+   </children>
+</AnchorPane>

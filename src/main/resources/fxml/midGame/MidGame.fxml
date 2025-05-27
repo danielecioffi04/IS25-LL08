@@ -61,7 +61,7 @@
                         <Label fx:id="myLabelinfo" alignment="CENTER" layoutY="27.0" prefHeight="95.0" prefWidth="174.0" text="Label" textFill="WHITE" wrapText="true" />
                     </children>
                 </AnchorPane>
-            <ImageView fx:id="myImageCardboard" fitHeight="204.0" fitWidth="348.0" layoutX="1074.0" layoutY="256.0" onMouseClicked="#openPopup" pickOnBounds="true" preserveRatio="true" styleClass="button-map">
+            <ImageView fx:id="myImageCardboard" fitHeight="204.0" fitWidth="348.0" layoutX="1074.0" layoutY="387.0" onMouseClicked="#openPopup" pickOnBounds="true" preserveRatio="true" styleClass="button-map">
                <image>
                   <Image url="@../../Images/GUImidGame/cardboard-5.png" />
                </image>
@@ -98,6 +98,10 @@
                   <ImageView fx:id="myImageDice2" fitHeight="95.0" fitWidth="94.0" layoutX="124.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </Group>
+            <ImageView fx:id="myImageSeeOthersShip" fitHeight="204.0" fitWidth="337.0" layoutX="1101.0" layoutY="142.0" onMouseClicked="#seeOthersShip" pickOnBounds="true" preserveRatio="true" styleClass="button-map">
+               <image>
+                  <Image url="@../../Images/GUIGameBoard/cardboard-1b.jpg" />
+               </image></ImageView>
             </children>
         </AnchorPane>
 
