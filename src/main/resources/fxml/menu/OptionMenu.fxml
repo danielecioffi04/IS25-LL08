@@ -5,6 +5,7 @@
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.effect.Glow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -23,6 +24,9 @@
          <font>
             <Font name="Impact" size="30.0" />
          </font>
+         <effect>
+            <Glow />
+         </effect>
       </Label>
       <VBox alignment="CENTER" layoutX="82.0" layoutY="136.0" prefHeight="280.0" prefWidth="297.0" spacing="50.0">
          <children>

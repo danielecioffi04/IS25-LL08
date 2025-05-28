@@ -57,6 +57,9 @@
                <font>
                   <Font name="Impact" size="36.0" />
                </font>
+               <effect>
+                  <Glow level="0.52" />
+               </effect>
             </Label>
             <Label fx:id="myLabelDescription" alignment="CENTER" layoutX="5.0" layoutY="75.0" prefHeight="18.0" prefWidth="1280.0" text="Players who have illegal ships must remove components until their ships are legal" textFill="WHITE" />
             <Label fx:id="myLabelTitle2" alignment="CENTER" layoutX="900.0" layoutY="106.0" prefHeight="46.0" prefWidth="261.0" text="Number of removed tiles: " textFill="WHITE">

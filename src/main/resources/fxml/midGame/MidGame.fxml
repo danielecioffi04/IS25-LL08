@@ -61,7 +61,7 @@
                         <Label fx:id="myLabelinfo" alignment="CENTER" layoutY="27.0" prefHeight="95.0" prefWidth="174.0" text="Label" textFill="WHITE" wrapText="true" />
                     </children>
                 </AnchorPane>
-            <ImageView fx:id="myImageCardboard" fitHeight="204.0" fitWidth="348.0" layoutX="1074.0" layoutY="387.0" onMouseClicked="#openPopup" pickOnBounds="true" preserveRatio="true" styleClass="button-map">
+            <ImageView fx:id="myImageCardboard" fitHeight="204.0" fitWidth="348.0" layoutX="1074.0" layoutY="296.0" onMouseClicked="#openPopup" pickOnBounds="true" preserveRatio="true" styleClass="button-map">
                <image>
                   <Image url="@../../Images/GUImidGame/cardboard-5.png" />
                </image>
@@ -91,14 +91,14 @@
                   <Font name="Impact" size="16.0" />
                </font>
             </Button>
-            <Group fx:id="myDiceResultGroup" layoutX="1017.0" layoutY="493.0">
+            <Group fx:id="myDiceResultGroup" layoutX="1017.0" layoutY="548.0">
                <children>
                   <Label fx:id="myDiceResultLabel" alignment="CENTER" prefHeight="18.0" prefWidth="258.0" textFill="WHITE" />
                   <ImageView fx:id="myImageDice1" fitHeight="95.0" fitWidth="94.0" layoutX="25.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
                   <ImageView fx:id="myImageDice2" fitHeight="95.0" fitWidth="94.0" layoutX="124.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </Group>
-            <ImageView fx:id="myImageSeeOthersShip" fitHeight="204.0" fitWidth="337.0" layoutX="1101.0" layoutY="142.0" onMouseClicked="#seeOthersShip" pickOnBounds="true" preserveRatio="true" styleClass="button-map">
+            <ImageView fx:id="myImageSeeOthersShip" fitHeight="204.0" fitWidth="337.0" layoutX="1101.0" layoutY="51.0" onMouseClicked="#seeOthersShip" pickOnBounds="true" preserveRatio="true" styleClass="button-map">
                <image>
                   <Image url="@../../Images/GUIGameBoard/cardboard-1b.jpg" />
                </image></ImageView>
