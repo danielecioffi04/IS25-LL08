@@ -80,7 +80,6 @@ public class ClientHandler implements NetworkIO {
         ackFuture.orTimeout(2, TimeUnit.SECONDS);
 
         sendMessage(this.socketWrapper, message);
-        //System.out.println("Sent message: " + id);
 
         try {
             ackFuture.join(); // aspetta l'ACK
@@ -89,7 +88,7 @@ public class ClientHandler implements NetworkIO {
             System.err.println("Timeout for message: " + id);
             return false;
         } finally {
-            pendingAcks.remove(id); // sempre rimuovi dalla mappa
+            pendingAcks.remove(id);
         }
     }
 
@@ -109,7 +108,6 @@ public class ClientHandler implements NetworkIO {
                         CompletableFuture<Boolean> future = pendingAcks.get(ackId);
                         if (future != null) {
                             future.complete(true);
-                            //System.out.println("ACK ricevuto per: " + ackId);
                         } else {
                             System.err.println("ACK ricevuto ma nessun future trovato per: " + ackId);
                         }
