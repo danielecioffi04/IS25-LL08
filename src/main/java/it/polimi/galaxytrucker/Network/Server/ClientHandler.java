@@ -118,7 +118,7 @@ public class ClientHandler implements NetworkIO {
             } catch (IOException | ClassNotFoundException e) {
                 System.err.println("Client "+getID()+" disconnected, removing player from match");
                 if(Model.instance() != null){
-                    Model.instance().removePlayer(username);
+                    if(username != null) Model.instance().removePlayer(username);
                     Server.removeHandler(this);
                 }
             }
