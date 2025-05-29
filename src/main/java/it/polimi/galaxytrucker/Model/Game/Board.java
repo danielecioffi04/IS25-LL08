@@ -191,7 +191,7 @@ public class Board {
      * @return true or false
      */
     private boolean checkLostComponent(Tile t, ArrayList<Tile> tilesChecked) {
-        if(t instanceof CentralCabin || t == null){
+        if((t instanceof CentralCabin && !(t instanceof Cabin)) || t == null){
             return true;
         }
 

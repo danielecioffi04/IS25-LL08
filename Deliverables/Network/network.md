@@ -9,7 +9,7 @@ The main classes of the network layer are:
 - Response
 - Message
 
-Server and client communicate via requests and responses but the client can also receive aynchronous messages from the server. More specifically server spawns a
+Server and client communicate via requests and responses but the client can also receive asynchronous messages from the server. More specifically server spawns a
 ClientHandler for each client. The ClientHandler satisfies his client request and sends him messages when it needs to.
 
 To have a better understanding of the network workflow here is a sequence diagram:
@@ -108,7 +108,7 @@ public static void sendMessageToUser(String username, Message message) throws IO
 ```
 
 ### Server as clients infos endpoint
-Since the server has all the information of the clients connected to is (such as username and chosen color)
+Since the server has all the information of the clients connected to it (such as username and chosen color),
 it can be used as an endpoint to request specific client information:
 ```java
 public static HashMap<String, Color> getPlayerInfos(){
