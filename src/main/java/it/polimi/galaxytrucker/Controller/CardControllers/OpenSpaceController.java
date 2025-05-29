@@ -58,7 +58,6 @@ public class OpenSpaceController extends CardController{
 
             while (!selectionPhases.get(p)) {
                 try {
-                    System.out.println("Waiting for player to choose...");
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);

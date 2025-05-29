@@ -43,7 +43,6 @@ module it.polimi.galaxytrucker {
     exports it.polimi.galaxytrucker.Network.Messages.MidGameMessages;
     exports it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages;
     exports it.polimi.galaxytrucker.Network.Requests.ConnectionRequests;
-    exports it.polimi.galaxytrucker.Network.Requests.GameRequests;
     exports it.polimi.galaxytrucker.Network.Requests.GameRequests.EndGameRequests;
     exports it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests;
     exports it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests;

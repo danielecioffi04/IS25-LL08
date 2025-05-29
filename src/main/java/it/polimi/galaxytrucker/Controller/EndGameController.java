@@ -54,8 +54,6 @@ public class EndGameController extends Controller {
         //players still in game
         int i = 0;
 
-        System.out.println("Player survived: " + model.getCardboard().getOrderedPlayers().size());
-        System.out.println("Player dead: " + model.getCardboard().getLosers().size());
         for (Player player : orderedPlayers) {
             playerNames[i] = player.getUsername();//add name
             cardPoints[i] = player.getCredits();

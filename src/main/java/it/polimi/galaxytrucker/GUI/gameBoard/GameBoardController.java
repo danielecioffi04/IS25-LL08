@@ -675,12 +675,9 @@ public class GameBoardController extends GUIController implements Initializable 
                 myButtonDraw.setDisable(false);
             }
             else {
-                System.out.println("Problem: Client is not able to discard this tile");
+                System.err.println("Problem: Client is not able to discard this tile");
             }
-        }else {
-            System.out.println("there is no tile to discard");
         }
-
     }
 
 
@@ -729,7 +726,7 @@ public class GameBoardController extends GUIController implements Initializable 
         DrawTileResponse response = (DrawTileResponse) client.sendRequest(new DrawTileRequest());
 
         if (response == null){
-            System.out.println("Problem : the response for a draw tile is null");
+            System.err.println("Problem : the response for a draw tile is null");
         }else {
             String imageName = response.getTileImage();
             URL imageUrl = getClass().getResource(imageName + ".jpg");
@@ -829,7 +826,6 @@ public class GameBoardController extends GUIController implements Initializable 
 
             Client client = getClient();
             ChooseDiscardedTileResponse response = (ChooseDiscardedTileResponse) client.sendRequest(new ChooseDiscardedTileRequest(selectedImageName));
-            System.out.println("Selected image: " + selectedImageName);
 
             if(response.isOk()) {
                 myImageCurrentTile.setImage(selectedDiscardedTile.getImage());
@@ -927,8 +923,6 @@ public class GameBoardController extends GUIController implements Initializable 
             myImageCard2.setImage(image1);
             myImageCard3.setImage(image2);
 
-        }else {
-            System.out.println("Problem: Client can't receive mission cards'pile ");
         }
 
 

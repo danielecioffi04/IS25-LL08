@@ -217,12 +217,6 @@ public class Cardboard {
         return null;
     }
 
-    public void printPlayerPositions(){
-        for(Player p : players){
-            System.out.println(p.getUsername()+": "+p.getPosition());
-        }
-    }
-
     public synchronized void checkAndSetLosers(){
         for(Player p : players){
             if(p.getBoard().countShipCrew() == 0) setLoser(p);

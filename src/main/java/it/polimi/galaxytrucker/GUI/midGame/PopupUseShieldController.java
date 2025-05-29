@@ -54,8 +54,6 @@ public class PopupUseShieldController extends GUIController{
             UseShieldResponse responseYes = (UseShieldResponse) client.sendRequest(new UseShieldRequest(true));
             if(responseYes.isOk()) {
                 stage.close();
-            }else{
-                System.out.println("there is a problem with use shield");
             }
         } else if (event.getSource() == myButtonNo) {
             UseShieldResponse responseNo = (UseShieldResponse) client.sendRequest(new UseShieldRequest(false));

@@ -54,8 +54,6 @@ public class PopupUseDoubleCannonController extends GUIController{
             UseDoubleCannonResponse responseYes = (UseDoubleCannonResponse) client.sendRequest(new UseDoubleCannonRequest(true));
             if(responseYes.isOk()) {
                 stage.close();
-            }else{
-                System.out.println("there is a problem with use DoubleCannon response");
             }
         } else if (event.getSource() == myButtonNo) {
             UseDoubleCannonResponse responseNo = (UseDoubleCannonResponse) client.sendRequest(new UseDoubleCannonRequest(false));

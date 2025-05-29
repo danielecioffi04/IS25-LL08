@@ -136,7 +136,6 @@ public class ErrorCheckingGameBoardController extends GUIController {
     public void populateGridPaneWithTiles() throws IOException {
         Client client = getClient();
         GetBoardResponse response = (GetBoardResponse) client.sendRequest(new GetBoardRequest());
-        System.out.println(response.getTiles());
 
         for (int row = 5; row < 10;  row++){
             for (int col = 4; col < 11;  col++){
@@ -216,7 +215,6 @@ public class ErrorCheckingGameBoardController extends GUIController {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-            System.out.println(response.isOk());
 
             if(response.isOk()){
                 numberOfRemovedTiles ++;

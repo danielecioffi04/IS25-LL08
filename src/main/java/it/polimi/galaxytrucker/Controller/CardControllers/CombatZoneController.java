@@ -161,6 +161,5 @@ public class CombatZoneController extends CardController{
         nAsteroidShots++;
 
         if(nAsteroidShots == card.getMeteors().size()) asteroidPhaseEnded = true;
-        System.out.println("Meteors size: " + card.getMeteors().size());
     }
 }

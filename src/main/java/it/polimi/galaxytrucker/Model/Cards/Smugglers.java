@@ -80,8 +80,6 @@ public class Smugglers extends Card{
             goodsRemoved = target.getBoard().goodsToRemove(Color.BLUE, count);
             count -= goodsRemoved;
             if(count == 0){continue;}
-
-            System.out.println("Removing " + boxPenalty + " batteries");
             target.getBoard().removeBatteries(count);
         }
     }

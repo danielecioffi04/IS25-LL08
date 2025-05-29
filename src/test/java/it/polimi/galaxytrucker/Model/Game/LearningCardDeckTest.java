@@ -19,8 +19,6 @@ class LearningCardDeckTest {
 
     @Test
     void createDeck() {
-        System.out.println(deckLearning.getTravelDeck());
-
         assertEquals(8, deckLearning.getTravelDeck().size());
     }
 

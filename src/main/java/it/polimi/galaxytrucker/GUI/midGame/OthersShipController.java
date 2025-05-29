@@ -35,7 +35,6 @@ public class OthersShipController extends GUIController {
 
     public void postInitialize() throws IOException {
         setPlayersShip();
-        System.out.println("POST INITIALIZE COMPLETE!");
     }
 
     public void setPlayersShip() throws IOException {

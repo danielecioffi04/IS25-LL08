@@ -133,9 +133,7 @@ public class PiratesController extends CardController{
         }
         //ApplyPenalty losers
         if(!losers.isEmpty()){
-            System.out.println("Activating metheor phase");
             try {
-                System.out.println("Sending meteorstarted to "+model.getCardboard().getLeader().getUsername());
                 Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseStartedMessage());
             } catch (IOException e) {
                 throw new RuntimeException(e);

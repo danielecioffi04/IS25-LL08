@@ -761,27 +761,19 @@ public class Board {
                 }
 
                 if(!checkConnectors(row, col)){
-                    System.out.println("Cause (checkConnectors = false): "+ row + "-" + col);
-                    System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
 
                 ArrayList<Tile> notConnected = new ArrayList<>();
                 if(!checkLostComponent(this.cells[row][col], notConnected)){
-                    System.out.println("Cause (checkLostComponent = false): "+ row + "-" + col);
-                    System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
 
                 if(!isValidEngine(row, col)){
-                    System.out.println("Cause (isValidEngine = false): "+ row + "-" + col);
-                    System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
 
                 if(!isValidCannon(row, col)){
-                    System.out.println("Cause (isValidCannon = false): "+ row + "-" + col);
-                    System.out.println(getCells()[row][col].getImage());
                     return false;
                 }
             }
@@ -942,7 +934,6 @@ public class Board {
                 }
                 break;
         }
-        System.out.println("No tile hit from direction "+ direction);
         return null; //no tile found
     }
 

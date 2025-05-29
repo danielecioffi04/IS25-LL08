@@ -82,7 +82,8 @@ public class MeteorSwarmController extends CardController{
     public void shootAsteroids() throws IOException {
         //Genera trajectory
         Random rand = new Random();
-        int dice = rand.nextInt(11)+2;
+        //int dice = rand.nextInt(11)+2;
+        int dice = 6;
 
         //comunica trajectory
         Meteor meteor = card.getMeteors().get(nAsteroidShots);
@@ -94,7 +95,6 @@ public class MeteorSwarmController extends CardController{
             if(target == null) continue;
 
             ProtectionType protectionType = p.getBoard().isTileProtected(dice, meteor, target);
-            System.out.println(protectionType);
             if(protectionType == ProtectionType.NOT_PROTECTED || !p.getBoard().hasBatteries()) p.getBoard().meteorHit(dice, meteor, false);
             else if(protectionType == ProtectionType.SHIELD){
                 Server.sendMessageToUser(p.getUsername(), new UseShieldMessage());

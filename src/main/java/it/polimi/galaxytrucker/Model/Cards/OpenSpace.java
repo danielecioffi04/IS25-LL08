@@ -27,7 +27,6 @@ public class OpenSpace extends Card{
     @Override
     public void effect(EffectContext ctx) {
         Cardboard cardboard = ctx.getCardboard();
-        System.out.println("Number of players in cardboard: "+cardboard.getOrderedPlayers().size());
         ArrayList<Player> losers = new ArrayList<>();
         for(Player p : cardboard.getOrderedPlayers()){
             int steps = p.getBoard().countEffectiveEnginePower();

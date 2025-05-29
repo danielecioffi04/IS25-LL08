@@ -152,10 +152,7 @@ public class PopupChoosePlanetController extends GUIController {
             if(response_free.isOk()) {
                 myLabelAlreadyChoosen.setVisible(false);
                 stage.close();
-            }else {
-                System.out.println("error on closing popup");
             }
-
         }
 
 

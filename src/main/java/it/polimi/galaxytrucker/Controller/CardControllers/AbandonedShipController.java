@@ -52,7 +52,6 @@ public class AbandonedShipController extends CardController{
                     }
                 }
 
-                System.out.println(rewardAccepted);
                 if(rewardAccepted == 1){
                     EffectContext ctx = new EffectContext();
                     ctx.setCardboard(model.getCardboard());

@@ -110,7 +110,6 @@ public class ShipBuildingController extends Controller{
             int row = request.getRow() + 5;
             int col = request.getCol() + 4;
             int rotation = DegreeConverter.convert(request.getRotation());
-            System.out.println(tile.getImage()+" "+row + " " + col + " " + rotation);
             board.addComponent(tile, row, col, rotation);
             tile.setPickable(false);
         } catch (CellNotAvailableException e) {
@@ -179,7 +178,6 @@ public class ShipBuildingController extends Controller{
                 hourglass.setEnded(true);
                 t.interrupt();
             }
-            System.out.println("ShipBuildingPhase ended");
             shipPhaseEnded = true;
         }
 

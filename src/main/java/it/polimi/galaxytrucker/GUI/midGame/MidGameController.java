@@ -236,8 +236,6 @@ public class MidGameController extends GUIController {
      */
     private void updateInfoboxContent(int row,int col) throws IOException {
         GetTileInfosResponse getTileInfosResponse = (GetTileInfosResponse) getClient().sendRequest(new GetTileInfosRequest(row+5, col+4));
-        System.out.println(getTileInfosResponse.getTitle());
-        System.out.println(getTileInfosResponse.getBody());
 
         if(getTileInfosResponse.getTitle() == null) myLabelinfo.setText("No infos on this tile");
         else myLabelinfo.setText(getTileInfosResponse.getTitle()+"\n"+getTileInfosResponse.getBody());
@@ -421,7 +419,6 @@ public class MidGameController extends GUIController {
      */
     public void retrieveCurrentCard() throws IOException {
         GetCurrentCardResponse getCurrentCardResponse = (GetCurrentCardResponse) getClient().sendRequest(new GetCurrentCardRequest());
-        System.out.println("Current card: "+getCurrentCardResponse.getImage());
         if(getCurrentCardResponse.getImage() != null){
             myImageDrawnCard.setTranslateX(0);
             myImageDrawnCard.setTranslateY(0);
@@ -446,7 +443,6 @@ public class MidGameController extends GUIController {
      */
     public void applyEffectOnClick(ActionEvent event) throws IOException {
         ApplyEffectResponse applyEffectRequest = (ApplyEffectResponse) getClient().sendRequest(new ApplyEffectRequest(myImageDrawnCard.getImage().getUrl()));
-        System.out.println(applyEffectRequest.isOk());
     }
 
     /**
@@ -850,7 +846,6 @@ public class MidGameController extends GUIController {
         }
         if(message instanceof MeteorShootingPhaseStartedMessage){
             Platform.runLater(()->{
-                System.out.println("Meteor shooting started message");
                 myButtonApplyEffect.setDisable(true);
                 myButtonShootMetheor.setVisible(true);
                 myDiceResultGroup.setVisible(true);
@@ -858,20 +853,17 @@ public class MidGameController extends GUIController {
         }
         if(message instanceof MeteorShootingPhaseEndedMessage){
             Platform.runLater(()->{
-                System.out.println("Meteor shooting ended message");
                 myButtonShootMetheor.setVisible(false);
                 myDiceResultGroup.setVisible(false);
             });
         }
         if(message instanceof EffectStartedMessage){
             Platform.runLater(()->{
-                System.out.println("Effect started message");
                 myButtonApplyEffect.setDisable(false);
             });
         }
         if(message instanceof EffectEndedMessage){
             Platform.runLater(()->{
-                System.out.println("Effect ended message");
                 myButtonDrawCard.setDisable(false);
                 myButtonApplyEffect.setDisable(true);
             });

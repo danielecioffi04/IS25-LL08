@@ -128,7 +128,6 @@ public class ActivateModeController extends GUIController {
      * @throws IOException if an error occurs while sending the request or receiving*/
     private void retrieveCurrentCard() throws IOException {
         GetCurrentCardResponse getCurrentCardResponse = (GetCurrentCardResponse) getClient().sendRequest(new GetCurrentCardRequest());
-        System.out.println("Current card: "+getCurrentCardResponse.getImage());
         if(getCurrentCardResponse.getImage() != null){
             setCurrentCard(getCurrentCardResponse.getImage());
         }
@@ -155,7 +154,6 @@ public class ActivateModeController extends GUIController {
     public void setImageViewHandlers(){
         // Add handler in base of the mode
         // Aggiunge un handler di click a tutte le ImageView nella GridPane in base alla mode settata
-        System.out.println(mode);
         for (Node node : myGridPane1.getChildren()) {
             if (node instanceof ImageView) {
                 if(mode.equals("Cannons")){
@@ -190,8 +188,6 @@ public class ActivateModeController extends GUIController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
-        System.out.println("Cannon activation: "+activateDoubleCannonResponse);
 
         if(activateDoubleCannonResponse.isOk()){
             target.setDisable(true);
@@ -311,8 +307,6 @@ public class ActivateModeController extends GUIController {
             scene = new Scene(root);
             stage.setScene(scene);
             stage.show();
-        }else {
-            System.out.println("Can't go back to midGame");
         }
     }
 

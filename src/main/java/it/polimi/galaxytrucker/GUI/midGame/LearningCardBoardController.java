@@ -81,7 +81,6 @@ public class LearningCardBoardController extends GUIController {
 
 
         getPositionsResponse.getPositions().forEach((k, v)->{
-            System.out.println(k + " " + v);
             Color c = k;
             Image image = null;
             switch (c){

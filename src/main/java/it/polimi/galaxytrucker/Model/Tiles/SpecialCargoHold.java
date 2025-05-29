@@ -50,7 +50,7 @@ public class SpecialCargoHold extends CargoHold{
         }
 
         if(this.countGoods() >= this.getN_slots()){
-            System.out.println("Full");
+
         }
         else{
             if(getGoods().get(color) != null) getGoods().put(color, getGoods().get(color) + 1);
