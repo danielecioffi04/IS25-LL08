@@ -528,14 +528,14 @@ public class Board {
         int count = 0;
         for(int i = 0; i < 12; i++){
             for(int j = 0; j < 12; j++){
-                if(this.cells[i][j] instanceof CentralCabin){
-                    count += ((CentralCabin) this.cells[i][j]).getN_humans();
-                }
-                else if(this.cells[i][j] instanceof Cabin){
+                if(this.cells[i][j] instanceof Cabin){
                     count += ((Cabin) this.cells[i][j]).getN_humans();
                     if(((Cabin) this.cells[i][j]).isPurpleAlien() || ((Cabin) this.cells[i][j]).isYellowAlien()){
                         count++;
                     }
+                }
+                else if(this.cells[i][j] instanceof CentralCabin){
+                    count += ((CentralCabin) this.cells[i][j]).getN_humans();
                 }
             }
         }
