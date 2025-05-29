@@ -7,22 +7,30 @@ Digitalization of the game [Galaxy Trucker](https://www.craniocreations.it/prodo
 ## Documentation
 
 ### UML
-WIP
+UML diagrams can be found below:
+
+- [Simplified UML](Deliverables/UML/Simplified UML.png)
+- [Complete UML](Deliverables/UML/Complete UML.png)
+
 ### JavaDoc
-WIP
+
+JavaDoc documentation can be found here - [JavaDoc](Deliverables/JavaDOC/index.html)
+
+### Network documentation
+
+More on the networking functioning here - [Network documentation](Deliverables/Network/network.md)
 
 ### File Structure
 ```
 GalaxyTrucker/
 │── .idea/   
 │── .mvn/                     
-│── JavaDOC/                    
+│── Deliverables/                    
 │── src/
 │   ├── main/
 │   │   ├── java/it/polimi/galaxytrucker/
 │   │   │   ├── Controller/   # Gestione delle fasi (Controller)
 │   │   │   ├── GUI/          # Interfaccia grafica JavaFX (View)
-│   │   │   ├── CLI/          # Interfaccia grafica a linea di comando (View)
 │   │   │   ├── Model/        # Logica di funzionamento del gioco (Model)
 │   │   │   ├── Network/      # Comunicazione Client-Server
 │   │   │   ├── Utils/        # Utilities varie
@@ -50,15 +58,15 @@ GalaxyTrucker/
 
 ## Features
 
-| Feature                | Status |
-|------------------------|--------|
-| __UML__                | 🕠      |
-| __JavaDOC__            | 🕠      |
-| __Complete rules__     | ✅      |
-| __Test Flight rules__  | ✅      |
-| __Network__            | ✅      |
-| __CLI__                | 🕟      |
-| __GUI__                | 🕟      |
+| Feature               | Status |
+|-----------------------|--------|
+| __UML__               | ✅      |
+| __JavaDOC__           | ✅      |
+| __Complete rules__    | ✅      |
+| __Test Flight rules__ | ✅      |
+| __Network__           | ✅      |
+| __TUI__               | ❌      |
+| __GUI__               | ✅      |
 
 ## Usage
 
@@ -66,7 +74,7 @@ To independently create an application jar, execute the following command in the
 
 ```
 mvn clean package
-mvn javafx:run
+java -jar target/GalaxyTrucker-1.0-SNAPSHOT.jar
 ```
 
 
@@ -77,6 +85,8 @@ mvn javafx:run
 ![alt text](Deliverables/GUI/ShipBuilding.png)
 
 ![alt text](Deliverables/GUI/FixErrors.png)
+
+![alt text](Deliverables/GUI/MidGame.png)
 
 
 ## Group members

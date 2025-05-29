@@ -1,3 +1,4 @@
+module:it.polimi.galaxytrucker
 it.polimi.galaxytrucker
 it.polimi.galaxytrucker.Controller
 it.polimi.galaxytrucker.Controller.CardControllers
@@ -25,7 +26,6 @@ it.polimi.galaxytrucker.Network.Messages.MidGameMessages
 it.polimi.galaxytrucker.Network.Messages.ShipBuildingMessages
 it.polimi.galaxytrucker.Network.Requests
 it.polimi.galaxytrucker.Network.Requests.ConnectionRequests
-it.polimi.galaxytrucker.Network.Requests.GameRequests
 it.polimi.galaxytrucker.Network.Requests.GameRequests.EndGameRequests
 it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests
 it.polimi.galaxytrucker.Network.Requests.GameRequests.MidGameRequests
