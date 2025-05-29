@@ -364,10 +364,5 @@ public class ActivateModeController extends GUIController {
                 }
             });
         }
-        if(message instanceof EffectEndedMessage){
-            Platform.runLater(()->{
-                System.err.println("Effect ended ma in wrong controller");
-            });
-        }
     }
 }

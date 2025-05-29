@@ -48,5 +48,7 @@ public class StardustController extends CardController{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        setEffectEnded(true);
     }
 }

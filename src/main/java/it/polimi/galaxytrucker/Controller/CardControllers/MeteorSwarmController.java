@@ -33,6 +33,10 @@ public class MeteorSwarmController extends CardController{
         }
     }
 
+    public boolean isAsteroidPhaseEnded() {
+        return asteroidPhaseEnded;
+    }
+
     @Override
     public void setShieldChoice(Player p, int choice){
         shieldChoices.put(p, choice);
@@ -51,7 +55,7 @@ public class MeteorSwarmController extends CardController{
             throw new RuntimeException(e);
         }
         try {
-            Thread.sleep(100);
+            Thread.sleep(500);
             Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseStartedMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -77,6 +81,7 @@ public class MeteorSwarmController extends CardController{
             throw new RuntimeException(e);
         }
         model.getCardboard().checkAndSetLosers();
+        setEffectEnded(true);
     }
 
     public void shootAsteroids() throws IOException {

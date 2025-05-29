@@ -5,6 +5,16 @@ import it.polimi.galaxytrucker.Model.Game.Player;
 import it.polimi.galaxytrucker.Network.Server.Server;
 
 public abstract class CardController extends Controller implements Runnable{
+    boolean effectEnded = false;
+
+    public boolean isEffectEnded() {
+        return effectEnded;
+    }
+
+    public void setEffectEnded(boolean effectEnded) {
+        this.effectEnded = effectEnded;
+    }
+
     public CardController(Server server) {
         super(server);
     }

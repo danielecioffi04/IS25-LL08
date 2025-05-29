@@ -78,5 +78,7 @@ public class AbandonedShipController extends CardController{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        setEffectEnded(true);
     }
 }

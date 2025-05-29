@@ -37,6 +37,10 @@ public class CombatZoneController extends CardController{
         }
     }
 
+    public boolean isAsteroidPhaseEnded() {
+        return asteroidPhaseEnded;
+    }
+
     @Override
     public void endSelection(Player player){
         selectionPhases.put(player, true);
@@ -77,8 +81,11 @@ public class CombatZoneController extends CardController{
 
         if(ctx.getTarget() != null){
             try {
+                Thread.sleep(500);
                 Server.sendMessageToUser(ctx.getTarget().getUsername(), new MeteorShootingPhaseStartedMessage());
             } catch (IOException e) {
+                throw new RuntimeException(e);
+            } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
 
@@ -117,6 +124,8 @@ public class CombatZoneController extends CardController{
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+
+        setEffectEnded(true);
     }
 
     private void deactivateCannons(){

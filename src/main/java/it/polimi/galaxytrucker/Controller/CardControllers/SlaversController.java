@@ -138,6 +138,8 @@ public class SlaversController extends CardController{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        setEffectEnded(true);
     }
 
     private void deactivateCannons(){

@@ -58,5 +58,6 @@ public class EpidemicController extends CardController{
             throw new RuntimeException(e);
         }
 
+        setEffectEnded(true);
     }
 }

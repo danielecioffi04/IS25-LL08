@@ -82,5 +82,6 @@ public class PlanetsController extends CardController{
             throw new RuntimeException(e);
         }
 
+        setEffectEnded(true);
     }
 }

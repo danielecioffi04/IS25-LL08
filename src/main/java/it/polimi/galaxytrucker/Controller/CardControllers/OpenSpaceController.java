@@ -87,6 +87,8 @@ public class OpenSpaceController extends CardController{
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+
+        setEffectEnded(true);
     }
 
     private void deactivateEngines(){

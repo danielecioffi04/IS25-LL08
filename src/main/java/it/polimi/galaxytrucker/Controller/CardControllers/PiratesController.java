@@ -46,6 +46,10 @@ public class PiratesController extends CardController{
         rewardAccepted = 0;
     }
 
+    public boolean isAsteroidPhaseEnded() {
+        return asteroidPhaseEnded;
+    }
+
     @Override
     public void endSelection(Player player){
         selectionPhases.put(player, true);
@@ -134,8 +138,11 @@ public class PiratesController extends CardController{
         //ApplyPenalty losers
         if(!losers.isEmpty()){
             try {
+                Thread.sleep(500);
                 Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseStartedMessage());
             } catch (IOException e) {
+                throw new RuntimeException(e);
+            } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
             while(!asteroidPhaseEnded){
@@ -145,7 +152,6 @@ public class PiratesController extends CardController{
                     throw new RuntimeException(e);
                 }
             }
-
             try {
                 getServer().broadcastMessage(new MeteorShootingPhaseEndedMessage());
             } catch (IOException e) {
@@ -171,6 +177,8 @@ public class PiratesController extends CardController{
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+
+        setEffectEnded(true);
     }
 
     public void shootAsteroids() throws IOException {

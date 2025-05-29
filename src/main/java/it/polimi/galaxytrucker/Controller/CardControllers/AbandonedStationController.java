@@ -75,5 +75,7 @@ public class AbandonedStationController extends CardController{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        setEffectEnded(true);
+
     }
 }

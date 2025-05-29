@@ -221,7 +221,7 @@ public class MidGameController extends Controller {
                 cardControllerRegistry.setCurrentCardController(new AbandonedStationController(getServer(), (AbandonedStation) card));
                 break;
 
-            case CardType.COMBAT_ZONE:
+            case CardType.COMBAT_ZONE: //DONE
                 cardControllerRegistry.setCurrentCardController(new CombatZoneController(getServer(), (CombatZone) card));
                 break;
 
@@ -233,7 +233,7 @@ public class MidGameController extends Controller {
                 cardControllerRegistry.setCurrentCardController(new OpenSpaceController(getServer(), (OpenSpace) card));
                 break;
 
-            case CardType.PIRATES:
+            case CardType.PIRATES://DONE
                 cardControllerRegistry.setCurrentCardController(new PiratesController(getServer(), (Pirates)card));
                 break;
 
@@ -253,6 +253,22 @@ public class MidGameController extends Controller {
         t.start();
 
         return new ApplyEffectResponse(request.getRequestID(), true);
+    }
+
+    public Response isEffectEnded(IsEffectEndedRequest request){
+        boolean result = cardControllerRegistry.getCurrentCardController() != null && cardControllerRegistry.getCurrentCardController().isEffectEnded();
+        return new IsEffectEndedResponse(request.getRequestID(), result);
+    }
+
+    public Response isAsteroidPhaseEnded(IsAsteroidPhaseEndedRequest request){
+        CardController currentCardController = cardControllerRegistry.getCurrentCardController();
+        boolean result;
+        if(currentCardController instanceof PiratesController) result = ((PiratesController) currentCardController).isAsteroidPhaseEnded();
+        else if(currentCardController instanceof CombatZoneController) result = ((CombatZoneController) currentCardController).isAsteroidPhaseEnded();
+        else if(currentCardController instanceof MeteorSwarmController) result = ((MeteorSwarmController) currentCardController).isAsteroidPhaseEnded();
+        else result = false;
+
+        return new IsAsteroidPhaseEndedResponse(request.getRequestID(), result);
     }
 
     public Response useShield(ClientHandler clientHandler, UseShieldRequest request) {

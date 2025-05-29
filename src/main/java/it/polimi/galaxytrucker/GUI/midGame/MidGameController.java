@@ -295,6 +295,11 @@ public class MidGameController extends GUIController {
 
         if(!leaderResponse.isLeader()) myLeaderButtonsVBox.setVisible(false);
         else{
+            IsEffectEndedResponse effectEndedResponse = (IsEffectEndedResponse) getClient().sendRequest(new IsEffectEndedRequest());
+            if(effectEndedResponse.isEnded()){
+                myButtonApplyEffect.setDisable(true);
+                myButtonDrawCard.setDisable(false);
+            }
             myLeaderButtonsVBox.setVisible(true);
         }
     }
