@@ -27,7 +27,7 @@
         <AnchorPane fx:id="myAnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1290.0">
             <children>
                 <ImageView fx:id="myImageDashBoard" fitHeight="525.0" fitWidth="722.0" layoutX="279.0" layoutY="173.0" pickOnBounds="true" preserveRatio="true" />
-                <GridPane fx:id="myGridPane1" gridLinesVisible="true" layoutX="306.0" layoutY="197.0" prefHeight="501.0" prefWidth="696.0">
+                <GridPane fx:id="myGridPane1" layoutX="306.0" layoutY="197.0" prefHeight="501.0" prefWidth="696.0">
                     <columnConstraints>
                         <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="95.0" prefWidth="95.0" />
                         <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="95.0" prefWidth="95.0" />

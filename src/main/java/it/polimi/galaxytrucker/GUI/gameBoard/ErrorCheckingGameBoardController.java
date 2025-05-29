@@ -4,6 +4,7 @@ import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.GUI.midGame.MidGameController;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.FixErrorsMessages.ErrorPhaseEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Requests.GameRequests.FixErrorsRequests.EndFixingRequest;
@@ -296,6 +297,15 @@ public class ErrorCheckingGameBoardController extends GUIController {
             Platform.runLater(()->{
                 try {
                     switchToNextScene();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof DisconnectedMessage){
+            Platform.runLater(()->{
+                try {
+                    handleDisconnection(root, (Stage) myImageDashBoard.getScene().getWindow(), scene);
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

@@ -46,6 +46,7 @@ public class AbandonedShipController extends CardController{
 
                 while(rewardAccepted == 0){
                     try {
+                        if(model.getCardboard().getLosers().contains(player)) break;
                         Thread.sleep(100);
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);

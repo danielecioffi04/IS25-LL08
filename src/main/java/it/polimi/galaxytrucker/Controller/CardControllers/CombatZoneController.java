@@ -70,6 +70,7 @@ public class CombatZoneController extends CardController{
 
             while (!selectionPhases.get(p)) {
                 try {
+                    if(model.getCardboard().getLosers().contains(p)) break;
                     Thread.sleep(100);
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
@@ -82,6 +83,7 @@ public class CombatZoneController extends CardController{
         if(ctx.getTarget() != null){
             try {
                 Thread.sleep(500);
+                setShootingPhaseStarted(true);
                 Server.sendMessageToUser(ctx.getTarget().getUsername(), new MeteorShootingPhaseStartedMessage());
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -90,6 +92,10 @@ public class CombatZoneController extends CardController{
             }
 
             while(!asteroidPhaseEnded){
+                if(model.getCardboard().getLosers().contains(ctx.getTarget())){
+                    setShootingPhaseStarted(false);
+                    break;
+                }
                 try {
                     Thread.sleep(100);
                 } catch (InterruptedException e) {
@@ -98,6 +104,7 @@ public class CombatZoneController extends CardController{
             }
 
             try {
+                setShootingPhaseStarted(false);
                 Server.sendMessageToUser(ctx.getTarget().getUsername(), new MeteorShootingPhaseEndedMessage());
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -160,7 +167,9 @@ public class CombatZoneController extends CardController{
             if(protectionType == ProtectionType.NOT_PROTECTED || !ctx.getTarget().getBoard().hasBatteries()) ctx.getTarget().getBoard().meteorHit(dice, meteor, false);
             else{
                 Server.sendMessageToUser(ctx.getTarget().getUsername(), new UseShieldMessage());
-                while(shieldChoices.get(ctx.getTarget()) == 0){}
+                while(shieldChoices.get(ctx.getTarget()) == 0){
+                    if(model.getCardboard().getLosers().contains(ctx.getTarget())) break;
+                }
                 if(shieldChoices.get(ctx.getTarget()) == 1) ctx.getTarget().getBoard().meteorHit(dice, meteor, true);
                 else ctx.getTarget().getBoard().meteorHit(dice, meteor, false);
             }

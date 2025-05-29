@@ -45,6 +45,7 @@ public class AbandonedStationController extends CardController{
                 }
 
                 while(rewardAccepted == 0){
+                    if(model.getCardboard().getLosers().contains(player)) break;
                     try {
                         Thread.sleep(100);
                     } catch (InterruptedException e) {

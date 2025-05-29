@@ -6,6 +6,15 @@ import it.polimi.galaxytrucker.Network.Server.Server;
 
 public abstract class CardController extends Controller implements Runnable{
     boolean effectEnded = false;
+    boolean shootingPhaseStarted = false;
+
+    public boolean isShootingPhaseStarted() {
+        return shootingPhaseStarted;
+    }
+
+    public void setShootingPhaseStarted(boolean shootingPhaseStarted) {
+        this.shootingPhaseStarted = shootingPhaseStarted;
+    }
 
     public boolean isEffectEnded() {
         return effectEnded;

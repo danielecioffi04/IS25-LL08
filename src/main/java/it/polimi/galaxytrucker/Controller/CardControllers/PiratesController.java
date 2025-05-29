@@ -89,6 +89,7 @@ public class PiratesController extends CardController{
             }
 
             while(selectionPhases.get(p) == false){
+                if(model.getCardboard().getLosers().contains(p)) break;
                 try {
                     Thread.sleep(100);
                 } catch (InterruptedException e) {
@@ -124,6 +125,7 @@ public class PiratesController extends CardController{
             }
 
             while(rewardAccepted == 0){
+                if(model.getCardboard().getLosers().contains(winner)) break;
                 try {
                     Thread.sleep(100);
                 } catch (InterruptedException e) {
@@ -139,6 +141,7 @@ public class PiratesController extends CardController{
         if(!losers.isEmpty()){
             try {
                 Thread.sleep(500);
+                setShootingPhaseStarted(true);
                 Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseStartedMessage());
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -153,6 +156,7 @@ public class PiratesController extends CardController{
                 }
             }
             try {
+                setShootingPhaseStarted(false);
                 getServer().broadcastMessage(new MeteorShootingPhaseEndedMessage());
             } catch (IOException e) {
                 throw new RuntimeException(e);

@@ -72,6 +72,7 @@ public class SmugglersController extends CardController {
             }
 
             while(selectionPhases.get(p) == false){
+                if(model.getCardboard().getLosers().contains(p)) break;
                 try {
                     Thread.sleep(100);
                 } catch (InterruptedException e) {

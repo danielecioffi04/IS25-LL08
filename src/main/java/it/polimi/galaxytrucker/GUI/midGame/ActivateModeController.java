@@ -4,6 +4,7 @@ import it.polimi.galaxytrucker.GUI.GUIController;
 import it.polimi.galaxytrucker.GUI.finalScores.FinalScoresController;
 import it.polimi.galaxytrucker.Model.Enums.MatchType;
 import it.polimi.galaxytrucker.Network.Client.Client;
+import it.polimi.galaxytrucker.Network.Messages.ConnectionMessages.DisconnectedMessage;
 import it.polimi.galaxytrucker.Network.Messages.Message;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.EffectEndedMessage;
 import it.polimi.galaxytrucker.Network.Messages.MidGameMessages.MidGameEndedMessage;
@@ -364,5 +365,15 @@ public class ActivateModeController extends GUIController {
                 }
             });
         }
+        if(message instanceof DisconnectedMessage){
+            Platform.runLater(()->{
+                try {
+                    handleDisconnection(root, (Stage) myImageDashBoard.getScene().getWindow(), scene);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
     }
+
 }

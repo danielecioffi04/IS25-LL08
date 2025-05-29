@@ -214,7 +214,6 @@ public class OptionMenuController extends GUIController {
                     throw new RuntimeException(e);
                 }
             });
-
         }
     }
 }

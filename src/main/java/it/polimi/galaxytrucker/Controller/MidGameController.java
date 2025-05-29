@@ -260,15 +260,10 @@ public class MidGameController extends Controller {
         return new IsEffectEndedResponse(request.getRequestID(), result);
     }
 
-    public Response isAsteroidPhaseEnded(IsAsteroidPhaseEndedRequest request){
+    public Response isAsteroidPhaseStarted(IsAsteroidPhaseStartedRequest request){
         CardController currentCardController = cardControllerRegistry.getCurrentCardController();
-        boolean result;
-        if(currentCardController instanceof PiratesController) result = ((PiratesController) currentCardController).isAsteroidPhaseEnded();
-        else if(currentCardController instanceof CombatZoneController) result = ((CombatZoneController) currentCardController).isAsteroidPhaseEnded();
-        else if(currentCardController instanceof MeteorSwarmController) result = ((MeteorSwarmController) currentCardController).isAsteroidPhaseEnded();
-        else result = false;
-
-        return new IsAsteroidPhaseEndedResponse(request.getRequestID(), result);
+        boolean result = cardControllerRegistry.getCurrentCardController() != null && cardControllerRegistry.getCurrentCardController().isShootingPhaseStarted();
+        return new IsAsteroidPhaseStartedResponse(request.getRequestID(), result);
     }
 
     public Response useShield(ClientHandler clientHandler, UseShieldRequest request) {
@@ -312,6 +307,8 @@ public class MidGameController extends Controller {
                 try {
                     ((MeteorSwarmController) cardControllerRegistry.getCurrentCardController()).shootAsteroids();
                 } catch (IOException e) {
+                    throw new RuntimeException(e);
+                } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
             });

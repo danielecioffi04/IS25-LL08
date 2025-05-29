@@ -214,5 +214,14 @@ public class LoadingController extends GUIController implements Initializable {
                 }
             });
         }
+        if(message instanceof DisconnectedMessage){
+            Platform.runLater(()->{
+                try {
+                    handleDisconnection(root, (Stage) myImageViewAstr1_1.getScene().getWindow(), scene);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
     }
 }

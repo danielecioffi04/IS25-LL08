@@ -7,10 +7,10 @@ import it.polimi.galaxytrucker.Network.Server.ClientHandler;
 
 import java.io.IOException;
 
-public class IsAsteroidPhaseEndedRequest extends Request {
+public class IsAsteroidPhaseStartedRequest extends Request {
     @Override
     public Response handle(ClientHandler clientHandler) throws IOException {
         MidGameController midGameController = MidGameController.getInstance();
-        return midGameController.isAsteroidPhaseEnded(this);
+        return midGameController.isAsteroidPhaseStarted(this);
     }
 }

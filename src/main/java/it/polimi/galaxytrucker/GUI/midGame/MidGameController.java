@@ -300,6 +300,15 @@ public class MidGameController extends GUIController {
                 myButtonApplyEffect.setDisable(true);
                 myButtonDrawCard.setDisable(false);
             }
+            else{
+                myButtonDrawCard.setDisable(true);
+            }
+
+            IsAsteroidPhaseStartedResponse shootingStartedResponse = (IsAsteroidPhaseStartedResponse) getClient().sendRequest(new IsAsteroidPhaseStartedRequest());
+            if(shootingStartedResponse.isStarted()){
+                myButtonShootMetheor.setVisible(true);
+            }
+
             myLeaderButtonsVBox.setVisible(true);
         }
     }
@@ -886,6 +895,15 @@ public class MidGameController extends GUIController {
             Platform.runLater(()->{
                 try {
                     switchToFinalScores();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        if(message instanceof DisconnectedMessage){
+            Platform.runLater(()->{
+                try {
+                    handleDisconnection(root, (Stage) myImageDashBoard.getScene().getWindow(), scene);
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

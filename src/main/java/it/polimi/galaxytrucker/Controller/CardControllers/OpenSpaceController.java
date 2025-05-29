@@ -57,6 +57,7 @@ public class OpenSpaceController extends CardController{
             }
 
             while (!selectionPhases.get(p)) {
+                if(model.getCardboard().getLosers().contains(p)) break;
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {

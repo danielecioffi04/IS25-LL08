@@ -55,7 +55,8 @@ public class MeteorSwarmController extends CardController{
             throw new RuntimeException(e);
         }
         try {
-            Thread.sleep(500);
+            Thread.sleep(100);
+            setShootingPhaseStarted(true);
             Server.sendMessageToUser(model.getCardboard().getLeader().getUsername(), new MeteorShootingPhaseStartedMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -70,6 +71,7 @@ public class MeteorSwarmController extends CardController{
             }
         }
         try {
+            setShootingPhaseStarted(false);
             getServer().broadcastMessage(new MeteorShootingPhaseEndedMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -84,11 +86,10 @@ public class MeteorSwarmController extends CardController{
         setEffectEnded(true);
     }
 
-    public void shootAsteroids() throws IOException {
+    public void shootAsteroids() throws IOException, InterruptedException {
         //Genera trajectory
         Random rand = new Random();
-        //int dice = rand.nextInt(11)+2;
-        int dice = 6;
+        int dice = rand.nextInt(11)+2;
 
         //comunica trajectory
         Meteor meteor = card.getMeteors().get(nAsteroidShots);
@@ -103,13 +104,19 @@ public class MeteorSwarmController extends CardController{
             if(protectionType == ProtectionType.NOT_PROTECTED || !p.getBoard().hasBatteries()) p.getBoard().meteorHit(dice, meteor, false);
             else if(protectionType == ProtectionType.SHIELD){
                 Server.sendMessageToUser(p.getUsername(), new UseShieldMessage());
-                while(shieldChoices.get(p) == 0){}
+                while(shieldChoices.get(p) == 0){
+                    Thread.sleep(300);
+                    if(model.getCardboard().getLosers().contains(p)) break;
+                }
                 if(shieldChoices.get(p) == 1) p.getBoard().meteorHit(dice, meteor, true);
                 else p.getBoard().meteorHit(dice, meteor, false);
             }
             else if(protectionType == ProtectionType.DOUBLE_CANNON){
                 Server.sendMessageToUser(p.getUsername(), new UseDoubleCannonMessage());
-                while(cannonChoices.get(p) == 0){}
+                while(cannonChoices.get(p) == 0){
+                    Thread.sleep(300);
+                    if(model.getCardboard().getLosers().contains(p)) break;
+                }
                 if(cannonChoices.get(p) == 1) p.getBoard().meteorHit(dice, meteor, true);
                 else p.getBoard().meteorHit(dice, meteor, false);
             }

@@ -49,6 +49,7 @@ public class PlanetsController extends CardController{
             }
 
             while(planetsChoices.get(p) == -1){
+                if(model.getCardboard().getLosers().contains(p)) break;
                 try {
                     Thread.sleep(100);
                 } catch (InterruptedException e) {
